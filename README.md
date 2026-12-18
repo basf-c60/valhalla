@@ -50,7 +50,7 @@ The full list is on the Bugs and Trivia pages.
 ## Repository layout
 
 ```
-html/valhalla/    the disassembly as a web site (start at index.html)
+index.html    the disassembly as a web site
 valhalla.asm      an assembler listing of the machine code and data
 valhalla.ctl      a SkoolKit control file
 source/           everything needed to rebuild the above
