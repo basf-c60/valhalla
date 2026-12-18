@@ -1,0 +1,120 @@
+GROW 1 empty before 1 new [] fo 50 -> 50
+GROW 2 empty before 4 new [] fo 50 -> 50
+GROW 3 empty before 4 new ['food', 'wine', 'wine'] fo 50 -> 55
+GROW 4 empty before 2 new [] fo 55 -> 55
+GROW 5 empty before 4 new ['wine', 'wine'] fo 55 -> 59
+GROW 6 empty before 3 new ['wine', 'wine'] fo 59 -> 63
+GROW 7 empty before 5 new ['food', 'wine'] fo 63 -> 66
+GROW 8 empty before 2 new [] fo 66 -> 66
+GROW 9 empty before 5 new ['wine', 'food'] fo 66 -> 69
+GROW 10 empty before 5 new ['food'] fo 69 -> 70
+GROW 11 empty before 4 new ['wine'] fo 70 -> 72
+GROW 12 empty before 2 new [] fo 72 -> 72
+GROW 13 empty before 4 new [] fo 72 -> 72
+GROW 14 empty before 3 new ['wine'] fo 72 -> 74
+GROW 15 empty before 5 new ['food', 'wine', 'wine'] fo 74 -> 79
+GROW 16 empty before 1 new ['wine'] fo 79 -> 81
+GROW 17 empty before 4 new [] fo 81 -> 81
+GROW 18 empty before 5 new ['food', 'wine', 'wine', 'wine'] fo 81 -> 88
+GROW 19 empty before 4 new ['wine', 'wine'] fo 88 -> 92
+GROW 20 empty before 3 new ['wine', 'food'] fo 92 -> 95
+GROW 21 empty before 4 new [] fo 95 -> 95
+GROW 22 empty before 3 new ['wine', 'wine'] fo 95 -> 99
+GROW 23 empty before 4 new ['food'] fo 99 -> 100
+GROW 24 empty before 3 new [] fo 100 -> 100
+GROW 25 empty before 4 new [] fo 100 -> 100
+GROW 26 empty before 3 new [] fo 100 -> 100
+GROW 27 empty before 3 new [] fo 100 -> 100
+GROW 28 empty before 2 new [] fo 100 -> 100
+GROW 29 empty before 4 new [] fo 100 -> 100
+GROW 30 empty before 2 new [] fo 100 -> 100
+GROW 31 empty before 6 new [] fo 100 -> 100
+GROW 32 empty before 2 new [] fo 100 -> 100
+GROW 33 empty before 4 new [] fo 100 -> 100
+GROW 34 empty before 4 new [] fo 100 -> 100
+GROW 35 empty before 4 new [] fo 100 -> 100
+GROW 36 empty before 5 new [] fo 100 -> 100
+GROW 37 empty before 3 new [] fo 100 -> 100
+GROW 38 empty before 5 new [] fo 100 -> 100
+GROW 39 empty before 4 new [] fo 100 -> 100
+GROW 40 empty before 3 new [] fo 100 -> 100
+GROW 41 empty before 2 new [] fo 100 -> 100
+GROW 42 empty before 3 new [] fo 100 -> 100
+GROW 43 empty before 2 new [] fo 100 -> 100
+GROW 44 empty before 1 new [] fo 100 -> 100
+GROW 45 empty before 4 new [] fo 100 -> 100
+GROW 46 empty before 3 new [] fo 100 -> 100
+GROW 47 empty before 4 new [] fo 100 -> 100
+GROW 48 empty before 4 new [] fo 100 -> 100
+GROW 49 empty before 3 new [] fo 100 -> 100
+GROW 50 empty before 5 new [] fo 100 -> 100
+GROW 51 empty before 3 new [] fo 100 -> 100
+GROW 52 empty before 4 new [] fo 100 -> 100
+GROW 53 empty before 3 new [] fo 100 -> 100
+GROW 54 empty before 5 new [] fo 100 -> 100
+GROW 55 empty before 4 new [] fo 100 -> 100
+GROW 56 empty before 4 new [] fo 100 -> 100
+GROW 57 empty before 2 new [] fo 100 -> 100
+GROW 58 empty before 5 new [] fo 100 -> 100
+GROW 59 empty before 4 new [] fo 100 -> 100
+GROW 60 empty before 3 new [] fo 100 -> 100
+(1, 'go southeast', 1, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the southeast. You are in a cave in Hell. ^you')
+(2, 'go east', 2, 170, 'You go to the east. You are in a cave in Hell. ^you')
+(3, 'go east', 3, 170, 'You go to the east. You are in Hell. ^you')
+(4, 'go east', 4, 170, 'You go to the east. You are in Hell. ^you')
+(5, 'go east', 5, 170, 'You go to the east. You are in an icy waste in Hell. ^you')
+(6, 'go east', 6, 170, 'You go to the east. You are in a cave in Hell. ^you')
+(7, 'go east', 7, 170, 'You go to the east. You are in an icy waste in Hell. you^')
+(8, 'go east', 8, 170, 'You go to the east. You are in a marsh in Hell. ^you')
+(9, 'go east', 9, 170, 'You go to the east. You are in a plain in Hell. ^you')
+(10, 'go north', 10, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(11, 'go north', 11, 170, 'You go to the north. You are in the\x80Pits, which is in a cave in Hell. ^you')
+(12, 'go north', 12, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(13, 'go north', 13, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(14, 'go north', 14, 170, 'You go to the north. You are in Asnir, which is in the mountains in Hell. ^you')
+(15, 'go north', 15, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(16, 'go north', 16, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(17, 'go north', 17, 170, 'You go to the north. You are in a plain in Hell. ^you')
+(18, 'go north', 18, 170, 'You go to the north. You are in the mountains in Hell. you^')
+(19, 'go north', 19, 170, 'You go to the north. You are in Hell. ^you')
+(20, 'go north', 20, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(21, 'go north', 21, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(22, 'go north', 22, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(23, 'go north', 23, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(24, 'go north', 24, 170, 'You go to the north. You are in a cave in Hell. you^')
+(25, 'go north', 25, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(26, 'go north', 26, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(27, 'go north', 27, 170, 'You go to the north. You are in an area of lakes in Hell. ^you')
+(28, 'go north', 28, 170, 'You go to the north. You are in Despair, which is in Hell. ^you')
+(29, 'go north', 29, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(30, 'go north', 30, 170, "You go to the north. You are in Hel's hall, which is in Hell. ^you")
+(31, 'go north', 31, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(32, 'go north', 32, 170, "You go to the north. You are in Klepto's hall, which is in Hell. ^you")
+(33, 'go north', 33, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(34, 'go north', 34, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(35, 'go north', 35, 170, 'You go to the north. You are in a marsh in Hell. you^')
+(36, 'go north', 36, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(37, 'go north', 37, 170, 'You go to the north. You are in Hell. ^you')
+(38, 'go north', 38, 170, 'You go to the north. You are in Hell. ^you')
+(39, 'go north', 39, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(40, 'go north', 40, 170, "You go to the north. You are in Rankle's hall, which is in Hell. ^you")
+(41, 'go north', 41, 170, 'You go to the north. You are in Trouble, which is in Hell. ^you')
+(42, 'go north', 42, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(43, 'go north', 43, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(44, 'go north', 44, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(45, 'go north', 45, 170, 'You go to the north. You are in a forest in Hell. ^you')
+(46, 'go north', 46, 170, 'You go to the north. You are in a cave in Midgard. ^you')
+(47, 'go north', 47, 170, 'You go to the north. You are in a marsh in Midgard. ^you')
+(48, 'go north', 48, 170, 'You go to the north. You are in Hellgate, which is in a marsh in Midgard. ^you')
+(49, 'go north', 49, 170, 'You go to the north. You are in a marsh in Midgard. ^you')
+(50, 'go north', 50, 170, 'You go to the north. You are in the mountains in Midgard. ^you')
+(51, 'go north', 51, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you')
+(52, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you')
+(53, 'go north', 53, 170, 'You go to the north. You are in the mountains in Asgard. ^you')
+(54, 'go north', 54, 170, 'You go to the north. You are in a marsh in Asgard. ^you')
+(55, 'go north', 55, 170, 'You go to the north. You are in a forest in Midgard. ^you')
+(56, 'go north', 56, 170, 'You go to the north. You are in a plain in Midgard. ^you')
+(57, 'go north', 57, 170, 'You go to the north. You are in Midgard. ^you')
+(58, 'go north', 58, 170, 'You go to the north. You are in a plain in Midgard. ^you')
+(59, 'go north', 59, 170, 'You go to the north. You are in Midgard. ^you')
+(60, 'go north', 60, 170, 'You go to the north. You are in Asgard. ^you')

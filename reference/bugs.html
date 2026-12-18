@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Bugs</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Bugs">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Bugs</h1>
+<ul class="contents">
+<li><a href="#graphics2324">Graphics commands 23 and 24</a></li>
+<li><a href="#breaksave">BREAK during save or load</a></li>
+<li><a href="#askagain">Asking the same character twice almost always fails</a></li>
+<li><a href="#overflow">Putting an object in an open container at a full location stops the program</a></li>
+<li><a href="#chestdup">A named object put in a full chest is copied</a></li>
+<li><a href="#money">Picking up money adds the wrong amount</a></li>
+<li><a href="#throwlost">A refused throw loses the object</a></li>
+<li><a href="#tradefail">A trade goes ahead when the object cannot be handed over</a></li>
+</ul>
+<div><span id="graphics2324"></span></div>
+<div class="box box-1">
+<div class="box-title">Graphics commands 23 and 24</div>
+<div class="paragraph">
+The graphics interpreter (<a href="../asm/63407.html">63407</a>) accepts command numbers up to 24 (the check is CP 25 at <a href="../asm/63407.html#63415">63415</a>), but the jump table at <a href="../asm/63453.html">63453</a> has only 22 entries. For commands 23 and 24 it reads the first four bytes of the code at <a href="../asm/63497.html">63497</a> as addresses. These are 12926 (in the ROM) and 61146 (the operand of the ADD A,20 instruction at <a href="../asm/61071.html#61145">61145</a>), so the two commands would run code that was never meant to be called. Command 0 is not rejected either. DEC A at <a href="../asm/63407.html#63420">63420</a> turns it into 255, RLCA leaves it at 255, and the address read from 63708 is 8669, another ROM address. The BASIC program never sends 0, 23 or 24: the commands it builds in x$ and y$ are 1 to 11, 13, 14 and 17 to 20. So the fault never shows in play. Checked by reading the code, the table
+bytes and every LET x$ and LET y$ in the program.
+</div>
+</div>
+<div><span id="breaksave"></span></div>
+<div class="box box-2">
+<div class="box-title">BREAK during save or load</div>
+<div class="paragraph">
+Before calling the ROM save or load routine, <a href="../asm/23792.html">23792</a> and <a href="../asm/23819.html">23819</a> change the low byte of the error return address on the machine stack to 37. The address there is <a href="../asm/55868.html">55868</a> (set by <a href="../asm/54413.html">54413</a>), so the change makes it <a href="../asm/55808.html#55845">55845</a>. That is an instruction in the middle of the vocabulary search (<a href="../asm/55808.html">55808</a>). If BREAK is pressed while the game is being saved or loaded, the ROM reports error D (BREAK - CONT repeats). The error return then goes to <a href="../asm/55808.html#55845">55845</a> instead of <a href="../asm/55868.html">55868</a>, and the code there returns to whatever address is on the stack. In the simulator the game was lost
+and the screen was left blank with a corrupted line at the bottom.
+</div>
+<div class="paragraph">
+<img src="../images/screens/break_save.png" alt="The blank screen left after BREAK was pressed during a save">
+</div>
+<div class="paragraph">
+Confirmed by typing "save" in the simulator and holding CAPS SHIFT and SPACE:
+the trace shows <a href="../asm/23792.html#23814">23814</a> (CALL 1218) followed by <a href="../asm/55808.html#55845">55845</a>-55867. With the original address, the error would have gone to <a href="../asm/55868.html">55868</a>. Error D is not the error that 55868 ignores, so it would have switched back to interrupt mode 1 and reported the error. The game would have stopped with a message instead of being lost.
+</div>
+</div>
+<div><span id="askagain"></span></div>
+<div class="box box-1">
+<div class="box-title">Asking the same character twice almost always fails</div>
+<div class="paragraph">
+Line <a href="basic_listing.html#l210">210</a> refuses a request in three cases (see <a href="rules.html#ask">Asking another character</a>): when RND is below 1/3; when the player asks the same character as last time and a second, separate call of RND is above 1/8; and when the alignment difference f minus half the asker's charisma (<code>FN f(ll,s)-FN h(ll)/2</code>) is above 2. The figures below are for a character that passes the third test. For a different character only the first
+test applies, so one request in three is refused. For the character asked last time, the request goes through only when both calls pass. The chance of that is (2/3) x (1/8) = 1/12, so 11 requests in 12 (92%) are refused. Over all 65,536 seeds of the generator, 5,461 accept, which is the nearest whole number to 1/12 of them. Line <a href="basic_listing.html#l215">215</a> and line <a href="basic_listing.html#l210">210</a>
+both store the character in la, so the refusal also keeps la set. The test was probably meant to be a single RND below 1/8 (a one in eight chance). That would make a second request to the same character less likely to be refused, not more. Selling is affected too, because a sale is turned into a request.
+</div>
+<div class="paragraph">
+This was measured in the simulator with the random actions of the other characters switched off. Of 100 requests that alternated between Thor and Odin ("thor go east", "odin go east"), 33 were refused. Of 40 requests to Thor in a row, 38 were refused, with la equal to Thor each time; each of these used a different direction, so that the replies could be told apart. The expected numbers are 33 of 100 and 37 of 40. The game was run from a fixed starting seed, so the draws are not independent of the commands. In the alternating run the refusals came at nearly regular intervals of three requests. That agrees with the average, but it shows that the sample is not a random one.
+</div>
+</div>
+<div><span id="overflow"></span></div>
+<div class="box box-2">
+<div class="box-title">Putting an object in an open container at a full location stops the program</div>
+<div class="paragraph">
+A location record in m$ (<a href="../asm/48951.html">48951</a>) has six object slots. The objects inside an open chest or cupboard use slots of their own, marked with position 255. When an object is
+put down and no slot is free, line <a href="basic_listing.html#l3210">3210</a> jumps to line <a href="basic_listing.html#l5300">5300</a>, which sends Klepto to take
+an object away (see <a href="facts.html#klepto">Klepto tidies up</a>). That works for an object put on the floor. But when the object is being put into a container, the BASIC program stops at line <a href="basic_listing.html#l5310">5310</a> with error report 3, Subscript wrong. The code shows why. An ordinary object is one whose name is not capitalised. When one goes into a container, line <a href="basic_listing.html#l1240">1240</a> sets its position x to con (255, the mark for "inside"), and line <a href="basic_listing.html#l3210">3210</a> passes it on as y. Line <a href="basic_listing.html#l5309">5309</a> then works out Klepto's place next to the object as <code>x2=y-SGN (y-x)</code>, or <code>y-d+NOT d</code> if Klepto is elsewhere. That gives 254 or 256, and line <a href="basic_listing.html#l5310">5310</a> reads <code>g$(l,x2+l)</code>, far beyond the 32 places of a screen row. For an object put on the floor, y is its place on the screen, so the same lines work. A named object goes through line <a href="basic_listing.html#l5306">5306</a> first, which changes a position of 255 into cx, the container's own place. That a named object can go into
+a full container without the error was checked in the simulator (work/objobs/overflow_named.txt): with the floor full of the chest and five contents, "put skalir in chest" and then "put grimnir in chest" made Klepto steal the wine and then the ring, and the two named objects went in with no error. The next command, "put wine in chest", stopped the program with the error at line <a href="basic_listing.html#l5310">5310</a>.
+</div>
+<div class="paragraph">
+This was confirmed in the simulator with the random actions of the other characters
+switched off (the call in line <a href="basic_listing.html#l8100">8100</a> was patched; see <a href="facts.html#walkthrough">The printed
+walkthrough replayed on the data</a>). There were six runs:
+<ul class="">
+<li>Six ordinary objects on the floor of a location with no container, then a seventh dropped: "Klepto steals the lightning", and no error.</li>
+<li>A closed chest and five ordinary objects, then an object dropped: the same, and no error.</li>
+<li>An open chest whose five contents filled the floor, then four objects dropped on the floor: Klepto stole each one, and no error.</li>
+<li>The same open chest, then a rock put into it: error 3 at line <a href="basic_listing.html#l5310">5310</a>.</li>
+<li>The same, but with five other objects inside the chest (Ofnir, Drapnir, Skornir, Skalir and Grimnir), then wine put in: error 3 at line <a href="basic_listing.html#l5310">5310</a>.</li>
+<li>An open chest with two objects inside and three ordinary objects on the floor, then a ring put into it: error 3 at line <a href="basic_listing.html#l5310">5310</a>.</li>
+</ul>
+Each run was made once, so the test shows that the error can happen, not how often.
+After the error, the commands that followed printed nothing.
+</div>
+<div class="paragraph">
+The list of known errors on the Tipshop page says that this error is caused by the player dropping a container with objects inside. That cannot happen. The chest (68) and the cupboard (73) have weight 0 in p$ (<a href="../asm/47855.html#47863">47863</a>), and line <a href="basic_listing.html#l3110">3110</a> does not let anyone carry an object of weight 0. In the simulator, with the strength set to 175 and the carried weight
+to 0, "get chest" and "take chest" gave "You can't carry the chest." and "get cupboard"
+gave "You can't carry the cupboard.". The runs above show that putting an object into an open container at a full location is enough to stop the program.
+</div>
+</div>
+<div><span id="chestdup"></span></div>
+<div class="box box-1">
+<div class="box-title">A named object put in a full chest is copied</div>
+<div class="paragraph">
+This was found in the test of <a href="bugs.html#overflow">Putting an object in an open container at a full location stops the program</a>. After "put skalir in chest", Skalir was in the chest and was also still in the player's pocket, and the game had one more object than before (tools/strategies/s_overflow4.py, CASE=chest, log work/objobs/overflow4.txt: Skalir 1 to 2, all objects 432 to 433; the first test, work/objobs/overflow3.txt, gave the same for Grimnir). Line <a href="basic_listing.html#l5320">5320</a> ends the Klepto routine with e set to 1, which is the mark for "failed". The "put" verb (line <a href="basic_listing.html#l1620">1620</a>) returns when it sees e, before line <a href="basic_listing.html#l1625">1625</a> takes the object out of the pocket. So the object has been put in the chest, and the player still carries it. The same put on a floor that is not full takes the object out of the pocket as it should, and so does a drop on a full floor. The crash on the ordinary object loses nothing: in the run above the number of objects was 433 before and 433 after "put wine in chest", and the wine was still in the pocket, because the program stops at line <a href="basic_listing.html#l5310">5310</a> before line <a href="basic_listing.html#l1625">1625</a> is reached.
+</div>
+</div>
+<div><span id="money"></span></div>
+<div class="box box-2">
+<div class="box-title">Picking up money adds the wrong amount</div>
+<div class="paragraph">
+Line <a href="basic_listing.html#l1231">1231</a> removes the money from the location (moms, line <a href="basic_listing.html#l3555">3550</a>). Line <a href="basic_listing.html#l1232">1232</a> then goes to moba (line <a href="basic_listing.html#l3410">3400</a>) to add it to the character. Line <a href="basic_listing.html#l3410">3410</a> is LET x=FN m(n)+n, which adds n, the number of the character, instead of m, the amount. So the player (character 1) always gains one crown, whatever the amount picked up, and the rest disappears. Any other character gains as many crowns as its own number. Line <a href="basic_listing.html#l3460">3460</a>, which takes money away, correctly uses m. Trades are affected too, because every payment in crowns is handed over as money dropped and picked up (lines <a href="basic_listing.html#l1786">1786</a> and <a href="basic_listing.html#l1790">1790</a>). So whoever receives a payment gains only its own number of crowns: the seller of an object, or the player when the player sells.
+</div>
+<div class="paragraph">
+<img src="../images/screens/money_bug.png" alt="The text window after dropping 5 crowns and picking them up again">
+</div>
+<div class="paragraph">
+Confirmed in the simulator. The player started with 200 crowns and typed "drop 5 crowns" (195 left) and then "get 5 crowns". The game replied "You get 5 crowns." and "You have 196 crowns.". In a trade (tools/strategies/s_objects.py, EXP=trade), the player paid 300 crowns for Felstrong, and Thor, who is character 4, gained 4. When Thor paid 10 crowns for an axe, the player gained 1.
+</div>
+</div>
+<div><span id="throwlost"></span></div>
+<div class="box box-1">
+<div class="box-title">A refused throw loses the object</div>
+<div class="paragraph">
+"throw" (line <a href="basic_listing.html#l1455">1455</a>) takes the object out of the thrower's pocket at line <a href="basic_listing.html#l1460">1460</a>, before it has checked that the throw can be made. Two of the checks that follow then give up without putting the object back. If the target is an object that is not at the location, line <a href="basic_listing.html#l1465">1465</a> calls mfi (line <a href="basic_listing.html#l3287">3285</a>), which reports "There is no sword here." (for example) and returns. If the target is less than two places away, line <a href="basic_listing.html#l1482">1482</a> reports "You are too close to throw the rock." In both cases the object is no longer carried and is not on the floor: it has gone from the game. Only one check puts the object back: line <a href="basic_listing.html#l1462">1462</a>, when the target is a character who is somewhere else ("Odin is not here.").
+</div>
+<div class="paragraph">
+The other characters throw things too (line <a href="basic_listing.html#l4430">4430</a>), through the same lines, so an object that one of them throws at a character standing next to it is lost in the same way. This was checked in the simulator with Thor as the thrower (tools/strategies/s_cthrow.py, log work/objobs/cthrow.txt): when Thor was less than two places from the target, or when the target object was not in the location, the rock was gone from the game (4 rocks became 3) and was not on the floor. A second test (tools/strategies/s_cthrow2.py, log work/objobs/cthrow2.txt) let Thor and Loki act on their own: Loki held a rock in each of nine slots and the player walked into the location again 100 times, so that the characters acted ten times after each walk. The characters chose 45 throws by themselves ("Loki throws the rock at Thor."), 6 of them followed by "Loki is too close to throw the rock.". The screen text of 51 of the 100 passes was complete, and in all 51 the number of rocks in the game fell by exactly the number of "too close" messages. So a throw that a character chooses behaves like one that the player asks for.
+</div>
+<div class="paragraph">
+A throw that fails because the thrower is too close also hurts the target. Line <a href="basic_listing.html#l1473">1473</a> takes strength from the target before the distance is tested at line <a href="basic_listing.html#l1482">1482</a>. In the simulator (tools/strategies/s_cthrow3.py, log work/objobs/cthrow3.txt) Thor was too close to Loki, who had 255 strength, and the throw took 2 for a rock, 10 for a sword and 20 for an axe, the same amounts as a throw that hits. The object was lost each time.
+</div>
+<div class="paragraph">
+Confirmed in the simulator (tools/strategies/s_objects.py, EXP=throw), counting every object in the game before and after each command. The player carried four rocks and dropped one, which landed next to him. "throw rock at rock" gave "You are too close to throw the rock.", and the rocks in the game went from 6 to 5. "throw rock at sword", with no sword there, gave "There is no sword here.", and they went from 5 to 4. "throw rock at odin", with Odin elsewhere, gave "Odin is not here." and the rock was kept. In each case the floor and the player's pocket were checked as well. See the <a href="objects.html#thrown">Objects page</a>.
+</div>
+</div>
+<div><span id="tradefail"></span></div>
+<div class="box box-2">
+<div class="box-title">A trade goes ahead when the object cannot be handed over</div>
+<div class="paragraph">
+A trade is made of two gifts (lines <a href="basic_listing.html#l1135">1135</a> and <a href="basic_listing.html#l1140">1140</a>). In a purchase, the buyer first hands over the payment, and then the seller hands over the object. In a sale by the player (line <a href="basic_listing.html#l1829">1829</a>) the order is the other way round: the object goes first, and then the payment. Each gift is a drop followed by a pick-up (lines <a href="basic_listing.html#l1786">1786</a> and <a href="basic_listing.html#l1790">1790</a>). If the receiver cannot take the object, for example because it already has a weapon, line <a href="basic_listing.html#l1790">1790</a> gives the object back to the giver. That second pick-up works, so it clears the error flag e. Line <a href="basic_listing.html#l1135">1135</a> stops the trade, and line <a href="basic_listing.html#l1140">1140</a> returns the payment, only if e is set. By then it is 0, so the trade goes on as if the object had been handed over. In a purchase the buyer loses the payment, and in a sale the buyer pays and gets nothing.
+</div>
+<div class="paragraph">
+Confirmed in the simulator (tools/strategies/s_objects.py, EXP=trade). The player held an axe and 400 crowns, and Thor held Felstrong and 150 crowns. "buy felstrong from thor for 300 crowns" gave "Thor accepts. You have a weapon already. Thor takes Felstrong." The player was left with the axe and 100 crowns. "sell axe to thor" gave "You ask Thor to buy the axe from you. Thor accepts. Thor has a weapon already. You take 10 crowns." The player kept the axe, and Thor's money went from 150 to 140. With Thor's weapon slot empty, the same sale worked and Thor took the axe. The other refusals behave in the same way (EXP=refuse, with a jewel of value 50). When the receiver has no free slot or cannot carry the weight, a purchase still takes the payment (the buyer went from 400 to 340 crowns, and Thor took the jewel back), and a sale still pays the player's price from Thor (150 to 100 crowns) while the player keeps the jewel. A refused plain gift is harmless. (The payments arrive short because of <a href="bugs.html#money">Picking up money adds the wrong amount</a>.) See the <a href="objects.html#slots">Objects page</a>.
+</div>
+</div>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

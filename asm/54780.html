@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54780</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54780</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54757.html">54757</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54780">Map</a></td>
+<td class="next">
+Next: <a href="54806.html">54806</a>
+</td>
+</tr>
+</table>
+<div class="description">54780: Key CAPS SHIFT+8: cursor right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the cursor one character right unless it is at the end of the line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54780"></span>54780</td>
+<td class="instruction">LD D,(IX+2)</td>
+<td class="comment-1" rowspan="1">D=length of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54783"></span>54783</td>
+<td class="instruction">LD A,(<a href="53715.html#53941">53941</a>)</td>
+<td class="comment-1" rowspan="1">A=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54786"></span>54786</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="1">Is the cursor at the end of the line?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54787"></span>54787</td>
+<td class="instruction">RET P</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54788"></span>54788</td>
+<td class="instruction">BIT 6,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is the cursor showing?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54792"></span>54792</td>
+<td class="instruction">CALL NZ,<a href="54513.html">54513</a></td>
+<td class="comment-1" rowspan="1">Remove it if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54795"></span>54795</td>
+<td class="instruction">INC (IX+1)</td>
+<td class="comment-1" rowspan="1">Move the cursor right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54798"></span>54798</td>
+<td class="instruction">BIT 6,(IX+0)</td>
+<td class="comment-1" rowspan="1">Was the cursor showing?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54802"></span>54802</td>
+<td class="instruction">CALL NZ,<a href="54513.html">54513</a></td>
+<td class="comment-1" rowspan="1">Show it in its new place if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54805"></span>54805</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54757.html">54757</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54780">Map</a></td>
+<td class="next">
+Next: <a href="54806.html">54806</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

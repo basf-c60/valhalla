@@ -1,0 +1,5 @@
+PAUSE control: running 4000 frames | bytes of the data that changed 9 | sentences on the screen 7 | k the wine. Leer drinks the wine. Idun eats the food. Loki leaves. Loki arrives.
+PAUSE typed | pa 1 | VALHALLA Enter any command to continue...
+PAUSE paused: waited 4000 frames | bytes of the data that changed 0 | new text '' | BASIC line 6040
+PAUSE command typed | player moved from 71 to 70 | pa 1 | Thor leaves. Kir drinks the wine. Kir asks Raven to drink the wine. Raven drinks the wine.
+PAUSE after the command: waited 4000 frames | bytes of the data that changed 9 | sentences 2 | Saga asks Boldir to drop the food. Boldir drops the food.

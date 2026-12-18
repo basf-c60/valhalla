@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62013</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62013</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61977.html">61977</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62013">Map</a></td>
+<td class="next">
+Next: <a href="62035.html">62035</a>
+</td>
+</tr>
+</table>
+<div class="description">62013: Move an object to the hand</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the sprite x coordinate 8 pixels left or right, depending on which way the character faces.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62013"></span>62013</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62016"></span>62016</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62017"></span>62017</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62018"></span>62018</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62020"></span>62020</td>
+<td class="instruction">JR Z,62024</td>
+<td class="comment-1" rowspan="1">Jump if it is 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62022"></span>62022</td>
+<td class="instruction">LD A,16</td>
+<td class="comment-1" rowspan="1">A=16</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62024"></span>62024</td>
+<td class="instruction">SUB 8</td>
+<td class="comment-1" rowspan="1">A=-8 or +8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62026"></span>62026</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62027"></span>62027</td>
+<td class="instruction">LD A,(<a href="62136.html">62136</a>)</td>
+<td class="comment-1" rowspan="1">A=sprite x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62030"></span>62030</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62031"></span>62031</td>
+<td class="instruction">LD (<a href="62136.html">62136</a>),A</td>
+<td class="comment-1" rowspan="1">Store the new x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62034"></span>62034</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61977.html">61977</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62013">Map</a></td>
+<td class="next">
+Next: <a href="62035.html">62035</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

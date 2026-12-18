@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55172</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55172</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55123.html">55123</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55172">Map</a></td>
+<td class="next">
+Next: <a href="55282.html">55282</a>
+</td>
+</tr>
+</table>
+<div class="description">55172: Key ENTER: look up the words of the input line</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Does nothing if the line is empty or input is locked (bit 0 of fad). Otherwise it sets bit 1 of fad and clears the token buffer at <a href="53715.html#54113">54113</a>. It then copies each word of the line in lower case into <a href="53715.html#54049">54049</a>, and looks it up in the vocabulary (<a href="55607.html">55607</a>). Numbers are read digit by digit (<a href="55283.html">55283</a>). Each word found is stored as a five-byte entry in the token buffer. An unknown word is shown in red (<a href="55496.html">55496</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55172"></span>55172</td>
+<td class="instruction">LD A,(<a href="53715.html#53942">53942</a>)</td>
+<td class="comment-1" rowspan="1">A=length of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55175"></span>55175</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is the line empty?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55177"></span>55177</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Ignore ENTER if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55178"></span>55178</td>
+<td class="instruction">BIT 6,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is the cursor showing?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55182"></span>55182</td>
+<td class="instruction">CALL NZ,<a href="54513.html">54513</a></td>
+<td class="comment-1" rowspan="1">Remove it if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55185"></span>55185</td>
+<td class="instruction">BIT 0,(IX-1)</td>
+<td class="comment-1" rowspan="1">Is input locked (bit 0 of fad)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55189"></span>55189</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Ignore ENTER if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55190"></span>55190</td>
+<td class="instruction">SET 1,(IX-1)</td>
+<td class="comment-1" rowspan="1">Set bit 1 of fad: a command is waiting</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55194"></span>55194</td>
+<td class="instruction">LD DE,<a href="53715.html#54113">54113</a></td>
+<td class="comment-1" rowspan="1">Point the token buffer pointer at the start</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55197"></span>55197</td>
+<td class="instruction">LD (<a href="53715.html#53952">53952</a>),DE</td>
+<td class="comment-1" rowspan="1">The buffer is now empty</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55201"></span>55201</td>
+<td class="instruction">LD BC,300</td>
+<td class="comment-1" rowspan="1">BC=300 bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55204"></span>55204</td>
+<td class="instruction">LD HL,<a href="55282.html">55282</a></td>
+<td class="comment-1" rowspan="1">HL=a zero byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55207"></span>55207</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="1">Clear the token buffer, copying the same zero byte each time</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55209"></span>55209</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL back at the zero byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55210"></span>55210</td>
+<td class="instruction">JP PE,55207</td>
+<td class="comment-1" rowspan="1">Loop until BC is 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55213"></span>55213</td>
+<td class="instruction">LD HL,<a href="53715.html#53981">53981</a></td>
+<td class="comment-1" rowspan="1">Point HL at the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55216"></span>55216</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0: position in the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55218"></span>55218</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Start one byte before the line</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55219"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="55283.html">55283</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55219"></span>55219</td>
+<td class="instruction">LD DE,<a href="53715.html#54049">54049</a></td>
+<td class="comment-1" rowspan="1">Point DE at the current word buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55222"></span>55222</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55224"></span>55224</td>
+<td class="instruction">LD (<a href="53715.html#53959">53959</a>),A</td>
+<td class="comment-1" rowspan="1">Word length=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55227"></span>55227</td>
+<td class="instruction">BIT 5,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is a number being read?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55231"></span>55231</td>
+<td class="instruction">JR Z,55234</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55233"></span>55233</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55234"></span>55234</td>
+<td class="instruction">LD (<a href="53715.html#53943">53943</a>),A</td>
+<td class="comment-1" rowspan="1">Store the word count flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55237"></span>55237</td>
+<td class="instruction">CALL <a href="54727.html">54727</a></td>
+<td class="comment-1" rowspan="1">Clear the current word buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55240"></span>55240</td>
+<td class="instruction">RES 2,(IX+0)</td>
+<td class="comment-1" rowspan="1">No letters in the word yet</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55244"></span>55244</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Start one byte before the word buffer</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55245"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="55283.html">55283</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55245"></span>55245</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=position in the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55246"></span>55246</td>
+<td class="instruction">CP (IX+2)</td>
+<td class="comment-1" rowspan="1">Has the end of the line been reached?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55249"></span>55249</td>
+<td class="instruction">JR Z,<a href="55283.html#55324">55324</a></td>
+<td class="comment-1" rowspan="1">Finish the last word if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55251"></span>55251</td>
+<td class="instruction">JP NC,<a href="54806.html">54806</a></td>
+<td class="comment-1" rowspan="1">Finished with the line: clear it (at <a href="54806.html">54806</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55254"></span>55254</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next character of the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55255"></span>55255</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Next byte of the word buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55256"></span>55256</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="1">Is the character a letter?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55258"></span>55258</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Compare the character with 64: letters are above it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55259"></span>55259</td>
+<td class="instruction">JR NC,<a href="55283.html#55313">55313</a></td>
+<td class="comment-1" rowspan="1">Jump if not (it ends a word, or is a digit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55261"></span>55261</td>
+<td class="instruction">BIT 5,(IX+0)</td>
+<td class="comment-1" rowspan="1">Was a number being read?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55265"></span>55265</td>
+<td class="instruction">CALL NZ,<a href="55123.html">55123</a></td>
+<td class="comment-1" rowspan="1">Store it in the token buffer if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55268"></span>55268</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=the letter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55269"></span>55269</td>
+<td class="instruction">OR 32</td>
+<td class="comment-1" rowspan="1">Convert it to lower case</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55271"></span>55271</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Store it in the word buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55272"></span>55272</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Next position in the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55273"></span>55273</td>
+<td class="instruction">INC (IX+3)</td>
+<td class="comment-1" rowspan="1">Count the letter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55276"></span>55276</td>
+<td class="instruction">SET 2,(IX+0)</td>
+<td class="comment-1" rowspan="1">Bit 2: a word is being read</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55280"></span>55280</td>
+<td class="instruction">JR 55245</td>
+<td class="comment-1" rowspan="1">Next character</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55123.html">55123</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55172">Map</a></td>
+<td class="next">
+Next: <a href="55282.html">55282</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

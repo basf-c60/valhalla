@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54846</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54846</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54806.html">54806</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54846">Map</a></td>
+<td class="next">
+Next: <a href="54886.html">54886</a>
+</td>
+</tr>
+</table>
+<div class="description">54846: Key CAPS SHIFT+0 (DELETE): delete the character before the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Also used by <a href="55496.html">55496</a> to remove the colour codes it inserted.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54846"></span>54846</td>
+<td class="instruction">LD A,(<a href="53715.html#53942">53942</a>)</td>
+<td class="comment-1" rowspan="1">A=length of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54849"></span>54849</td>
+<td class="instruction">LD L,(IX+1)</td>
+<td class="comment-1" rowspan="1">L=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54852"></span>54852</td>
+<td class="instruction">DEC L</td>
+<td class="comment-1" rowspan="1">Is the cursor at the start of the line?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54853"></span>54853</td>
+<td class="instruction">RET M</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54854"></span>54854</td>
+<td class="instruction">DEC (IX+2)</td>
+<td class="comment-1" rowspan="1">The line is one character shorter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54857"></span>54857</td>
+<td class="instruction">DEC (IX+1)</td>
+<td class="comment-1" rowspan="1">Move the cursor left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54860"></span>54860</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">L=old cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54861"></span>54861</td>
+<td class="instruction">SET 5,(IY+1)</td>
+<td class="comment-1" rowspan="1">Bit 5 of FLAGS: redraw the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54865"></span>54865</td>
+<td class="instruction">SET 0,(IX+23)</td>
+<td class="comment-1" rowspan="1">Bit 0 of <a href="53715.html#53963">53963</a>: clear it first</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54869"></span>54869</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="1">HL=old cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54871"></span>54871</td>
+<td class="instruction">SUB L</td>
+<td class="comment-1" rowspan="1">A=number of characters after the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54872"></span>54872</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if there are none</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54873"></span>54873</td>
+<td class="instruction">LD BC,<a href="53715.html#53981">53981</a></td>
+<td class="comment-1" rowspan="1">BC=start of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54876"></span>54876</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">HL=address of the character after the deleted one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54877"></span>54877</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="1">DE=HL-1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54878"></span>54878</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1">E=the offset of the deleted character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54879"></span>54879</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">DE=the address of the deleted character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54880"></span>54880</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">BC=number of characters to move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54881"></span>54881</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">BC=the number of characters to move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54883"></span>54883</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Close the gap</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54885"></span>54885</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54806.html">54806</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54846">Map</a></td>
+<td class="next">
+Next: <a href="54886.html">54886</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

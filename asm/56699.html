@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56699</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56699</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56694.html">56694</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56699">Map</a></td>
+<td class="next">
+Next: <a href="56791.html">56791</a>
+</td>
+</tr>
+</table>
+<div class="description">56699: Fill between outlines</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Works across the columns from H to L. In each column it goes down from row E to row 84, testing each pixel (<a href="56234.html">56234</a> in AND mode). Every pixel that is already set switches the fill on or off, and while the fill is on, the pixels are set (OR mode). A gives the starting state. Used by the forest (<a href="57783.html">57783</a>) and two of the hall interiors.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56699"></span>56699</td>
+<td class="instruction">LD (<a href="56791.html">56791</a>),A</td>
+<td class="comment-1" rowspan="1">Store the starting fill state...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56702"></span>56702</td>
+<td class="instruction">LD (56792),A</td>
+<td class="comment-1" rowspan="1">...and keep a copy for each new column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56705"></span>56705</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">L=right column+1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56706"></span>56706</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=L</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56707"></span>56707</td>
+<td class="instruction">LD (56767),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 255 instruction at <a href="56699.html#56766">56766</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56710"></span>56710</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=E: the top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56711"></span>56711</td>
+<td class="instruction">LD (56763),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD B,98 instruction at <a href="56699.html#56762">56762</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56714"></span>56714</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56715"></span>56715</td>
+<td class="instruction">LD C,H</td>
+<td class="comment-1" rowspan="1">C=left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56716"></span>56716</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56717"></span>56717</td>
+<td class="instruction">LD (56748),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 83 instruction at <a href="56699.html#56747">56747</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56720"></span>56720</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56721"></span>56721</td>
+<td class="instruction">LD HL,166</td>
+<td class="comment-1" rowspan="1">HL=AND (HL): NOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56724"></span>56724</td>
+<td class="instruction">LD (<a href="56234.html#56282">56282</a>),HL</td>
+<td class="comment-1" rowspan="1">Select AND mode (to test the pixel)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56727"></span>56727</td>
+<td class="instruction">CALL <a href="56234.html">56234</a></td>
+<td class="comment-1" rowspan="1">Test the pixel: A is non-zero if it is set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56730"></span>56730</td>
+<td class="instruction">LD HL,30646</td>
+<td class="comment-1" rowspan="1">HL=OR (HL): LD (HL),A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56733"></span>56733</td>
+<td class="instruction">LD (<a href="56234.html#56282">56282</a>),HL</td>
+<td class="comment-1" rowspan="1">Select OR mode again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56736"></span>56736</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56737"></span>56737</td>
+<td class="instruction">JR NZ,56773</td>
+<td class="comment-1" rowspan="1">Switch the fill state if the pixel was set</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56739"></span>56739</td>
+<td class="instruction">LD A,(<a href="56791.html">56791</a>)</td>
+<td class="comment-1" rowspan="1">A=fill state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56742"></span>56742</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is the fill on?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56743"></span>56743</td>
+<td class="instruction">JR NZ,56783</td>
+<td class="comment-1" rowspan="1">Set the pixel if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56745"></span>56745</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56746"></span>56746</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Down one row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56747"></span>56747</td>
+<td class="instruction">CP 83</td>
+<td class="comment-1" rowspan="1">Has the bottom been reached? (the operand is written by the instruction at <a href="56699.html#56717">56717</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56749"></span>56749</td>
+<td class="instruction">JR Z,56755</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56751"></span>56751</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=new row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56752"></span>56752</td>
+<td class="instruction">JP 56720</td>
+<td class="comment-1" rowspan="1">Next pixel</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56755"></span>56755</td>
+<td class="instruction">LD A,(56792)</td>
+<td class="comment-1" rowspan="1">A=starting fill state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56758"></span>56758</td>
+<td class="instruction">LD (<a href="56791.html">56791</a>),A</td>
+<td class="comment-1" rowspan="1">Reset the fill state for the next column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56761"></span>56761</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56762"></span>56762</td>
+<td class="instruction">LD B,98</td>
+<td class="comment-1" rowspan="1">B=top row (the operand is written by the instruction at <a href="56699.html#56711">56711</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56764"></span>56764</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Next column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56765"></span>56765</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">Return at the edge of the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56766"></span>56766</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Past the right column? (the operand is written by the instruction at <a href="56699.html#56707">56707</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56768"></span>56768</td>
+<td class="instruction">RET NC</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56769"></span>56769</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=new column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56770"></span>56770</td>
+<td class="instruction">JP 56720</td>
+<td class="comment-1" rowspan="1">Do the next column</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56773"></span>56773</td>
+<td class="instruction">LD A,(<a href="56791.html">56791</a>)</td>
+<td class="comment-1" rowspan="1">A=fill state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56776"></span>56776</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Switch it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56777"></span>56777</td>
+<td class="instruction">LD (<a href="56791.html">56791</a>),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56780"></span>56780</td>
+<td class="instruction">JP 56739</td>
+<td class="comment-1" rowspan="1">Carry on</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56783"></span>56783</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56784"></span>56784</td>
+<td class="instruction">CALL <a href="56234.html">56234</a></td>
+<td class="comment-1" rowspan="1">Set the pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56787"></span>56787</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56788"></span>56788</td>
+<td class="instruction">JP 56745</td>
+<td class="comment-1" rowspan="1">Carry on down the column</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56694.html">56694</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56699">Map</a></td>
+<td class="next">
+Next: <a href="56791.html">56791</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

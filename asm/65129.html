@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 65129</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 65129</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65116.html">65116</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65129">Map</a></td>
+<td class="next">
+Next: <a href="65313.html">65313</a>
+</td>
+</tr>
+</table>
+<div class="description">65129: Interrupt routine</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Interrupt mode 2 with I=9 reads the vector <a href="65129.html">65129</a> from ROM addresses 2559 and 2560. The byte at <a href="65129.html">65129</a> is 255 (the second byte of the JR instruction at <a href="65116.html#65128">65128</a>). So the interrupt starts with RST 56, the standard ROM interrupt routine, which scans the keyboard and returns to <a href="65129.html#65130">65130</a>. The rest of the routine saves the print system variables and flashes the cursor every 16 frames. Unless a command is waiting, it passes a new keypress to the line editor (<a href="54571.html">54571</a>). It then redraws the input line and restores the system variables.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65129"></span>65129</td>
+<td class="instruction">RST 56</td>
+<td class="comment-1" rowspan="1">Call the ROM interrupt routine (keyboard scan and frame counter)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65130"></span>65130</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts again (the ROM routine enabled them)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65131"></span>65131</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save AF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65132"></span>65132</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch to AF'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65133"></span>65133</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save AF'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65134"></span>65134</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the main BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65135"></span>65135</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the main DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65136"></span>65136</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the main HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65137"></span>65137</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Save the index register</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65139"></span>65139</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch to the alternate registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65140"></span>65140</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65141"></span>65141</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the alternate DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65142"></span>65142</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the alternate HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65143"></span>65143</td>
+<td class="instruction">LD A,(23695)</td>
+<td class="comment-1" rowspan="1">A=ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65146"></span>65146</td>
+<td class="instruction">LD (<a href="53715.html#53970">53970</a>),A</td>
+<td class="comment-1" rowspan="1">Keep ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65149"></span>65149</td>
+<td class="instruction">LD A,(23696)</td>
+<td class="comment-1" rowspan="1">A=MASK-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65152"></span>65152</td>
+<td class="instruction">LD (53971),A</td>
+<td class="comment-1" rowspan="1">Keep MASK-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65155"></span>65155</td>
+<td class="instruction">LD A,(23697)</td>
+<td class="comment-1" rowspan="1">A=P-FLAG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65158"></span>65158</td>
+<td class="instruction">LD (53978),A</td>
+<td class="comment-1" rowspan="1">Keep P-FLAG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65161"></span>65161</td>
+<td class="instruction">LD HL,(23633)</td>
+<td class="comment-1" rowspan="1">HL=CURCHL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65164"></span>65164</td>
+<td class="instruction">LD (53972),HL</td>
+<td class="comment-1" rowspan="1">Keep CURCHL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65167"></span>65167</td>
+<td class="instruction">LD HL,(23612)</td>
+<td class="comment-1" rowspan="1">HL=RAMTOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65170"></span>65170</td>
+<td class="instruction">LD (53974),HL</td>
+<td class="comment-1" rowspan="1">Keep RAMTOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65173"></span>65173</td>
+<td class="instruction">LD HL,(23658)</td>
+<td class="comment-1" rowspan="1">HL=FLAGS2 and DF-SZ</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65176"></span>65176</td>
+<td class="instruction">LD (53976),HL</td>
+<td class="comment-1" rowspan="1">Keep FLAGS2 and DF-SZ</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65179"></span>65179</td>
+<td class="instruction">LD HL,(23677)</td>
+<td class="comment-1" rowspan="1">HL=COORDS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65182"></span>65182</td>
+<td class="instruction">LD (53979),HL</td>
+<td class="comment-1" rowspan="1">Keep COORDS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65185"></span>65185</td>
+<td class="instruction">LD A,(23672)</td>
+<td class="comment-1" rowspan="1">A=low byte of FRAMES</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65188"></span>65188</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Is it a multiple of 16?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65190"></span>65190</td>
+<td class="instruction">JR NZ,65211</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65192"></span>65192</td>
+<td class="instruction">LD A,(IY+1)</td>
+<td class="comment-1" rowspan="1">Save FLAGS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65195"></span>65195</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Keep FLAGS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65196"></span>65196</td>
+<td class="instruction">LD A,(<a href="53715.html#53940">53940</a>)</td>
+<td class="comment-1" rowspan="1">Flip bit 6 of the line editor flags (cursor on or off)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65199"></span>65199</td>
+<td class="instruction">XOR 64</td>
+<td class="comment-1" rowspan="1">Flip the cursor bit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65201"></span>65201</td>
+<td class="instruction">LD (<a href="53715.html#53940">53940</a>),A</td>
+<td class="comment-1" rowspan="1">Store the new cursor state in the line editor flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65204"></span>65204</td>
+<td class="instruction">CALL <a href="54513.html">54513</a></td>
+<td class="comment-1" rowspan="1">Draw or remove the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65207"></span>65207</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore FLAGS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65208"></span>65208</td>
+<td class="instruction">LD (IY+1),A</td>
+<td class="comment-1" rowspan="1">Put FLAGS back</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65211"></span>65211</td>
+<td class="instruction">BIT 5,(IY+1)</td>
+<td class="comment-1" rowspan="1">Has a new key been pressed (bit 5 of FLAGS)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65215"></span>65215</td>
+<td class="instruction">JR Z,65253</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65217"></span>65217</td>
+<td class="instruction">LD A,(<a href="53715.html#53939">53939</a>)</td>
+<td class="comment-1" rowspan="1">A=input flags (fad)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65220"></span>65220</td>
+<td class="instruction">BIT 1,A</td>
+<td class="comment-1" rowspan="1">Is a command already waiting for the BASIC program?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65222"></span>65222</td>
+<td class="instruction">JR NZ,65253</td>
+<td class="comment-1" rowspan="1">Ignore the key if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65224"></span>65224</td>
+<td class="instruction">LD A,(23560)</td>
+<td class="comment-1" rowspan="1">A=the key code (LAST-K)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65227"></span>65227</td>
+<td class="instruction">CALL <a href="54571.html">54571</a></td>
+<td class="comment-1" rowspan="1">Pass it to the line editor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65230"></span>65230</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65231"></span>65231</td>
+<td class="instruction">BIT 5,(IY+1)</td>
+<td class="comment-1" rowspan="1">Does the input line need to be redrawn (bit 5 of FLAGS)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65235"></span>65235</td>
+<td class="instruction">JR Z,65253</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65237"></span>65237</td>
+<td class="instruction">LD BC,(<a href="53715.html#53942">53942</a>)</td>
+<td class="comment-1" rowspan="1">C=cursor position, B=line length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65241"></span>65241</td>
+<td class="instruction">LD HL,<a href="53715.html#53981">53981</a></td>
+<td class="comment-1" rowspan="1">Point HL at the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65244"></span>65244</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Push the address and length of the text for <a href="54477.html">54477</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="65245"></span>65245</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Push the cursor position and line length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65246"></span>65246</td>
+<td class="instruction">LD B,2</td>
+<td class="comment-1" rowspan="1">B=2: line 2 of the lower screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65248"></span>65248</td>
+<td class="instruction">CALL <a href="54454.html">54454</a></td>
+<td class="comment-1" rowspan="1">Redraw the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65251"></span>65251</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Drop the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65252"></span>65252</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Drop the line address</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65253"></span>65253</td>
+<td class="instruction">LD A,(<a href="53715.html#53970">53970</a>)</td>
+<td class="comment-1" rowspan="1">A=saved ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65256"></span>65256</td>
+<td class="instruction">LD (23695),A</td>
+<td class="comment-1" rowspan="1">Put ATTR-T back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65259"></span>65259</td>
+<td class="instruction">LD A,(53971)</td>
+<td class="comment-1" rowspan="1">A=saved MASK-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65262"></span>65262</td>
+<td class="instruction">LD (23696),A</td>
+<td class="comment-1" rowspan="1">Put MASK-T back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65265"></span>65265</td>
+<td class="instruction">LD A,(53978)</td>
+<td class="comment-1" rowspan="1">A=saved P-FLAG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65268"></span>65268</td>
+<td class="instruction">LD (23697),A</td>
+<td class="comment-1" rowspan="1">Put P-FLAG back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65271"></span>65271</td>
+<td class="instruction">LD HL,(53972)</td>
+<td class="comment-1" rowspan="1">HL=saved CURCHL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65274"></span>65274</td>
+<td class="instruction">LD (23633),HL</td>
+<td class="comment-1" rowspan="1">Put CURCHL back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65277"></span>65277</td>
+<td class="instruction">LD HL,(53974)</td>
+<td class="comment-1" rowspan="1">HL=saved RAMTOP</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65280"></span>65280</td>
+<td class="instruction">LD (23612),HL</td>
+<td class="comment-1" rowspan="1">Put RAMTOP back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65283"></span>65283</td>
+<td class="instruction">LD HL,(53976)</td>
+<td class="comment-1" rowspan="1">HL=saved FLAGS2 and DF-SZ</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65286"></span>65286</td>
+<td class="instruction">LD (23658),HL</td>
+<td class="comment-1" rowspan="1">Put FLAGS2 and DF-SZ back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65289"></span>65289</td>
+<td class="instruction">LD HL,(53979)</td>
+<td class="comment-1" rowspan="1">HL=saved COORDS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65292"></span>65292</td>
+<td class="instruction">LD (23677),HL</td>
+<td class="comment-1" rowspan="1">Put COORDS back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65295"></span>65295</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65296"></span>65296</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65297"></span>65297</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65298"></span>65298</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the main registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65299"></span>65299</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore the index register</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65301"></span>65301</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the main HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65302"></span>65302</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the main DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65303"></span>65303</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the main BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65304"></span>65304</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the alternate AF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65305"></span>65305</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Switch back to AF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65306"></span>65306</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore AF</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65307"></span>65307</td>
+<td class="instruction">RES 5,(IY+1)</td>
+<td class="comment-1" rowspan="1">Clear the "new key" flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65311"></span>65311</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65312"></span>65312</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to the interrupted code</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65116.html">65116</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65129">Map</a></td>
+<td class="next">
+Next: <a href="65313.html">65313</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

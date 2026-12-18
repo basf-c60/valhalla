@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62189</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62189</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62188.html">62188</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62189">Map</a></td>
+<td class="next">
+Next: <a href="62469.html">62469</a>
+</td>
+</tr>
+</table>
+<div class="description">62189: Graphics commands 7 and 8: pick up or put down an object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by lines <a href="../reference/basic_listing.html#l7250">7250</a>-<a href="../reference/basic_listing.html#l7320">7320</a>. (<a href="62189.html">62189</a> is also the operand of the CALL at <a href="63407.html#63442">63442</a> in the snapshot, left there by the last command before the game was saved.)
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62189"></span>62189</td>
+<td class="instruction">LD IX,<a href="62188.html">62188</a></td>
+<td class="comment-1" rowspan="1">Point IX at the graphics command flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62193"></span>62193</td>
+<td class="instruction">CP 6</td>
+<td class="comment-1" rowspan="1">Is x$ 6 characters long (an object on the floor too)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62195"></span>62195</td>
+<td class="instruction">JR Z,62208</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62197"></span>62197</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Is it 3 characters long (only the character)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62199"></span>62199</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62202"></span>62202</td>
+<td class="instruction">SET 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Bit 0 set: nothing to draw on the floor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62206"></span>62206</td>
+<td class="instruction">JR 62212</td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62208"></span>62208</td>
+<td class="instruction">RES 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Bit 0 reset: draw the object on the floor too</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62212"></span>62212</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=character number (g)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62213"></span>62213</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the object number (t)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62214"></span>62214</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=object number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62215"></span>62215</td>
+<td class="instruction">CALL <a href="61354.html">61354</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if the character number is 64 or more</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62218"></span>62218</td>
+<td class="instruction">CALL <a href="61369.html">61369</a></td>
+<td class="comment-1" rowspan="1">Find the character record and sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62221"></span>62221</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the next parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62222"></span>62222</td>
+<td class="instruction">CALL <a href="62040.html">62040</a></td>
+<td class="comment-1" rowspan="1">Find the sprite of the object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62225"></span>62225</td>
+<td class="instruction">CALL <a href="62138.html">62138</a></td>
+<td class="comment-1" rowspan="1">Set the sprite position from x and y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62228"></span>62228</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=direction (d)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62229"></span>62229</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62231"></span>62231</td>
+<td class="instruction">CALL <a href="62167.html">62167</a></td>
+<td class="comment-1" rowspan="1">Turn the object sprite that way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62234"></span>62234</td>
+<td class="instruction">CALL <a href="62013.html">62013</a></td>
+<td class="comment-1" rowspan="1">Move it next to the hand</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62237"></span>62237</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62240"></span>62240</td>
+<td class="instruction">LD BC,(<a href="62136.html">62136</a>)</td>
+<td class="comment-1" rowspan="1">BC=sprite position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62244"></span>62244</td>
+<td class="instruction">LD HL,(<a href="62035.html#62037">62037</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the object sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62247"></span>62247</td>
+<td class="instruction">LD IX,<a href="62188.html">62188</a></td>
+<td class="comment-1" rowspan="1">Point IX at the flags again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62251"></span>62251</td>
+<td class="instruction">BIT 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is there an object on the floor to draw or remove?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62255"></span>62255</td>
+<td class="instruction">CALL Z,<a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Flip it on or off the floor if so (XOR)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62258"></span>62258</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62261"></span>62261</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62262"></span>62262</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62263"></span>62263</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62265"></span>62265</td>
+<td class="instruction">CALL <a href="61465.html">61465</a></td>
+<td class="comment-1" rowspan="1">Turn the character that way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62268"></span>62268</td>
+<td class="instruction">CALL <a href="61613.html">61613</a></td>
+<td class="comment-1" rowspan="1">Choose which body parts are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62271"></span>62271</td>
+<td class="instruction">CALL <a href="61644.html">61644</a></td>
+<td class="comment-1" rowspan="1">Choose which limb positions are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62274"></span>62274</td>
+<td class="instruction">LD IX,<a href="62188.html">62188</a></td>
+<td class="comment-1" rowspan="1">Point IX at the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62278"></span>62278</td>
+<td class="instruction">BIT 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is the character drawn too?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62282"></span>62282</td>
+<td class="instruction">CALL Z,<a href="61906.html">61906</a></td>
+<td class="comment-1" rowspan="1">Erase the character (XOR) if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62285"></span>62285</td>
+<td class="instruction">LD HL,(23629)</td>
+<td class="comment-1" rowspan="1">HL=DEST: the command string</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62288"></span>62288</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=command number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62289"></span>62289</td>
+<td class="instruction">SUB 7</td>
+<td class="comment-1" rowspan="1">0 for get (7), 1 for drop (8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62291"></span>62291</td>
+<td class="instruction">LD (62343),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD A,1 instruction at <a href="62189.html#62342">62342</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="62294"></span>62294</td>
+<td class="instruction">LD HL,(<a href="62035.html">62035</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the entry in the object sprite table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62297"></span>62297</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62298"></span>62298</td>
+<td class="instruction">SRL D</td>
+<td class="comment-1" rowspan="1">D=the sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62300"></span>62300</td>
+<td class="instruction">LD HL,(<a href="61416.html">61416</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62303"></span>62303</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=first byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62304"></span>62304</td>
+<td class="instruction">AND 254</td>
+<td class="comment-1" rowspan="1">Bits 1-7: body type times 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62306"></span>62306</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">BC=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62307"></span>62307</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0 so that BC=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62309"></span>62309</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62310"></span>62310</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=number of hand positions</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62311"></span>62311</td>
+<td class="instruction">LD HL,<a href="60286.html">60286</a></td>
+<td class="comment-1" rowspan="1">Point HL at the hand position table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62314"></span>62314</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the entry for this body type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62315"></span>62315</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">BC=address of the hand positions for this body type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62316"></span>62316</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62317"></span>62317</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=high byte of the hand position table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62318"></span>62318</td>
+<td class="instruction">LD (62323),BC</td>
+<td class="comment-1" rowspan="1">Write it into the LD HL instruction at <a href="62189.html#62322">62322</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="62322"></span>62322</td>
+<td class="instruction">LD HL,60334</td>
+<td class="comment-1" rowspan="1">HL=address of the hand positions (the operand is written by the instruction at <a href="62189.html#62318">62318</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62325"></span>62325</td>
+<td class="instruction">LD B,E</td>
+<td class="comment-1" rowspan="1">B=number of entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62326"></span>62326</td>
+<td class="instruction">LD C,D</td>
+<td class="comment-1" rowspan="1">C=sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62327"></span>62327</td>
+<td class="instruction">LD DE,4</td>
+<td class="comment-1" rowspan="1">Four bytes per entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62330"></span>62330</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=sprite number in this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62331"></span>62331</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is it 0 (the end of the list)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62332"></span>62332</td>
+<td class="instruction">JR Z,62340</td>
+<td class="comment-1" rowspan="1">Finish if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62334"></span>62334</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Is it this object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62335"></span>62335</td>
+<td class="instruction">JR Z,62342</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62337"></span>62337</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62338"></span>62338</td>
+<td class="instruction">DJNZ 62330</td>
+<td class="comment-1" rowspan="1">Try them all</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62340"></span>62340</td>
+<td class="instruction">JR 62457</td>
+<td class="comment-1" rowspan="1">Not found: just redraw the character</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62342"></span>62342</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=0 for get or 1 for drop (the operand is written by the instruction at <a href="62189.html#62291">62291</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62344"></span>62344</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the bit masks in the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62345"></span>62345</td>
+<td class="instruction">LD IX,<a href="62188.html">62188</a></td>
+<td class="comment-1" rowspan="1">Point IX at the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62349"></span>62349</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is this a drop?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62350"></span>62350</td>
+<td class="instruction">JR NZ,62384</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62352"></span>62352</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=address of the masks</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62353"></span>62353</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62356"></span>62356</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte (which first-list sprites are shown)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62357"></span>62357</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62358"></span>62358</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=first-list sprites shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62359"></span>62359</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the masks</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62360"></span>62360</td>
+<td class="instruction">OR (HL)</td>
+<td class="comment-1" rowspan="1">Show the sprites for the object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62361"></span>62361</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62362"></span>62362</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the third byte of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62363"></span>62363</td>
+<td class="instruction">BIT 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is bit 1 of the flags set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62367"></span>62367</td>
+<td class="instruction">JR NZ,62370</td>
+<td class="comment-1" rowspan="1">Skip the store if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62369"></span>62369</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the first-list sprites shown</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62370"></span>62370</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the fourth byte (the limb positions)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62371"></span>62371</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=limb positions</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62372"></span>62372</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the masks</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62373"></span>62373</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=mask of limb positions to set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62374"></span>62374</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1">Set them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62375"></span>62375</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62376"></span>62376</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62377"></span>62377</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=mask of limb positions to clear</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62378"></span>62378</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Invert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62379"></span>62379</td>
+<td class="instruction">AND B</td>
+<td class="comment-1" rowspan="1">Clear them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62380"></span>62380</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the fourth byte of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62381"></span>62381</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the limb positions</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62382"></span>62382</td>
+<td class="instruction">JR 62451</td>
+<td class="comment-1" rowspan="1">Redraw the character</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62384"></span>62384</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Drop: DE=address of the masks</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62385"></span>62385</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62388"></span>62388</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62389"></span>62389</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62390"></span>62390</td>
+<td class="instruction">AND 254</td>
+<td class="comment-1" rowspan="1">Bits 1-7: body type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62392"></span>62392</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62393"></span>62393</td>
+<td class="instruction">JR NZ,62413</td>
+<td class="comment-1" rowspan="1">Jump unless body type 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62395"></span>62395</td>
+<td class="instruction">LD BC,(<a href="62035.html">62035</a>)</td>
+<td class="comment-1" rowspan="1">BC=address of the object entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62399"></span>62399</td>
+<td class="instruction">LD A,(BC)</td>
+<td class="comment-1" rowspan="1">A=entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62400"></span>62400</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">A=sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62401"></span>62401</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Is it sprite 3?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62403"></span>62403</td>
+<td class="instruction">JR Z,62425</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62405"></span>62405</td>
+<td class="instruction">CP 21</td>
+<td class="comment-1" rowspan="1">Is it sprite 21?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62407"></span>62407</td>
+<td class="instruction">JR Z,62425</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62409"></span>62409</td>
+<td class="instruction">LD B,250</td>
+<td class="comment-1" rowspan="1">B=250: the mask to keep</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62411"></span>62411</td>
+<td class="instruction">JR 62415</td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62413"></span>62413</td>
+<td class="instruction">LD B,63</td>
+<td class="comment-1" rowspan="1">B=63: the mask to keep</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62415"></span>62415</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=first-list sprites shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62416"></span>62416</td>
+<td class="instruction">AND B</td>
+<td class="comment-1" rowspan="1">Keep the bits in B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62417"></span>62417</td>
+<td class="instruction">JR Z,62425</td>
+<td class="comment-1" rowspan="1">Jump if none are left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62419"></span>62419</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=bits outside the mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62420"></span>62420</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Invert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62421"></span>62421</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1">Clear those parts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62422"></span>62422</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Skip the first mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62423"></span>62423</td>
+<td class="instruction">JR 62432</td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62425"></span>62425</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=first-list sprites shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62426"></span>62426</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the masks</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62427"></span>62427</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62428"></span>62428</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Invert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62429"></span>62429</td>
+<td class="instruction">AND B</td>
+<td class="comment-1" rowspan="1">Clear the parts for the object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62430"></span>62430</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62431"></span>62431</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the third byte of the record</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62432"></span>62432</td>
+<td class="instruction">BIT 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is bit 1 of the flags set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62436"></span>62436</td>
+<td class="instruction">JR NZ,62439</td>
+<td class="comment-1" rowspan="1">Skip the store if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62438"></span>62438</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the first-list sprites shown</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62439"></span>62439</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the fourth byte (the limb positions)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62440"></span>62440</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=limb positions</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62441"></span>62441</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the masks</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62442"></span>62442</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=mask of limb positions to set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62443"></span>62443</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Invert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62444"></span>62444</td>
+<td class="instruction">AND B</td>
+<td class="comment-1" rowspan="1">Clear them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62445"></span>62445</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62446"></span>62446</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62447"></span>62447</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=mask of limb positions to clear</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62448"></span>62448</td>
+<td class="instruction">OR B</td>
+<td class="comment-1" rowspan="1">Set those again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62449"></span>62449</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the fourth byte of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62450"></span>62450</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the limb positions</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62451"></span>62451</td>
+<td class="instruction">CALL <a href="61613.html">61613</a></td>
+<td class="comment-1" rowspan="1">Choose which body parts are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62454"></span>62454</td>
+<td class="instruction">CALL <a href="61644.html">61644</a></td>
+<td class="comment-1" rowspan="1">Choose which limb positions are shown</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62457"></span>62457</td>
+<td class="instruction">LD IX,<a href="62188.html">62188</a></td>
+<td class="comment-1" rowspan="1">Point IX at the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62461"></span>62461</td>
+<td class="instruction">BIT 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is the character drawn too?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62465"></span>62465</td>
+<td class="instruction">CALL Z,<a href="61906.html">61906</a></td>
+<td class="comment-1" rowspan="1">Draw the character (XOR) if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62468"></span>62468</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62188.html">62188</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62189">Map</a></td>
+<td class="next">
+Next: <a href="62469.html">62469</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

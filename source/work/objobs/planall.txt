@@ -1,0 +1,20 @@
+(14, 6) west -> None 14 s
+(17, 6) west -> None 14 s
+(19, 2) east -> None 16 s
+(19, 4) south -> None 15 s
+(21, 0) north -> None 14 s
+(21, 6) west -> None 16 s
+(25, 2) east -> None 16 s
+(40, 0) north -> None 14 s
+(48, 0) north -> None 14 s
+(51, 0) north -> (3, 'commands', 3, 'states') 0 s
+(65, 0) north -> None 14 s
+(65, 1) northeast -> None 15 s
+(66, 0) north -> (6, 'commands', 63, 'states') 0 s
+(66, 1) northeast -> (6, 'commands', 63, 'states') 0 s
+(66, 2) east -> (6, 'commands', 63, 'states') 0 s
+(66, 3) southeast -> (6, 'commands', 63, 'states') 0 s
+(66, 7) northwest -> (6, 'commands', 63, 'states') 0 s
+(69, 0) north -> (3, 'commands', 4, 'states') 0 s
+(79, 2) east -> None 15 s
+(81, 4) south -> None 14 s

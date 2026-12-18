@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54413</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54413</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53715.html">53715</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54413">Map</a></td>
+<td class="next">
+Next: <a href="54454.html">54454</a>
+</td>
+</tr>
+</table>
+<div class="description">54413: Initialise the line editor and interrupts</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by RANDOMIZE USR ioad at line <a href="../reference/basic_listing.html#l9800">9800</a>. Selects L mode with caps lock off, sets DF-SZ to 7 (a seven-line lower screen), and points the error return address at <a href="55868.html">55868</a>. It then switches to interrupt mode 2 with I=9, so that interrupts go through the vector in ROM at 2559, which points to <a href="65129.html">65129</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54413"></span>54413</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts while setting up</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54414"></span>54414</td>
+<td class="instruction">SET 3,(IY+1)</td>
+<td class="comment-1" rowspan="1">Set bit 3 of FLAGS (L mode)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54418"></span>54418</td>
+<td class="instruction">RES 3,(IY+48)</td>
+<td class="comment-1" rowspan="1">Reset bit 3 of FLAGS2: caps lock off</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54422"></span>54422</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">MODE=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54424"></span>54424</td>
+<td class="instruction">LD (23617),A</td>
+<td class="comment-1" rowspan="1">MODE=0 (L mode)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54427"></span>54427</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="1">Bit 7 of the line editor flags: interrupt mode 2 active</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54429"></span>54429</td>
+<td class="instruction">LD (<a href="53715.html#53940">53940</a>),A</td>
+<td class="comment-1" rowspan="1">Store the line editor flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54432"></span>54432</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="1">DF-SZ=7: seven lines for the lower screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54434"></span>54434</td>
+<td class="instruction">LD (23659),A</td>
+<td class="comment-1" rowspan="1">Set DF-SZ</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54437"></span>54437</td>
+<td class="instruction">LD HL,(23613)</td>
+<td class="comment-1" rowspan="1">HL=address of the error return address on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54440"></span>54440</td>
+<td class="instruction">LD BC,<a href="55868.html">55868</a></td>
+<td class="comment-1" rowspan="1">BC=<a href="55868.html">55868</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54443"></span>54443</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Make errors go to <a href="55868.html">55868</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="54444"></span>54444</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54445"></span>54445</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54446"></span>54446</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="1">A=9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54448"></span>54448</td>
+<td class="instruction">LD I,A</td>
+<td class="comment-1" rowspan="1">I=9: the interrupt vector is read from ROM address 2559</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54450"></span>54450</td>
+<td class="instruction">IM 2</td>
+<td class="comment-1" rowspan="1">Switch to interrupt mode 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54452"></span>54452</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54453"></span>54453</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53715.html">53715</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54413">Map</a></td>
+<td class="next">
+Next: <a href="54454.html">54454</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63262</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63262</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63260.html">63260</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63262">Map</a></td>
+<td class="next">
+Next: <a href="63291.html">63291</a>
+</td>
+</tr>
+</table>
+<div class="description">63262: Find a character and prepare it for drawing</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Finds the character in the command string (<a href="61354.html">61354</a>, <a href="61369.html">61369</a>), turns it to face the right way (<a href="61465.html">61465</a>), and chooses its visible parts and objects (<a href="61613.html">61613</a> and <a href="61644.html">61644</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63262"></span>63262</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=character number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63263"></span>63263</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63264"></span>63264</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63265"></span>63265</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63266"></span>63266</td>
+<td class="instruction">CALL <a href="61354.html">61354</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if the number is 64 or more</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63269"></span>63269</td>
+<td class="instruction">CALL <a href="61369.html">61369</a></td>
+<td class="comment-1" rowspan="1">Find the character record and sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63272"></span>63272</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63275"></span>63275</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63276"></span>63276</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63277"></span>63277</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63279"></span>63279</td>
+<td class="instruction">CALL <a href="61465.html">61465</a></td>
+<td class="comment-1" rowspan="1">Turn the sprites that way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63282"></span>63282</td>
+<td class="instruction">CALL <a href="61613.html">61613</a></td>
+<td class="comment-1" rowspan="1">Choose which first-list sprites are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63285"></span>63285</td>
+<td class="instruction">CALL <a href="61644.html">61644</a></td>
+<td class="comment-1" rowspan="1">Choose which limb positions are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63288"></span>63288</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63289"></span>63289</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63290"></span>63290</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63260.html">63260</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63262">Map</a></td>
+<td class="next">
+Next: <a href="63291.html">63291</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

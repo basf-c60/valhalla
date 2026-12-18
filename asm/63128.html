@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63128</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63128</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63110.html">63110</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63128">Map</a></td>
+<td class="next">
+Next: <a href="63193.html">63193</a>
+</td>
+</tr>
+</table>
+<div class="description">63128: Graphics command 17: fire a fireball or lightning bolt</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by line <a href="../reference/basic_listing.html#l7750">7750</a> (gfire), where w is 1 for lightning and 0 for a fireball. The sprite is taken from <a href="63110.html">63110</a> (a ball) or <a href="63110.html#63118">63118</a>, and moved with <a href="62900.html">62900</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63128"></span>63128</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="1">Is the command string x$ exactly 5 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63130"></span>63130</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if x$ is not 5 characters long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63133"></span>63133</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=w</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63134"></span>63134</td>
+<td class="instruction">AND 254</td>
+<td class="comment-1" rowspan="1">Is it 0 or 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63136"></span>63136</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63139"></span>63139</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=w</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63140"></span>63140</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63141"></span>63141</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63142"></span>63142</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=w*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63143"></span>63143</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Keep the parameter pointer in DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63144"></span>63144</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">BC=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63145"></span>63145</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0 so that BC=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63147"></span>63147</td>
+<td class="instruction">LD HL,<a href="63110.html">63110</a></td>
+<td class="comment-1" rowspan="1">Point HL at the fireball and lightning sprites</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63150"></span>63150</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63151"></span>63151</td>
+<td class="instruction">LD (<a href="62035.html#62037">62037</a>),HL</td>
+<td class="comment-1" rowspan="1">Make it the current object sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63154"></span>63154</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63155"></span>63155</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save it for <a href="62900.html">62900</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="63158"></span>63158</td>
+<td class="instruction">LD HL,<a href="63110.html#63126">63126</a></td>
+<td class="comment-1" rowspan="1">HL=a dummy object entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63161"></span>63161</td>
+<td class="instruction">LD (<a href="62035.html">62035</a>),HL</td>
+<td class="comment-1" rowspan="1">Make it the current object entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63164"></span>63164</td>
+<td class="instruction">LD A,(63017)</td>
+<td class="comment-1" rowspan="1">A=the step delay of <a href="62900.html">62900</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="63167"></span>63167</td>
+<td class="instruction">LD (<a href="63110.html#63127">63127</a>),A</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63170"></span>63170</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">Halve it: the shot moves twice as fast</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63172"></span>63172</td>
+<td class="instruction">LD (63017),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63175"></span>63175</td>
+<td class="instruction">LD IX,<a href="63193.html">63193</a></td>
+<td class="comment-1" rowspan="1">Point IX at the move command flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63179"></span>63179</td>
+<td class="instruction">LD (IX+0),0</td>
+<td class="comment-1" rowspan="1">Flag 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63183"></span>63183</td>
+<td class="instruction">CALL <a href="62900.html">62900</a></td>
+<td class="comment-1" rowspan="1">Move the sprite from x1 to x2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63186"></span>63186</td>
+<td class="instruction">LD A,(<a href="63110.html#63127">63127</a>)</td>
+<td class="comment-1" rowspan="1">A=the old delay</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63189"></span>63189</td>
+<td class="instruction">LD (63017),A</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63192"></span>63192</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63110.html">63110</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63128">Map</a></td>
+<td class="next">
+Next: <a href="63193.html">63193</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 23760</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 23760</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23755.html">23755</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#23760">Map</a></td>
+<td class="next">
+Next: <a href="23779.html">23779</a>
+</td>
+</tr>
+</table>
+<div class="description">23760: Scroll the text window buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by RANDOMIZE USR 23760 at line <a href="../reference/basic_listing.html#l5010">5010</a> before a new line of text is stored. Copies characters 33-640 of n$ down by 32 characters, so the oldest line is lost and the last line is free for the new text. (n$ is the 20-line text window buffer, the first variable in the variables area.)
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="23760"></span>23760</td>
+<td class="instruction">LD HL,(23627)</td>
+<td class="comment-1" rowspan="1">HL=VARS, the start of the variables area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23763"></span>23763</td>
+<td class="instruction">LD BC,6</td>
+<td class="comment-1" rowspan="1">n$ is the first variable; its text starts 6 bytes in</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23766"></span>23766</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">HL=address of n$(1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23767"></span>23767</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="1">DE=address of n$(1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23768"></span>23768</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1">DE=address of n$(1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23769"></span>23769</td>
+<td class="instruction">LD BC,32</td>
+<td class="comment-1" rowspan="1">BC=32: one line of the text window</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23772"></span>23772</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">HL=address of n$(33)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23773"></span>23773</td>
+<td class="instruction">LD BC,608</td>
+<td class="comment-1" rowspan="1">BC=608 characters (19 lines of 32)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23776"></span>23776</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Move text rows 2-20 up into rows 1-19</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23778"></span>23778</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23755.html">23755</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#23760">Map</a></td>
+<td class="next">
+Next: <a href="23779.html">23779</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

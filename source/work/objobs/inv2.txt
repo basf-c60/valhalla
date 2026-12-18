@@ -1,0 +1,19 @@
+I2 drift 6540 | {'key': -1} | too close in the last 6 steps: 0 |      
+I2 drift 6580 | {'key': 1} | too close in the last 6 steps: 0 |      
+I2 drift 6720 | {'key': -1} | too close in the last 6 steps: 0 |      
+I2 drift 6760 | {'key': 1} | too close in the last 6 steps: 0 |      
+I2 drift 14060 | {'key': -1} | too close in the last 6 steps: 0 |  Klout throws the key at Leer.    
+I2 drift 14260 | {'key': 1} | too close in the last 6 steps: 0 |      
+I2 drift 16920 | {'jewel': -1} | too close in the last 6 steps: 0 |      
+I2 drift 16960 | {'jewel': 1} | too close in the last 6 steps: 0 |      
+I2 drift 17580 | {'key': -1} | too close in the last 6 steps: 0 |      
+I2 drift 17640 | {'key': 1} | too close in the last 6 steps: 0 |      
+I2 end | drift {'food': -2} | throws of a rock seen 0 | too close seen 0 | weights bad []
+(1, 'go east', 71, 133, 'You defeat Leer. Leer leaves. Thor drops the food. Leer arrives. Thor drops the food. Skadi attacks Loki. Loki defeats Skadi. Skadi leaves. Leer asks Loki to give the wine to Leer. Leer eats the food. Thor asks Leer to eat the food. Leer refuses to eat the food. Loki throws the jewel at Thor. Thor attacks Loki with the axe. Thor defeats Loki. Loki leaves. Thor eats the food. Leer attacks Thor. Thor kills Leer.')
+I2 drift 2180 | {'rock': -1} | too close in the last 6 steps: 0 |      
+I2 drift 2240 | {'rock': 1} | too close in the last 6 steps: 0 |      
+I2 drift 9900 | {'key': -1} | too close in the last 6 steps: 0 |      
+I2 drift 9940 | {'key': 1} | too close in the last 6 steps: 0 |      
+I2 drift 16980 | {'fireball': -1} | too close in the last 6 steps: 0 |  Leer throws the fireball at Thor.   
+I2 end | drift {'wine': -1, 'fireball': -1, 'food': -4} | throws of a rock seen 0 | too close seen 0 | weights bad []
+(1, 'go east', 71, 165, 'Loki drinks the wine. Thor attacks Loki. Thor kills Loki. Boogi arrives. Skadi arrives. Boogi drinks the wine. Thor attacks Boogi. Thor kills Boogi. Skadi drinks the wine. Thor eats the food. Loki arrives. Thor throws the wine at Loki. Loki attacks Thor with the axe. Thor defeats Loki. Loki leaves. Loki arrives. Skadi eats the food. Skadi attacks Loki. Loki kills Skadi. Thor attacks Loki.')

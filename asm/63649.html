@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63649</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63649</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63646.html">63646</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63649">Map</a></td>
+<td class="next">
+Next: <a href="63667.html">63667</a>
+</td>
+</tr>
+</table>
+<div class="description">63649: Apply a pose pattern</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The common end of <a href="63609.html">63609</a>, <a href="63619.html">63619</a>, <a href="63629.html">63629</a> and <a href="63639.html">63639</a>. Picks the byte for the current pose from the table in BC, and merges it into the character record with the mask in A. It then discards its return address and jumps to <a href="63511.html#63578">63578</a>, so only the first matching pattern is applied.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63649"></span>63649</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63650"></span>63650</td>
+<td class="instruction">LD A,(<a href="63608.html">63608</a>)</td>
+<td class="comment-1" rowspan="1">A=pose (1-3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63653"></span>63653</td>
+<td class="instruction">DEC BC</td>
+<td class="comment-1" rowspan="1">Back one byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63654"></span>63654</td>
+<td class="instruction">INC BC</td>
+<td class="comment-1" rowspan="1">Step through the values</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63655"></span>63655</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Count down the pose</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63656"></span>63656</td>
+<td class="instruction">JR NZ,63654</td>
+<td class="comment-1" rowspan="1">Until the value for this pose is reached</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63658"></span>63658</td>
+<td class="instruction">LD A,(BC)</td>
+<td class="comment-1" rowspan="1">A=value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63659"></span>63659</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=value</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63660"></span>63660</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=third byte of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63661"></span>63661</td>
+<td class="instruction">AND D</td>
+<td class="comment-1" rowspan="1">Clear the pattern bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63662"></span>63662</td>
+<td class="instruction">OR E</td>
+<td class="comment-1" rowspan="1">Set the bits for this pose</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63663"></span>63663</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63664"></span>63664</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63665"></span>63665</td>
+<td class="instruction">JR <a href="63511.html#63578">63578</a></td>
+<td class="comment-1" rowspan="1">Finish</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63646.html">63646</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63649">Map</a></td>
+<td class="next">
+Next: <a href="63667.html">63667</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

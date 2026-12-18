@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55414</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55414</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55283.html">55283</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55414">Map</a></td>
+<td class="next">
+Next: <a href="55496.html">55496</a>
+</td>
+</tr>
+</table>
+<div class="description">55414: Unreferenced routine</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+No instruction, table or BASIC line refers to this code. It recalls the last input line (<a href="54993.html">54993</a>). It then puts the cursor on the word whose number is the operand of the LD L,0 instruction at <a href="55414.html#55437">55437</a>, using the position stored in the token buffer. It shows that word in red with the second half of <a href="55496.html">55496</a>, and saves and restores the print system variables as the interrupt routine does. It may have been meant to let the BASIC program point at a word that it could not use. The last seven instructions of <a href="55496.html">55496</a> are NOPs, perhaps where a call was removed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55414"></span>55414</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55415"></span>55415</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Save the alternate registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55416"></span>55416</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the first alternate register pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55417"></span>55417</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the second alternate register pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55418"></span>55418</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the third alternate register pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55419"></span>55419</td>
+<td class="instruction">LD A,(23695)</td>
+<td class="comment-1" rowspan="1">Save ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55422"></span>55422</td>
+<td class="instruction">LD (<a href="53715.html#53970">53970</a>),A</td>
+<td class="comment-1" rowspan="1">Keep the colour attribute for later</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55425"></span>55425</td>
+<td class="instruction">LD A,(23696)</td>
+<td class="comment-1" rowspan="1">Save MASK-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55428"></span>55428</td>
+<td class="instruction">LD (53971),A</td>
+<td class="comment-1" rowspan="1">Keep the colour mask for later</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55431"></span>55431</td>
+<td class="instruction">LD A,(23697)</td>
+<td class="comment-1" rowspan="1">Save P-FLAG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55434"></span>55434</td>
+<td class="instruction">LD (53978),A</td>
+<td class="comment-1" rowspan="1">Keep the print flags for later</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55437"></span>55437</td>
+<td class="instruction">LD L,0</td>
+<td class="comment-1" rowspan="1">L=word number (this operand would have been set beforehand)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55439"></span>55439</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="1">H=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55441"></span>55441</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Minus one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55442"></span>55442</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55443"></span>55443</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">Times 4...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55444"></span>55444</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">HL=four times the word number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55445"></span>55445</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">...plus one...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55446"></span>55446</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">...is times 5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55447"></span>55447</td>
+<td class="instruction">LD BC,<a href="53715.html#54113">54113</a></td>
+<td class="comment-1" rowspan="1">BC=54113, the token buffer...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55450"></span>55450</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">...so HL points at the entry for the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55451"></span>55451</td>
+<td class="instruction">CALL <a href="54993.html">54993</a></td>
+<td class="comment-1" rowspan="1">Recall the last line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55454"></span>55454</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save the result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55455"></span>55455</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=position of the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55456"></span>55456</td>
+<td class="instruction">LD (<a href="53715.html#53941">53941</a>),A</td>
+<td class="comment-1" rowspan="1">Put the cursor there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55459"></span>55459</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55460"></span>55460</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=flag byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55461"></span>55461</td>
+<td class="instruction">LD (<a href="53715.html#53943">53943</a>),A</td>
+<td class="comment-1" rowspan="1">Store it as the letter count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55464"></span>55464</td>
+<td class="instruction">LD IX,<a href="53715.html#53940">53940</a></td>
+<td class="comment-1" rowspan="1">Point IX at the line editor flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55468"></span>55468</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55469"></span>55469</td>
+<td class="instruction">CALL NZ,<a href="55496.html#55513">55513</a></td>
+<td class="comment-1" rowspan="1">Show the word in red if a line was recalled</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55472"></span>55472</td>
+<td class="instruction">LD A,(<a href="53715.html#53970">53970</a>)</td>
+<td class="comment-1" rowspan="1">Restore ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55475"></span>55475</td>
+<td class="instruction">LD (23695),A</td>
+<td class="comment-1" rowspan="1">Put the colour attribute back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55478"></span>55478</td>
+<td class="instruction">LD A,(53971)</td>
+<td class="comment-1" rowspan="1">Restore MASK-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55481"></span>55481</td>
+<td class="instruction">LD (23696),A</td>
+<td class="comment-1" rowspan="1">Put the colour mask back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55484"></span>55484</td>
+<td class="instruction">LD A,(53978)</td>
+<td class="comment-1" rowspan="1">Restore P-FLAG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55487"></span>55487</td>
+<td class="instruction">LD (23697),A</td>
+<td class="comment-1" rowspan="1">Put the print flags back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55490"></span>55490</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the alternate registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55491"></span>55491</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the second alternate register pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55492"></span>55492</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the first alternate register pair</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55493"></span>55493</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the main registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55494"></span>55494</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55495"></span>55495</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55283.html">55283</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55414">Map</a></td>
+<td class="next">
+Next: <a href="55496.html">55496</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

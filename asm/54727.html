@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54727</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54727</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54726.html">54726</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54727">Map</a></td>
+<td class="next">
+Next: <a href="54749.html">54749</a>
+</td>
+</tr>
+</table>
+<div class="description">54727: Clear the current word buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Fills the 64 bytes at <a href="53715.html#54049">54049</a> with zero, copying from the zero byte at <a href="55282.html">55282</a> with LDI one byte at a time.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54727"></span>54727</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54728"></span>54728</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54729"></span>54729</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54730"></span>54730</td>
+<td class="instruction">LD DE,<a href="53715.html#54049">54049</a></td>
+<td class="comment-1" rowspan="1">Point DE at the current word buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54733"></span>54733</td>
+<td class="instruction">LD HL,<a href="55282.html">55282</a></td>
+<td class="comment-1" rowspan="1">HL=a zero byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54736"></span>54736</td>
+<td class="instruction">LD BC,64</td>
+<td class="comment-1" rowspan="1">BC=64 bytes</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54739"></span>54739</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="1">Copy the zero byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54741"></span>54741</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL back at it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54742"></span>54742</td>
+<td class="instruction">JP PE,54739</td>
+<td class="comment-1" rowspan="1">Loop until BC is 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54745"></span>54745</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54746"></span>54746</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54747"></span>54747</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54748"></span>54748</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54726.html">54726</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54727">Map</a></td>
+<td class="next">
+Next: <a href="54749.html">54749</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

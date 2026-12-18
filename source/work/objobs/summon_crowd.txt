@@ -1,0 +1,28 @@
+CROWD 5 others | run 1 | Idun at 81 -> 52 (room 52) | You summon Idun. Idun arrives.
+CROWD 5 others | run 2 | Idun at 81 -> 52 (room 52) | You summon Idun. Idun arrives.
+CROWD 5 others | run 3 | Idun at 81 -> 52 (room 52) | You summon Idun. Idun arrives.
+CROWD 6 others | run 1 | Idun at 81 -> 52 (room 52) | You summon Idun. Idun arrives.
+CROWD 6 others | run 2 | Idun at 81 -> 52 (room 52) | You summon Idun. Idun arrives.
+CROWD 6 others | run 3 | Idun at 81 -> 52 (room 52) | You summon Idun. Idun arrives.
+CROWD 7 others | run 1 | Idun at 81 -> 81 (room 52) | Sorry...
+CROWD 7 others | run 2 | Idun at 81 -> 81 (room 52) | Sorry...
+CROWD 7 others | run 3 | Idun at 81 -> 81 (room 52) | Sorry...
+CROWD 8 others | run 1 | Idun at 81 -> 81 (room 52) | Sorry...
+CROWD 8 others | run 2 | Idun at 81 -> 81 (room 52) | Sorry...
+CROWD 8 others | run 3 | Idun at 81 -> 81 (room 52) | Sorry...
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you^Thor ^Boldir ^Loki   ^Odin ^Saga')
+(2, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(3, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(4, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(5, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you ^Thor ^Boldir ^Loki   ^Odin ^Saga  ^Kon')
+(6, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(7, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(8, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(9, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you ^Thor ^Boldir ^Loki   ^Odin ^Saga ^Kir ^Kon')
+(10, 'summon idun', 52, 165, 'Sorry...')
+(11, 'summon idun', 52, 165, 'Sorry...')
+(12, 'summon idun', 52, 165, 'Sorry...')
+(13, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you ^Thor ^Boldir ^Loki ^Thudd ^Odin ^Saga ^Kir ^Kon')
+(14, 'summon idun', 52, 165, 'Sorry...')
+(15, 'summon idun', 52, 165, 'Sorry...')
+(16, 'summon idun', 52, 165, 'Sorry...')

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56944</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56944</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56940.html">56940</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56944">Map</a></td>
+<td class="next">
+Next: <a href="56962.html">56962</a>
+</td>
+</tr>
+</table>
+<div class="description">56944: Get the attribute address of a character cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Returns in DE the attribute file address for row B, column C, and its contents in A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56944"></span>56944</td>
+<td class="instruction">LD DE,5632</td>
+<td class="comment-1" rowspan="1">D=22 (the attribute file starts at 22*256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56947"></span>56947</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56948"></span>56948</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">A=row*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56949"></span>56949</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56950"></span>56950</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=row*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56951"></span>56951</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56952"></span>56952</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Shift row*32 into D and A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56953"></span>56953</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Carry the top bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56955"></span>56955</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Shift in the second bit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56956"></span>56956</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Carry the second bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56958"></span>56958</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56959"></span>56959</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=attribute address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56960"></span>56960</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1">A=attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56961"></span>56961</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56940.html">56940</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56944">Map</a></td>
+<td class="next">
+Next: <a href="56962.html">56962</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

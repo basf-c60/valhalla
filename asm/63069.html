@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63069</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63069</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62900.html">62900</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63069">Map</a></td>
+<td class="next">
+Next: <a href="63110.html">63110</a>
+</td>
+</tr>
+</table>
+<div class="description">63069: Graphics command 16: set a character's walking speed</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Not used by the BASIC program. Sets bits 6 and 7 of the fifth byte of the character record to 3 minus the parameter; <a href="61071.html">61071</a> uses those bits to set the delay between steps.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63069"></span>63069</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Is the command string x$ exactly 3 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63071"></span>63071</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if x$ is not 3 characters long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63074"></span>63074</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=character number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63075"></span>63075</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63076"></span>63076</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the next parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63077"></span>63077</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63078"></span>63078</td>
+<td class="instruction">CALL <a href="61354.html">61354</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if the number is 64 or more</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63081"></span>63081</td>
+<td class="instruction">CALL <a href="61369.html">61369</a></td>
+<td class="comment-1" rowspan="1">Find the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63084"></span>63084</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63087"></span>63087</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63088"></span>63088</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63089"></span>63089</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the fourth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63090"></span>63090</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the fifth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63091"></span>63091</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=fifth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63092"></span>63092</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=its address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63093"></span>63093</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63094"></span>63094</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the speed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63095"></span>63095</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">A=3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63097"></span>63097</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">Subtract the speed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63098"></span>63098</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Keep bits 0 and 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63100"></span>63100</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Move them to bits 6 and 7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63101"></span>63101</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Second rotation: the bits are now in bits 6-7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63102"></span>63102</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=new speed bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63103"></span>63103</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=fifth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63104"></span>63104</td>
+<td class="instruction">AND 63</td>
+<td class="comment-1" rowspan="1">Clear bits 6 and 7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63106"></span>63106</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the new speed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63107"></span>63107</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the fifth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63108"></span>63108</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63109"></span>63109</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62900.html">62900</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63069">Map</a></td>
+<td class="next">
+Next: <a href="63110.html">63110</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

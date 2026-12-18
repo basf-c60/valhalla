@@ -1,0 +1,12 @@
+THROW start | player at 28 | floor [('chest', 16)] | carried ['axe', 'rock', 'rock', 'rock', 'rock'] | count of axe 31 | all 432 | ich is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you
+THROW after "throw axe at chest" | player at 28 | floor [('chest', 16), ('axe', 15)] | carried ['rock', 'rock', 'rock', 'rock'] | count of axe 31 | all 432 | You throw the axe at the chest.
+THROW after "drop rock" | player at 28 | floor [('chest', 16), ('axe', 15), ('rock', 27)] | carried ['rock', 'rock', 'rock'] | count of rock 6 | all 432 | You drop the rock.
+THROW after "throw rock at rock" | player at 28 | floor [('chest', 16), ('axe', 15), ('rock', 27)] | carried ['rock', 'rock'] | count of rock 5 | all 431 | You are too close to throw the rock.
+THROW after "throw rock at sword" (no sword here) | player at 28 | floor [('chest', 16), ('axe', 15), ('rock', 27)] | carried ['rock'] | count of rock 4 | all 430 | There is no sword here.
+THROW after "throw rock at odin" (Odin is elsewhere) | player at 28 | floor [('chest', 16), ('axe', 15), ('rock', 27)] | carried ['rock'] | count of rock 4 | all 430 | Odin is not here.
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you')
+(2, 'throw axe at chest', 52, 170, 'You throw the axe at the chest.')
+(3, 'drop rock', 52, 170, 'You drop the rock.')
+(4, 'throw rock at rock', 52, 170, 'You are too close to throw the rock.')
+(5, 'throw rock at sword', 52, 170, 'There is no sword here.')
+(6, 'throw rock at odin', 52, 170, 'Odin is not here.')

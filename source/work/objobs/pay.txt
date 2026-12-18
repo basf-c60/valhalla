@@ -1,0 +1,12 @@
+PAY offer 60 | Thor had 0 | player -60 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 60 | Thor had 3000 | player -60 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 100 | Thor had 0 | player -100 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 100 | Thor had 3000 | player -100 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 255 | Thor had 0 | player -255 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 255 | Thor had 3000 | player -255 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 256 | Thor had 0 | player -256 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 256 | Thor had 3000 | player -256 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 500 | Thor had 0 | player -500 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 500 | Thor had 3000 | player -500 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 2000 | Thor had 0 | player -2000 | Thor 4 | Thor accepts. You take the jewel.
+PAY offer 2000 | Thor had 3000 | player -2000 | Thor 4 | Thor accepts. You take the jewel.

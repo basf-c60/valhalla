@@ -1,0 +1,61 @@
+ENTER 39 from 29 going northeast
+CARRY you object rock weight 4 carried 0 strength 9 expected taken result taken carried after 4 strength after 4 | You are getting very weak - you need to eat or drink. You get the rock.
+CARRY you object rock weight 4 carried 4 strength 12 expected refused result refused carried after 4 strength after 7 | You are getting very weak - you need to eat or drink. You can't carry the rock.
+CARRY you object rock weight 4 carried 4 strength 8 expected refused result refused carried after 4 strength after 3 | You are getting very weak - you need to eat or drink. You can't carry the rock.
+CARRY you object Drapnir weight 7 carried 4 strength 16 expected taken result taken carried after 11 strength after 11 | You are getting very weak - you need to eat or drink. You get Drapnir.
+CARRY you object Drapnir weight 7 carried 11 strength 22 expected refused result refused carried after 11 strength after 17 | You are getting very weak - you need to eat or drink. You can't carry Drapnir.
+CARRY you object Drapnir weight 7 carried 11 strength 18 expected refused result refused carried after 11 strength after 13 | You are getting very weak - you need to eat or drink. You can't carry Drapnir.
+CARRY you object ring weight 5 carried 11 strength 21 expected taken result taken carried after 16 strength after 16 | You are getting very weak - you need to eat or drink. You get the ring.
+CARRY you object ring weight 5 carried 16 strength 25 expected refused result refused carried after 16 strength after 20 | You are getting very weak - you need to eat or drink. You can't carry the ring.
+CARRY you object ring weight 5 carried 16 strength 21 expected refused result refused carried after 16 strength after 16 | You are getting very weak - you need to eat or drink. You can't carry the ring.
+CARRY you object food weight 2 carried 16 strength 23 expected taken result taken carried after 18 strength after 18 | You are getting very weak - you need to eat or drink. You get the food.
+CARRY you object food weight 2 carried 18 strength 24 expected refused result refused carried after 18 strength after 19 | You are getting very weak - you need to eat or drink. You can't carry the food.
+CARRY you object food weight 2 carried 18 strength 20 expected refused result refused carried after 18 strength after 15 | You are getting very weak - you need to eat or drink. You can't carry the food.
+CARRY Thor object rock weight 4 carried 38 strength 47 expected taken result taken carried after 42 strength after 42 | You ask Thor to get the rock. Thor gets the rock.
+CARRY Thor object rock weight 4 carried 42 strength 50 expected refused result refused carried after 42 strength after 45 | You ask Thor to get the rock. Thor can't carry the rock.
+CARRY Thor object rock weight 4 carried 42 strength 46 expected refused result refused carried after 42 strength after 41 | You ask Thor to get the rock. Thor can't carry the rock.
+CARRY Thor object Drapnir weight 7 carried 42 strength 54 expected taken result taken carried after 49 strength after 49 | You ask Thor to get Drapnir. Thor gets Drapnir.
+CARRY Thor object Drapnir weight 7 carried 49 strength 60 expected refused result refused carried after 49 strength after 55 | You ask Thor to get Drapnir. Thor can't carry Drapnir.
+CARRY Thor object Drapnir weight 7 carried 49 strength 56 expected refused result refused carried after 49 strength after 51 | You ask Thor to get Drapnir. Thor can't carry Drapnir.
+CARRY Thor object ring weight 5 carried 49 strength 59 expected taken result taken carried after 54 strength after 54 | You ask Thor to get the ring. Thor gets the ring.
+CARRY Thor object ring weight 5 carried 54 strength 63 expected refused result refused carried after 54 strength after 58 | You ask Thor to get the ring. Thor can't carry the ring.
+CARRY Thor object ring weight 5 carried 54 strength 59 expected refused result refused carried after 54 strength after 54 | You ask Thor to get the ring. Thor can't carry the ring.
+CARRY Thor object food weight 2 carried 54 strength 61 expected taken result taken carried after 56 strength after 56 | You ask Thor to get the food. Thor gets the food.
+CARRY Thor object food weight 2 carried 56 strength 62 expected refused result refused carried after 56 strength after 57 | You ask Thor to get the food. Thor can't carry the food.
+CARRY Thor object food weight 2 carried 56 strength 58 expected refused result refused carried after 56 strength after 53 | You ask Thor to get the food. Thor can't carry the food.
+CARRY Odin object rock weight 4 carried 43 strength 52 expected taken result taken carried after 47 strength after 47 | You ask Odin to get the rock. Odin gets the rock.
+CARRY Odin object rock weight 4 carried 47 strength 55 expected refused result refused carried after 47 strength after 50 | You ask Odin to get the rock. Odin can't carry the rock.
+CARRY Odin object rock weight 4 carried 47 strength 51 expected refused result refused carried after 47 strength after 46 | You ask Odin to get the rock. Odin can't carry the rock.
+CARRY Odin object Drapnir weight 7 carried 47 strength 59 expected taken result taken carried after 54 strength after 54 | You ask Odin to get Drapnir. Odin gets Drapnir.
+CARRY Odin object Drapnir weight 7 carried 54 strength 65 expected refused result refused carried after 54 strength after 60 | You ask Odin to get Drapnir. Odin can't carry Drapnir.
+CARRY Odin object Drapnir weight 7 carried 54 strength 61 expected refused result refused carried after 54 strength after 56 | You ask Odin to get Drapnir. Odin can't carry Drapnir.
+CARRY Odin object ring weight 5 carried 54 strength 64 expected taken result taken carried after 59 strength after 59 | You ask Odin to get the ring. Odin gets the ring.
+CARRY Odin object ring weight 5 carried 59 strength 68 expected refused result refused carried after 59 strength after 63 | You ask Odin to get the ring. Odin can't carry the ring.
+CARRY Odin object ring weight 5 carried 59 strength 64 expected refused result refused carried after 59 strength after 59 | You ask Odin to get the ring. Odin can't carry the ring.
+CARRY Odin object food weight 2 carried 59 strength 66 expected taken result taken carried after 61 strength after 61 | You ask Odin to get the food. Odin gets the food.
+CARRY Odin object food weight 2 carried 61 strength 67 expected refused result refused carried after 61 strength after 62 | You ask Odin to get the food. Odin can't carry the food.
+CARRY Odin object food weight 2 carried 61 strength 63 expected refused result refused carried after 61 strength after 58 | You ask Odin to get the food. Odin can't carry the food.
+CARRY Boldir object rock weight 4 carried 30 strength 39 expected taken result taken carried after 34 strength after 34 | You ask Boldir to get the rock. Boldir gets the rock.
+CARRY Boldir object rock weight 4 carried 34 strength 42 expected refused result refused carried after 34 strength after 37 | You ask Boldir to get the rock. Boldir can't carry the rock.
+CARRY Boldir object rock weight 4 carried 34 strength 38 expected refused result refused carried after 34 strength after 33 | You ask Boldir to get the rock. Boldir can't carry the rock.
+CARRY Boldir object Drapnir weight 7 carried 34 strength 46 expected taken result taken carried after 41 strength after 41 | You ask Boldir to get Drapnir. Boldir gets Drapnir.
+CARRY Boldir object Drapnir weight 7 carried 41 strength 52 expected refused result refused carried after 41 strength after 47 | You ask Boldir to get Drapnir. Boldir can't carry Drapnir.
+CARRY Boldir object Drapnir weight 7 carried 41 strength 48 expected refused result refused carried after 41 strength after 43 | You ask Boldir to get Drapnir. Boldir can't carry Drapnir.
+CARRY Boldir object ring weight 5 carried 41 strength 51 expected taken result taken carried after 46 strength after 46 | You ask Boldir to get the ring. Boldir gets the ring.
+CARRY Boldir object ring weight 5 carried 46 strength 55 expected refused result refused carried after 46 strength after 50 | You ask Boldir to get the ring. Boldir can't carry the ring.
+CARRY Boldir object ring weight 5 carried 46 strength 51 expected refused result refused carried after 46 strength after 46 | You ask Boldir to get the ring. Boldir can't carry the ring.
+CARRY Boldir object food weight 2 carried 46 strength 53 expected taken result taken carried after 48 strength after 48 | You ask Boldir to get the food. Boldir gets the food.
+CARRY Boldir object food weight 2 carried 48 strength 54 expected refused result refused carried after 48 strength after 49 | You ask Boldir to get the food. Boldir can't carry the food.
+CARRY Boldir object food weight 2 carried 48 strength 50 expected refused result refused carried after 48 strength after 45 | You ask Boldir to get the food. Boldir can't carry the food.
+CARRY Saga object rock weight 4 carried 36 strength 45 expected taken result refused carried after 36 strength after 40 | You ask Saga to get the rock. Saga has no room to carry a rock.
+CARRY Saga object rock weight 4 carried 36 strength 44 expected refused result refused carried after 36 strength after 39 | You ask Saga to get the rock. Saga can't carry the rock.
+CARRY Saga object rock weight 4 carried 36 strength 40 expected refused result refused carried after 36 strength after 35 | You ask Saga to get the rock. Saga can't carry the rock.
+CARRY Saga object Drapnir weight 7 carried 36 strength 48 expected taken result refused carried after 36 strength after 43 | You ask Saga to get Drapnir. Saga has no room to carry Drapnir.
+CARRY Saga object Drapnir weight 7 carried 36 strength 47 expected refused result refused carried after 36 strength after 42 | You ask Saga to get Drapnir. Saga can't carry Drapnir.
+CARRY Saga object Drapnir weight 7 carried 36 strength 43 expected refused result refused carried after 36 strength after 38 | You ask Saga to get Drapnir. Saga can't carry Drapnir.
+CARRY Saga object ring weight 5 carried 36 strength 46 expected taken result taken carried after 41 strength after 41 | You ask Saga to get the ring. Saga gets the ring.
+CARRY Saga object ring weight 5 carried 41 strength 50 expected refused result refused carried after 41 strength after 45 | You ask Saga to get the ring. Saga can't carry the ring.
+CARRY Saga object ring weight 5 carried 41 strength 46 expected refused result refused carried after 41 strength after 41 | You ask Saga to get the ring. Saga can't carry the ring.
+CARRY Saga object food weight 2 carried 41 strength 48 expected taken result taken carried after 43 strength after 43 | You ask Saga to get the food. Saga gets the food.
+CARRY Saga object food weight 2 carried 43 strength 49 expected refused result refused carried after 43 strength after 44 | You ask Saga to get the food. Saga can't carry the food.
+CARRY Saga object food weight 2 carried 43 strength 45 expected refused result refused carried after 43 strength after 40 | You ask Saga to get the food. Saga can't carry the food.

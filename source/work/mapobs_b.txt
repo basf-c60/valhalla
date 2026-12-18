@@ -1,0 +1,369 @@
+ARRIVE 41 from 32 at 41 | You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in Trouble, which is in Hell. ^you
+MOVE 41 north to 41 | The way north is blocked.
+MOVE 41 northeast to 41 | The way northeast is blocked.
+MOVE 41 east to 41 | The way east is blocked.
+MOVE 41 southeast to 41 | The way southeast is blocked.
+MOVE 41 south to 32 | You go to the south. You are in Klepto's hall, which is in Hell. ^you
+MOVE 41 southwest to 41 | The way southwest is blocked.
+MOVE 41 west to 41 | The way west is blocked.
+MOVE 41 northwest to 41 | The way northwest is blocked.
+ARRIVE 42 from 33 at 42 | You go to the north. You are in a cave in Hell. ^you
+MOVE 42 north to 51 | You go to the north. You are in an area of lakes in Asgard. ^you
+MOVE 42 northeast to 42 | The way northeast is blocked.
+MOVE 42 east to 42 | The way east is blocked.
+MOVE 42 southeast to 42 | The way southeast is blocked.
+MOVE 42 south to 42 | The way south is blocked.
+MOVE 42 southwest to 42 | The way southwest is blocked.
+MOVE 42 west to 41 | You go to the west. You are in Trouble, which is in Hell. ^you
+MOVE 42 northwest to 42 | The way northwest is blocked.
+ARRIVE 43 from 34 at 43 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 43 north to 52 | You go to the north. You are in an area of lakes in Asgard. ^you
+MOVE 43 northeast to 53 | You go to the northeast. You are in the mountains in Asgard. ^you
+MOVE 43 east to 43 | The way east is blocked.
+MOVE 43 southeast to 35 | You go to the southeast. You are in a marsh in Hell. ^you
+MOVE 43 south to 34 | You go to the south. You are in a marsh in Hell. ^you
+MOVE 43 southwest to 33 | You go to the southwest. You are in a marsh in Hell. ^you
+MOVE 43 west to 43 | The way west is blocked.
+MOVE 43 northwest to 51 | You go to the northwest. You are in an area of lakes in Asgard. ^you
+ARRIVE 44 from 35 at 44 | You go to the north. You are in the mountains in Hell. ^you
+MOVE 44 north to 53 | You go to the north. You are in the mountains in Asgard. ^you
+MOVE 44 northeast to 44 | The way northeast is blocked.
+MOVE 44 east to 44 | The way east is blocked.
+MOVE 44 southeast to 44 | The way southeast is blocked.
+MOVE 44 south to 35 | You go to the south. You are in a marsh in Hell. ^you
+MOVE 44 southwest to 34 | You go to the southwest. You are in a marsh in Hell. ^you
+MOVE 44 west to 43 | You go to the west. You are in an icy waste in Hell. ^you
+MOVE 44 northwest to 52 | You go to the northwest. You are in an area of lakes in Asgard. ^you
+ARRIVE 45 from 36 at 45 | You go to the north. You are in a forest in Hell. ^you
+MOVE 45 north to 54 | You go to the north. You are in a marsh in Asgard. ^you
+MOVE 45 northeast to 45 | The way northeast is blocked.
+MOVE 45 east to 45 | The way east is blocked.
+MOVE 45 southeast to 45 | The way southeast is blocked.
+MOVE 45 south to 36 | You go to the south. You are in the mountains in Hell. ^you
+MOVE 45 southwest to 45 | The way southwest is blocked.
+MOVE 45 west to 45 | The way west is blocked.
+MOVE 45 northwest to 53 | You go to the northwest. You are in the mountains in Asgard. ^you
+ARRIVE 46 from 37 at 46 | You go to the north. You are in a cave in Midgard. ^you
+MOVE 46 north to 46 | The way north is blocked.
+MOVE 46 northeast to 46 | The way northeast is blocked.
+MOVE 46 east to 46 | The way east is blocked.
+MOVE 46 southeast to 46 | The way southeast is blocked.
+MOVE 46 south to 46 | The way south is blocked.
+MOVE 46 southwest to 46 | The way southwest is blocked.
+MOVE 46 west to 46 | The way west is blocked.
+MOVE 46 northwest to 46 | The way northwest is blocked.
+ARRIVE 47 from 38 at 47 | You go to the north. You are in a marsh in Midgard. ^you
+MOVE 47 north to 56 | You go to the north. You are in a plain in Midgard. ^you
+MOVE 47 northeast to 47 | The way northeast is blocked.
+MOVE 47 east to 48 | You go to the east. You are in Hellgate, which is in a marsh in Midgard. ^you
+MOVE 47 southeast to 39 | You go to the southeast. You are in an icy waste in Hell. ^you
+MOVE 47 south to 47 | The way south is blocked.
+MOVE 47 southwest to 47 | The way southwest is blocked.
+MOVE 47 west to 47 | The way west is blocked.
+MOVE 47 northwest to 55 | You go to the northwest. You are in a forest in Midgard. ^you
+ARRIVE 48 from 39 at 48 | You go to the north. You are in Hellgate, which is in a marsh in Midgard. ^you
+MOVE 48 north to 48 | The way north is blocked.
+MOVE 48 northeast to 48 | The way northeast is blocked.
+MOVE 48 east to 48 | The way east is blocked.
+MOVE 48 southeast to 48 | The way southeast is blocked.
+MOVE 48 south to 39 | You go to the south. You are in an icy waste in Hell. ^you
+MOVE 48 southwest to 48 | The way southwest is blocked.
+MOVE 48 west to 47 | You go to the west. You are in a marsh in Midgard. ^you
+MOVE 48 northwest to 56 | You go to the northwest. You are in a plain in Midgard. ^you
+ARRIVE 49 from 40 at 49 | You go to the north. You are in a marsh in Midgard. ^you
+MOVE 49 north to 58 | You go to the north. You are in a plain in Midgard. ^you
+MOVE 49 northeast to 49 | The way northeast is blocked.
+MOVE 49 east to 50 | You go to the east. You are in the mountains in Midgard. ^you
+MOVE 49 southeast to 49 | The way southeast is blocked.
+MOVE 49 south to 49 | The way south is blocked.
+MOVE 49 southwest to 49 | The way southwest is blocked.
+MOVE 49 west to 49 | The way west is blocked.
+MOVE 49 northwest to 49 | The way northwest is blocked.
+ARRIVE 50 from 41 at 50 | You go to the north. You are in the mountains in Midgard. ^you
+MOVE 50 north to 50 | The way north is blocked.
+MOVE 50 northeast to 50 | The way northeast is blocked.
+MOVE 50 east to 51 | You go to the east. You are in an area of lakes in Asgard. ^you
+MOVE 50 southeast to 50 | The way southeast is blocked.
+MOVE 50 south to 50 | The way south is blocked.
+MOVE 50 southwest to 50 | The way southwest is blocked.
+MOVE 50 west to 49 | You go to the west. You are in a marsh in Midgard. ^you
+MOVE 50 northwest to 58 | You go to the northwest. You are in a plain in Midgard. you^
+ARRIVE 51 from 42 at 51 | You go to the north. You are in an area of lakes in Asgard. ^you
+MOVE 51 north to 60 | You go to the north. You are in Asgard. ^you
+MOVE 51 northeast to 61 | You go to the northeast. You are in a forest in Asgard. ^you
+MOVE 51 east to 52 | You go to the east. You are in an area of lakes in Asgard. ^you
+MOVE 51 southeast to 51 | The way southeast is blocked.
+MOVE 51 south to 51 | The way south is blocked.
+MOVE 51 southwest to 51 | The way southwest is blocked.
+MOVE 51 west to 50 | You go to the west. You are in the mountains in Midgard. ^you
+MOVE 51 northwest to 51 | The way northwest is blocked.
+ARRIVE 52 from 43 at 52 | You go to the north. You are in an area of lakes in Asgard. ^you
+MOVE 52 north to 61 | You go to the north. You are in a forest in Asgard. ^you
+MOVE 52 northeast to 52 | The way northeast is blocked.
+MOVE 52 east to 53 | You go to the east. You are in the mountains in Asgard. ^you
+MOVE 52 southeast to 52 | The way southeast is blocked.
+MOVE 52 south to 52 | The way south is blocked.
+MOVE 52 southwest to 52 | The way southwest is blocked.
+MOVE 52 west to 51 | You go to the west. You are in an area of lakes in Asgard. ^you
+MOVE 52 northwest to 52 | The way northwest is blocked.
+ARRIVE 53 from 44 at 53 | You go to the north. You are in the mountains in Asgard. ^you
+MOVE 53 north to 62 | You go to the north. You are in Asgard. ^you
+MOVE 53 northeast to 53 | The way northeast is blocked.
+MOVE 53 east to 53 | The way east is blocked.
+MOVE 53 southeast to 53 | The way southeast is blocked.
+MOVE 53 south to 53 | The way south is blocked.
+MOVE 53 southwest to 53 | The way southwest is blocked.
+MOVE 53 west to 52 | You go to the west. You are in an area of lakes in Asgard. ^you
+MOVE 53 northwest to 61 | You go to the northwest. You are in a forest in Asgard. ^you
+ARRIVE 54 from 45 at 54 | You go to the north. You are in a marsh in Asgard. ^you
+MOVE 54 north to 63 | You go to the north. You are in an area of lakes in Asgard. ^you
+MOVE 54 northeast to 54 | The way northeast is blocked.
+MOVE 54 east to 54 | The way east is blocked.
+MOVE 54 southeast to 54 | The way southeast is blocked.
+MOVE 54 south to 45 | You go to the south. You are in a forest in Hell. ^you
+MOVE 54 southwest to 54 | The way southwest is blocked.
+MOVE 54 west to 53 | You go to the west. You are in the mountains in Asgard. ^you
+MOVE 54 northwest to 54 | The way northwest is blocked.
+ARRIVE 55 from 46 at 55 | You go to the north. You are in a forest in Midgard. ^you
+MOVE 55 north to 64 | You go to the north. You are in an area of lakes in Midgard. ^you
+MOVE 55 northeast to 55 | The way northeast is blocked.
+MOVE 55 east to 56 | You go to the east. You are in a plain in Midgard. ^you
+MOVE 55 southeast to 47 | You go to the southeast. You are in a marsh in Midgard. ^you
+MOVE 55 south to 55 | The way south is blocked.
+MOVE 55 southwest to 55 | The way southwest is blocked.
+MOVE 55 west to 55 | The way west is blocked.
+MOVE 55 northwest to 55 | The way northwest is blocked.
+ARRIVE 56 from 47 at 56 | You go to the north. You are in a plain in Midgard. ^you
+MOVE 56 north to 56 | The way north is blocked.
+MOVE 56 northeast to 56 | The way northeast is blocked.
+MOVE 56 east to 56 | The way east is blocked.
+MOVE 56 southeast to 48 | You go to the southeast. You are in Hellgate, which is in a marsh in Midgard. ^you
+MOVE 56 south to 47 | You go to the south. You are in a marsh in Midgard. ^you
+MOVE 56 southwest to 56 | The way southwest is blocked.
+MOVE 56 west to 55 | You go to the west. You are in a forest in Midgard. ^you
+MOVE 56 northwest to 64 | You go to the northwest. You are in an area of lakes in Midgard. ^you
+ARRIVE 57 from 48 at 57 | You go to the north. You are in Midgard. ^you
+MOVE 57 north to 57 | The way north is blocked.
+MOVE 57 northeast to 57 | The way northeast is blocked.
+MOVE 57 east to 57 | The way east is blocked.
+MOVE 57 southeast to 57 | The way southeast is blocked.
+MOVE 57 south to 57 | The way south is blocked.
+MOVE 57 southwest to 57 | The way southwest is blocked.
+MOVE 57 west to 57 | The way west is blocked.
+MOVE 57 northwest to 57 | The way northwest is blocked.
+ARRIVE 58 from 49 at 58 | You go to the north. You are in a plain in Midgard. ^you
+MOVE 58 north to 67 | You go to the north. You are in a forest in Midgard. you^
+MOVE 58 northeast to 68 | You go to the northeast. You are in a marsh in Midgard. ^you
+MOVE 58 east to 58 | The way east is blocked.
+MOVE 58 southeast to 50 | You go to the southeast. You are in the mountains in Midgard. ^you
+MOVE 58 south to 49 | You go to the south. You are in a marsh in Midgard. you^
+MOVE 58 southwest to 58 | The way southwest is blocked.
+MOVE 58 west to 58 | The way west is blocked.
+MOVE 58 northwest to 58 | The way northwest is blocked.
+ARRIVE 59 from 50 at 59 | You go to the north. You are in Midgard. ^you
+MOVE 59 north to 59 | The way north is blocked.
+MOVE 59 northeast to 59 | The way northeast is blocked.
+MOVE 59 east to 59 | The way east is blocked.
+MOVE 59 southeast to 59 | The way southeast is blocked.
+MOVE 59 south to 50 | You go to the south. You are in the mountains in Midgard. ^you
+MOVE 59 southwest to 59 | The way southwest is blocked.
+MOVE 59 west to 59 | The way west is blocked.
+MOVE 59 northwest to 59 | The way northwest is blocked.
+ARRIVE 60 from 51 at 60 | You go to the north. You are in Asgard. ^you
+MOVE 60 north to 69 | You go to the north. You are in a forest in Asgard. ^you
+MOVE 60 northeast to 60 | The way northeast is blocked.
+MOVE 60 east to 60 | The way east is blocked.
+MOVE 60 southeast to 60 | The way southeast is blocked.
+MOVE 60 south to 51 | You go to the south. You are in an area of lakes in Asgard. ^you
+MOVE 60 southwest to 60 | The way southwest is blocked.
+MOVE 60 west to 60 | The way west is blocked.
+MOVE 60 northwest to 60 | The way northwest is blocked.
+ARRIVE 61 from 52 at 61 | You go to the north. You are in a forest in Asgard. ^you
+MOVE 61 north to 70 | You go to the north. You are in the mountains in Asgard. ^you
+MOVE 61 northeast to 71 | You go to the northeast. You are in Valheim, which is in an area of lakes in Asgard. ^you
+MOVE 61 east to 61 | The way east is blocked.
+MOVE 61 southeast to 53 | You go to the southeast. You are in the mountains in Asgard. ^you
+MOVE 61 south to 52 | You go to the south. You are in an area of lakes in Asgard. ^you
+MOVE 61 southwest to 51 | You go to the southwest. You are in an area of lakes in Asgard. ^you
+MOVE 61 west to 61 | The way west is blocked.
+MOVE 61 northwest to 69 | You go to the northwest. You are in a forest in Asgard. ^you
+ARRIVE 62 from 53 at 62 | You go to the north. You are in Asgard. ^you
+MOVE 62 north to 71 | You go to the north. You are in Valheim, which is in an area of lakes in Asgard. ^you
+MOVE 62 northeast to 62 | The way northeast is blocked.
+MOVE 62 east to 62 | The way east is blocked.
+MOVE 62 southeast to 62 | The way southeast is blocked.
+MOVE 62 south to 53 | You go to the south. You are in the mountains in Asgard. ^you
+MOVE 62 southwest to 62 | The way southwest is blocked.
+MOVE 62 west to 62 | The way west is blocked.
+MOVE 62 northwest to 62 | The way northwest is blocked.
+ARRIVE 63 from 54 at 63 | You go to the north. You are in an area of lakes in Asgard. ^you
+MOVE 63 north to 72 | You go to the north. You are in Loki's hall, which is in Asgard. ^you
+MOVE 63 northeast to 63 | The way northeast is blocked.
+MOVE 63 east to 63 | The way east is blocked.
+MOVE 63 southeast to 63 | The way southeast is blocked.
+MOVE 63 south to 54 | You go to the south. You are in a marsh in Asgard. ^you
+MOVE 63 southwest to 53 | You go to the southwest. You are in the mountains in Asgard. ^you
+MOVE 63 west to 63 | The way west is blocked.
+MOVE 63 northwest to 71 | You go to the northwest. You are in Valheim, which is in an area of lakes in Asgard. ^you
+ARRIVE 64 from 55 at 64 | You go to the north. You are in an area of lakes in Midgard. you^
+MOVE 64 north to 64 | The way north is blocked.
+MOVE 64 northeast to 74 | You go to the northeast. You are in a marsh in Midgard. ^you
+MOVE 64 east to 64 | The way east is blocked.
+MOVE 64 southeast to 56 | You go to the southeast. You are in a plain in Midgard. ^you
+MOVE 64 south to 55 | You go to the south. You are in a forest in Midgard. ^you
+MOVE 64 southwest to 64 | The way southwest is blocked.
+MOVE 64 west to 64 | The way west is blocked.
+MOVE 64 northwest to 64 | The way northwest is blocked.
+ARRIVE 65 from 56 at 65 | You go to the north. You are in Krank's hall, which is in Midgard. ^you
+MOVE 65 north to 74 | You go to the north. You are in a marsh in Midgard. ^you
+MOVE 65 northeast to 75 | You go to the northeast. You are in the mountains in Midgard. ^you
+MOVE 65 east to 65 | The way east is blocked.
+MOVE 65 southeast to 65 | The way southeast is blocked.
+MOVE 65 south to 56 | You go to the south. You are in a plain in Midgard. ^you
+MOVE 65 southwest to 65 | The way southwest is blocked.
+MOVE 65 west to 65 | The way west is blocked.
+MOVE 65 northwest to 73 | You go to the northwest. You are in Krank's hall, which is in Midgard. ^you
+ARRIVE 66 from 57 at 66 | You go to the north. You are in ElVinos, which is in Midgard. you^
+MOVE 66 north to 75 | You go to the north. You are in the mountains in Midgard. ^you
+MOVE 66 northeast to 76 | You go to the northeast. You are in an area of lakes in Midgard. ^you
+MOVE 66 east to 67 | You go to the east. You are in a forest in Midgard. ^you
+MOVE 66 southeast to 58 | You go to the southeast. You are in a plain in Midgard. ^you
+MOVE 66 south to 66 | The way south is blocked.
+MOVE 66 southwest to 66 | The way southwest is blocked.
+MOVE 66 west to 66 | The way west is blocked.
+MOVE 66 northwest to 74 | You go to the northwest. You are in a marsh in Midgard. ^you
+ARRIVE 67 from 58 at 67 | You go to the north. You are in a forest in Midgard. ^you
+MOVE 67 north to 76 | You go to the north. You are in an area of lakes in Midgard. ^you
+MOVE 67 northeast to 67 | The way northeast is blocked.
+MOVE 67 east to 68 | You go to the east. You are in a marsh in Midgard. ^you
+MOVE 67 southeast to 67 | The way southeast is blocked.
+MOVE 67 south to 58 | You go to the south. You are in a plain in Midgard. ^you
+MOVE 67 southwest to 67 | The way southwest is blocked.
+MOVE 67 west to 67 | The way west is blocked.
+MOVE 67 northwest to 75 | You go to the northwest. You are in the mountains in Midgard. ^you
+ARRIVE 68 from 59 at 68 | You go to the north. You are in a marsh in Midgard. you^
+MOVE 68 north to 77 | You go to the north. You are in Midgard. ^you
+MOVE 68 northeast to 68 | The way northeast is blocked.
+MOVE 68 east to 68 | The way east is blocked.
+MOVE 68 southeast to 68 | The way southeast is blocked.
+MOVE 68 south to 68 | The way south is blocked.
+MOVE 68 southwest to 58 | You go to the southwest. You are in a plain in Midgard. ^you
+MOVE 68 west to 67 | You go to the west. You are in a forest in Midgard. ^you
+MOVE 68 northwest to 76 | You go to the northwest. You are in an area of lakes in Midgard. ^you
+ARRIVE 69 from 60 at 69 | You go to the north. You are in a forest in Asgard. ^you
+MOVE 69 north to 69 | The way north is blocked.
+MOVE 69 northeast to 69 | The way northeast is blocked.
+MOVE 69 east to 70 | You go to the east. You are in the mountains in Asgard. ^you
+MOVE 69 southeast to 61 | You go to the southeast. You are in a forest in Asgard. ^you
+MOVE 69 south to 69 | The way south is blocked.
+MOVE 69 southwest to 69 | The way southwest is blocked.
+MOVE 69 west to 69 | The way west is blocked.
+MOVE 69 northwest to 69 | The way northwest is blocked.
+ARRIVE 70 from 61 at 70 | You go to the north. You are in the mountains in Asgard. ^you
+MOVE 70 north to 79 | You go to the north. You are in Thor's hall, which is in Asgard. ^you
+MOVE 70 northeast to 70 | The way northeast is blocked.
+MOVE 70 east to 71 | You go to the east. You are in Valheim, which is in an area of lakes in Asgard. ^you
+MOVE 70 southeast to 70 | The way southeast is blocked.
+MOVE 70 south to 61 | You go to the south. You are in a forest in Asgard. ^you
+MOVE 70 southwest to 70 | The way southwest is blocked.
+MOVE 70 west to 69 | You go to the west. You are in a forest in Asgard. ^you
+MOVE 70 northwest to 70 | The way northwest is blocked.
+ARRIVE 71 from 62 at 71 | You go to the north. You are in Valheim, which is in an area of lakes in Asgard. ^you
+MOVE 71 north to 71 | The way north is blocked.
+MOVE 71 northeast to 71 | The way northeast is blocked.
+MOVE 71 east to 71 | The way east is blocked.
+MOVE 71 southeast to 71 | The way southeast is blocked.
+MOVE 71 south to 71 | The way south is blocked.
+MOVE 71 southwest to 61 | You go to the southwest. You are in a forest in Asgard. ^you
+MOVE 71 west to 70 | You go to the west. You are in the mountains in Asgard. ^you
+MOVE 71 northwest to 71 | The way northwest is blocked.
+ARRIVE 72 from 63 at 72 | You go to the north. You are in Loki's hall, which is in Asgard. ^you
+MOVE 72 north to 72 | The way north is blocked.
+MOVE 72 northeast to 72 | The way northeast is blocked.
+MOVE 72 east to 72 | The way east is blocked.
+MOVE 72 southeast to 72 | The way southeast is blocked.
+MOVE 72 south to 63 | You go to the south. You are in an area of lakes in Asgard. ^you
+MOVE 72 southwest to 72 | The way southwest is blocked.
+MOVE 72 west to 71 | You go to the west. You are in Valheim, which is in an area of lakes in Asgard. ^you
+MOVE 72 northwest to 72 | The way northwest is blocked.
+ARRIVE 73 from 64 at 73 | You go to the north. You are in Krank's hall, which is in Midgard. ^you
+MOVE 73 north to 73 | The way north is blocked.
+MOVE 73 northeast to 73 | The way northeast is blocked.
+MOVE 73 east to 73 | The way east is blocked.
+MOVE 73 southeast to 65 | You go to the southeast. You are in Krank's hall, which is in Midgard. ^you
+MOVE 73 south to 73 | The way south is blocked.
+MOVE 73 southwest to 73 | The way southwest is blocked.
+MOVE 73 west to 73 | The way west is blocked.
+MOVE 73 northwest to 73 | The way northwest is blocked.
+ARRIVE 74 from 65 at 74 | You go to the north. You are in a marsh in Midgard. ^you
+MOVE 74 north to 74 | The way north is blocked.
+MOVE 74 northeast to 74 | The way northeast is blocked.
+MOVE 74 east to 75 | You go to the east. You are in the mountains in Midgard. ^you
+MOVE 74 southeast to 74 | The way southeast is blocked.
+MOVE 74 south to 74 | The way south is blocked.
+MOVE 74 southwest to 64 | You go to the southwest. You are in an area of lakes in Midgard. ^you
+MOVE 74 west to 74 | The way west is blocked.
+MOVE 74 northwest to 74 | The way northwest is blocked.
+ARRIVE 75 from 66 at 75 | You go to the north. You are in the mountains in Midgard. ^you
+MOVE 75 north to 75 | The way north is blocked.
+MOVE 75 northeast to 75 | The way northeast is blocked.
+MOVE 75 east to 76 | You go to the east. You are in an area of lakes in Midgard. ^you
+MOVE 75 southeast to 67 | You go to the southeast. You are in a forest in Midgard. you^
+MOVE 75 south to 75 | The way south is blocked.
+MOVE 75 southwest to 75 | The way southwest is blocked.
+MOVE 75 west to 74 | You go to the west. You are in a marsh in Midgard. ^you
+MOVE 75 northwest to 75 | The way northwest is blocked.
+ARRIVE 76 from 67 at 76 | You go to the north. You are in an area of lakes in Midgard. ^you
+MOVE 76 north to 76 | The way north is blocked.
+MOVE 76 northeast to 76 | The way northeast is blocked.
+MOVE 76 east to 76 | The way east is blocked.
+MOVE 76 southeast to 68 | You go to the southeast. You are in a marsh in Midgard. ^you
+MOVE 76 south to 67 | You go to the south. You are in a forest in Midgard. ^you
+MOVE 76 southwest to 76 | The way southwest is blocked.
+MOVE 76 west to 75 | You go to the west. You are in the mountains in Midgard. ^you
+MOVE 76 northwest to 76 | The way northwest is blocked.
+ARRIVE 77 from 68 at 77 | You go to the north. You are in Midgard. ^you
+MOVE 77 north to 77 | The way north is blocked.
+MOVE 77 northeast to 77 | The way northeast is blocked.
+MOVE 77 east to 77 | The way east is blocked.
+MOVE 77 southeast to 77 | The way southeast is blocked.
+MOVE 77 south to 68 | You go to the south. You are in a marsh in Midgard. ^you
+MOVE 77 southwest to 77 | The way southwest is blocked.
+MOVE 77 west to 77 | The way west is blocked.
+MOVE 77 northwest to 77 | The way northwest is blocked.
+ARRIVE 78 from 69 at 78 | You go to the north. You are in Asgard. ^you
+MOVE 78 north to 78 | The way north is blocked.
+MOVE 78 northeast to 78 | The way northeast is blocked.
+MOVE 78 east to 78 | The way east is blocked.
+MOVE 78 southeast to 78 | The way southeast is blocked.
+MOVE 78 south to 69 | You go to the south. You are in a forest in Asgard. ^you
+MOVE 78 southwest to 78 | The way southwest is blocked.
+MOVE 78 west to 78 | The way west is blocked.
+MOVE 78 northwest to 78 | The way northwest is blocked.
+ARRIVE 79 from 70 at 79 | You go to the north. You are in Thor's hall, which is in Asgard. ^you
+MOVE 79 north to 79 | The way north is blocked.
+MOVE 79 northeast to 79 | The way northeast is blocked.
+MOVE 79 east to 79 | The way east is blocked.
+MOVE 79 southeast to 79 | The way southeast is blocked.
+MOVE 79 south to 70 | You go to the south. You are in the mountains in Asgard. you^
+MOVE 79 southwest to 79 | The way southwest is blocked.
+MOVE 79 west to 79 | The way west is blocked.
+MOVE 79 northwest to 79 | The way northwest is blocked.
+ARRIVE 80 from 71 at 80 | Klout arrives. Klout congratulates you. Klout leaves. Leer arrives. Leer congratulates you. Leer leaves. Bug arrives. Bug congratulates you. Bug leaves. Skadi arrives. Skadi congratulates you. Skadi leaves. Frantic arrives. Frantic congratulates you. Frantic leaves. Gastro arrives. Gastro congratulates you. Gastro leaves. Rankle arrives.
+MOVE 80 north to 80 | The way north is blocked.
+MOVE 80 northeast to 80 | The way northeast is blocked.
+MOVE 80 east to 81 | You go to the east. You are in Ecstasy, which is in Asgard. ^you     ^Snake ^Raven Rankle arrives.
+MOVE 80 southeast to 72 | You go to the southeast. You are in Loki's hall, which is in Asgard. ^you Rankle arrives.
+MOVE 80 south to 71 | ou go to the south. You are in Valheim, which is in an area of lakes in Asgard. ^you Rankle arrives.
+MOVE 80 southwest to 70 | You go to the southwest. You are in the mountains in Asgard. ^you Rankle arrives.
+MOVE 80 west to 79 | You go to the west. You are in Thor's hall, which is in Asgard. ^you Rankle arrives.
+MOVE 80 northwest to 80 | The way northwest is blocked.
+ARRIVE 81 from 72 at 81 | You go to the north. You are in Ecstasy, which is in Asgard. ^you
+MOVE 81 north to 81 | The way north is blocked.
+MOVE 81 northeast to 81 | The way northeast is blocked.
+MOVE 81 east to 81 | The way east is blocked.
+MOVE 81 southeast to 81 | The way southeast is blocked.
+MOVE 81 south to 81 | The way south is blocked.
+MOVE 81 southwest to 81 | The way southwest is blocked.
+MOVE 81 west to 81 | The way west is blocked.
+MOVE 81 northwest to 81 | The way northwest is blocked.

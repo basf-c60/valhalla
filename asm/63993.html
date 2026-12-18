@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63993</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63993</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63990.html">63990</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63993">Map</a></td>
+<td class="next">
+Next: <a href="64025.html">64025</a>
+</td>
+</tr>
+</table>
+<div class="description">63993: Step back to the previous frame</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="63938.html">63938</a> when the direction flag at <a href="63990.html#63992">63992</a> is 0: moves HL back ten bytes at a time to the first entry of the previous frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63993"></span>63993</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63996"></span>63996</td>
+<td class="instruction">LD A,(<a href="63990.html#63992">63992</a>)</td>
+<td class="comment-1" rowspan="1">A=direction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63999"></span>63999</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Playing forwards?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64000"></span>64000</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64001"></span>64001</td>
+<td class="instruction">LD DE,10</td>
+<td class="comment-1" rowspan="1">DE=10: the size of an entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64004"></span>64004</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Back one entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64006"></span>64006</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64007"></span>64007</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Bits 0-3: the frame number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64009"></span>64009</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=frame number</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64010"></span>64010</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64011"></span>64011</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Is this entry in the same frame?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64012"></span>64012</td>
+<td class="instruction">JR NZ,64019</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64014"></span>64014</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64015"></span>64015</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Back another entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64017"></span>64017</td>
+<td class="instruction">JR 64010</td>
+<td class="comment-1" rowspan="1">Keep going</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64019"></span>64019</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Forward to the first entry of the frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64020"></span>64020</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=address of the frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64021"></span>64021</td>
+<td class="instruction">LD HL,(<a href="61366.html#61367">61367</a>)</td>
+<td class="comment-1" rowspan="1">Restore the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64024"></span>64024</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63990.html">63990</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63993">Map</a></td>
+<td class="next">
+Next: <a href="64025.html">64025</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

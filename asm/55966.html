@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55966</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55966</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55917.html">55917</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55966">Map</a></td>
+<td class="next">
+Next: <a href="55984.html">55984</a>
+</td>
+</tr>
+</table>
+<div class="description">55966: Convert row and column into a display file address</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Input: B is the row and C the column. Returns the display file address in DE.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Row</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Column</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Display file address</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55966"></span>55966</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55967"></span>55967</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55968"></span>55968</td>
+<td class="instruction">AND 24</td>
+<td class="comment-1" rowspan="1">Bits 3-4: the third of the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55970"></span>55970</td>
+<td class="instruction">OR 64</td>
+<td class="comment-1" rowspan="1">Add the display file base</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55972"></span>55972</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=high byte of the display file address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55973"></span>55973</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55974"></span>55974</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Move bits 0-2 to bits 5-7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55975"></span>55975</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Second step of the rotation</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55976"></span>55976</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Third step: bits 0-2 are now in bits 5-7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55977"></span>55977</td>
+<td class="instruction">AND 224</td>
+<td class="comment-1" rowspan="1">Keep them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55979"></span>55979</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=row part of the low byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55980"></span>55980</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55981"></span>55981</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55982"></span>55982</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=low byte of the display file address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55983"></span>55983</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55917.html">55917</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55966">Map</a></td>
+<td class="next">
+Next: <a href="55984.html">55984</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

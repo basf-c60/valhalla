@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57670</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57670</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57644.html">57644</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57670">Map</a></td>
+<td class="next">
+Next: <a href="57783.html">57783</a>
+</td>
+</tr>
+</table>
+<div class="description">57670: Draw a row of battlements (two inline parameter bytes)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reads two parameter bytes after the CALL instruction. The first holds the column (bits 0-4) and the width minus 1 (bits 5-7), and the second holds the row (bits 0-6). Draws two rows of battlement blocks (3 and 9). If bit 7 of the second byte is set, it draws another group of blocks (69, 4, 6 and 5) below them. It then stipples three cells.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57670"></span>57670</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=address of the parameters (the return address)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57671"></span>57671</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=first parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57672"></span>57672</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the second parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57673"></span>57673</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=second parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57674"></span>57674</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">HL=the real return address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57675"></span>57675</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Put it on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57676"></span>57676</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=first parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57677"></span>57677</td>
+<td class="instruction">AND 224</td>
+<td class="comment-1" rowspan="1">Bits 5-7...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57679"></span>57679</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">...moved to bits 0-2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57680"></span>57680</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second rotation</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57681"></span>57681</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third rotation: bits 5-7 are now in bits 0-2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57682"></span>57682</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Plus one: the width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57683"></span>57683</td>
+<td class="instruction">LD (57746),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD D,3 instruction at <a href="57670.html#57745">57745</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57686"></span>57686</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57687"></span>57687</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=second parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57688"></span>57688</td>
+<td class="instruction">LD (57730),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD A,129 instruction at <a href="57670.html#57729">57729</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57691"></span>57691</td>
+<td class="instruction">AND 127</td>
+<td class="comment-1" rowspan="1">Bits 0-6: the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57693"></span>57693</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57694"></span>57694</td>
+<td class="instruction">LD A,(<a href="57642.html">57642</a>)</td>
+<td class="comment-1" rowspan="1">A=building column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57697"></span>57697</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=building column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57698"></span>57698</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=first parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57699"></span>57699</td>
+<td class="instruction">AND 31</td>
+<td class="comment-1" rowspan="1">Bits 0-4: the column offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57701"></span>57701</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the building column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57702"></span>57702</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57703"></span>57703</td>
+<td class="instruction">LD (<a href="57458.html#57460">57460</a>),BC</td>
+<td class="comment-1" rowspan="1">Store the position</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57707"></span>57707</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">Block 3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57709"></span>57709</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57710"></span>57710</td>
+<td class="instruction">CALL <a href="57436.html">57436</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57713"></span>57713</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Down one row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57714"></span>57714</td>
+<td class="instruction">LD A,9</td>
+<td class="comment-1" rowspan="1">Block 9</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57716"></span>57716</td>
+<td class="instruction">CALL <a href="57436.html">57436</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57719"></span>57719</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1">Back up a row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57720"></span>57720</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57721"></span>57721</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="1">Count the width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57722"></span>57722</td>
+<td class="instruction">JR NZ,57707</td>
+<td class="comment-1" rowspan="1">Do the whole row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57724"></span>57724</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">Block 3 at the end</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57726"></span>57726</td>
+<td class="instruction">CALL <a href="57436.html">57436</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57729"></span>57729</td>
+<td class="instruction">LD A,129</td>
+<td class="comment-1" rowspan="1">A=second parameter (the operand is written by the instruction at <a href="57670.html#57688">57688</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57731"></span>57731</td>
+<td class="instruction">AND 128</td>
+<td class="comment-1" rowspan="1">Is bit 7 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57733"></span>57733</td>
+<td class="instruction">JR Z,57768</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57735"></span>57735</td>
+<td class="instruction">LD BC,(<a href="57458.html#57460">57460</a>)</td>
+<td class="comment-1" rowspan="1">BC=position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57739"></span>57739</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Down one row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57740"></span>57740</td>
+<td class="instruction">LD A,69</td>
+<td class="comment-1" rowspan="1">Block 69 (block 5 mirrored)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57742"></span>57742</td>
+<td class="instruction">CALL <a href="57436.html">57436</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57745"></span>57745</td>
+<td class="instruction">LD D,3</td>
+<td class="comment-1" rowspan="1">D=width (the operand is written by the instruction at <a href="57670.html#57683">57683</a>)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57747"></span>57747</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57748"></span>57748</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">Block 4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57750"></span>57750</td>
+<td class="instruction">CALL <a href="57436.html">57436</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57753"></span>57753</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="1">Block 6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57755"></span>57755</td>
+<td class="instruction">CALL <a href="57436.html">57436</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57758"></span>57758</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57759"></span>57759</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="1">Count the width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57760"></span>57760</td>
+<td class="instruction">JR NZ,57747</td>
+<td class="comment-1" rowspan="1">Do the whole row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57762"></span>57762</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Back one column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57763"></span>57763</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">Block 5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57765"></span>57765</td>
+<td class="instruction">CALL <a href="57436.html">57436</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57768"></span>57768</td>
+<td class="instruction">LD BC,(<a href="57458.html#57460">57460</a>)</td>
+<td class="comment-1" rowspan="1">BC=position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57772"></span>57772</td>
+<td class="instruction">CALL <a href="57421.html">57421</a></td>
+<td class="comment-1" rowspan="1">Stipple the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57775"></span>57775</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Down one row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57776"></span>57776</td>
+<td class="instruction">CALL <a href="57421.html">57421</a></td>
+<td class="comment-1" rowspan="1">Stipple that cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57779"></span>57779</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Next column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57780"></span>57780</td>
+<td class="instruction">JP <a href="57421.html">57421</a></td>
+<td class="comment-1" rowspan="1">Stipple that cell</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57644.html">57644</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57670">Map</a></td>
+<td class="next">
+Next: <a href="57783.html">57783</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

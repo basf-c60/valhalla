@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 23792</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 23792</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23779.html">23779</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#23792">Map</a></td>
+<td class="next">
+Next: <a href="23819.html">23819</a>
+</td>
+</tr>
+</table>
+<div class="description">23792: Save the game position</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by RANDOMIZE USR 23792 at line <a href="../reference/basic_listing.html#l6050">6050</a> ("save"). Saves the first 6378 bytes of the variables area to tape as a headerless block. While the ROM save routine runs, the low byte of the error return address on the machine stack is changed to 37. The address then points to <a href="55808.html#55845">55845</a> instead of the error handler at <a href="55868.html">55868</a>. It is put back afterwards. See <a href="../reference/bugs.html#breaksave">BREAK during save or load</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="23792"></span>23792</td>
+<td class="instruction">LD HL,(23613)</td>
+<td class="comment-1" rowspan="1">HL=address of the error return address on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23795"></span>23795</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">DE=the error return address (normally <a href="55868.html">55868</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23796"></span>23796</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23797"></span>23797</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23798"></span>23798</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the low byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23799"></span>23799</td>
+<td class="instruction">LD (HL),37</td>
+<td class="comment-1" rowspan="1">Change its low byte to 37 (see the bug note in the description)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23801"></span>23801</td>
+<td class="instruction">LD (65530),DE</td>
+<td class="comment-1" rowspan="1">Keep the original address at 65530</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23805"></span>23805</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">A=255: a data block (no header)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23807"></span>23807</td>
+<td class="instruction">LD IX,(23627)</td>
+<td class="comment-1" rowspan="1">IX=VARS: save from the start of the variables</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23811"></span>23811</td>
+<td class="instruction">LD DE,6378</td>
+<td class="comment-1" rowspan="1">DE=6378 bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23814"></span>23814</td>
+<td class="instruction">CALL 1218</td>
+<td class="comment-1" rowspan="1">Save the block with the ROM SA-BYTES routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23817"></span>23817</td>
+<td class="instruction">JR <a href="23819.html#23845">23845</a></td>
+<td class="comment-1" rowspan="1">Restore the error return address and return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23779.html">23779</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#23792">Map</a></td>
+<td class="next">
+Next: <a href="23819.html">23819</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

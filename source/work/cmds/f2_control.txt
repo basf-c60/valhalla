@@ -1,0 +1,8 @@
+#quiet 14
+#poke c$:1:20 100
+#poke c$:14:20 79
+#poke c$:14:1 67
+#poke c$:1:1 63
+hit idun with axe
+#wait 1200
+#dump

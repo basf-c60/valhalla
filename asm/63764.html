@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63764</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63764</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63753.html">63753</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63764">Map</a></td>
+<td class="next">
+Next: <a href="63812.html">63812</a>
+</td>
+</tr>
+</table>
+<div class="description">63764: Prepare a character for eating or drinking</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="63667.html">63667</a> and <a href="63735.html">63735</a>. Checks the length of x$ (5, or 3 for the short form), finds the character (<a href="63262.html">63262</a>) and sets its position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63764"></span>63764</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="1">Is x$ 5 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63766"></span>63766</td>
+<td class="instruction">JR Z,63777</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63768"></span>63768</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Is it 3 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63770"></span>63770</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63773"></span>63773</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1: the short form (no object drawn)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63775"></span>63775</td>
+<td class="instruction">JR 63778</td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63777"></span>63777</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: the long form</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63778"></span>63778</td>
+<td class="instruction">LD (<a href="63845.html#63847">63847</a>),A</td>
+<td class="comment-1" rowspan="1">Store the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63781"></span>63781</td>
+<td class="instruction">CALL <a href="63262.html">63262</a></td>
+<td class="comment-1" rowspan="1">Find the character and prepare it for drawing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63784"></span>63784</td>
+<td class="instruction">CALL <a href="62138.html">62138</a></td>
+<td class="comment-1" rowspan="1">Set the sprite position from x and y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63787"></span>63787</td>
+<td class="instruction">LD (<a href="63845.html">63845</a>),HL</td>
+<td class="comment-1" rowspan="1">Save the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63790"></span>63790</td>
+<td class="instruction">LD HL,(<a href="61416.html">61416</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63793"></span>63793</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=its first byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63794"></span>63794</td>
+<td class="instruction">AND 254</td>
+<td class="comment-1" rowspan="1">Bits 1-7: the body type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63796"></span>63796</td>
+<td class="instruction">JR Z,<a href="63812.html">63812</a></td>
+<td class="comment-1" rowspan="1">Body type 0: turn the arm and head the right way first</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63798"></span>63798</td>
+<td class="instruction">LD A,(<a href="63845.html#63847">63847</a>)</td>
+<td class="comment-1" rowspan="1">A=flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63801"></span>63801</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is this the long form?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63802"></span>63802</td>
+<td class="instruction">JR Z,63806</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63804"></span>63804</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address: the command is finished</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63805"></span>63805</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to the interpreter</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63806"></span>63806</td>
+<td class="instruction">LD HL,<a href="63845.html#63847">63847</a></td>
+<td class="comment-1" rowspan="1">Point HL at the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63809"></span>63809</td>
+<td class="instruction">SET 1,(HL)</td>
+<td class="comment-1" rowspan="1">Set bit 1: draw the object only</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63811"></span>63811</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63753.html">63753</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63764">Map</a></td>
+<td class="next">
+Next: <a href="63812.html">63812</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

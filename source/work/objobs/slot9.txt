@@ -1,0 +1,24 @@
+SLOT9 ring in slot 9 (slots 4-8 full) -> 6 | slots ['rock', 'rock', 'rock', 'rock', 'rock', 'ring'] | You jump. You are in a cave in Hell. you^
+SLOT9 after dropping a rock (ring still in slot 9) -> 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+SLOT9 ring dropped and picked up again: slots [0, 0, 0, 85, 77, 77, 77, 77, 0, 0, 0, 0] | You get the ring.
+SLOT9 jump with the ring in slot 4 -> 14 | You jump. You are in Asnir, which is in the mountains in Hell. ^you
+SLOT9 key in slot 10 -> open chest | You open the chest.
+SLOT9 key now in slot 4 -> open chest | The chest is already open.
+SLOT9 food in slot 11, none on the floor -> eat food | You eat the food. | strength 159 food still carried False
+SLOT9 drop food (bget looks at slots 4 to 12) | You have no food. | floor []
+(1, 'go north', 40, 170, "You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in Rankle's hall, which is in Hell. ^you")
+(2, 'jump', 6, 170, 'You jump. You are in a cave in Hell. you^')
+(3, 'drop rock', 6, 170, 'You drop the rock.')
+(4, 'jump', 71, 170, 'You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you')
+(5, 'drop ring', 71, 170, 'You drop the ring.')
+(6, 'get ring', 71, 170, 'You get the ring.')
+(7, 'jump', 14, 170, 'You jump. You are in Asnir, which is in the mountains in Hell. ^you')
+(8, 'go north', 51, 170, 'You go to the north. You are in an area of lakes in Asgard. you^')
+(9, 'open chest', 51, 250, 'You open the chest.')
+(10, 'drop rock', 51, 250, 'You drop the rock.')
+(11, 'drop key', 51, 250, 'You drop the key.')
+(12, 'get key', 51, 245, 'You get the key.')
+(13, 'open chest', 51, 250, 'The chest is already open.')
+(14, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you')
+(15, 'eat food', 52, 159, 'You eat the food.')
+(16, 'drop food', 52, 154, 'You have no food.')

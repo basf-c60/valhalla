@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62138</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62138</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62136.html">62136</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62138">Map</a></td>
+<td class="next">
+Next: <a href="62167.html">62167</a>
+</td>
+</tr>
+</table>
+<div class="description">62138: Set the sprite position</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reads the screen column and row from the command string.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62138"></span>62138</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62139"></span>62139</td>
+<td class="instruction">AND 31</td>
+<td class="comment-1" rowspan="1">Keep bits 0-4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62141"></span>62141</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62142"></span>62142</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62143"></span>62143</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=x*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62144"></span>62144</td>
+<td class="instruction">LD (<a href="57141.html#57144">57144</a>),A</td>
+<td class="comment-1" rowspan="1">...gives the drawing x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62147"></span>62147</td>
+<td class="instruction">LD (<a href="62136.html">62136</a>),A</td>
+<td class="comment-1" rowspan="1">and the sprite x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62150"></span>62150</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62151"></span>62151</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62152"></span>62152</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Keep bits 0 and 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62154"></span>62154</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62155"></span>62155</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62156"></span>62156</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=y*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62157"></span>62157</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=y offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62158"></span>62158</td>
+<td class="instruction">LD A,(<a href="57141.html#57145">57145</a>)</td>
+<td class="comment-1" rowspan="1">A=drawing y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62161"></span>62161</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62162"></span>62162</td>
+<td class="instruction">LD (<a href="62136.html#62137">62137</a>),A</td>
+<td class="comment-1" rowspan="1">Store the sprite y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62165"></span>62165</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the next parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62166"></span>62166</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62136.html">62136</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62138">Map</a></td>
+<td class="next">
+Next: <a href="62167.html">62167</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

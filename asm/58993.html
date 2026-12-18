@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58993</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58993</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58867.html">58867</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58993">Map</a></td>
+<td class="next">
+Next: <a href="59056.html">59056</a>
+</td>
+</tr>
+</table>
+<div class="description">58993: Hall style 0: a ceiling beam</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="58867.html">58867</a>. Draws the beam with inline line-drawing calls (<a href="57040.html">57040</a>), mirrors the picture (<a href="56997.html">56997</a>) and adds a random texture.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58993"></span>58993</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="1">A=7: white ink on black paper</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58995"></span>58995</td>
+<td class="instruction">LD DE,800</td>
+<td class="comment-1" rowspan="1">D=3 rows, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58998"></span>58998</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">H=row 0, L=column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59001"></span>59001</td>
+<td class="instruction">CALL <a href="57131.html">57131</a></td>
+<td class="comment-1" rowspan="1">Colour the top three rows and clear them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59004"></span>59004</td>
+<td class="instruction">CALL <a href="57040.html">57040</a></td>
+<td class="comment-1" rowspan="1">Draw the beam</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59007"></span>59007</td>
+<td class="instruction">DEFB 0,160,255,160</td>
+<td class="comment-1" rowspan="1">Line from x=0, y=160 to x=255, y=160</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59011"></span>59011</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: building block 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59012"></span>59012</td>
+<td class="instruction">LD BC,768</td>
+<td class="comment-1" rowspan="1">B=row 3, C=column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59015"></span>59015</td>
+<td class="instruction">CALL <a href="57312.html">57312</a></td>
+<td class="comment-1" rowspan="1">Draw the block</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59018"></span>59018</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: building block 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59019"></span>59019</td>
+<td class="instruction">LD BC,1025</td>
+<td class="comment-1" rowspan="1">B=row 4, C=column 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59022"></span>59022</td>
+<td class="instruction">CALL <a href="57312.html">57312</a></td>
+<td class="comment-1" rowspan="1">Draw the block</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59025"></span>59025</td>
+<td class="instruction">CALL <a href="57040.html">57040</a></td>
+<td class="comment-1" rowspan="1">Draw a line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59028"></span>59028</td>
+<td class="instruction">DEFB 8,151,8,144</td>
+<td class="comment-1" rowspan="1">Line from x=8, y=151 to x=8, y=144</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59032"></span>59032</td>
+<td class="instruction">CALL <a href="57040.html">57040</a></td>
+<td class="comment-1" rowspan="1">Draw a line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59035"></span>59035</td>
+<td class="instruction">DEFB 247,144,8,144</td>
+<td class="comment-1" rowspan="1">Line from x=247, y=144 to x=8, y=144</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59039"></span>59039</td>
+<td class="instruction">CALL <a href="56997.html">56997</a></td>
+<td class="comment-1" rowspan="1">Mirror the left half onto the right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59042"></span>59042</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">A=4: the longest run</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59044"></span>59044</td>
+<td class="instruction">LD HL,200</td>
+<td class="comment-1" rowspan="1">HL=200 runs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59047"></span>59047</td>
+<td class="instruction">LD DE,<a href="61420.html#61448">61448</a></td>
+<td class="comment-1" rowspan="1">D=240, E=8: the size of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59050"></span>59050</td>
+<td class="instruction">LD BC,2192</td>
+<td class="comment-1" rowspan="1">B=8, C=144: the corner of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59053"></span>59053</td>
+<td class="instruction">JP <a href="56525.html">56525</a></td>
+<td class="comment-1" rowspan="1">Draw the texture of the beam</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58867.html">58867</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58993">Map</a></td>
+<td class="next">
+Next: <a href="59056.html">59056</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

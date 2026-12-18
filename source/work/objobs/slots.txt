@@ -1,0 +1,21 @@
+SLOTS holding axe get felstrong | slots 1-12: ['axe'] | You have a weapon already.
+SLOTS holding felstrong get axe | slots 1-12: ['Felstrong'] | You have a weapon already.
+SLOTS holding sword get skalir | slots 1-12: ['sword'] | You have a weapon already.
+SLOTS holding shield get skornir | slots 1-12: ['shield'] | You have a shield already.
+SLOTS holding helmet get grimnir | slots 1-12: ['helmet'] | You have a helmet already.
+SLOTS holding axe get sword | slots 1-12: ['axe'] | You have a weapon already.
+SLOTS axe in slot 4 (poked), get felstrong | slots: [64, 0, 0, 63, 0, 0, 0, 0, 0, 0, 0, 0] | You get Felstrong.
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you')
+(2, 'get felstrong', 52, 165, 'You have a weapon already.')
+(3, 'go north', 53, 170, 'You go to the north. You are in the mountains in Asgard. ^you')
+(4, 'get axe', 53, 165, 'You have a weapon already.')
+(5, 'go north', 54, 170, 'You go to the north. You are in a marsh in Asgard. ^you')
+(6, 'get skalir', 54, 165, 'You have a weapon already.')
+(7, 'go north', 55, 170, 'You go to the north. You are in a forest in Midgard. ^you')
+(8, 'get skornir', 55, 165, 'You have a shield already.')
+(9, 'go north', 56, 170, 'You go to the north. You are in a plain in Midgard. ^you')
+(10, 'get grimnir', 56, 165, 'You have a helmet already.')
+(11, 'go north', 57, 170, 'You go to the north. You are in Midgard. ^you')
+(12, 'get sword', 57, 165, 'You have a weapon already.')
+(13, 'go north', 60, 170, 'You go to the north. You are in Asgard. ^you')
+(14, 'get felstrong', 60, 165, 'You get Felstrong.')

@@ -1,0 +1,80 @@
+[TradeTable]
+#TABLE(default,centre,centre,centre,centre)
+{ =h f | =h Price when the player buys | =h Price when the player sells | =h Chance the seller refuses to sell }
+{ 0 | 1.000 x value | 1.000 x value | 0.0% }
+{ 1 | 1.031 x value | 0.969 x value | 0.0% }
+{ 2 | 1.062 x value | 0.938 x value | 0.0% }
+{ 3 | 1.094 x value | 0.906 x value | 0.0% }
+{ 4 | 1.125 x value | 0.875 x value | 0.0% }
+{ 5 | 1.156 x value | 0.844 x value | 0.0% }
+{ 6 | 1.188 x value | 0.812 x value | 0.0% }
+{ 7 | 1.219 x value | 0.781 x value | 0.0% }
+{ 8 | 1.250 x value | 0.750 x value | 0.0% }
+{ 9 | 1.281 x value | 0.719 x value | 0.0% }
+{ 10 | 1.312 x value | 0.688 x value | 10.0% }
+{ 11 | 1.344 x value | 0.656 x value | 18.2% }
+{ 12 | 1.375 x value | 0.625 x value | 25.0% }
+{ 13 | 1.406 x value | 0.594 x value | 30.8% }
+{ 14 | 1.438 x value | 0.562 x value | 35.7% }
+{ 15 | 1.469 x value | 0.531 x value | 40.0% }
+TABLE#
+
+[CharacterTable]
+#TABLE(default,,centre,centre,centre,centre,centre,centre)
+{ =h Character | =h No. | =h Start strength | =h Maximum strength | =h Weapon, shield, helmet | =h f from the player | =h Can be asked }
+{ Loki | 2 | 207 | 207 | axe, shield, helmet | 14 | never }
+{ Odin | 3 | 191 | 191 | sword, shield, helmet | 2 | yes }
+{ Thor | 4 | 223 | 223 | axe, shield, helmet | 0 | yes }
+{ Boldir | 5 | 191 | 191 | sword, -, helmet | 0 | yes }
+{ Saga | 6 | 143 | 143 | sword, shield, - | 1 | yes }
+{ Kon | 7 | 143 | 143 | sword, -, - | 13 | never }
+{ Kir | 8 | 159 | 159 | sword, shield, helmet | 1 | yes }
+{ Thudd | 9 | 95 | 95 | axe, -, - | 9 | never }
+{ Hel | 10 | 207 | 207 | axe, shield, - | 14 | never }
+{ Talis | 11 | 127 | 127 | sword, -, - | 5 | yes }
+{ Gore | 12 | 159 | 159 | -, -, - | 13 | never }
+{ Nidhog | 13 | 207 | 207 | -, -, - | 12 | never }
+{ Idun | 14 | 79 | 79 | -, -, - | 0 | yes }
+{ Heimdal | 15 | 143 | 143 | sword, -, helmet | 4 | yes }
+{ Bragi | 16 | 111 | 111 | sword, shield, - | 3 | yes }
+{ Drudge | 17 | 127 | 127 | -, -, - | 4 | yes }
+{ Gripe | 18 | 207 | 207 | axe, -, - | 12 | never }
+{ Alvin | 19 | 79 | 79 | sword, -, - | 5 | yes }
+{ Nasher | 20 | 111 | 111 | -, -, - | 14 | never }
+{ Rankle | 21 | 191 | 191 | axe, -, - | 13 | never }
+{ Boogi | 22 | 31 | 31 | axe, -, - | 8 | never }
+{ Mary | 23 | 63 | 63 | -, -, - | 2 | yes }
+{ Klepto | 24 | 79 | 79 | -, -, - | 8 | never }
+{ Od | 25 | 63 | 63 | -, shield, helmet | 1 | yes }
+{ Tyr | 26 | 207 | 207 | axe, shield, helmet | 4 | yes }
+{ Mistra | 27 | 143 | 143 | -, -, - | 6 | yes }
+{ Snor | 28 | 127 | 127 | sword, -, - | 6 | yes }
+{ Glut | 29 | 143 | 143 | axe, -, - | 7 | yes }
+{ Grunt | 30 | 207 | 207 | sword, -, - | 10 | never }
+{ Krank | 31 | 207 | 207 | axe, -, - | 13 | never }
+{ Klout | 32 | 191 | 191 | -, -, - | 2 | yes }
+{ Leer | 33 | 127 | 127 | sword, -, - | 11 | never }
+{ Bug | 34 | 143 | 143 | -, -, - | 5 | yes }
+{ Skadi | 35 | 175 | 175 | -, -, - | 2 | yes }
+{ Frantic | 36 | 175 | 175 | -, -, - | 12 | never }
+{ Gastro | 37 | 159 | 159 | -, -, - | 14 | never }
+{ Snake | 38 | 127 | 127 | -, -, - | 9 | never }
+{ Raven | 39 | 63 | 63 | -, -, - | 4 | yes }
+TABLE#
+
+[FightTable]
+#TABLE(default,centre,,)
+{ =h Gap between the totals | =h Result | =h Effect on strength }
+{ below 20 | The fight is drawn | Both lose 32 }
+{ 20 to 63, loser is not the player | The winner "defeats" the loser | The winner loses 32 and the loser 64; the loser is sent away }
+{ 20 to 63, loser is the player | The winner "kills" the player | The winner loses 32; the player dies (see #LINK(Facts#death)(Death is not final)) }
+{ 64 or more | The winner "kills" the loser | The winner loses 32; the loser dies }
+TABLE#
+
+[Weapons]
+#TABLE(default,centre,)
+{ =h Object code | =h Bonus to the total }
+{ 0 (bare hands) | 0 }
+{ 1 to 66 | 40 }
+{ 67 or more | 80 }
+TABLE#

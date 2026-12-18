@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54993</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54993</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54963.html">54963</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54993">Map</a></td>
+<td class="next">
+Next: <a href="55019.html">55019</a>
+</td>
+</tr>
+</table>
+<div class="description">54993: Key CAPS SHIFT+2: recall the last line</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Restores the line cleared by EDIT (<a href="54806.html">54806</a>) if bit 0 of the line editor flags shows that one was saved.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54993"></span>54993</td>
+<td class="instruction">BIT 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is there a line to recall?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54997"></span>54997</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54998"></span>54998</td>
+<td class="instruction">LD A,(<a href="53715.html#53946">53946</a>)</td>
+<td class="comment-1" rowspan="1">Restore the cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55001"></span>55001</td>
+<td class="instruction">LD (<a href="53715.html#53941">53941</a>),A</td>
+<td class="comment-1" rowspan="1">Make it the cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55004"></span>55004</td>
+<td class="instruction">LD A,(<a href="53715.html#53947">53947</a>)</td>
+<td class="comment-1" rowspan="1">Restore the length of the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55007"></span>55007</td>
+<td class="instruction">LD (<a href="53715.html#53942">53942</a>),A</td>
+<td class="comment-1" rowspan="1">Make it the length of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55010"></span>55010</td>
+<td class="instruction">SET 5,(IY+1)</td>
+<td class="comment-1" rowspan="1">Bit 5 of FLAGS: redraw the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55014"></span>55014</td>
+<td class="instruction">RES 6,(IX+0)</td>
+<td class="comment-1" rowspan="1">The cursor is not on screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55018"></span>55018</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54963.html">54963</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54993">Map</a></td>
+<td class="next">
+Next: <a href="55019.html">55019</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

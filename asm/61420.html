@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61420</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61420</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61416.html">61416</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61420">Map</a></td>
+<td class="next">
+Next: <a href="61465.html">61465</a>
+</td>
+</tr>
+</table>
+<div class="description">61420: Get the limb sprite set for a body type</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Looks up entry A of the table at <a href="59332.html">59332</a> and stores the address of the set at <a href="57141.html">57141</a> and the number of sprites in it at <a href="57141.html#57143">57143</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61420"></span>61420</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Two bytes per entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61421"></span>61421</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61422"></span>61422</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">BC=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61423"></span>61423</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0 so that BC=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61425"></span>61425</td>
+<td class="instruction">LD HL,<a href="59332.html">59332</a></td>
+<td class="comment-1" rowspan="1">Point HL at the sprite set addresses</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61428"></span>61428</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61429"></span>61429</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">DE=start of this set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61430"></span>61430</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the start</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61431"></span>61431</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte of the start of this set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61432"></span>61432</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">BC=start of the next set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61433"></span>61433</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=low byte of the start of the next set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61434"></span>61434</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the next start</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61435"></span>61435</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=high byte of the start of the next set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61436"></span>61436</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=start of this set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61437"></span>61437</td>
+<td class="instruction">LD (<a href="57141.html">57141</a>),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61440"></span>61440</td>
+<td class="instruction">LD D,B</td>
+<td class="comment-1" rowspan="1">DE=start of the next set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61441"></span>61441</td>
+<td class="instruction">LD E,C</td>
+<td class="comment-1" rowspan="1">E=low byte of the start of the next set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61442"></span>61442</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=start of the next set, DE=start of this set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61443"></span>61443</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61444"></span>61444</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=size of the set in bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61446"></span>61446</td>
+<td class="instruction">SRL H</td>
+<td class="comment-1" rowspan="1">Divide by 8...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61448"></span>61448</td>
+<td class="instruction">RR L</td>
+<td class="comment-1" rowspan="1">Second halving: L=L/2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61450"></span>61450</td>
+<td class="instruction">SRL H</td>
+<td class="comment-1" rowspan="1">Halve the size again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61452"></span>61452</td>
+<td class="instruction">RR L</td>
+<td class="comment-1" rowspan="1">Third halving: L=L/4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61454"></span>61454</td>
+<td class="instruction">SRL H</td>
+<td class="comment-1" rowspan="1">Halve the size a third time</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61456"></span>61456</td>
+<td class="instruction">RR L</td>
+<td class="comment-1" rowspan="1">Fourth halving: HL=the size of the set divided by 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61458"></span>61458</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">...H=entry number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61459"></span>61459</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=number of sprites in the set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61460"></span>61460</td>
+<td class="instruction">LD (<a href="57141.html#57143">57143</a>),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61463"></span>61463</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61464"></span>61464</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61416.html">61416</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61420">Map</a></td>
+<td class="next">
+Next: <a href="61465.html">61465</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

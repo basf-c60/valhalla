@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Data at 53715</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Data at 53715</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53684.html">53684</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53715">Map</a></td>
+<td class="next">
+Next: <a href="54413.html">54413</a>
+</td>
+</tr>
+</table>
+<div class="description">53715: Line editor and parser workspace</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Variables used by the line editor, the interrupt routine and the word lookup, followed by the input line, the current word and the token buffer. fad=53939 and tokad=54113 in the BASIC program.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53715"></span>53715</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="14">Unused (leftover text and zeros)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53731"></span>53731</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53747"></span>53747</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,226,174,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53763"></span>53763</td>
+<td class="instruction">DEFB 193,0,0,0,46,208,4,4,98,168,0,0,180,210,226,174</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53779"></span>53779</td>
+<td class="instruction">DEFB 137,137,0,0,4,130,166,0,4,4,58,208,78,0,1,20</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53795"></span>53795</td>
+<td class="instruction">DEFB 192,80,182,92,1,92,16,7,113,117,105,116,116,32,116,104</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53811"></span>53811</td>
+<td class="instruction">DEFB 101,32,97,120,101,32,97,116,32,78,105,100,104,111,103,103</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53827"></span>53827</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53843"></span>53843</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53859"></span>53859</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53875"></span>53875</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53891"></span>53891</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53907"></span>53907</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53923"></span>53923</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,4,4,170,181</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53939"></span>53939</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Input flags (fad)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53940"></span>53940</td>
+<td class="instruction">DEFB 193</td>
+<td class="comment-1" rowspan="1">Line editor flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53941"></span>53941</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53942"></span>53942</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Line length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53943"></span>53943</td>
+<td class="instruction">DEFB 0</td>
+<td class="comment-1" rowspan="1">Word count flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53944"></span>53944</td>
+<td class="instruction">DEFB 56,208</td>
+<td class="comment-1" rowspan="1">Saved stack pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53946"></span>53946</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Saved cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53947"></span>53947</td>
+<td class="instruction">DEFB 4</td>
+<td class="comment-1" rowspan="1">Saved line length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53948"></span>53948</td>
+<td class="instruction">DEFB 47,175</td>
+<td class="comment-1" rowspan="1">Display file address of the bottom text line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53950"></span>53950</td>
+<td class="instruction">DEFB 0,0</td>
+<td class="comment-1" rowspan="1">Number being read</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53952"></span>53952</td>
+<td class="instruction">DEFB 102,211</td>
+<td class="comment-1" rowspan="1">Token buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53954"></span>53954</td>
+<td class="instruction">DEFB 170,181,137,137,0</td>
+<td class="comment-1" rowspan="1">Workspace for the word search</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53959"></span>53959</td>
+<td class="instruction">DEFB 0,4</td>
+<td class="comment-1" rowspan="1">Word length counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53961"></span>53961</td>
+<td class="instruction">DEFB 79,173</td>
+<td class="comment-1" rowspan="1">Address of the text window buffer (n$)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53963"></span>53963</td>
+<td class="instruction">DEFB 0,16,4,0,0,0,0</td>
+<td class="comment-1" rowspan="1">Workspace for the word search</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53970"></span>53970</td>
+<td class="instruction">DEFB 7,0,182,92,1,94,16,7,0,125,52</td>
+<td class="comment-1" rowspan="1">Saved system variables</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53981"></span>53981</td>
+<td class="instruction">DEFB 113,117,105,116,113,115,99,98,99,98,99,98,99,98,99,98</td>
+<td class="comment-1" rowspan="5">Input line buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53997"></span>53997</td>
+<td class="instruction">DEFB 99,98,99,98,99,98,99,98,99,98,99,98,99,98,99,98</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54013"></span>54013</td>
+<td class="instruction">DEFB 99,98,99,98,99,98,98,99,98,50,98,98,98,98,98,98</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54029"></span>54029</td>
+<td class="instruction">DEFB 98,98,98,98,98,98,98,120,98,120,98,120,98,98,98,98</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54045"></span>54045</td>
+<td class="instruction">DEFB 0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54049"></span>54049</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="4">Current word buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54065"></span>54065</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54081"></span>54081</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54097"></span>54097</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54113"></span>54113</td>
+<td class="instruction">DEFB 4,4,7,0,137,0,0,0,0,0,0,0,0,0,0,0</td>
+<td class="comment-1" rowspan="19">Token buffer (five bytes per word)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54129"></span>54129</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54145"></span>54145</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54161"></span>54161</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54177"></span>54177</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54193"></span>54193</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54209"></span>54209</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54225"></span>54225</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54241"></span>54241</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54257"></span>54257</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54273"></span>54273</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54289"></span>54289</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54305"></span>54305</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54321"></span>54321</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54337"></span>54337</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54353"></span>54353</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54369"></span>54369</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54385"></span>54385</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54401"></span>54401</td>
+<td class="instruction">DEFB 0,0,0,0,0,0,0,0,0,0,0,0</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53684.html">53684</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53715">Map</a></td>
+<td class="next">
+Next: <a href="54413.html">54413</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

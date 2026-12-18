@@ -1,0 +1,15 @@
+BLOCKED plain wall (no exit that way) | at 72 | go northeast | now at 72 | The way northeast is blocked.
+BLOCKED no Skornir, Loki absent | at 72 | go north | now at 72 | The way north is blocked.
+BLOCKED Skornir, Loki present | at 72 | go north | now at 72 | The way north is blocked.
+BLOCKED no Skornir, Loki present | at 72 | go north | now at 72 | The way north is blocked.
+BLOCKED Skornir, Loki absent | at 72 | go north | now at 81 | You go to the north. You are in Ecstasy, which is in Asgard.
+(1, 'go north', 72, 170, "You are in Valheim, which is in an area of lakes in Asgard. You go to the north. You are in Loki's hall, which is in Asgard. you^")
+(2, 'go northeast', 72, 165, 'The way northeast is blocked.')
+(3, 'go north', 72, 170, "You go to the north. You are in Loki's hall, which is in Asgard. ^you")
+(4, 'go north', 72, 165, 'The way north is blocked.')
+(5, 'go north', 72, 170, "You go to the north. You are in Loki's hall, which is in Asgard. ^you      ^Loki")
+(6, 'go north', 72, 165, 'The way north is blocked.')
+(7, 'go north', 72, 170, "You go to the north. You are in Loki's hall, which is in Asgard. ^Loki ^you")
+(8, 'go north', 72, 165, 'The way north is blocked.')
+(9, 'go north', 72, 170, "You go to the north. You are in Loki's hall, which is in Asgard. ^you")
+(10, 'go north', 81, 165, 'You go to the north. You are in Ecstasy, which is in Asgard.')

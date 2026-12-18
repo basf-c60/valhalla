@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 65086</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 65086</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65031.html">65031</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65086">Map</a></td>
+<td class="next">
+Next: <a href="65116.html">65116</a>
+</td>
+</tr>
+</table>
+<div class="description">65086: Graphics command 14: build a character sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by line <a href="../reference/basic_listing.html#l6260">6260</a> after a saved game has been loaded ("Please wait for characters to be re-created...").
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65086"></span>65086</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the command number in x$</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65087"></span>65087</td>
+<td class="instruction">LD (HL),9</td>
+<td class="comment-1" rowspan="1">Change it to 9 (arm down), which the code at <a href="63291.html#63320">63320</a> reads from x$</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65089"></span>65089</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at g</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65090"></span>65090</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=character number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65091"></span>65091</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the next character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65092"></span>65092</td>
+<td class="instruction">CALL <a href="61354.html">61354</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if the number is 64 or more</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65095"></span>65095</td>
+<td class="instruction">CALL <a href="61369.html">61369</a></td>
+<td class="comment-1" rowspan="1">Find the character record and sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65098"></span>65098</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65101"></span>65101</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65102"></span>65102</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65103"></span>65103</td>
+<td class="instruction">LD (HL),0</td>
+<td class="comment-1" rowspan="1">No first-list sprites shown yet</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65105"></span>65105</td>
+<td class="instruction">LD IX,<a href="62188.html">62188</a></td>
+<td class="comment-1" rowspan="1">Point IX at the graphics command flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65109"></span>65109</td>
+<td class="instruction">LD (IX+0),1</td>
+<td class="comment-1" rowspan="1">Flag 1: do not draw the character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65113"></span>65113</td>
+<td class="instruction">JP <a href="63291.html#63320">63320</a></td>
+<td class="comment-1" rowspan="1">Put the arm down and set up the sprites (in <a href="63291.html">63291</a>)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="65031.html">65031</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65086">Map</a></td>
+<td class="next">
+Next: <a href="65116.html">65116</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56234</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56234</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56210.html">56210</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56234">Map</a></td>
+<td class="next">
+Next: <a href="56286.html">56286</a>
+</td>
+</tr>
+</table>
+<div class="description">56234: Plot a pixel</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Converts the pixel position into a display file address and changes that pixel with the instructions at 56280-56282, which are set by <a href="56682.html">56682</a> (XOR), <a href="56689.html">56689</a> (OR) or <a href="56694.html">56694</a> (AND).
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Pixel row (0-175, counted from the bottom)</td>
+</tr>
+<tr>
+<td class="register">C</td>
+<td class="register-desc">Pixel column</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56234"></span>56234</td>
+<td class="instruction">LD DE,0</td>
+<td class="comment-1" rowspan="1">DE=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56237"></span>56237</td>
+<td class="instruction">LD A,175</td>
+<td class="comment-1" rowspan="1">Flip the pixel row: 0 at the bottom becomes 175 at the top</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56239"></span>56239</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">A=the pixel row counted from the top of the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56240"></span>56240</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=screen pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56241"></span>56241</td>
+<td class="instruction">AND 7</td>
+<td class="comment-1" rowspan="1">Bits 0-2: pixel line within the character row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56243"></span>56243</td>
+<td class="instruction">OR 64</td>
+<td class="comment-1" rowspan="1">Add the display file base (64*256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56245"></span>56245</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=high byte so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56246"></span>56246</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=screen pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56247"></span>56247</td>
+<td class="instruction">AND 192</td>
+<td class="comment-1" rowspan="1">Bits 6-7: the third of the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56249"></span>56249</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Move them to bits 3-4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56250"></span>56250</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Second step of the shift</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56251"></span>56251</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Third step: bits 6-7 are now in bits 3-4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56252"></span>56252</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add them to the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56253"></span>56253</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=high byte of the display file address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56254"></span>56254</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=screen pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56255"></span>56255</td>
+<td class="instruction">AND 56</td>
+<td class="comment-1" rowspan="1">Bits 3-5: the character row within the third</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56257"></span>56257</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Move them to bits 5-7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56258"></span>56258</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Second step: the bits are now in bits 6-7 and the rest in 5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56259"></span>56259</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=character row part of the low byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56260"></span>56260</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56261"></span>56261</td>
+<td class="instruction">AND 248</td>
+<td class="comment-1" rowspan="1">Bits 3-7: the character column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56263"></span>56263</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Move them to bits 0-4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56264"></span>56264</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Second step of the shift</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56265"></span>56265</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Third step: bits 3-7 are now in bits 0-4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56266"></span>56266</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the character column to the low byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56267"></span>56267</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=low byte of the display file address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56268"></span>56268</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=pixel column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56269"></span>56269</td>
+<td class="instruction">AND 7</td>
+<td class="comment-1" rowspan="1">Bits 0-2: the pixel within the byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56271"></span>56271</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Turn it into a SET 0,A..SET 7,A opcode (bit number in bits 3-5, inverted)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56272"></span>56272</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second step of the rotation</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56273"></span>56273</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third step: the bit number is now in bits 3-5</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56274"></span>56274</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Invert it (SET 7,A is used for the leftmost pixel)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56275"></span>56275</td>
+<td class="instruction">LD (56280),A</td>
+<td class="comment-1" rowspan="1">Write the bit number into the SET instruction at <a href="56234.html#56279">56279</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56278"></span>56278</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56279"></span>56279</td>
+<td class="instruction">SET 0,A</td>
+<td class="comment-1" rowspan="1">Set the pixel bit (the operand is written by the instruction at <a href="56234.html#56275">56275</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56281"></span>56281</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=display file address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56282"></span>56282</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="1">Combine with the screen byte (XOR, OR or AND; see <a href="56682.html">56682</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56283"></span>56283</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Write the screen byte back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56284"></span>56284</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56285"></span>56285</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56210.html">56210</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56234">Map</a></td>
+<td class="next">
+Next: <a href="56286.html">56286</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

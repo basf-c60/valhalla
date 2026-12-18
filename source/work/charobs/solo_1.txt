@@ -1,0 +1,3 @@
+AT 39 present [4]
+SOLO group [4] frames 20000 polls with new text 0
+(1, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Thor                 ^you')

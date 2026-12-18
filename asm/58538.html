@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58538</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58538</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58527.html">58527</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58538">Map</a></td>
+<td class="next">
+Next: <a href="58612.html">58612</a>
+</td>
+</tr>
+</table>
+<div class="description">58538: Terrain 4: lakes</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entry 4 in the terrain table at <a href="58192.html">58192</a>. Draws blue water with ripples (<a href="56377.html">56377</a>) beyond a green shore.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58538"></span>58538</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="1">A=32: black ink on green paper for the shore</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58540"></span>58540</td>
+<td class="instruction">CALL <a href="56634.html">56634</a></td>
+<td class="comment-1" rowspan="1">Fill rows 6-16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58543"></span>58543</td>
+<td class="instruction">LD A,12</td>
+<td class="comment-1" rowspan="1">A=12: green ink on blue paper for the water</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58545"></span>58545</td>
+<td class="instruction">LD DE,1568</td>
+<td class="comment-1" rowspan="1">D=6 rows, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58548"></span>58548</td>
+<td class="instruction">CALL <a href="56637.html">56637</a></td>
+<td class="comment-1" rowspan="1">Colour the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58551"></span>58551</td>
+<td class="instruction">LD A,13</td>
+<td class="comment-1" rowspan="1">A=13: cyan ink on blue paper for the ripples</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58553"></span>58553</td>
+<td class="instruction">LD DE,544</td>
+<td class="comment-1" rowspan="1">D=2 rows, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58556"></span>58556</td>
+<td class="instruction">CALL <a href="56637.html">56637</a></td>
+<td class="comment-1" rowspan="1">Colour the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58559"></span>58559</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58562"></span>58562</td>
+<td class="instruction">DEFB 244,1,115,0,12,255</td>
+<td class="comment-1" rowspan="1">Parameters: L=244, H=1, C=115, B=0, E=12, D=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58568"></span>58568</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">A=5: the longest run</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58570"></span>58570</td>
+<td class="instruction">LD HL,256</td>
+<td class="comment-1" rowspan="1">HL=256 runs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58573"></span>58573</td>
+<td class="instruction">LD BC,88</td>
+<td class="comment-1" rowspan="1">B=0, C=88: the corner of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58576"></span>58576</td>
+<td class="instruction">LD DE,<a href="65031.html#65064">65064</a></td>
+<td class="comment-1" rowspan="1">D=254, E=40: the size of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58579"></span>58579</td>
+<td class="instruction">CALL <a href="56525.html">56525</a></td>
+<td class="comment-1" rowspan="1">Draw the water</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58582"></span>58582</td>
+<td class="instruction">LD A,80</td>
+<td class="comment-1" rowspan="1">A=80</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58584"></span>58584</td>
+<td class="instruction">LD (56209),A</td>
+<td class="comment-1" rowspan="1">Write the stroke height into the LD D,128 instruction at <a href="56208.html">56208</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58587"></span>58587</td>
+<td class="instruction">CALL <a href="56027.html">56027</a></td>
+<td class="comment-1" rowspan="1">Scatter strokes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58590"></span>58590</td>
+<td class="instruction">DEFB 4,2,81,95,5,87</td>
+<td class="comment-1" rowspan="1">Parameters: L=4, H=2, C=81, B=95, E=5, D=87</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58596"></span>58596</td>
+<td class="instruction">LD HL,1283</td>
+<td class="comment-1" rowspan="1">H=5, L=3: the line size limits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58599"></span>58599</td>
+<td class="instruction">LD BC,40</td>
+<td class="comment-1" rowspan="1">B=0, C=40: the corner of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58602"></span>58602</td>
+<td class="instruction">LD DE,65032</td>
+<td class="comment-1" rowspan="1">D=254, E=8: the size of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58605"></span>58605</td>
+<td class="instruction">LD IX,100</td>
+<td class="comment-1" rowspan="1">IX=100 lines</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58609"></span>58609</td>
+<td class="instruction">JP <a href="56377.html">56377</a></td>
+<td class="comment-1" rowspan="1">Draw short lines on the shore</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58527.html">58527</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58538">Map</a></td>
+<td class="next">
+Next: <a href="58612.html">58612</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

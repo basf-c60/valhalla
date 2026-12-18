@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63407</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63407</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63291.html">63291</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63407">Map</a></td>
+<td class="next">
+Next: <a href="63453.html">63453</a>
+</td>
+</tr>
+</table>
+<div class="description">63407: Graphics interpreter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by LET x$=STR$ USR gi at line <a href="../reference/basic_listing.html#l15">15</a> (gx). DEST points at the contents of x$, and STRLEN holds its length. The first character of x$ is the command number (1-24), which selects a handler from the jump table at <a href="63453.html">63453</a>. The handler is called through the self-modifying CALL at <a href="63407.html#63442">63442</a>, with HL pointing at the parameters and A holding the length of x$.
+</div>
+</div>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">BC</td>
+<td class="register-desc">0 (the value of USR gi)</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63407"></span>63407</td>
+<td class="instruction">LD (<a href="56940.html">56940</a>),SP</td>
+<td class="comment-1" rowspan="1">Save the stack pointer so that handlers can return from any depth</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63411"></span>63411</td>
+<td class="instruction">LD HL,(23629)</td>
+<td class="comment-1" rowspan="1">HL=DEST: the contents of x$</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63414"></span>63414</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=command number (the first character of x$)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63415"></span>63415</td>
+<td class="instruction">CP 25</td>
+<td class="comment-1" rowspan="1">Is it 25 or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63417"></span>63417</td>
+<td class="instruction">JP NC,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63420"></span>63420</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Command 1 is entry 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63421"></span>63421</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Two bytes per entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63422"></span>63422</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Keep the pointer to x$ in DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63423"></span>63423</td>
+<td class="instruction">LD HL,<a href="63453.html">63453</a></td>
+<td class="comment-1" rowspan="1">Point HL at the jump table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63426"></span>63426</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=the offset of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63427"></span>63427</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0 so that BC=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63429"></span>63429</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the entry for this command</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63430"></span>63430</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">BC=address of the handler</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63431"></span>63431</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63432"></span>63432</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=high byte of the handler address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63433"></span>63433</td>
+<td class="instruction">LD (63443),BC</td>
+<td class="comment-1" rowspan="1">Write it into the CALL instruction below</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63437"></span>63437</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=pointer to x$</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63438"></span>63438</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63439"></span>63439</td>
+<td class="instruction">LD A,(23666)</td>
+<td class="comment-1" rowspan="1">A=length of x$</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63442"></span>63442</td>
+<td class="instruction">CALL <a href="62189.html">62189</a></td>
+<td class="comment-1" rowspan="1">Call the command handler (the address is written by the instruction at <a href="63407.html#63433">63433</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63445"></span>63445</td>
+<td class="instruction">LD SP,(<a href="56940.html">56940</a>)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63449"></span>63449</td>
+<td class="instruction">LD BC,0</td>
+<td class="comment-1" rowspan="1">BC=0, the value returned by USR gi</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63452"></span>63452</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63291.html">63291</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63407">Map</a></td>
+<td class="next">
+Next: <a href="63453.html">63453</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

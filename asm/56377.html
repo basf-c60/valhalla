@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56377</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56377</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56307.html">56307</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56377">Map</a></td>
+<td class="next">
+Next: <a href="56453.html">56453</a>
+</td>
+</tr>
+</table>
+<div class="description">56377: Draw a stretch of water</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws random short lines (ripples) across an area with the ROM DRAW-LINE routine. Used by the plain and lake scenery.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56377"></span>56377</td>
+<td class="instruction">LD A,(23695)</td>
+<td class="comment-1" rowspan="1">A=ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56380"></span>56380</td>
+<td class="instruction">LD (<a href="56453.html#56455">56455</a>),A</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56383"></span>56383</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Save HL'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56384"></span>56384</td>
+<td class="instruction">LD (<a href="56453.html">56453</a>),HL</td>
+<td class="comment-1" rowspan="1">Keep the alternate HL while the dots are being drawn</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56387"></span>56387</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the main registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56388"></span>56388</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=L</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56389"></span>56389</td>
+<td class="instruction">LD (56466),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 3 instruction at <a href="56456.html#56465">56465</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56392"></span>56392</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">Half of it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56394"></span>56394</td>
+<td class="instruction">LD (56470),A</td>
+<td class="comment-1" rowspan="1">Write it into the SUB 1 instruction at <a href="56456.html#56469">56469</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56397"></span>56397</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=L</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56398"></span>56398</td>
+<td class="instruction">CALL <a href="56172.html">56172</a></td>
+<td class="comment-1" rowspan="1">Make a mask from it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56401"></span>56401</td>
+<td class="instruction">LD (56464),A</td>
+<td class="comment-1" rowspan="1">Write it into the AND 3 instruction at <a href="56456.html#56463">56463</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56404"></span>56404</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=H</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56405"></span>56405</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Plus one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56406"></span>56406</td>
+<td class="instruction">LD (56503),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 6 instruction at <a href="56456.html#56502">56502</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56409"></span>56409</td>
+<td class="instruction">CALL <a href="56172.html">56172</a></td>
+<td class="comment-1" rowspan="1">Make a mask from it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56412"></span>56412</td>
+<td class="instruction">LD (56501),A</td>
+<td class="comment-1" rowspan="1">Write it into the AND 7 instruction at <a href="56456.html#56500">56500</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56415"></span>56415</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Save IX (the number of ripples)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56417"></span>56417</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56418"></span>56418</td>
+<td class="instruction">LD (56494),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 0 instruction at <a href="56456.html#56493">56493</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56421"></span>56421</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56422"></span>56422</td>
+<td class="instruction">LD (56490),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 254 instruction at <a href="56456.html#56489">56489</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56425"></span>56425</td>
+<td class="instruction">LD HL,<a href="56456.html">56456</a></td>
+<td class="comment-1" rowspan="1">HL=<a href="56456.html">56456</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56428"></span>56428</td>
+<td class="instruction">LD (56365),HL</td>
+<td class="comment-1" rowspan="1">Make <a href="56307.html">56307</a> call it instead of plotting a dot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56431"></span>56431</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=number of ripples</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56432"></span>56432</td>
+<td class="instruction">CALL <a href="56307.html">56307</a></td>
+<td class="comment-1" rowspan="1">Draw them at random positions</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56435"></span>56435</td>
+<td class="instruction">LD HL,<a href="56234.html">56234</a></td>
+<td class="comment-1" rowspan="1">HL=<a href="56234.html">56234</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56438"></span>56438</td>
+<td class="instruction">LD (56365),HL</td>
+<td class="comment-1" rowspan="1">Make <a href="56307.html">56307</a> plot dots again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56441"></span>56441</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Restore HL'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56442"></span>56442</td>
+<td class="instruction">LD HL,(<a href="56453.html">56453</a>)</td>
+<td class="comment-1" rowspan="1">Get the alternate HL back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56445"></span>56445</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the main registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56446"></span>56446</td>
+<td class="instruction">LD A,(<a href="56453.html#56455">56455</a>)</td>
+<td class="comment-1" rowspan="1">Restore ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56449"></span>56449</td>
+<td class="instruction">LD (23695),A</td>
+<td class="comment-1" rowspan="1">Put the colour attribute back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56452"></span>56452</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56307.html">56307</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56377">Map</a></td>
+<td class="next">
+Next: <a href="56453.html">56453</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

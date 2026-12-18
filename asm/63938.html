@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63938</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63938</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63895.html">63895</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63938">Map</a></td>
+<td class="next">
+Next: <a href="63990.html">63990</a>
+</td>
+</tr>
+</table>
+<div class="description">63938: Play an animation sequence</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws each frame in XOR mode (<a href="63895.html">63895</a>), waits, and draws it again to remove it. It goes forwards to the end of the sequence and then backwards (<a href="63993.html">63993</a>) to the start, so that the movement is played out and then reversed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63938"></span>63938</td>
+<td class="instruction">LD HL,(<a href="63990.html">63990</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the current sequence</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63941"></span>63941</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the first frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63942"></span>63942</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1: play forwards</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63944"></span>63944</td>
+<td class="instruction">LD (<a href="63990.html#63992">63992</a>),A</td>
+<td class="comment-1" rowspan="1">Store the direction</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63947"></span>63947</td>
+<td class="instruction">CALL <a href="63895.html">63895</a></td>
+<td class="comment-1" rowspan="1">Draw the frame (XOR)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63950"></span>63950</td>
+<td class="instruction">LD B,220</td>
+<td class="comment-1" rowspan="1">B=220</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63952"></span>63952</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the outer counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63953"></span>63953</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63955"></span>63955</td>
+<td class="instruction">DJNZ 63955</td>
+<td class="comment-1" rowspan="1">Inner delay loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63957"></span>63957</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the outer counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63958"></span>63958</td>
+<td class="instruction">DJNZ 63952</td>
+<td class="comment-1" rowspan="1">Outer delay loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63960"></span>63960</td>
+<td class="instruction">CALL <a href="63895.html">63895</a></td>
+<td class="comment-1" rowspan="1">Draw the frame again to remove it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63963"></span>63963</td>
+<td class="instruction">CP 16</td>
+<td class="comment-1" rowspan="1">Was this the last frame (bit 4)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63965"></span>63965</td>
+<td class="instruction">JR Z,63983</td>
+<td class="comment-1" rowspan="1">Turn round if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63967"></span>63967</td>
+<td class="instruction">LD A,(<a href="63990.html#63992">63992</a>)</td>
+<td class="comment-1" rowspan="1">A=direction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63970"></span>63970</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Playing forwards?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63971"></span>63971</td>
+<td class="instruction">JR NZ,63977</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63973"></span>63973</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63974"></span>63974</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Bits 0-3: frame number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63976"></span>63976</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return at frame 0, the start of the sequence</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63977"></span>63977</td>
+<td class="instruction">CALL <a href="63993.html">63993</a></td>
+<td class="comment-1" rowspan="1">Step back if playing backwards</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63980"></span>63980</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the frame to draw next</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63981"></span>63981</td>
+<td class="instruction">JR 63947</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63983"></span>63983</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0: play backwards</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63985"></span>63985</td>
+<td class="instruction">LD (<a href="63990.html#63992">63992</a>),A</td>
+<td class="comment-1" rowspan="1">Store the direction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63988"></span>63988</td>
+<td class="instruction">JR 63977</td>
+<td class="comment-1" rowspan="1">Step back to the previous frame</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63895.html">63895</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63938">Map</a></td>
+<td class="next">
+Next: <a href="63990.html">63990</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Pictures</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Pictures">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Pictures</h1>
+<p>These pictures were drawn by calling the game's graphics interpreter (<a href="../asm/63407.html">63407</a>) in SkoolKit's simulator (<code>tools/render.py</code>). The command strings are the same as those the BASIC program sends. The scenery is seeded from the location number,
+so the details differ from place to place.</p>
+<h3>The characters (graphics command 2)</h3>
+<p><img src="../images/pictures/characters.png" alt="All 39 characters, from you and Loki to Snake and Raven, drawn on a plain"></p>
+<p>Each character is drawn from its record at <a href="../asm/59562.html">59562</a> as it was when the game was loaded. So some characters carry objects, and some parts are hidden. The <a href="../reference/characters.html">Characters page</a> shows each
+picture next to the character's numbers and says how the characters behave.</p>
+<h3>The objects (graphics command 2, enlarged)</h3>
+<p><img src="../images/pictures/objects.png" alt="The 17 objects that have a picture, from the axe to the food"></p>
+<p>Only these 17 objects have a picture (<a href="../asm/62040.html">62040</a>); the others are never drawn.</p>
+<h3>Terrain (graphics command 1)</h3>
+<table class="default">
+<tr><td><img src="../images/pictures/terrain_1.png" alt="Terrain 1: an icy waste"><br>1: icy waste (<a href="../asm/58226.html">58226</a>)</td><td><img src="../images/pictures/terrain_2.png" alt="Terrain 2: a marsh"><br>2: marsh (<a href="../asm/58309.html">58309</a>)</td></tr>
+<tr><td><img src="../images/pictures/terrain_3.png" alt="Terrain 3: a plain"><br>3: plain (<a href="../asm/58471.html">58471</a>)</td><td><img src="../images/pictures/terrain_4.png" alt="Terrain 4: an area of lakes"><br>4: lakes (<a href="../asm/58538.html">58538</a>)</td></tr>
+<tr><td><img src="../images/pictures/terrain_5.png" alt="Terrain 5: a forest"><br>5: forest (<a href="../asm/57783.html">57783</a>)</td><td><img src="../images/pictures/terrain_6.png" alt="Terrain 6: the mountains"><br>6: mountains (<a href="../asm/58647.html">58647</a>)</td></tr>
+<tr><td><img src="../images/pictures/terrain_7.png" alt="Terrain 7: a cave"><br>7: cave (<a href="../asm/58754.html">58754</a>)</td><td><img src="../images/pictures/terrain_8.png" alt="Terrain 8: inside a hall"><br>8: inside a hall (<a href="../asm/58867.html">58867</a>)</td></tr>
+</table>
+<h3>Hall interiors (terrain 8)</h3>
+<table class="default">
+<tr><td><img src="../images/pictures/hall_0.png" alt="A hall with a ceiling beam"><br>Style 0: ceiling beam (<a href="../asm/58993.html">58993</a>)</td><td><img src="../images/pictures/hall_1.png" alt="A hall with a vaulted ceiling"><br>Style 1: vaulted ceiling (<a href="../asm/59056.html">59056</a>)</td></tr>
+<tr><td><img src="../images/pictures/hall_2.png" alt="A hall with rafters"><br>Style 2: rafters (<a href="../asm/59121.html">59121</a>)</td><td><img src="../images/pictures/hall_3.png" alt="A hall with an arched ceiling"><br>Style 3: arched ceiling (<a href="../asm/59234.html">59234</a>)</td></tr>
+</table>
+<h3>Buildings (graphics command 18, on a plain)</h3>
+<table class="default">
+<tr><td><img src="../images/pictures/feature_0.png" alt="Feature 0: a tower with a flag"><br>Feature 0 (<a href="../asm/64582.html">64582</a>)</td><td><img src="../images/pictures/feature_1.png" alt="Feature 1: two towers joined by a wall"><br>Feature 1 (<a href="../asm/64608.html">64608</a>)</td></tr>
+<tr><td><img src="../images/pictures/feature_2.png" alt="Feature 2: a tower on a battlemented wall"><br>Feature 2 (<a href="../asm/64652.html">64652</a>)</td><td><img src="../images/pictures/feature_3.png" alt="Feature 3: two towers and a gateway with a portcullis"><br>Feature 3 (<a href="../asm/64690.html">64690</a>)</td></tr>
+</table>
+<h3>Other features (graphics command 18, on a plain, enlarged)</h3>
+<table class="default">
+<tr><td><img src="../images/pictures/feature_4.png" alt="Feature 4: a low building"><br>4: low building (<a href="../asm/64523.html">64523</a>)</td><td><img src="../images/pictures/feature_7.png" alt="Feature 7: a door"><br>7: door (<a href="../asm/64734.html">64734</a>)</td><td><img src="../images/pictures/feature_12.png" alt="Feature 12: a portcullis"><br>12: portcullis (<a href="../asm/64919.html">64919</a>)</td></tr>
+<tr><td><img src="../images/pictures/feature_6.png" alt="Feature 6: a shut cupboard"><br>6: shut cupboard (<a href="../asm/64965.html">64965</a>)</td><td><img src="../images/pictures/feature_5.png" alt="Feature 5: an open cupboard"><br>5: open cupboard (<a href="../asm/65031.html">65031</a>)</td><td><img src="../images/pictures/feature_10.png" alt="Feature 10: a small window"><br>10: small window (<a href="../asm/64859.html">64859</a>)</td></tr>
+<tr><td><img src="../images/pictures/feature_9.png" alt="Feature 9: a shut chest"><br>9: shut chest (<a href="../asm/64317.html">64317</a>)</td><td><img src="../images/pictures/feature_8.png" alt="Feature 8: an open chest"><br>8: open chest (<a href="../asm/64309.html">64309</a>)</td><td><img src="../images/pictures/feature_11.png" alt="Feature 11: a tall window"><br>11: tall window (<a href="../asm/64798.html">64798</a>)</td></tr>
+</table>
+<p>Feature 13 (<a href="../asm/64514.html">64514</a>) blacks out the sky.</p>
+<h3>Animations</h3>
+<p>These were recorded frame by frame in the simulator while the graphics interpreter ran (<code>tools/render_anim.py</code>). The flicker is real: each step is drawn and then
+removed in XOR mode.</p>
+<table class="default">
+<tr><td><img src="../images/pictures/walk.png" alt="Thor walking from left to right"><br>Thor walks (command 3, <a href="../asm/61071.html">61071</a>)</td></tr>
+<tr><td><img src="../images/pictures/eat.png" alt="Thor eating"><br>Thor eats (command 5, <a href="../asm/63667.html">63667</a>)</td></tr>
+<tr><td><img src="../images/pictures/fireball.png" alt="Odin throwing a fireball at Loki"><br>A fireball from Odin to Loki (command 17, <a href="../asm/63128.html">63128</a>)</td></tr>
+</table>
+<h3>The waving flag (graphics command 20)</h3>
+<p><img src="../images/pictures/flag.png" alt="The flag on a tower, animated by graphics command 20"></p>
+<p>Graphics command 20 (<a href="../asm/64459.html">64459</a>) swaps the two flag sprites at <a href="../asm/64434.html">64434</a>.</p>
+<h3>The map of 81 locations</h3>
+<p><img src="../images/pictures/map.png" alt="A 9 by 9 grid of the locations, coloured by terrain, with exits drawn as lines from the centre of each square"></p>
+<p>The map is drawn by <code>tools/render_map.py</code> from the location records in m$ (<a href="../asm/48951.html">48951</a>) and the special location records in s$ (<a href="../asm/50756.html">50756</a>). North is at the top, and the numbers are the location numbers used by the game: a location is 9 more than the one to its south, and 1 more than the one to its west. The colours show the terrain; there are 9 icy wastes, 12 marshes, 4 plains, 7 areas of lakes, 5 forests, 10 mountain locations, 11 caves and 23 halls. Black lines are the exits of an ordinary location (the array c, set by line <a href="../reference/basic_listing.html#l3760">3760</a>). Red lines are the extra exits of a special location (the array k, line <a href="../reference/basic_listing.html#l3765">3765</a>). A square with a red edge and a name is a special location (there are 36 of them). A ring marks a location whose ringway leads somewhere (55). The player starts in Valheim (71).</p>
+<p>Not every direction that looks open on the map can be used, because a special location may also need an object or a character (see line <a href="../reference/basic_listing.html#l3860">3860</a>). The map shows 172 ordinary exits and 45 special ones. It does not show the ringways or the positions of the characters and objects.</p>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

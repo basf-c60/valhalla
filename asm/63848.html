@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63848</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63848</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63845.html">63845</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63848">Map</a></td>
+<td class="next">
+Next: <a href="63858.html">63858</a>
+</td>
+</tr>
+</table>
+<div class="description">63848: Select the eating or drinking sequence</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Copies the address of the sequence (set at <a href="62664.html#62666">62666</a> by the caller) to <a href="63990.html">63990</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63848"></span>63848</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the direction parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63849"></span>63849</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=direction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63850"></span>63850</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63852"></span>63852</td>
+<td class="instruction">LD HL,(<a href="62664.html#62666">62666</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sequence</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63855"></span>63855</td>
+<td class="instruction">LD (<a href="63990.html">63990</a>),HL</td>
+<td class="comment-1" rowspan="1">Make it the current sequence</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63845.html">63845</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63848">Map</a></td>
+<td class="next">
+Next: <a href="63858.html">63858</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

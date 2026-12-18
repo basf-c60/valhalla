@@ -1,0 +1,13 @@
+EXIT25 summon odin | try 1 | now at 6 | holds [64, 72, 80, 96, 96] | You summon Odin. Odin arrives.
+EXIT25 odin drop sword | try 1 | now at 6 | holds [64, 72, 80, 96, 96] | You ask Odin to drop the sword. Odin drops the sword.
+EXIT25 odin give ring to me | try 3 | now at 6 | holds [64, 72, 85, 80, 96, 96] | You ask Odin to give the ring to you. You take the ring.
+EXIT25 give felstrong to odin | try 1 | now at 6 | holds [72, 85, 80, 96, 96] | Odin takes Felstrong.
+EXIT25 go west | try 1 | now at 5 | holds [72, 85, 80, 96, 96] | You go to the west. You are in an icy waste in Hell. ^you Mistra arrives. Talis arrives.
+EXIT25 get food | try 1 | now at 5 | holds [72, 85, 80, 96, 96, 96] | You get the food.
+EXIT25 eat food | try 1 | now at 5 | holds [72, 85, 80, 96, 96] | You eat the food.
+EXIT25 jump | try 1 | now at 24 | holds [72, 85, 80, 96, 96] | You jump. You are in a cave in Hell. ^you Kon arrives. Klout arrives.
+EXIT25 go east | try 1 | now at 25 | holds [72, 85, 80, 96, 96] | You go to the east. You are in a cave in Hell. ^you Od arrives. Rankle arrives.
+EXIT25 summon odin | try 1 | now at 25 | holds [72, 85, 80, 96, 96] | You summon Odin. Odin arrives.
+EXIT25 odin give felstrong to me | try 2 | now at 25 | holds [64, 72, 85, 80, 96, 96] | You ask Odin to give Felstrong to you. You take Felstrong.
+EXIT25 go east | try 1 | now at 26 | holds [64, 72, 85, 80, 96, 96] | You go to the east. You are in a cave in Hell. ^you Snor arrives. Boldir arrives.
+EXIT25 RESULT 25 east | expected 26 | at 26 | OK

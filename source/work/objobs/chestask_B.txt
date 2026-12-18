@@ -1,0 +1,19 @@
+CHESTASK B 2 Loki | start strength 207 | need 174 | open 0 | expect 1 | try 10 | You ask Loki to open the chest. Loki refuses to open the chest.
+CHESTASK B 3 Odin | start strength 191 | need 174 | open 1 | expect 1 | try 2 | You ask Odin to open the chest. Odin opens the chest.
+CHESTASK B 4 Thor | start strength 223 | need 174 | open 1 | expect 1 | try 2 | You ask Thor to open the chest. Thor opens the chest.
+CHESTASK B 5 Boldir | start strength 191 | need 174 | open 1 | expect 1 | try 1 | You ask Boldir to open the chest. Boldir opens the chest.
+CHESTASK B 6 Saga | start strength 143 | need 174 | open 0 | expect 0 | try 2 | You ask Saga to open the chest. Saga is not strong enough to open the chest.
+CHESTASK B 7 Kon | start strength 143 | need 174 | open 0 | expect 0 | try 10 | You ask Kon to open the chest. Kon refuses to open the chest.
+CHESTASK B 8 Kir | start strength 159 | need 174 | open 0 | expect 0 | try 1 | You ask Kir to open the chest. Kir is not strong enough to open the chest.
+CHESTASK B 9 Thudd | start strength 95 | need 174 | open 0 | expect 0 | try 10 | You ask Thudd to open the chest. Thudd refuses to open the chest.
+CHESTASK B 10 Hel | start strength 207 | need 174 | open 0 | expect 1 | try 10 | You ask Hel to open the chest. Hel refuses to open the chest.
+CHESTASK B 11 Talis | start strength 127 | need 174 | open 0 | expect 0 | try 1 | You ask Talis to open the chest. Talis is not strong enough to open the chest.
+CHESTASK B 12 Gore | start strength 159 | need 174 | open 0 | expect 0 | try 10 | You ask Gore to open the chest. Gore refuses to open the chest.
+CHESTASK B 13 Nidhog | start strength 207 | need 174 | open 0 | expect 1 | try 10 | You ask Nidhog to open the chest. Nidhog refuses to open the chest.
+CHESTASK B 14 Idun | start strength 79 | need 174 | open 0 | expect 0 | try 1 | You ask Idun to open the chest. Idun is not strong enough to open the chest.
+CHESTASK B 15 Heimdal | start strength 143 | need 174 | open 0 | expect 0 | try 1 | u ask Heimdal to open the chest. Heimdal is not strong enough to open the chest.
+CHESTASK B 16 Bragi | start strength 111 | need 174 | open 0 | expect 0 | try 2 | You ask Bragi to open the chest. Bragi is not strong enough to open the chest.
+CHESTASK B 17 Drudge | start strength 127 | need 174 | open 0 | expect 0 | try 1 | You ask Drudge to open the chest. Drudge is not strong enough to open the chest.
+CHESTASK B 18 Gripe | start strength 207 | need 174 | open 0 | expect 1 | try 10 | You ask Gripe to open the chest. Gripe refuses to open the chest.
+CHESTASK B 19 Alvin | start strength 79 | need 174 | open 0 | expect 0 | try 2 | You ask Alvin to open the chest. Alvin is not strong enough to open the chest.
+CHESTASK B 20 Nasher | start strength 111 | need 174 | open 0 | expect 0 | try 10 | You ask Nasher to open the chest. Nasher refuses to open the chest.

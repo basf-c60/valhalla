@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64523</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64523</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64514.html">64514</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64523">Map</a></td>
+<td class="next">
+Next: <a href="64582.html">64582</a>
+</td>
+</tr>
+</table>
+<div class="description">64523: Feature 4: a low building</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws a wall section of random width and height (<a href="57471.html">57471</a>) with random colours (<a href="57152.html">57152</a>), and may colour an area above it at random. Lines <a href="../reference/basic_listing.html#l7035">7035</a> and <a href="../reference/basic_listing.html#l7037">7037</a> can add a window (feature 10) and a door (feature 7).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64523"></span>64523</td>
+<td class="instruction">CALL <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">Next random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64526"></span>64526</td>
+<td class="instruction">CALL <a href="57152.html">57152</a></td>
+<td class="comment-1" rowspan="1">Pick random scenery colours</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64529"></span>64529</td>
+<td class="instruction">LD A,(<a href="55984.html#55985">55985</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64532"></span>64532</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64534"></span>64534</td>
+<td class="instruction">ADD A,3</td>
+<td class="comment-1" rowspan="1">Plus 3: the height (3 or 4)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64536"></span>64536</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64537"></span>64537</td>
+<td class="instruction">LD A,(<a href="55984.html">55984</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64540"></span>64540</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Bits 0 and 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64542"></span>64542</td>
+<td class="instruction">JR NZ,64545</td>
+<td class="comment-1" rowspan="1">Jump unless they are 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64544"></span>64544</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Make 0 into 1</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64545"></span>64545</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Minus one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64546"></span>64546</td>
+<td class="instruction">ADD A,4</td>
+<td class="comment-1" rowspan="1">Plus 4: the width (4-6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64548"></span>64548</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64549"></span>64549</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0: no flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64551"></span>64551</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64552"></span>64552</td>
+<td class="instruction">CALL <a href="57471.html">57471</a></td>
+<td class="comment-1" rowspan="1">Draw the wall</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64555"></span>64555</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64556"></span>64556</td>
+<td class="instruction">LD A,(<a href="55984.html#55987">55987</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64559"></span>64559</td>
+<td class="instruction">AND 7</td>
+<td class="comment-1" rowspan="1">Bits 0-2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64561"></span>64561</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if they are 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64562"></span>64562</td>
+<td class="instruction">LD A,(<a href="57642.html">57642</a>)</td>
+<td class="comment-1" rowspan="1">A=building column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64565"></span>64565</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">L=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64566"></span>64566</td>
+<td class="instruction">LD A,12</td>
+<td class="comment-1" rowspan="1">A=12</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64568"></span>64568</td>
+<td class="instruction">SUB D</td>
+<td class="comment-1" rowspan="1">Minus the height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64569"></span>64569</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">H=top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64570"></span>64570</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64571"></span>64571</td>
+<td class="instruction">SUB 2</td>
+<td class="comment-1" rowspan="1">Minus 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64573"></span>64573</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=rows to colour</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64574"></span>64574</td>
+<td class="instruction">LD A,(<a href="55984.html#55985">55985</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64577"></span>64577</td>
+<td class="instruction">AND 9</td>
+<td class="comment-1" rowspan="1">Keep bits 0 and 3: the colour</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64579"></span>64579</td>
+<td class="instruction">JP <a href="56640.html">56640</a></td>
+<td class="comment-1" rowspan="1">Colour part of the wall</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64514.html">64514</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64523">Map</a></td>
+<td class="next">
+Next: <a href="64582.html">64582</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+RECOVER put wine
+RECOVER after the crash | ERR_NR 2 | line 5310 | screen Alvin arrives. / You open the chest. / Alvin arrives. / Mistra arrives. / You put Ofnir in the chest. / Raven arrives. / Klepto arrives. / You put Drapnir in the chest. / Gripe arrives. / Krank arrive
+RECOVER bytes from ERR_SP 53338 [127, 16, 92, 208, 180, 18, 4, 228, 32, 4, 0, 62, 1, 112, 70, 0, 0, 68, 0, 0, 0, 0, 0, 68, 255, 33, 102, 208, 6, 13] | NEWPPC 5310 stmt 255 | PPC 5310 SUBPPC 5
+RECOVER after GO TO 6800 | ERR_NR 22 | line 65534 | screen Alvin arrives. / You open the chest. / Alvin arrives. / Mistra arrives. / You put Ofnir in the chest. / Raven arrives. / Klepto arrives. / You put Drapnir in the chest. / Gripe arrives. / Krank arrives. / You put Skornir in the chest. / Kir

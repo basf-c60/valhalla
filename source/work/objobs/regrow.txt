@@ -1,0 +1,48 @@
+REGROW 3 visit 1 [('food', 25), ('wine', 2)] fo -> 57
+REGROW 3 visit 2 [('food', 29)] fo -> 51
+REGROW 3 visit 3 [('wine', 29)] fo -> 52
+REGROW 5 visit 1 [('food', 19), ('wine', 17)] fo -> 53
+REGROW 5 visit 2 [('wine', 10), ('food', 7), ('food', 15)] fo -> 54
+REGROW 5 visit 3 [('food', 26), ('wine', 24)] fo -> 53
+REGROW 9 visit 1 [('wine', 26), ('food', 5)] fo -> 53
+REGROW 9 visit 2 [('wine', 12)] fo -> 52
+REGROW 9 visit 3 [('wine', 17), ('wine', 23)] fo -> 54
+REGROW 15 visit 1 [('food', 23), ('wine', 0), ('food', 17)] fo -> 54
+REGROW 15 visit 2 [('food', 15), ('food', 13), ('food', 4), ('wine', 16)] fo -> 55
+REGROW 15 visit 3 [('wine', 28), ('wine', 2)] fo -> 54
+REGROW 18 visit 1 [('wine', 30), ('food', 28)] fo -> 53
+REGROW 18 visit 2 [('food', 8), ('wine', 18)] fo -> 53
+REGROW 18 visit 3 [('food', 20)] fo -> 51
+REGROW 27 visit 1 [('food', 17), ('wine', 19), ('wine', 7)] fo -> 55
+REGROW 27 visit 2 [] fo -> 50
+REGROW 27 visit 3 [('wine', 0), ('food', 1)] fo -> 53
+REGROW 33 visit 1 [('wine', 5)] fo -> 52
+REGROW 33 visit 2 [] fo -> 50
+REGROW 33 visit 3 [('wine', 19), ('wine', 20), ('wine', 0), ('wine', 2)] fo -> 58
+REGROW 47 visit 1 [('wine', 2), ('food', 13), ('food', 15), ('food', 31)] fo -> 55
+REGROW 47 visit 2 [('food', 16)] fo -> 51
+REGROW 47 visit 3 [('food', 8), ('food', 19)] fo -> 52
+(1, 'go east', 3, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the east. You are in Hell. you^')
+(2, 'go east', 3, 170, 'You go to the east. You are in Hell. ^you')
+(3, 'go east', 3, 170, 'You go to the east. You are in Hell. ^you')
+(4, 'go east', 5, 170, 'You go to the east. You are in an icy waste in Hell. ^you')
+(5, 'go east', 5, 170, 'You go to the east. You are in an icy waste in Hell. ^you')
+(6, 'go east', 5, 170, 'You go to the east. You are in an icy waste in Hell. ^you')
+(7, 'go east', 9, 170, 'You go to the east. You are in a plain in Hell. ^you')
+(8, 'go east', 9, 170, 'You go to the east. You are in a plain in Hell. you^')
+(9, 'go east', 9, 170, 'You go to the east. You are in a plain in Hell. ^you')
+(10, 'go north', 15, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(11, 'go north', 15, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(12, 'go north', 15, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(13, 'go north', 18, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(14, 'go north', 18, 170, 'You go to the north. You are in the mountains in Hell. you^')
+(15, 'go north', 18, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(16, 'go north', 27, 170, 'You go to the north. You are in an area of lakes in Hell. ^you')
+(17, 'go north', 27, 170, 'You go to the north. You are in an area of lakes in Hell. ^you')
+(18, 'go north', 27, 170, 'You go to the north. You are in an area of lakes in Hell. ^you')
+(19, 'go north', 33, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(20, 'go north', 33, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(21, 'go north', 33, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(22, 'go north', 47, 170, 'You go to the north. You are in a marsh in Midgard. ^you')
+(23, 'go north', 47, 170, 'You go to the north. You are in a marsh in Midgard. ^you')
+(24, 'go north', 47, 170, 'You go to the north. You are in a marsh in Midgard. ^you')

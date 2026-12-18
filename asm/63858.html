@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63858</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63858</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63848.html">63848</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63858">Map</a></td>
+<td class="next">
+Next: <a href="63895.html">63895</a>
+</td>
+</tr>
+</table>
+<div class="description">63858: Turn an animation sequence to face left or right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Mirrors each frame of the sequence at <a href="63990.html">63990</a> (<a href="56793.html">56793</a>) if its facing differs from A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63858"></span>63858</td>
+<td class="instruction">LD HL,(<a href="63990.html">63990</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the current sequence</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63861"></span>63861</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at its first frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63862"></span>63862</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=facing wanted</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63863"></span>63863</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63864"></span>63864</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Bit 7: the facing of the sprites now</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63865"></span>63865</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Keep bit 0: the facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63867"></span>63867</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1">Is it the same?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63868"></span>63868</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63869"></span>63869</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="1">Flip bit 7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63871"></span>63871</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="1">Flip the facing bit of the frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63872"></span>63872</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the flipped frame byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63873"></span>63873</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63874"></span>63874</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63875"></span>63875</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63876"></span>63876</td>
+<td class="instruction">XOR 128</td>
+<td class="comment-1" rowspan="1">Flip its sign bit (the other side of the body)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63878"></span>63878</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63879"></span>63879</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63880"></span>63880</td>
+<td class="instruction">LD B,1</td>
+<td class="comment-1" rowspan="1">B=1 (one sprite)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63882"></span>63882</td>
+<td class="instruction">CALL <a href="56793.html">56793</a></td>
+<td class="comment-1" rowspan="1">Mirror the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63885"></span>63885</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=address of the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63886"></span>63886</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63887"></span>63887</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63888"></span>63888</td>
+<td class="instruction">AND 16</td>
+<td class="comment-1" rowspan="1">Was this the last entry (bit 4)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63890"></span>63890</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63891"></span>63891</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63892"></span>63892</td>
+<td class="instruction">JP 63873</td>
+<td class="comment-1" rowspan="1">Mirror it too</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63848.html">63848</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63858">Map</a></td>
+<td class="next">
+Next: <a href="63895.html">63895</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

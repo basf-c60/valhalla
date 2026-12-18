@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 53652</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 53652</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53363.html">53363</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53652">Map</a></td>
+<td class="next">
+Next: <a href="53684.html">53684</a>
+</td>
+</tr>
+</table>
+<div class="description">53652: Fetch the next word from the token buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="53363.html">53363</a>. Each token buffer entry is five bytes long: the position of the word in the line, a flag, the word class, 0, and the word code. For a number (stored by <a href="55123.html">55123</a>), the class is 255 and the last two bytes hold its value. The routine skips entries of class 5 and entries whose code is 255. It stores the previous word code in <a href="53350.html#53361">53361</a>, and sets the end-of-sentence flag at <a href="53350.html#53362">53362</a> when it reaches an empty entry.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53652"></span>53652</td>
+<td class="instruction">LD D,B</td>
+<td class="comment-1" rowspan="1">D=code of this word (to become the previous word)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53653"></span>53653</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the position and flag bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53654"></span>53654</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">(two bytes)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53655"></span>53655</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=word class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53656"></span>53656</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the zero byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53657"></span>53657</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">(two bytes)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53658"></span>53658</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=word code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53659"></span>53659</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53660"></span>53660</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=word class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53661"></span>53661</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="1">Is it class 5 (words to ignore)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53663"></span>53663</td>
+<td class="instruction">JR Z,53653</td>
+<td class="comment-1" rowspan="1">Skip the word if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53665"></span>53665</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=word code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53666"></span>53666</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is it 255?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53668"></span>53668</td>
+<td class="instruction">JR Z,53653</td>
+<td class="comment-1" rowspan="1">Skip the word if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53670"></span>53670</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=code of the previous word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53671"></span>53671</td>
+<td class="instruction">LD (<a href="53350.html#53361">53361</a>),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53674"></span>53674</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=word class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53675"></span>53675</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is it 0 (an empty entry: the end of the buffer)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53677"></span>53677</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53678"></span>53678</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">A=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53680"></span>53680</td>
+<td class="instruction">LD (<a href="53350.html#53362">53362</a>),A</td>
+<td class="comment-1" rowspan="1">Set the end-of-sentence flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53683"></span>53683</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53363.html">53363</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53652">Map</a></td>
+<td class="next">
+Next: <a href="53684.html">53684</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

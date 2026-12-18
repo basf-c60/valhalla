@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58704</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58704</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58647.html">58647</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58704">Map</a></td>
+<td class="next">
+Next: <a href="58739.html">58739</a>
+</td>
+</tr>
+</table>
+<div class="description">58704: Far terrain 6</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entries 14-16 in the table at <a href="58192.html">58192</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58704"></span>58704</td>
+<td class="instruction">LD A,56</td>
+<td class="comment-1" rowspan="1">A=56: black ink on white paper for the far terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58706"></span>58706</td>
+<td class="instruction">CALL <a href="58287.html">58287</a></td>
+<td class="comment-1" rowspan="1">Colour the far terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58709"></span>58709</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="1">A=128</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58711"></span>58711</td>
+<td class="instruction">LD (56209),A</td>
+<td class="comment-1" rowspan="1">Write the stroke height into the LD D,128 instruction at <a href="56208.html">56208</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58714"></span>58714</td>
+<td class="instruction">CALL <a href="56027.html">56027</a></td>
+<td class="comment-1" rowspan="1">Scatter strokes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58717"></span>58717</td>
+<td class="instruction">DEFB 2,4,138,174,3,151</td>
+<td class="comment-1" rowspan="1">Parameters: L=2, H=4, C=138, B=174, E=3, D=151</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58723"></span>58723</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">HL=0: from the top left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58726"></span>58726</td>
+<td class="instruction">CALL <a href="55914.html">55914</a></td>
+<td class="comment-1" rowspan="1">Dither the top six rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58729"></span>58729</td>
+<td class="instruction">CALL <a href="56027.html">56027</a></td>
+<td class="comment-1" rowspan="1">Scatter strokes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58732"></span>58732</td>
+<td class="instruction">DEFB 3,10,129,155,3,140</td>
+<td class="comment-1" rowspan="1">Parameters: L=3, H=10, C=129, B=155, E=3, D=140</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58738"></span>58738</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58647.html">58647</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58704">Map</a></td>
+<td class="next">
+Next: <a href="58739.html">58739</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

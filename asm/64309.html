@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64309</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64309</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64241.html">64241</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64309">Map</a></td>
+<td class="next">
+Next: <a href="64317.html">64317</a>
+</td>
+</tr>
+</table>
+<div class="description">64309: Feature 8: an open chest</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A hall with a chest draws it shut (feature 9) when the player arrives. Opening or closing it makes line <a href="../reference/basic_listing.html#l1980">1980</a> send two features, the old state and then the new one. The chest pictures are drawn in XOR mode, so the first of the two removes the old picture. Draws the sprites listed at <a href="64241.html#64271">64271</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64309"></span>64309</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64312"></span>64312</td>
+<td class="instruction">LD HL,<a href="64241.html#64271">64271</a></td>
+<td class="comment-1" rowspan="1">Point HL at the sprite list for the open chest</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64315"></span>64315</td>
+<td class="instruction">JR <a href="64317.html#64323">64323</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64241.html">64241</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64309">Map</a></td>
+<td class="next">
+Next: <a href="64317.html">64317</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+MORE death at 52 -> player at 30 new ['wine', 'food', 'wine'] fo 50 -> 55 | 
+MORE death at 53 -> player at 30 new ['food', 'wine'] fo 50 -> 53 | 
+MORE death at 54 -> player at 30 new ['food', 'food'] fo 50 -> 52 | 
+MORE death at 61 -> player at 21 new ['wine'] fo 50 -> 52 | 
+MORE death at 62 -> player at 30 new ['food', 'food'] fo 50 -> 52 | 
+MORE death at 63 -> player at 30 new ['food', 'wine', 'wine'] fo 50 -> 55 | 
+MORE death at 64 -> player at 21 new ['food'] fo 50 -> 51 | 
+MORE death at 55 -> player at 21 new ['wine'] fo 50 -> 52 | 
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you')
+(2, 'drop rock', 52, 0, 'You are getting very weak - you need to eat or drink. You drop the rock.')
+(3, 'drop rock', 30, 175, "You die of hunger. You are in Hel's hall, which is in Hell. you^")
+(4, 'l', 30, 175, '')
+(5, 'go north', 53, 170, 'You go to the north. You are in the mountains in Asgard. ^you')
+(6, 'drop rock', 53, 0, 'You are getting very weak - you need to eat or drink. You drop the rock.')
+(7, 'drop rock', 30, 175, "You die of hunger. You are in Hel's hall, which is in Hell. ^you")
+(8, 'l', 30, 175, '')
+(9, 'go north', 54, 170, 'You go to the north. You are in a marsh in Asgard. you^')
+(10, 'drop rock', 54, 0, 'You are getting very weak - you need to eat or drink. You drop the rock.')
+(11, 'drop rock', 30, 175, "You die of hunger. You are in Hel's hall, which is in Hell. ^you")
+(12, 'l', 30, 175, '')
+(13, 'go north', 61, 170, 'You go to the north. You are in a forest in Asgard. ^you')
+(14, 'drop rock', 61, 0, 'You are getting very weak - you need to eat or drink. You drop the rock.')
+(15, 'drop rock', 21, 175, 'You die of hunger. You are in an icy waste in Hell. ^you')
+(16, 'l', 21, 175, '')
+(17, 'go north', 62, 170, 'You go to the north. You are in Asgard. ^you')
+(18, 'drop rock', 62, 0, 'You are getting very weak - you need to eat or drink. You drop the rock.')
+(19, 'drop rock', 30, 175, "You die of hunger. You are in Hel's hall, which is in Hell. ^you")
+(20, 'l', 30, 175, '')
+(21, 'go north', 63, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you')
+(22, 'drop rock', 63, 0, 'You are getting very weak - you need to eat or drink. You drop the rock.')
+(23, 'drop rock', 30, 175, "You die of hunger. You are in Hel's hall, which is in Hell. ^you")
+(24, 'l', 30, 175, '')
+(25, 'go north', 64, 170, 'You go to the north. You are in an area of lakes in Midgard. ^you')
+(26, 'drop rock', 64, 0, 'You are getting very weak - you need to eat or drink. You drop the rock.')
+(27, 'drop rock', 21, 175, 'You die of hunger. You are in an icy waste in Hell. ^you')
+(28, 'l', 21, 175, '')
+(29, 'go north', 55, 170, 'You go to the north. You are in a forest in Midgard. ^you')
+(30, 'drop rock', 55, 0, 'You are getting very weak - you need to eat or drink. You drop the rock.')
+(31, 'drop rock', 21, 175, 'You die of hunger. You are in an icy waste in Hell. ^you')
+(32, 'l', 21, 175, '')

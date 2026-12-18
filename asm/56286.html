@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56286</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56286</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56234.html">56234</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56286">Map</a></td>
+<td class="next">
+Next: <a href="56307.html">56307</a>
+</td>
+</tr>
+</table>
+<div class="description">56286: Fill an area with random dots (six inline parameter bytes)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Like <a href="56027.html">56027</a>, reads six parameter bytes after the CALL instruction, then continues at <a href="56307.html">56307</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56286"></span>56286</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=address of the parameters (the return address)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56287"></span>56287</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="1">Copy it to DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56288"></span>56288</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1">DE=the address of the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56289"></span>56289</td>
+<td class="instruction">LD BC,6</td>
+<td class="comment-1" rowspan="1">The parameters are 6 bytes long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56292"></span>56292</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">HL=the real return address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56293"></span>56293</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Put it on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56294"></span>56294</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56295"></span>56295</td>
+<td class="instruction">LD (<a href="56940.html#56942">56942</a>),SP</td>
+<td class="comment-1" rowspan="1">Save the stack pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56299"></span>56299</td>
+<td class="instruction">LD SP,HL</td>
+<td class="comment-1" rowspan="1">Point the stack pointer at the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56300"></span>56300</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=number of dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56301"></span>56301</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">BC=corner of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56302"></span>56302</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">DE=size of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56303"></span>56303</td>
+<td class="instruction">LD SP,(<a href="56940.html#56942">56942</a>)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer and continue at <a href="56307.html">56307</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56234.html">56234</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56286">Map</a></td>
+<td class="next">
+Next: <a href="56307.html">56307</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

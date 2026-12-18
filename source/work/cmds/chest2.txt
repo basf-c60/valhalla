@@ -1,0 +1,23 @@
+#setvar h 67
+#poke c$:1:13 67
+go west
+#poke c$:1:4 70
+#poke c$:1:5 70
+#poke c$:1:6 70
+#poke c$:1:8 80
+#poke 47864 5
+open chest with pick
+#wait 1500
+#dump
+put wine in chest
+#wait 1500
+#dump
+put wine in chest
+#wait 2500
+#dump
+put wine in chest
+#wait 2500
+#dump
+who
+#wait 600
+#dump

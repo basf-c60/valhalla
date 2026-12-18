@@ -1,0 +1,6 @@
+QUEST 1 Ofnir as a key at the chest in 51 | op 0 | You have no key.
+QUEST 1 control with a key | op 1 | You open the chest.
+QUEST 2 Drapnir as a ring at 53 | now at 53 | You have no ring.
+QUEST 2 control with a ring | from 53 now at 56 | You jump. You are in a plain in Midgard. ^you Idun arrives.
+QUEST 3 the player was killed | came back at 39 | holds ['Skalir', 'Skornir', 'Grimnir'] | Ofnir in the game 2 -> 2 | Drapnir 2 -> 2 | You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you
+QUEST 4 Leer was killed | Leer at 29 holds ['Skalir', 'Skornir', 'Grimnir'] strength 127 | You ask Thor to attack Leer with the sword. Thor attacks Leer with the sword. Thor kills Leer.

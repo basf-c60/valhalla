@@ -1,0 +1,5 @@
+BEFORE Loki (71, 0, ['axe', 'shield', 'helmet', 'wine', 'key', 'fireball', 'fireball', 'jewel']) floor objects on the map 220
+TEXT Thor kills Loki.
+AFTER 200 Loki (71, 0, ['axe', 'shield', 'helmet']) player at 71 floor objects on the map 225
+AFTER 400 Loki (70, 207, ['axe', 'shield', 'helmet']) player at 71 floor objects on the map 225
+AFTER 800 Loki (70, 207, ['axe', 'shield', 'helmet']) player at 71 floor objects on the map 225

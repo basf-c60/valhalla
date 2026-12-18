@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57385</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57385</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57312.html">57312</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57385">Map</a></td>
+<td class="next">
+Next: <a href="57411.html">57411</a>
+</td>
+</tr>
+</table>
+<div class="description">57385: Work out the window area of a wall section</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="57471.html">57471</a> before it stipples or fills part of a wall.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57385"></span>57385</td>
+<td class="instruction">LD B,E</td>
+<td class="comment-1" rowspan="1">B=E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57386"></span>57386</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57387"></span>57387</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add D, E times</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57388"></span>57388</td>
+<td class="instruction">DJNZ 57387</td>
+<td class="comment-1" rowspan="1">A=D*E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57390"></span>57390</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 4: the number of dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57391"></span>57391</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling: A=the number of dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57392"></span>57392</td>
+<td class="instruction">LD (57418),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD HL,36 instruction at <a href="57411.html#57417">57417</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57395"></span>57395</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57396"></span>57396</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57397"></span>57397</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Minus one: the bottom row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57398"></span>57398</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=bottom row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57399"></span>57399</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1">C=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57400"></span>57400</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57401"></span>57401</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Times 8...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57402"></span>57402</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57403"></span>57403</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=height*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57404"></span>57404</td>
+<td class="instruction">LD D,E</td>
+<td class="comment-1" rowspan="1">D=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57405"></span>57405</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=height in pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57406"></span>57406</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57407"></span>57407</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Times 8...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57408"></span>57408</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57409"></span>57409</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=width*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57410"></span>57410</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=width in pixels</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57312.html">57312</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57385">Map</a></td>
+<td class="next">
+Next: <a href="57411.html">57411</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

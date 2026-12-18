@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 53684</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 53684</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53652.html">53652</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53684">Map</a></td>
+<td class="next">
+Next: <a href="53715.html">53715</a>
+</td>
+</tr>
+</table>
+<div class="description">53684: Handle a number in the command</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="53363.html">53363</a>. Stores the two-byte number in <a href="53350.html#53358">53358</a> and returns the word code 97 ("crown") so that "5" is read like "5 crowns".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53684"></span>53684</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Back to the number in this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53685"></span>53685</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">(two bytes)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53686"></span>53686</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=low byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53687"></span>53687</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53688"></span>53688</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53689"></span>53689</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53690"></span>53690</td>
+<td class="instruction">LD (<a href="53350.html#53358">53358</a>),DE</td>
+<td class="comment-1" rowspan="1">Store the number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53694"></span>53694</td>
+<td class="instruction">LD B,97</td>
+<td class="comment-1" rowspan="1">B=97: treat the number as the word "crown"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53696"></span>53696</td>
+<td class="instruction">LD C,1</td>
+<td class="comment-1" rowspan="1">C=1: a noun</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53698"></span>53698</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53699"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="53363.html">53363</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53699"></span>53699</td>
+<td class="instruction">LD A,(<a href="53350.html">53350</a>)</td>
+<td class="comment-1" rowspan="1">End of sentence: is there a subject?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53702"></span>53702</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53704"></span>53704</td>
+<td class="instruction">JR NZ,53711</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53706"></span>53706</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">Otherwise the subject is 1 ("you")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53708"></span>53708</td>
+<td class="instruction">LD (<a href="53350.html">53350</a>),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="53711"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="53363.html">53363</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53711"></span>53711</td>
+<td class="instruction">LD BC,0</td>
+<td class="comment-1" rowspan="1">BC=0: no error</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53714"></span>53714</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53652.html">53652</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53684">Map</a></td>
+<td class="next">
+Next: <a href="53715.html">53715</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

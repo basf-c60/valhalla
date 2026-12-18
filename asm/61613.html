@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61613</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61613</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61465.html">61465</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61613">Map</a></td>
+<td class="next">
+Next: <a href="61644.html">61644</a>
+</td>
+</tr>
+</table>
+<div class="description">61613: Choose which first-list sprites are shown</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A character sprite definition has two lists. Each entry of the first list has an offset byte (bit 3 is set if the sprite is shown) and a sprite number in the sprite pool at <a href="60348.html">60348</a>. These sprites include the objects that a character holds. This routine sets bit 3 of each entry from the bits of the third byte of the character record.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61613"></span>61613</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61616"></span>61616</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61617"></span>61617</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61618"></span>61618</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=first-list sprites shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61619"></span>61619</td>
+<td class="instruction">LD HL,(<a href="61416.html">61416</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61622"></span>61622</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the length of the first list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61623"></span>61623</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=number of entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61624"></span>61624</td>
+<td class="instruction">LD D,1</td>
+<td class="comment-1" rowspan="1">D=1: the mask for the first entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61626"></span>61626</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61627"></span>61627</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=sprites shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61628"></span>61628</td>
+<td class="instruction">AND D</td>
+<td class="comment-1" rowspan="1">Is this one shown?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61629"></span>61629</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61630"></span>61630</td>
+<td class="instruction">JR NZ,61640</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61632"></span>61632</td>
+<td class="instruction">RES 3,(HL)</td>
+<td class="comment-1" rowspan="1">Hide it (reset bit 3)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61634"></span>61634</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61635"></span>61635</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Mask for the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61637"></span>61637</td>
+<td class="instruction">DJNZ 61626</td>
+<td class="comment-1" rowspan="1">Do the whole list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61639"></span>61639</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61640"></span>61640</td>
+<td class="instruction">SET 3,(HL)</td>
+<td class="comment-1" rowspan="1">Show it (set bit 3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61642"></span>61642</td>
+<td class="instruction">JR 61634</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61465.html">61465</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61613">Map</a></td>
+<td class="next">
+Next: <a href="61644.html">61644</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

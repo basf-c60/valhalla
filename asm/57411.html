@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57411</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57411</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57385.html">57385</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57411">Map</a></td>
+<td class="next">
+Next: <a href="57421.html">57421</a>
+</td>
+</tr>
+</table>
+<div class="description">57411: Get the pixel position of a cell for stippling</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="57421.html">57421</a>: converts the cell in BC to pixel coordinates (<a href="56981.html">56981</a>) and sets HL=36.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57411"></span>57411</td>
+<td class="instruction">CALL <a href="56981.html">56981</a></td>
+<td class="comment-1" rowspan="1">Convert the cell to pixel coordinates</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57414"></span>57414</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57415"></span>57415</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">B=x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57416"></span>57416</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57417"></span>57417</td>
+<td class="instruction">LD HL,36</td>
+<td class="comment-1" rowspan="1">HL=number of dots (the operand is written by the instruction at <a href="57385.html#57392">57392</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57420"></span>57420</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57385.html">57385</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57411">Map</a></td>
+<td class="next">
+Next: <a href="57421.html">57421</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

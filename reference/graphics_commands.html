@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Graphics commands</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="GraphicsCommands">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Graphics commands</h1>
+<p>The BASIC program draws everything by setting x$ to a command string and
+calling <code>GO SUB gx</code> (line <a href="basic_listing.html#l15">15</a>, <code>LET x$=STR$ USR gi</code>). The
+first character of x$ is the command number. These are the commands the BASIC
+program uses, with the lines that send them:</p>
+<table class="default">
+<tr><th>Command</th><th>Handler</th><th>BASIC lines</th><th>Purpose</th></tr>
+<tr><td>1</td><td><a href="../asm/58051.html">58051</a></td><td>7011</td><td>Draw the scenery (the two nibbles of the location number, its terrain, and the terrain of the location to the north)</td></tr>
+<tr><td>2</td><td><a href="../asm/61977.html">61977</a></td><td>1243, 1380, 1625, 7050 (gp)</td><td>Place a character or object</td></tr>
+<tr><td>3</td><td><a href="../asm/62878.html">62878</a></td><td>7101 (gm)</td><td>Move a character</td></tr>
+<tr><td>4</td><td><a href="../asm/62469.html">62469</a></td><td>7120 (glie)</td><td>Lay a character down</td></tr>
+<tr><td>5</td><td><a href="../asm/63667.html">63667</a></td><td>1249, 7150, 7170 (geat, geatp)</td><td>Eat</td></tr>
+<tr><td>6</td><td><a href="../asm/63735.html">63735</a></td><td>1249, 7200, 7220 (gdrink, gdrinkp)</td><td>Drink</td></tr>
+<tr><td>7</td><td><a href="../asm/62189.html">62189</a></td><td>1247, 7250, 7270 (ggeto, gget)</td><td>Pick up an object</td></tr>
+<tr><td>8</td><td><a href="../asm/62189.html">62189</a></td><td>1625, 7300, 7320 (gdropo, gdrop)</td><td>Put down an object</td></tr>
+<tr><td>9</td><td><a href="../asm/63291.html">63291</a></td><td>7370 (garmd)</td><td>Arm down</td></tr>
+<tr><td>10</td><td><a href="../asm/63291.html">63291</a></td><td>7420 (garmo)</td><td>Arm out</td></tr>
+<tr><td>11</td><td><a href="../asm/63511.html">63511</a></td><td>1380</td><td>Fighting pose (1 to 3, chosen with FN r(3))</td></tr>
+<tr><td>13</td><td><a href="../asm/63194.html">63194</a></td><td>7550 (gemb)</td><td>Flash the colours of a character (used on the player after "Mary is not amused...")</td></tr>
+<tr><td>14</td><td><a href="../asm/65086.html">65086</a></td><td>6260</td><td>Build a character's picture after loading a saved game</td></tr>
+<tr><td>17</td><td><a href="../asm/63128.html">63128</a></td><td>7750 (gfire)</td><td>Fire a fireball or a lightning bolt</td></tr>
+<tr><td>18</td><td><a href="../asm/64207.html">64207</a></td><td>1980, 7012, 7020, 7029, 7035, 7037</td><td>Draw a building feature or door</td></tr>
+<tr><td>19</td><td><a href="../asm/64450.html">64450</a></td><td>7010</td><td>Select the Hell colours (sent for locations 1-45, which are Hell, and for locations 56, 57, 65, 66 and 81)</td></tr>
+<tr><td>20</td><td><a href="../asm/64459.html">64459</a></td><td>8110</td><td>Wave the flag (sent at random from the main loop)</td></tr>
+</table>
+<p>Four commands have handlers but are not used by the BASIC program: 12 (<a href="../asm/62670.html">62670</a>, fade a character), 16 (<a href="../asm/63069.html">63069</a>, set a character's walking speed), 21 (<a href="../asm/63497.html">63497</a>, set the walking speed) and 22 (<a href="../asm/63502.html">63502</a>, return a random number). Command 15 goes straight to the
+exit at <a href="../asm/56932.html">56932</a>. See also <a href="bugs.html#graphics2324">Graphics commands 23 and
+24</a>.</p>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58612</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58612</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58538.html">58538</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58612">Map</a></td>
+<td class="next">
+Next: <a href="58647.html">58647</a>
+</td>
+</tr>
+</table>
+<div class="description">58612: Far terrain 4</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entry 12 in the table at <a href="58192.html">58192</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58612"></span>58612</td>
+<td class="instruction">LD A,15</td>
+<td class="comment-1" rowspan="1">A=15: white ink on blue paper for the near water</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58614"></span>58614</td>
+<td class="instruction">LD HL,1024</td>
+<td class="comment-1" rowspan="1">H=row 4, L=column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58617"></span>58617</td>
+<td class="instruction">LD DE,544</td>
+<td class="comment-1" rowspan="1">D=2 rows, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58620"></span>58620</td>
+<td class="instruction">CALL <a href="56640.html">56640</a></td>
+<td class="comment-1" rowspan="1">Colour the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58623"></span>58623</td>
+<td class="instruction">LD BC,128</td>
+<td class="comment-1" rowspan="1">B=0, C=128: the corner of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58626"></span>58626</td>
+<td class="instruction">LD DE,<a href="65031.html#65040">65040</a></td>
+<td class="comment-1" rowspan="1">D=254, E=16: the size of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58629"></span>58629</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">A=5: the longest run</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58631"></span>58631</td>
+<td class="instruction">LD HL,25</td>
+<td class="comment-1" rowspan="1">HL=25 runs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58634"></span>58634</td>
+<td class="instruction">CALL <a href="56525.html">56525</a></td>
+<td class="comment-1" rowspan="1">Draw ripples</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58637"></span>58637</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58640"></span>58640</td>
+<td class="instruction">DEFB 32,3,128,0,16,255</td>
+<td class="comment-1" rowspan="1">Parameters: L=32, H=3, C=128, B=0, E=16, D=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58646"></span>58646</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58538.html">58538</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58612">Map</a></td>
+<td class="next">
+Next: <a href="58647.html">58647</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

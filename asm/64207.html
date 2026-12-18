@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64207</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64207</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64025.html">64025</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64207">Map</a></td>
+<td class="next">
+Next: <a href="64241.html">64241</a>
+</td>
+</tr>
+</table>
+<div class="description">64207: Graphics command 18: draw a building feature or door</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by lines <a href="../reference/basic_listing.html#l1980">1980</a>, <a href="../reference/basic_listing.html#l7012">7012</a>, <a href="../reference/basic_listing.html#l7020">7020</a>, <a href="../reference/basic_listing.html#l7029">7029</a>, <a href="../reference/basic_listing.html#l7035">7035</a> and <a href="../reference/basic_listing.html#l7037">7037</a>. The parameter byte holds a feature type in the high four bits and a column in the low four bits. The routine for the feature comes from the table at <a href="64241.html">64241</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64207"></span>64207</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=parameter: feature type and column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64208"></span>64208</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Keep the column (bits 0-3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64210"></span>64210</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 2: the character column of the feature</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64211"></span>64211</td>
+<td class="instruction">LD (<a href="57642.html">57642</a>),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64214"></span>64214</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64215"></span>64215</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64216"></span>64216</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=column*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64217"></span>64217</td>
+<td class="instruction">LD (<a href="57141.html#57144">57144</a>),A</td>
+<td class="comment-1" rowspan="1">...gives the drawing x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64220"></span>64220</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=parameter again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64221"></span>64221</td>
+<td class="instruction">AND 240</td>
+<td class="comment-1" rowspan="1">Keep the feature type (bits 4-7)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64223"></span>64223</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Move it to bits 1-4: two bytes per table entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64224"></span>64224</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Second shift</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64225"></span>64225</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Third shift: A=feature type*2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64226"></span>64226</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=offset in the table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64227"></span>64227</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="1">D=0 so that DE=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64229"></span>64229</td>
+<td class="instruction">CALL <a href="56689.html">56689</a></td>
+<td class="comment-1" rowspan="1">Select OR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64232"></span>64232</td>
+<td class="instruction">LD HL,<a href="64241.html">64241</a></td>
+<td class="comment-1" rowspan="1">Point HL at the feature table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64235"></span>64235</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the entry for this feature</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64236"></span>64236</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=low byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64237"></span>64237</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64238"></span>64238</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64239"></span>64239</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the feature routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64240"></span>64240</td>
+<td class="instruction">JP (HL)</td>
+<td class="comment-1" rowspan="1">Draw the feature</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64025.html">64025</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64207">Map</a></td>
+<td class="next">
+Next: <a href="64241.html">64241</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

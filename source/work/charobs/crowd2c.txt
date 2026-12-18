@@ -1,0 +1,161 @@
+TRIAL 0 at 39 leavers ['Boldir', 'Odin', 'Thor']
+TRIAL 1 at 39 leavers ['Odin', 'Boldir', 'Boldir']
+TRIAL 2 at 39 leavers ['Boldir', 'Odin']
+TRIAL 3 at 39 leavers ['Thor', 'Boldir']
+TRIAL 4 at 39 leavers ['Odin', 'Boldir']
+TRIAL 5 at 39 leavers ['Thor', 'Boldir']
+TRIAL 6 at 39 leavers ['Thor', 'Odin']
+TRIAL 7 at 39 leavers ['Boldir', 'Thor']
+TRIAL 8 at 39 leavers ['Thor', 'Odin']
+TRIAL 9 at 39 leavers ['Odin', 'Thor']
+TRIAL 10 at 39 leavers ['Thor', 'Odin']
+TRIAL 11 at 39 leavers ['Thor', 'Odin']
+TRIAL 12 at 39 leavers ['Odin', 'Boldir', 'Thor']
+TRIAL 13 at 39 leavers ['Odin', 'Thor']
+TRIAL 14 at 39 leavers ['Odin', 'Thor', 'Boldir']
+TRIAL 15 at 39 leavers ['Odin', 'Boldir']
+TRIAL 16 at 39 leavers ['Odin', 'Boldir', 'Boldir']
+TRIAL 17 at 39 leavers ['Thor', 'Boldir']
+TRIAL 18 at 39 leavers ['Boldir', 'Odin']
+TRIAL 19 at 39 leavers ['Thor', 'Boldir']
+TRIAL 20 at 39 leavers ['Boldir', 'Boldir', 'Odin', 'Thor']
+TRIAL 21 at 39 leavers ['Boldir', 'Thor']
+TRIAL 22 at 39 leavers ['Thor', 'Boldir']
+TRIAL 23 at 39 leavers ['Thor', 'Odin', 'Thor']
+TRIAL 24 at 39 leavers ['Odin', 'Thor']
+TRIAL 25 at 39 leavers ['Odin', 'Boldir']
+TRIAL 26 at 39 leavers ['Boldir', 'Odin']
+TRIAL 27 at 39 leavers ['Thor', 'Boldir']
+TRIAL 28 at 39 leavers ['Thor', 'Odin']
+TRIAL 29 at 39 leavers ['Odin', 'Boldir']
+TRIAL 30 at 39 leavers ['Boldir', 'Thor']
+TRIAL 31 at 39 leavers ['Thor', 'Odin']
+TRIAL 32 at 39 leavers ['Thor', 'Boldir']
+TRIAL 33 at 39 leavers ['Odin', 'Boldir']
+TRIAL 34 at 39 leavers ['Thor', 'Boldir']
+TRIAL 35 at 39 leavers ['Odin', 'Thor']
+TRIAL 36 at 39 leavers ['Odin', 'Thor', 'Boldir']
+TRIAL 37 at 39 leavers ['Boldir', 'Thor', 'Odin']
+TRIAL 38 at 39 leavers ['Thor', 'Boldir', 'Boldir']
+TRIAL 39 at 39 leavers ['Boldir', 'Thor']
+TRIAL 40 at 39 leavers ['Boldir', 'Thor']
+TRIAL 41 at 39 leavers ['Thor', 'Boldir']
+TRIAL 42 at 39 leavers ['Boldir', 'Thor']
+TRIAL 43 at 39 leavers ['Boldir', 'Odin', 'Thor']
+TRIAL 44 at 39 leavers ['Boldir', 'Thor']
+TRIAL 45 at 39 leavers ['Thor', 'Odin']
+TRIAL 46 at 39 leavers ['Boldir', 'Thor']
+TRIAL 47 at 39 leavers ['Boldir', 'Odin']
+TRIAL 48 at 39 leavers ['Odin', 'Thor']
+TRIAL 49 at 39 leavers ['Odin', 'Boldir']
+TRIAL 50 at 39 leavers ['Thor', 'Boldir']
+TRIAL 51 at 39 leavers ['Boldir', 'Thor']
+TRIAL 52 at 39 leavers ['Boldir', 'Thor']
+TRIAL 53 at 39 leavers ['Thor', 'Odin']
+TRIAL 54 at 39 leavers ['Boldir', 'Thor']
+TRIAL 55 at 39 leavers ['Thor', 'Odin']
+TRIAL 56 at 39 leavers ['Odin', 'Boldir', 'Thor']
+TRIAL 57 at 39 leavers ['Boldir', 'Thor']
+TRIAL 58 at 39 leavers ['Thor', 'Boldir']
+TRIAL 59 at 39 leavers ['Odin', 'Thor']
+TRIAL 60 at 39 leavers ['Boldir', 'Odin']
+TRIAL 61 at 39 leavers ['Odin', 'Thor']
+TRIAL 62 at 39 leavers ['Boldir', 'Odin']
+TRIAL 63 at 39 leavers ['Boldir', 'Thor', 'Odin']
+TRIAL 64 at 39 leavers ['Thor', 'Boldir']
+TRIAL 65 at 39 leavers ['Odin', 'Hel', 'Boldir']
+TRIAL 66 at 39 leavers ['Thor', 'Boldir']
+TRIAL 67 at 39 leavers ['Odin', 'Boldir', 'Thor']
+TRIAL 68 at 39 leavers ['Boldir', 'Thor']
+TRIAL 69 at 39 leavers ['Thor', 'Odin', 'Boldir']
+TRIAL 70 at 39 leavers ['Thor', 'Odin']
+TRIAL 71 at 39 leavers ['Odin', 'Boldir']
+TRIAL 72 at 39 leavers ['Boldir', 'Odin', 'Boldir']
+TRIAL 73 at 39 leavers ['Thor', 'Odin', 'Odin']
+TRIAL 74 at 39 leavers ['Odin', 'Thor']
+TRIAL 75 at 39 leavers ['Boldir', 'Odin']
+TRIAL 76 at 39 leavers ['Odin', 'Thor']
+TRIAL 77 at 39 leavers ['Thor', 'Odin']
+TRIAL 78 at 39 leavers ['Odin', 'Thor']
+TRIAL 79 at 39 leavers ['Boldir', 'Odin']
+CROWD eligible ['Thor', 'Odin', 'Boldir'] not eligible ['Hel', 'Kir', 'Saga'] {'Boldir': 62, 'Odin': 54, 'Thor': 62, 'Hel': 1} eligible leavers 178 of 179 trials with a leaver 80
+(1, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Boldir ^Kir   ^Odin ^Saga Boldir leaves. Odin leaves. Odin arrives. Thor leaves.')
+(2, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Kir ^Boldir   ^Odin ^Saga ^you Odin leaves. Boldir leaves. Boldir arrives. Boldir leaves.')
+(3, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir   ^Odin ^Saga    you^ Boldir leaves. Odin leaves.')
+(4, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^you^Boldir^Thor ^Odin ^Saga ^Kir Thor leaves. Boldir leaves.')
+(5, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^you ^Boldir   ^Odin ^Saga ^Kir Odin leaves. Boldir leaves.')
+(6, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir     ^Odin ^Saga^you Thor leaves. Boldir leaves.')
+(7, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir ^Odin ^Saga   ^you Thor leaves. Odin leaves.')
+(8, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir  ^you ^Odin ^Saga Boldir leaves. Thor leaves.')
+(9, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga  ^Kir you^ Thor leaves. Odin leaves.')
+(10, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^you ^Boldir   ^Odin ^Saga ^Kir Odin leaves. Thor leaves.')
+(11, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Kir ^Thor ^you ^Boldir   ^Odin ^Saga Thor leaves. Odin leaves.')
+(12, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir^you ^Odin ^Saga   ^Kir Thor leaves. Odin leaves.')
+(13, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir  ^you Odin leaves. Odin arrives. Boldir leaves. Thor leaves.')
+(14, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^you ^Kir     ^Odin ^Saga^Boldir Odin leaves. Thor leaves.')
+(15, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir Odin leaves. Thor leaves. Thor arrives. Boldir leaves.')
+(16, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Boldir ^Kir   ^Odin ^Saga Odin leaves. Boldir leaves.')
+(17, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Thor ^Boldir ^Hel     ^Odin ^Saga   ^Kir Odin leaves. Boldir leaves. Boldir arrives. Boldir leaves.')
+(18, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Kir ^Boldir ^you  ^Odin ^Saga Thor leaves. Boldir leaves.')
+(19, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir ^you ^Odin ^Saga Boldir leaves. Odin leaves.')
+(20, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga    ^you Kir^ Thor leaves. Boldir leaves.')
+(21, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir  ^you ^Odin ^Saga ^Kir Boldir leaves. Boldir arrives. Boldir leaves. Odin leaves. Odin arrives. Thor leaves.')
+(22, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir   ^Odin ^Saga   you^ Boldir leaves. Thor leaves.')
+(23, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir   ^Odin ^Saga ^you Thor leaves. Boldir leaves.')
+(24, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga^Kir ^you Thor leaves. Thor arrives. Odin leaves. Thor leaves.')
+(25, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^you ^Boldir   ^Odin ^Saga  ^Kir Odin leaves. Thor leaves.')
+(26, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^you ^Kir  ^Odin ^Saga Odin leaves. Boldir leaves.')
+(27, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Kir ^Boldir  ^you ^Odin ^Saga Boldir leaves. Odin leaves.')
+(28, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir   ^Odin ^Saga ^you Thor leaves. Boldir leaves.')
+(29, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Kir ^Boldir ^you  ^Odin ^Saga Thor leaves. Odin leaves.')
+(30, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir ^you Odin leaves. Boldir leaves.')
+(31, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Kir ^Boldir^you ^Odin ^Saga Boldir leaves. Thor leaves.')
+(32, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^you ^Kir Thor leaves. Odin leaves.')
+(33, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir^you ^Odin ^Saga Thor leaves. Boldir leaves.')
+(34, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir^Kir ^Odin ^Saga ^you Odin leaves. Boldir leaves.')
+(35, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir ^Odin ^Saga ^you Thor leaves. Boldir leaves.')
+(36, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir   ^Odin ^Saga   ^you Odin leaves. Thor leaves.')
+(37, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir^Odin ^Saga ^you Odin leaves. Thor leaves. Thor arrives. Boldir leaves.')
+(38, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir^you ^Odin ^Saga Boldir leaves. Thor leaves. Thor arrives. Odin leaves.')
+(39, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^you ^Boldir   ^Odin ^Saga ^Kir Thor leaves. Boldir leaves. Boldir arrives. Boldir leaves.')
+(40, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir  ^Kir ^Odin ^Saga ^you Boldir leaves. Thor leaves.')
+(41, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^you      ^Odin ^Saga   ^Kir Boldir^ Boldir leaves. Thor leaves.')
+(42, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^you^Odin ^Saga ^Kir Thor leaves. Boldir leaves.')
+(43, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^you ^Kir ^Odin ^Saga Boldir leaves. Thor leaves.')
+(44, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Kir ^Hel ^Thor ^Boldir   ^Odin ^Saga Boldir leaves. Odin leaves. Boldir arrives. Thor leaves.')
+(45, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^you ^Kir    ^Odin ^Saga Boldir leaves. Thor leaves.')
+(46, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^you^Boldir ^Kir ^Thor ^Odin ^Saga Thor leaves. Odin leaves.')
+(47, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^youKir^ Boldir leaves. Thor leaves.')
+(48, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir   ^Odin ^Saga    ^you Boldir leaves. Odin leaves.')
+(49, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^you ^Kir  ^Odin ^Saga Odin leaves. Thor leaves.')
+(50, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Boldir ^Kir    ^Odin ^Saga Odin leaves. Boldir leaves.')
+(51, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^you ^Kir Thor leaves. Boldir leaves.')
+(52, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir Boldir leaves. Thor leaves.')
+(53, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Kir ^Thor ^Boldir   ^Odin ^Saga   you^ Boldir leaves. Thor leaves.')
+(54, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Kir ^Boldir   ^Odin ^Saga Thor leaves. Odin leaves.')
+(55, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Thor ^Boldir   ^Odin ^Saga  ^Hel you^ Boldir leaves. Thor leaves.')
+(56, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^you ^Boldir   ^Odin ^Saga   ^Kir Thor leaves. Odin leaves.')
+(57, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^you ^Saga ^Kir Odin^ Odin leaves. Boldir leaves. Boldir arrives. Thor leaves.')
+(58, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^you ^Kir Boldir leaves. Thor leaves.')
+(59, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga  Kir^ you^ Thor leaves. Boldir leaves.')
+(60, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir ^you ^Odin ^Saga Odin leaves. Thor leaves.')
+(61, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir  ^you ^Odin ^Saga    ^Kir Boldir leaves. Odin leaves.')
+(62, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir ^you   ^Odin ^Saga Odin leaves. Thor leaves.')
+(63, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir  you^ Boldir leaves. Odin leaves.')
+(64, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir Boldir leaves. Boldir arrives. Thor leaves. Odin leaves.')
+(65, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir Thor leaves. Boldir leaves.')
+(66, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Odin ^Boldir ^Thor^you ^Saga  ^Kir Odin leaves. Hel leaves. Hel arrives. Boldir leaves.')
+(67, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^you  ^Odin ^Saga ^Kir Thor leaves. Boldir leaves.')
+(68, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Kir ^you^Boldir   ^Odin ^Saga  Thor^ Odin leaves. Odin arrives. Boldir leaves. Thor leaves.')
+(69, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Thor ^Hel ^Boldir   ^Odin ^Saga ^Kir Boldir leaves. Thor leaves.')
+(70, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Odin ^you ^Saga    ^Kir Thor leaves. Odin leaves. Odin arrives. Boldir leaves.')
+(71, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Thor ^Boldir^Kir ^Odin ^Saga  Hel^ Thor leaves. Odin leaves.')
+(72, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^Kir ^you ^Odin ^Saga Odin leaves. Boldir leaves.')
+(73, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^you ^Kir  ^Odin ^Saga Boldir leaves. Odin leaves. Boldir arrives. Boldir leaves.')
+(74, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir ^you Thor leaves. Odin leaves. Odin arrives. Odin leaves.')
+(75, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Kir ^Boldir   ^Odin ^Saga ^you Odin leaves. Thor leaves.')
+(76, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir   ^Odin ^Saga ^Kir ^you Boldir leaves. Odin leaves.')
+(77, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Kir ^Boldir ^you ^Odin ^Saga Odin leaves. Thor leaves.')
+(78, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Kir ^Hel ^Thor ^Boldir   ^Odin ^Saga    ^you Thor leaves. Odin leaves.')
+(79, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^Hel ^Thor ^Boldir ^you   ^Kir ^Odin ^Saga Odin leaves. Thor leaves.')
+(80, 'go west', 39, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in an icy waste in Hell. ^you ^Hel ^Thor ^Boldir  ^Kir ^Odin ^Saga Boldir leaves. Odin leaves.')

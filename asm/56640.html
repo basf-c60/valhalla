@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56640</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56640</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56637.html">56637</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56640">Map</a></td>
+<td class="next">
+Next: <a href="56682.html">56682</a>
+</td>
+</tr>
+</table>
+<div class="description">56640: Fill a rectangle of attributes</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Fills a rectangle of the attribute file with the colour in A. H and L give the row and column of the corner, D and E the height and width.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56640"></span>56640</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=colour</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56641"></span>56641</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56642"></span>56642</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56643"></span>56643</td>
+<td class="instruction">LD DE,5632</td>
+<td class="comment-1" rowspan="1">D=22 (the attribute file starts at 22*256)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56646"></span>56646</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">A=row*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56647"></span>56647</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56648"></span>56648</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=row*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56649"></span>56649</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56650"></span>56650</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Shift row*32 into D and A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56651"></span>56651</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Carry the top bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56653"></span>56653</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Shift in the second bit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56654"></span>56654</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Carry the second bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56656"></span>56656</td>
+<td class="instruction">ADD A,L</td>
+<td class="comment-1" rowspan="1">Add the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56657"></span>56657</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=attribute address of the corner</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56658"></span>56658</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=size (H=height, L=width)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56659"></span>56659</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Exchange: HL=address, DE=size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56660"></span>56660</td>
+<td class="instruction">LD B,D</td>
+<td class="comment-1" rowspan="1">B=height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56661"></span>56661</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="1">DE=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56663"></span>56663</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=width</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56664"></span>56664</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Set the colour of a cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56665"></span>56665</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1">Count the cells in this row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56666"></span>56666</td>
+<td class="instruction">JR Z,56672</td>
+<td class="comment-1" rowspan="1">Jump at the end of the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56668"></span>56668</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56669"></span>56669</td>
+<td class="instruction">JP 56664</td>
+<td class="comment-1" rowspan="1">Do the rest of the row</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56672"></span>56672</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56673"></span>56673</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Back to the start of the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56675"></span>56675</td>
+<td class="instruction">LD E,33</td>
+<td class="comment-1" rowspan="1">E=33</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56677"></span>56677</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Down one row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56678"></span>56678</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56679"></span>56679</td>
+<td class="instruction">DJNZ 56664</td>
+<td class="comment-1" rowspan="1">Do all the rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56681"></span>56681</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56637.html">56637</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56640">Map</a></td>
+<td class="next">
+Next: <a href="56682.html">56682</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

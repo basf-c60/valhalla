@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57131</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57131</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57128.html">57128</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57131">Map</a></td>
+<td class="next">
+Next: <a href="57141.html">57141</a>
+</td>
+</tr>
+</table>
+<div class="description">57131: Fill a rectangle of attributes and clear its pixels</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Calls <a href="56640.html">56640</a> and then clears the matching part of the display file.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57131"></span>57131</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57132"></span>57132</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57133"></span>57133</td>
+<td class="instruction">CALL <a href="56640.html">56640</a></td>
+<td class="comment-1" rowspan="1">Fill the attributes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57136"></span>57136</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the size</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57137"></span>57137</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57138"></span>57138</td>
+<td class="instruction">JP <a href="56841.html">56841</a></td>
+<td class="comment-1" rowspan="1">Clear the pixels</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57128.html">57128</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57131">Map</a></td>
+<td class="next">
+Next: <a href="57141.html">57141</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

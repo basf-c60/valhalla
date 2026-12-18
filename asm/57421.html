@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57421</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57421</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57411.html">57411</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57421">Map</a></td>
+<td class="next">
+Next: <a href="57436.html">57436</a>
+</td>
+</tr>
+</table>
+<div class="description">57421: Stipple a character cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Plots four random dots in the cell (<a href="56307.html">56307</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57421"></span>57421</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57422"></span>57422</td>
+<td class="instruction">CALL <a href="57411.html">57411</a></td>
+<td class="comment-1" rowspan="1">Get the pixel position of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57425"></span>57425</td>
+<td class="instruction">LD HL,4</td>
+<td class="comment-1" rowspan="1">HL=4 dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57428"></span>57428</td>
+<td class="instruction">LD DE,2056</td>
+<td class="comment-1" rowspan="1">D=8, E=8: the size of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57431"></span>57431</td>
+<td class="instruction">CALL <a href="56307.html">56307</a></td>
+<td class="comment-1" rowspan="1">Plot the dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57434"></span>57434</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57435"></span>57435</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57411.html">57411</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57421">Map</a></td>
+<td class="next">
+Next: <a href="57436.html">57436</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

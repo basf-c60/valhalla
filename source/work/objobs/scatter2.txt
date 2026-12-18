@@ -1,0 +1,6 @@
+SCATTER2 run 1 died at 52 | came back at 21 | holds [] | jewels landed 9 | only in the open locations True | where {20: [0, 1, 2], 33: [0, 1], 47: [0], 70: [0, 1, 2]} |  Thor. Thor kills you. You are in an icy waste in Hell. you^
+SCATTER2 run 2 died at 53 | came back at 39 | holds [] | jewels landed 9 | only in the open locations True | where {20: [0], 33: [0, 1, 2], 47: [0, 1, 2], 70: [0, 1]} |  Thor. Thor kills you. You are in an icy waste in Hell. ^you
+SCATTER2 run 3 died at 54 | came back at 39 | holds [] | jewels landed 9 | only in the open locations True | where {33: [0], 47: [0, 1], 70: [0, 1, 2, 3, 4, 5]} |  Thor. Thor kills you. You are in an icy waste in Hell. ^you
+SCATTER2 run 4 died at 52 | came back at 21 | holds [] | jewels landed 9 | only in the open locations True | where {20: [0, 1], 33: [0, 1, 2], 47: [0, 1], 70: [0, 1]} |  Thor. Thor kills you. You are in an icy waste in Hell. ^you
+SCATTER2 run 5 died at 53 | came back at 39 | holds [] | jewels landed 9 | only in the open locations True | where {20: [0, 1, 2, 3], 33: [0, 1], 47: [0, 1], 70: [0]} |  Thor. Thor kills you. You are in an icy waste in Hell. ^you
+SCATTER2 run 6 died at 54 | came back at 39 | holds [] | jewels landed 9 | only in the open locations True | where {20: [0], 33: [0, 1, 2, 3], 47: [0], 70: [0, 1, 2]} |  Thor. Thor kills you. You are in an icy waste in Hell. ^you

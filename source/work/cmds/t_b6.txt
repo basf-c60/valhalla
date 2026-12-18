@@ -1,0 +1,5 @@
+#quiet 14
+#poke c$:1:17 100
+buy food from idun for 6 crowns
+#wait 900
+#dump

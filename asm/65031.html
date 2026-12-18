@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 65031</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 65031</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64965.html">64965</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65031">Map</a></td>
+<td class="next">
+Next: <a href="65086.html">65086</a>
+</td>
+</tr>
+</table>
+<div class="description">65031: Feature 5: an open cupboard</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+See <a href="64965.html">64965</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65031"></span>65031</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">A=3: the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65033"></span>65033</td>
+<td class="instruction">CALL <a href="61708.html">61708</a></td>
+<td class="comment-1" rowspan="1">Work out the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65036"></span>65036</td>
+<td class="instruction">CALL <a href="56962.html">56962</a></td>
+<td class="comment-1" rowspan="1">Convert it to a cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65039"></span>65039</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="1">H=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65040"></span>65040</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="1">L=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65041"></span>65041</td>
+<td class="instruction">LD DE,258</td>
+<td class="comment-1" rowspan="1">D=2 rows, E=2 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65044"></span>65044</td>
+<td class="instruction">LD A,(<a href="57141.html#57149">57149</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery colour 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65047"></span>65047</td>
+<td class="instruction">CALL <a href="57131.html">57131</a></td>
+<td class="comment-1" rowspan="1">Colour the cells and clear them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65050"></span>65050</td>
+<td class="instruction">CALL <a href="56689.html">56689</a></td>
+<td class="comment-1" rowspan="1">Select OR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65053"></span>65053</td>
+<td class="instruction">LD HL,<a href="64317.html#64323">64323</a></td>
+<td class="comment-1" rowspan="1">HL=64323</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65056"></span>65056</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Return to <a href="64317.html#64323">64323</a> to draw the sprite list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65057"></span>65057</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65060"></span>65060</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Bits 0 and 1: the style</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65062"></span>65062</td>
+<td class="instruction">JR Z,65074</td>
+<td class="comment-1" rowspan="1">Style 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65064"></span>65064</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Style 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65065"></span>65065</td>
+<td class="instruction">JR Z,65078</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65067"></span>65067</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Style 2?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65068"></span>65068</td>
+<td class="instruction">JR Z,65082</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65070"></span>65070</td>
+<td class="instruction">LD HL,<a href="60635.html#60891">60891</a></td>
+<td class="comment-1" rowspan="1">Style 3: the list at <a href="60635.html#60891">60891</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="65073"></span>65073</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65074"></span>65074</td>
+<td class="instruction">LD HL,60798</td>
+<td class="comment-1" rowspan="1">Style 0: the list at 60798</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65077"></span>65077</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65078"></span>65078</td>
+<td class="instruction">LD HL,60826</td>
+<td class="comment-1" rowspan="1">Style 1: the list at 60826</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65081"></span>65081</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65082"></span>65082</td>
+<td class="instruction">LD HL,60863</td>
+<td class="comment-1" rowspan="1">Style 2: the list at 60863</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65085"></span>65085</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64965.html">64965</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#65031">Map</a></td>
+<td class="next">
+Next: <a href="65086.html">65086</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

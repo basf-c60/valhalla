@@ -1,0 +1,18 @@
+TRADE2 15 Heimdal sell | try 1 | f 4.0 value 50 expected 43 | player [] 1 crowns | char ['jewel'] -43 crowns | weights 0 0 1 1 | jewels in game 33 | You ask Heimdal to buy the jewel from you. Heimdal accepts. You take 43 crowns.
+TRADE2 15 Heimdal give | try 1 | f 4.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 33 | Heimdal takes the jewel.
+TRADE2 15 Heimdal buy | try 1 | f 4.0 value 50 expected 56.25 | player ['jewel'] -2000 crowns | char [] 15 crowns | weights 1 1 0 0 | jewels in game 33 | Heimdal accepts. You take the jewel.
+TRADE2 16 Bragi sell | try 1 | f 3.0 value 50 expected 45 | player [] 1 crowns | char ['jewel'] -45 crowns | weights 0 0 1 1 | jewels in game 32 | You ask Bragi to buy the jewel from you. Bragi accepts. You take 45 crowns.
+TRADE2 16 Bragi give | try 1 | f 3.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 32 | Bragi takes the jewel.
+TRADE2 16 Bragi buy | try 1 | f 3.0 value 50 expected 54.6875 | player ['jewel'] -2000 crowns | char [] 16 crowns | weights 1 1 0 0 | jewels in game 32 | Bragi accepts. You take the jewel.
+TRADE2 17 Drudge sell | try 3 | f 4.0 value 50 expected 43 | player [] 1 crowns | char ['jewel'] -43 crowns | weights 0 0 1 1 | jewels in game 30 | You ask Drudge to buy the jewel from you. Drudge accepts. You take 43 crowns.
+TRADE2 17 Drudge give | try 1 | f 4.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 30 | Drudge takes the jewel.
+TRADE2 17 Drudge buy | try 1 | f 4.0 value 50 expected 56.25 | player ['jewel'] -2000 crowns | char [] 17 crowns | weights 1 1 0 0 | jewels in game 30 | Drudge accepts. You take the jewel.
+TRADE2 18 Gripe sell | try 8 | f 12.0 value 50 expected 31 | player ['jewel'] 0 crowns | char [] 0 crowns | weights 1 1 0 0 | jewels in game 30 | You ask Gripe to buy the jewel from you. Gripe refuses to buy the jewel from you.
+TRADE2 18 Gripe give | try 1 | f 12.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 30 | Gripe takes the jewel.
+TRADE2 18 Gripe buy | try 1 | f 12.0 value 50 expected 68.75 | player ['jewel'] -2000 crowns | char [] 18 crowns | weights 1 1 0 0 | jewels in game 30 | Gripe accepts. You take the jewel.
+TRADE2 19 Alvin sell | try 1 | f 5.0 value 50 expected 42 | player [] 1 crowns | char ['jewel'] -42 crowns | weights 0 0 1 1 | jewels in game 30 | You ask Alvin to buy the jewel from you. Alvin accepts. You take 42 crowns.
+TRADE2 19 Alvin give | try 1 | f 5.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 30 | Alvin takes the jewel.
+TRADE2 19 Alvin buy | try 1 | f 5.0 value 50 expected 57.8125 | player ['jewel'] -2000 crowns | char [] 19 crowns | weights 1 1 0 0 | jewels in game 30 | Alvin accepts. You take the jewel.
+TRADE2 20 Nasher sell | try 8 | f 14.0 value 50 expected 28 | player ['jewel'] 0 crowns | char [] 0 crowns | weights 1 1 0 0 | jewels in game 26 | You ask Nasher to buy the jewel from you. Nasher refuses to buy the jewel from you.
+TRADE2 20 Nasher give | try 1 | f 14.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 26 | Nasher takes the jewel.
+TRADE2 20 Nasher buy | try 1 | f 14.0 value 50 expected 71.875 | player ['jewel'] -2000 crowns | char [] 20 crowns | weights 1 1 0 0 | jewels in game 26 | Nasher accepts. You take the jewel.

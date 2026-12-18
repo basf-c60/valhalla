@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63194</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63194</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63193.html">63193</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63194">Map</a></td>
+<td class="next">
+Next: <a href="63227.html">63227</a>
+</td>
+</tr>
+</table>
+<div class="description">63194: Graphics command 13: flash the colours of a character</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by line <a href="../reference/basic_listing.html#l7550">7550</a> (gemb), which line <a href="../reference/basic_listing.html#l122">122</a> uses on the player after "Mary is not amused...". Changes the ink of three character cells to magenta, blue and red in turn, with a pause after each, and then changes it back to black.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63194"></span>63194</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="1">Is the command string x$ exactly 2 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63196"></span>63196</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if x$ is not 2 characters long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63199"></span>63199</td>
+<td class="instruction">LD A,(<a href="57141.html#57145">57145</a>)</td>
+<td class="comment-1" rowspan="1">A=drawing y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63202"></span>63202</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63203"></span>63203</td>
+<td class="instruction">CALL <a href="56962.html">56962</a></td>
+<td class="comment-1" rowspan="1">Convert to a character row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63206"></span>63206</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=column (the parameter)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63207"></span>63207</td>
+<td class="instruction">LD (<a href="63260.html">63260</a>),BC</td>
+<td class="comment-1" rowspan="1">Store the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63211"></span>63211</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">A=3: magenta</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63213"></span>63213</td>
+<td class="instruction">CALL <a href="63227.html">63227</a></td>
+<td class="comment-1" rowspan="1">Set the ink and pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63216"></span>63216</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1: blue</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63218"></span>63218</td>
+<td class="instruction">CALL <a href="63227.html">63227</a></td>
+<td class="comment-1" rowspan="1">Set the ink and pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63221"></span>63221</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">A=2: red</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63223"></span>63223</td>
+<td class="instruction">CALL <a href="63227.html">63227</a></td>
+<td class="comment-1" rowspan="1">Set the ink and pause</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63226"></span>63226</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: black, and fall through to set it</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63193.html">63193</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63194">Map</a></td>
+<td class="next">
+Next: <a href="63227.html">63227</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

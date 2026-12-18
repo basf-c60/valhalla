@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Data at 47855</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Data at 47855</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47849.html">47849</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47855">Map</a></td>
+<td class="next">
+Next: <a href="48163.html">48163</a>
+</td>
+</tr>
+</table>
+<div class="description">47855: Variable p$() (character array)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Properties: 100 entries of 3 characters. FN w and FN j (line <a href="../reference/basic_listing.html#l42">42</a>) read the second and third characters. FN s reads the first, but it is used only by FN t, which is never called. For an object, p$(t,2) is its weight and p$(t,3) its value. For a character, p$(n,2) is the weight it is carrying, and p$(n,3) is its home, which line <a href="../reference/basic_listing.html#l4010">4010</a> compares with the location. Line <a href="../reference/basic_listing.html#l1360">1360</a> compares p$(n,1) with "9". If it is above "9", as it is for Gore, Raven, Nidhog and Nasher, the attacker steps next to the defender before a fight; the values 51 to 55 of the other characters do nothing. See the <a href="../reference/characters.html#p1">Characters page</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47855"></span>47855</td>
+<td class="instruction">DEFB 208,49,1,2,100,0,3,0</td>
+<td class="comment-1" rowspan="1">Name, length and dimensions</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47863"></span>47863</td>
+<td class="instruction">DEFB 51,0,71</td>
+<td class="comment-1" rowspan="1">Properties of 1 (you)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47866"></span>47866</td>
+<td class="instruction">DEFB 51,37,71</td>
+<td class="comment-1" rowspan="1">Properties of 2 (Loki)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47869"></span>47869</td>
+<td class="instruction">DEFB 51,43,69</td>
+<td class="comment-1" rowspan="1">Properties of 3 (Odin)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47872"></span>47872</td>
+<td class="instruction">DEFB 51,38,71</td>
+<td class="comment-1" rowspan="1">Properties of 4 (Thor)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47875"></span>47875</td>
+<td class="instruction">DEFB 51,30,70</td>
+<td class="comment-1" rowspan="1">Properties of 5 (Boldir)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47878"></span>47878</td>
+<td class="instruction">DEFB 52,36,62</td>
+<td class="comment-1" rowspan="1">Properties of 6 (Saga)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47881"></span>47881</td>
+<td class="instruction">DEFB 53,19,48</td>
+<td class="comment-1" rowspan="1">Properties of 7 (Kon)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47884"></span>47884</td>
+<td class="instruction">DEFB 52,37,52</td>
+<td class="comment-1" rowspan="1">Properties of 8 (Kir)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47887"></span>47887</td>
+<td class="instruction">DEFB 54,9,58</td>
+<td class="comment-1" rowspan="1">Properties of 9 (Thudd)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47890"></span>47890</td>
+<td class="instruction">DEFB 52,27,21</td>
+<td class="comment-1" rowspan="1">Properties of 10 (Hel)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47893"></span>47893</td>
+<td class="instruction">DEFB 52,23,51</td>
+<td class="comment-1" rowspan="1">Properties of 11 (Talis)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47896"></span>47896</td>
+<td class="instruction">DEFB 59,5,31</td>
+<td class="comment-1" rowspan="1">Properties of 12 (Gore)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47899"></span>47899</td>
+<td class="instruction">DEFB 62,7,39</td>
+<td class="comment-1" rowspan="1">Properties of 13 (Nidhog)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47902"></span>47902</td>
+<td class="instruction">DEFB 52,15,53</td>
+<td class="comment-1" rowspan="1">Properties of 14 (Idun)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47905"></span>47905</td>
+<td class="instruction">DEFB 51,22,60</td>
+<td class="comment-1" rowspan="1">Properties of 15 (Heimdal)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47908"></span>47908</td>
+<td class="instruction">DEFB 51,26,49</td>
+<td class="comment-1" rowspan="1">Properties of 16 (Bragi)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47911"></span>47911</td>
+<td class="instruction">DEFB 55,4,55</td>
+<td class="comment-1" rowspan="1">Properties of 17 (Drudge)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47914"></span>47914</td>
+<td class="instruction">DEFB 54,9,38</td>
+<td class="comment-1" rowspan="1">Properties of 18 (Gripe)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47917"></span>47917</td>
+<td class="instruction">DEFB 53,19,75</td>
+<td class="comment-1" rowspan="1">Properties of 19 (Alvin)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47920"></span>47920</td>
+<td class="instruction">DEFB 62,9,49</td>
+<td class="comment-1" rowspan="1">Properties of 20 (Nasher)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47923"></span>47923</td>
+<td class="instruction">DEFB 53,10,40</td>
+<td class="comment-1" rowspan="1">Properties of 21 (Rankle)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47926"></span>47926</td>
+<td class="instruction">DEFB 54,11,64</td>
+<td class="comment-1" rowspan="1">Properties of 22 (Boogi)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47929"></span>47929</td>
+<td class="instruction">DEFB 53,12,66</td>
+<td class="comment-1" rowspan="1">Properties of 23 (Mary)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47932"></span>47932</td>
+<td class="instruction">DEFB 53,13,23</td>
+<td class="comment-1" rowspan="1">Properties of 24 (Klepto)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47935"></span>47935</td>
+<td class="instruction">DEFB 54,26,50</td>
+<td class="comment-1" rowspan="1">Properties of 25 (Od)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47938"></span>47938</td>
+<td class="instruction">DEFB 54,29,21</td>
+<td class="comment-1" rowspan="1">Properties of 26 (Tyr)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47941"></span>47941</td>
+<td class="instruction">DEFB 51,7,69</td>
+<td class="comment-1" rowspan="1">Properties of 27 (Mistra)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47944"></span>47944</td>
+<td class="instruction">DEFB 52,11,76</td>
+<td class="comment-1" rowspan="1">Properties of 28 (Snor)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47947"></span>47947</td>
+<td class="instruction">DEFB 53,8,39</td>
+<td class="comment-1" rowspan="1">Properties of 29 (Glut)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47950"></span>47950</td>
+<td class="instruction">DEFB 54,10,47</td>
+<td class="comment-1" rowspan="1">Properties of 30 (Grunt)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47953"></span>47953</td>
+<td class="instruction">DEFB 54,12,65</td>
+<td class="comment-1" rowspan="1">Properties of 31 (Krank)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47956"></span>47956</td>
+<td class="instruction">DEFB 53,7,68</td>
+<td class="comment-1" rowspan="1">Properties of 32 (Klout)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47959"></span>47959</td>
+<td class="instruction">DEFB 55,11,71</td>
+<td class="comment-1" rowspan="1">Properties of 33 (Leer)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47962"></span>47962</td>
+<td class="instruction">DEFB 54,12,47</td>
+<td class="comment-1" rowspan="1">Properties of 34 (Bug)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47965"></span>47965</td>
+<td class="instruction">DEFB 51,8,71</td>
+<td class="comment-1" rowspan="1">Properties of 35 (Skadi)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47968"></span>47968</td>
+<td class="instruction">DEFB 53,6,67</td>
+<td class="comment-1" rowspan="1">Properties of 36 (Frantic)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47971"></span>47971</td>
+<td class="instruction">DEFB 54,4,29</td>
+<td class="comment-1" rowspan="1">Properties of 37 (Gastro)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47974"></span>47974</td>
+<td class="instruction">DEFB 51,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 38 (Snake)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47977"></span>47977</td>
+<td class="instruction">DEFB 59,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 39 (Raven)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47980"></span>47980</td>
+<td class="instruction">DEFB 61,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 40 (n)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47983"></span>47983</td>
+<td class="instruction">DEFB 61,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 41 (ne)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47986"></span>47986</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 42 (e)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47989"></span>47989</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 43 (se)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47992"></span>47992</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 44 (s)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47995"></span>47995</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 45 (sw)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="47998"></span>47998</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 46 (w)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48001"></span>48001</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 47 (nw)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48004"></span>48004</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 48</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48007"></span>48007</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 49</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48010"></span>48010</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 50</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48013"></span>48013</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 51</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48016"></span>48016</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 52</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48019"></span>48019</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 53</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48022"></span>48022</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 54</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48025"></span>48025</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 55</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48028"></span>48028</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 56</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48031"></span>48031</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 57</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48034"></span>48034</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 58</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48037"></span>48037</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 59</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48040"></span>48040</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 60</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48043"></span>48043</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 61</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48046"></span>48046</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 62</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48049"></span>48049</td>
+<td class="instruction">DEFB 0,5,10</td>
+<td class="comment-1" rowspan="1">Properties of 63 (axe)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48052"></span>48052</td>
+<td class="instruction">DEFB 0,12,180</td>
+<td class="comment-1" rowspan="1">Properties of 64 (Felstrong)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48055"></span>48055</td>
+<td class="instruction">DEFB 0,12,10</td>
+<td class="comment-1" rowspan="1">Properties of 65 (shield)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48058"></span>48058</td>
+<td class="instruction">DEFB 0,1,5</td>
+<td class="comment-1" rowspan="1">Properties of 66 (lightning)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48061"></span>48061</td>
+<td class="instruction">DEFB 0,8,35</td>
+<td class="comment-1" rowspan="1">Properties of 67 (sword)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48064"></span>48064</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 68 (chest)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48067"></span>48067</td>
+<td class="instruction">DEFB 0,14,242</td>
+<td class="comment-1" rowspan="1">Properties of 69 (Skalir)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48070"></span>48070</td>
+<td class="instruction">DEFB 0,1,1</td>
+<td class="comment-1" rowspan="1">Properties of 70 (wine)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48073"></span>48073</td>
+<td class="instruction">DEFB 0,1,50</td>
+<td class="comment-1" rowspan="1">Properties of 71 (jewel)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48076"></span>48076</td>
+<td class="instruction">DEFB 0,20,210</td>
+<td class="comment-1" rowspan="1">Properties of 72 (Skornir)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48079"></span>48079</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 73 (cupboard)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48082"></span>48082</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 74</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48085"></span>48085</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 75</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48088"></span>48088</td>
+<td class="instruction">DEFB 0,1,0</td>
+<td class="comment-1" rowspan="1">Properties of 76 (stone)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48091"></span>48091</td>
+<td class="instruction">DEFB 0,4,0</td>
+<td class="comment-1" rowspan="1">Properties of 77 (rock)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48094"></span>48094</td>
+<td class="instruction">DEFB 0,7,220</td>
+<td class="comment-1" rowspan="1">Properties of 78 (Drapnir)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48097"></span>48097</td>
+<td class="instruction">DEFB 0,2,200</td>
+<td class="comment-1" rowspan="1">Properties of 79 (Ofnir)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48100"></span>48100</td>
+<td class="instruction">DEFB 0,1,25</td>
+<td class="comment-1" rowspan="1">Properties of 80 (key)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48103"></span>48103</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 81</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48106"></span>48106</td>
+<td class="instruction">DEFB 0,20,255</td>
+<td class="comment-1" rowspan="1">Properties of 82 (Grimnir)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48109"></span>48109</td>
+<td class="instruction">DEFB 0,10,20</td>
+<td class="comment-1" rowspan="1">Properties of 83 (helmet)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48112"></span>48112</td>
+<td class="instruction">DEFB 0,1,1</td>
+<td class="comment-1" rowspan="1">Properties of 84</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48115"></span>48115</td>
+<td class="instruction">DEFB 0,5,40</td>
+<td class="comment-1" rowspan="1">Properties of 85 (ring)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48118"></span>48118</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 86</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48121"></span>48121</td>
+<td class="instruction">DEFB 0,1,10</td>
+<td class="comment-1" rowspan="1">Properties of 87 (fireball)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48124"></span>48124</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 88 (north)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48127"></span>48127</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 89 (northeast)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48130"></span>48130</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 90 (east)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48133"></span>48133</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 91 (southeast)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48136"></span>48136</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 92 (south)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48139"></span>48139</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 93 (southwest)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48142"></span>48142</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 94 (west)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48145"></span>48145</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 95 (northwest)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48148"></span>48148</td>
+<td class="instruction">DEFB 0,2,5</td>
+<td class="comment-1" rowspan="1">Properties of 96 (food)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48151"></span>48151</td>
+<td class="instruction">DEFB 0,1,0</td>
+<td class="comment-1" rowspan="1">Properties of 97 (crown)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48154"></span>48154</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 98</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48157"></span>48157</td>
+<td class="instruction">DEFB 0,0,0</td>
+<td class="comment-1" rowspan="1">Properties of 99 (me)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="48160"></span>48160</td>
+<td class="instruction">DEFB 32,32,32</td>
+<td class="comment-1" rowspan="1">Properties of 100</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="47849.html">47849</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#47855">Map</a></td>
+<td class="next">
+Next: <a href="48163.html">48163</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

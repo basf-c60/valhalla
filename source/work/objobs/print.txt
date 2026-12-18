@@ -1,0 +1,9 @@
+PRINT go east, before print | bytes sent to the printer so far 0 | pf 0 | heim, which is in an area of lakes in Asgard. The way east is blocked.
+PRINT look, before print | bytes sent to the printer so far 0 | pf 0 | This doesn't make sense:- You lock.
+PRINT print | bytes sent to the printer so far 0 | pf 1 | 
+PRINT go west, after print | bytes sent to the printer so far 22627 | pf 1 | Raven Boldir^ Thor arrives. Idun arrives. Skadi arrives. Loki arrives.
+PRINT look, after print | bytes sent to the printer so far 26741 | pf 1 | This doesn't make sense:- You lock.
+PRINT noprint | bytes sent to the printer so far 26741 | pf 0 | 
+PRINT go east, after noprint | bytes sent to the printer so far 26741 | pf 0 | ldir arrives. Idun arrives. Loki arrives. Thor arrives. Skadi arrives.
+PRINT copy | bytes sent to the printer so far 71974 | pf 0 | 
+PRINT summary | bytes: after print and a move 22627 | look 4114 | after noprint and a move 0 | copy 45233 | per text line 2056 | COPY lines 176 rows x 257 = 45232

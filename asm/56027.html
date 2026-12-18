@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56027</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56027</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55988.html">55988</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56027">Map</a></td>
+<td class="next">
+Next: <a href="56170.html">56170</a>
+</td>
+</tr>
+</table>
+<div class="description">56027: Scatter random strokes (six inline parameter bytes)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called with six parameter bytes after the CALL instruction, which give the area and the stroke heights. Reads them by pointing the stack pointer at them. Uses the random number generator (<a href="55988.html">55988</a>) to place short vertical strokes, such as grass and reeds, across the area.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56027"></span>56027</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=address of the parameters (the return address)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56028"></span>56028</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="1">Copy it to DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56029"></span>56029</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1">DE=the address of the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56030"></span>56030</td>
+<td class="instruction">LD BC,6</td>
+<td class="comment-1" rowspan="1">The parameters are 6 bytes long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56033"></span>56033</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">HL=the real return address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56034"></span>56034</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Put it on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56035"></span>56035</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56036"></span>56036</td>
+<td class="instruction">LD (<a href="56940.html#56942">56942</a>),SP</td>
+<td class="comment-1" rowspan="1">Save the stack pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56040"></span>56040</td>
+<td class="instruction">LD SP,HL</td>
+<td class="comment-1" rowspan="1">Point the stack pointer at the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56041"></span>56041</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=first two parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56042"></span>56042</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">BC=next two</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56043"></span>56043</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">DE=last two</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56044"></span>56044</td>
+<td class="instruction">LD SP,(<a href="56940.html#56942">56942</a>)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56048"></span>56048</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=H</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56049"></span>56049</td>
+<td class="instruction">LD (56106),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 10 instruction at <a href="56027.html#56105">56105</a> (the widest gap)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56052"></span>56052</td>
+<td class="instruction">CALL <a href="56172.html">56172</a></td>
+<td class="comment-1" rowspan="1">Make a mask from it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56055"></span>56055</td>
+<td class="instruction">LD (56104),A</td>
+<td class="comment-1" rowspan="1">Write it into the AND 15 instruction at <a href="56027.html#56103">56103</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56058"></span>56058</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56059"></span>56059</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Plus one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56060"></span>56060</td>
+<td class="instruction">LD (56131),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 156 instructions at <a href="56027.html#56130">56130</a>...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56063"></span>56063</td>
+<td class="instruction">LD (56192),A</td>
+<td class="comment-1" rowspan="1">...and <a href="56172.html#56191">56191</a> (the top limit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56066"></span>56066</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56067"></span>56067</td>
+<td class="instruction">LD (56135),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 129 instructions at <a href="56027.html#56134">56134</a>...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56070"></span>56070</td>
+<td class="instruction">LD (56196),A</td>
+<td class="comment-1" rowspan="1">...and <a href="56172.html#56195">56195</a> (the bottom limit)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56073"></span>56073</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56074"></span>56074</td>
+<td class="instruction">LD (<a href="56170.html">56170</a>),A</td>
+<td class="comment-1" rowspan="1">Starting row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56077"></span>56077</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56078"></span>56078</td>
+<td class="instruction">SRL A</td>
+<td class="comment-1" rowspan="1">Half of it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56080"></span>56080</td>
+<td class="instruction">LD (56121),A</td>
+<td class="comment-1" rowspan="1">Write it into the SUB 1 instruction at <a href="56027.html#56120">56120</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56083"></span>56083</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56084"></span>56084</td>
+<td class="instruction">LD (56117),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 3 instruction at <a href="56027.html#56116">56116</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56087"></span>56087</td>
+<td class="instruction">CALL <a href="56172.html">56172</a></td>
+<td class="comment-1" rowspan="1">Make a mask from it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56090"></span>56090</td>
+<td class="instruction">LD (56115),A</td>
+<td class="comment-1" rowspan="1">Write it into the AND 3 instruction at <a href="56027.html#56114">56114</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56093"></span>56093</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=L: starting column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56094"></span>56094</td>
+<td class="instruction">LD (56142),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD D,3 instruction at <a href="56027.html#56141">56141</a> (the stroke length)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56097"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="56172.html">56172</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56097"></span>56097</td>
+<td class="instruction">CALL <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">Next random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56100"></span>56100</td>
+<td class="instruction">LD A,(<a href="55984.html">55984</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56103"></span>56103</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Mask it (the operand is written by the instruction at <a href="56027.html#56055">56055</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56105"></span>56105</td>
+<td class="instruction">CP 10</td>
+<td class="comment-1" rowspan="1">Within range? (the operand is written by the instruction at <a href="56027.html#56049">56049</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56107"></span>56107</td>
+<td class="instruction">JR NC,56097</td>
+<td class="comment-1" rowspan="1">Try again if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56109"></span>56109</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Plus one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56110"></span>56110</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=gap to the next stroke</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56111"></span>56111</td>
+<td class="instruction">LD A,(<a href="55984.html#55985">55985</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56114"></span>56114</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Mask it (the operand is written by the instruction at <a href="56027.html#56090">56090</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56116"></span>56116</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Within range? (the operand is written by the instruction at <a href="56027.html#56084">56084</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56118"></span>56118</td>
+<td class="instruction">JR NC,56097</td>
+<td class="comment-1" rowspan="1">Try again if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56120"></span>56120</td>
+<td class="instruction">SUB 1</td>
+<td class="comment-1" rowspan="1">Make it a step up or down (the operand is written by the instruction at <a href="56027.html#56080">56080</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56122"></span>56122</td>
+<td class="instruction">LD (56190),A</td>
+<td class="comment-1" rowspan="1">Write it into the ADD A,1 instruction at <a href="56172.html#56189">56189</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56125"></span>56125</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56126"></span>56126</td>
+<td class="instruction">LD A,(<a href="56170.html">56170</a>)</td>
+<td class="comment-1" rowspan="1">A=stroke row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56129"></span>56129</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Move it up or down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56130"></span>56130</td>
+<td class="instruction">CP 156</td>
+<td class="comment-1" rowspan="1">Above the top limit? (operand changed by <a href="56027.html#56060">56060</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56132"></span>56132</td>
+<td class="instruction">JR NC,56097</td>
+<td class="comment-1" rowspan="1">Try again if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56134"></span>56134</td>
+<td class="instruction">CP 129</td>
+<td class="comment-1" rowspan="1">Below the bottom limit? (operand changed by <a href="56027.html#56067">56067</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56136"></span>56136</td>
+<td class="instruction">JR C,56097</td>
+<td class="comment-1" rowspan="1">Try again if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56138"></span>56138</td>
+<td class="instruction">LD (<a href="56170.html">56170</a>),A</td>
+<td class="comment-1" rowspan="1">Store the new row</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56141"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="56172.html">56172</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56141"></span>56141</td>
+<td class="instruction">LD D,3</td>
+<td class="comment-1" rowspan="1">D=stroke length (the operand is written by the instruction at <a href="56027.html#56094">56094</a>)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56143"></span>56143</td>
+<td class="instruction">LD A,(<a href="56170.html">56170</a>)</td>
+<td class="comment-1" rowspan="1">A=stroke row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56146"></span>56146</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the counters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56147"></span>56147</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56148"></span>56148</td>
+<td class="instruction">LD A,(<a href="56170.html#56171">56171</a>)</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56151"></span>56151</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56152"></span>56152</td>
+<td class="instruction">CALL <a href="56208.html">56208</a></td>
+<td class="comment-1" rowspan="1">Draw a stroke or plot a dot (the address is written by <a href="56815.html">56815</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56155"></span>56155</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the counters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56156"></span>56156</td>
+<td class="instruction">LD HL,<a href="56170.html#56171">56171</a></td>
+<td class="comment-1" rowspan="1">Point HL at the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56159"></span>56159</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Next column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56160"></span>56160</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return at the right edge of the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56161"></span>56161</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="1">Count the stroke length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56162"></span>56162</td>
+<td class="instruction">JR Z,<a href="56172.html#56186">56186</a></td>
+<td class="comment-1" rowspan="1">Change the row when the stroke is done</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56164"></span>56164</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1">Count the gap</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56165"></span>56165</td>
+<td class="instruction">JR NZ,56143</td>
+<td class="comment-1" rowspan="1">Carry on</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56167"></span>56167</td>
+<td class="instruction">JP 56097</td>
+<td class="comment-1" rowspan="1">Start a new stroke</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55988.html">55988</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56027">Map</a></td>
+<td class="next">
+Next: <a href="56170.html">56170</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55019</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55019</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54993.html">54993</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55019">Map</a></td>
+<td class="next">
+Next: <a href="55078.html">55078</a>
+</td>
+</tr>
+</table>
+<div class="description">55019: Print the text window</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by RANDOMIZE USR priad after each new line of text, and by the line editor when SYMBOL SHIFT+Z (:) is pressed. Points the view at the last five lines of the 20-line buffer n$, and prints those 160 characters in the lower screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55019"></span>55019</td>
+<td class="instruction">DI</td>
+<td class="comment-1" rowspan="1">Disable interrupts while printing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55020"></span>55020</td>
+<td class="instruction">LD HL,(23627)</td>
+<td class="comment-1" rowspan="1">HL=VARS</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55023"></span>55023</td>
+<td class="instruction">LD DE,6</td>
+<td class="comment-1" rowspan="1">n$ is the first variable; its text starts 6 bytes in</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55026"></span>55026</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=address of n$(1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55027"></span>55027</td>
+<td class="instruction">LD (<a href="53715.html#53961">53961</a>),HL</td>
+<td class="comment-1" rowspan="1">Store it as the top of the text window buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55030"></span>55030</td>
+<td class="instruction">LD DE,480</td>
+<td class="comment-1" rowspan="1">Text row 16 of the 20 in the buffer...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55033"></span>55033</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">...is the first of the last five lines</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55034"></span>55034</td>
+<td class="instruction">LD (<a href="53715.html#53948">53948</a>),HL</td>
+<td class="comment-1" rowspan="1">Show the text from there</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55037"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="55078.html">55078</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55037"></span>55037</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Save the alternate registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55038"></span>55038</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the address of the text to show</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55039"></span>55039</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the line length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55040"></span>55040</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55041"></span>55041</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: channel K</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55042"></span>55042</td>
+<td class="instruction">CALL 5633</td>
+<td class="comment-1" rowspan="1">Open channel K</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55045"></span>55045</td>
+<td class="instruction">LD L,(IY+87)</td>
+<td class="comment-1" rowspan="1">L=P-FLAG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55048"></span>55048</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55049"></span>55049</td>
+<td class="instruction">SET 2,(IY+87)</td>
+<td class="comment-1" rowspan="1">Set bit 2 of P-FLAG while printing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55053"></span>55053</td>
+<td class="instruction">LD HL,(<a href="53715.html#53948">53948</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the first line to show</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55056"></span>55056</td>
+<td class="instruction">LD BC,160</td>
+<td class="comment-1" rowspan="1">BC=160 characters (five lines)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55059"></span>55059</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Push the address of the text</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55060"></span>55060</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Push the number of characters (the low byte is read)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55061"></span>55061</td>
+<td class="instruction">LD B,7</td>
+<td class="comment-1" rowspan="1">B=7: line 7 of the lower screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55063"></span>55063</td>
+<td class="instruction">CALL <a href="54477.html">54477</a></td>
+<td class="comment-1" rowspan="1">Print the five lines</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55066"></span>55066</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Drop the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55067"></span>55067</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Recover the saved P-FLAG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55068"></span>55068</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore P-FLAG</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55069"></span>55069</td>
+<td class="instruction">LD (IY+87),L</td>
+<td class="comment-1" rowspan="1">Put P-FLAG back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55072"></span>55072</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the alternate registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55073"></span>55073</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the third alternate register</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55074"></span>55074</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the second alternate register</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55075"></span>55075</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the main registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55076"></span>55076</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55077"></span>55077</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54993.html">54993</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55019">Map</a></td>
+<td class="next">
+Next: <a href="55078.html">55078</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61249</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61249</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61247.html">61247</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61249">Map</a></td>
+<td class="next">
+Next: <a href="61354.html">61354</a>
+</td>
+</tr>
+</table>
+<div class="description">61249: Walk a character (continued)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Part of <a href="61071.html">61071</a>, after its two variables at <a href="61247.html">61247</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61249"></span>61249</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61250"></span>61250</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1">Rotate the nibbles back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61252"></span>61252</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL two bytes on</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61253"></span>61253</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61254"></span>61254</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1">Rotate the frame nibbles: A=the high nibble</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61256"></span>61256</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=that frame number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61257"></span>61257</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1">Rotate again: A=the next nibble</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61259"></span>61259</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Are the two frame numbers the same?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61260"></span>61260</td>
+<td class="instruction">JR Z,61267</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61262"></span>61262</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Otherwise increase A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61263"></span>61263</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1">and rotate it back in</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61265"></span>61265</td>
+<td class="instruction">JR <a href="61071.html#61222">61222</a></td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61267"></span>61267</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61268"></span>61268</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1">Rotate 0 in</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61270"></span>61270</td>
+<td class="instruction">JR <a href="61071.html#61222">61222</a></td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61272"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="61071.html">61071</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61272"></span>61272</td>
+<td class="instruction">LD B,40</td>
+<td class="comment-1" rowspan="1">B=delay (the operand is written by the instruction at <a href="61071.html#61149">61149</a>)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61274"></span>61274</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the outer counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61275"></span>61275</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0: 256 times round the inner loop</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61277"></span>61277</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61278"></span>61278</td>
+<td class="instruction">DJNZ 61277</td>
+<td class="comment-1" rowspan="1">Inner delay loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61280"></span>61280</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the outer counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61281"></span>61281</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61282"></span>61282</td>
+<td class="instruction">DJNZ 61274</td>
+<td class="comment-1" rowspan="1">Outer delay loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61284"></span>61284</td>
+<td class="instruction">LD HL,23296</td>
+<td class="comment-1" rowspan="1">Point HL at the first copy (the frame on screen)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61287"></span>61287</td>
+<td class="instruction">CALL <a href="61784.html">61784</a></td>
+<td class="comment-1" rowspan="1">Erase it (XOR)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61290"></span>61290</td>
+<td class="instruction">LD A,(<a href="61247.html">61247</a>)</td>
+<td class="comment-1" rowspan="1">A=steps left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61293"></span>61293</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Is this the last one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61294"></span>61294</td>
+<td class="instruction">JR Z,61321</td>
+<td class="comment-1" rowspan="1">Finish if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61296"></span>61296</td>
+<td class="instruction">LD (<a href="61247.html">61247</a>),A</td>
+<td class="comment-1" rowspan="1">Store the steps left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61299"></span>61299</td>
+<td class="instruction">LD A,(<a href="57141.html#57144">57144</a>)</td>
+<td class="comment-1" rowspan="1">A=x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61302"></span>61302</td>
+<td class="instruction">ADD A,1</td>
+<td class="comment-1" rowspan="1">Move one pixel (the operand is written by the instruction at <a href="61071.html#61121">61121</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61304"></span>61304</td>
+<td class="instruction">LD (<a href="57141.html#57144">57144</a>),A</td>
+<td class="comment-1" rowspan="1">Store the new x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61307"></span>61307</td>
+<td class="instruction">LD HL,23356</td>
+<td class="comment-1" rowspan="1">Copy the second buffer (the next frame) to the first</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61310"></span>61310</td>
+<td class="instruction">LD DE,23296</td>
+<td class="comment-1" rowspan="1">The first buffer is at 23296</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61313"></span>61313</td>
+<td class="instruction">LD BC,55</td>
+<td class="comment-1" rowspan="1">The definition is 55 bytes long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61316"></span>61316</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the next frame into the first buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61318"></span>61318</td>
+<td class="instruction">JP <a href="61071.html#61195">61195</a></td>
+<td class="comment-1" rowspan="1">Draw the next step</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61321"></span>61321</td>
+<td class="instruction">JP <a href="61906.html">61906</a></td>
+<td class="comment-1" rowspan="1">Draw the character at its final position</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61324"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="61977.html">61977</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61324"></span>61324</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=character number (g)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61325"></span>61325</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61326"></span>61326</td>
+<td class="instruction">CALL <a href="61354.html">61354</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if the number is 64 or more</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61329"></span>61329</td>
+<td class="instruction">CALL <a href="61369.html">61369</a></td>
+<td class="comment-1" rowspan="1">Find the character record and sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61332"></span>61332</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61333"></span>61333</td>
+<td class="instruction">CALL <a href="62138.html">62138</a></td>
+<td class="comment-1" rowspan="1">Set the sprite position from x and y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61336"></span>61336</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=direction (d)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61337"></span>61337</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing left or right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61339"></span>61339</td>
+<td class="instruction">CALL <a href="61465.html">61465</a></td>
+<td class="comment-1" rowspan="1">Turn the sprites that way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61342"></span>61342</td>
+<td class="instruction">CALL <a href="61613.html">61613</a></td>
+<td class="comment-1" rowspan="1">Choose which body parts are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61345"></span>61345</td>
+<td class="instruction">CALL <a href="61644.html">61644</a></td>
+<td class="comment-1" rowspan="1">Choose which limb positions are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61348"></span>61348</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61351"></span>61351</td>
+<td class="instruction">JP <a href="61906.html">61906</a></td>
+<td class="comment-1" rowspan="1">Draw the character</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61247.html">61247</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61249">Map</a></td>
+<td class="next">
+Next: <a href="61354.html">61354</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54886</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54886</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54846.html">54846</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54886">Map</a></td>
+<td class="next">
+Next: <a href="54937.html">54937</a>
+</td>
+</tr>
+</table>
+<div class="description">54886: Insert a character at the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="54571.html">54571</a> for normal keys and by <a href="55283.html">55283</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54886"></span>54886</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=the character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54887"></span>54887</td>
+<td class="instruction">SET 5,(IY+1)</td>
+<td class="comment-1" rowspan="1">Bit 5 of FLAGS: redraw the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54891"></span>54891</td>
+<td class="instruction">LD HL,(<a href="53715.html#53942">53942</a>)</td>
+<td class="comment-1" rowspan="1">L=length of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54894"></span>54894</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54895"></span>54895</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="1">HL=length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54897"></span>54897</td>
+<td class="instruction">CP 63</td>
+<td class="comment-1" rowspan="1">Is the line <a href="../reference/basic_listing.html#l63">63</a> characters long already?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54899"></span>54899</td>
+<td class="instruction">RET NC</td>
+<td class="comment-1" rowspan="1">Return if so (the line is full)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54900"></span>54900</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54901"></span>54901</td>
+<td class="instruction">LD A,(<a href="53715.html#53941">53941</a>)</td>
+<td class="comment-1" rowspan="1">A=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54904"></span>54904</td>
+<td class="instruction">SUB L</td>
+<td class="comment-1" rowspan="1">Subtract the length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54905"></span>54905</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">A=number of characters after the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54907"></span>54907</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Plus one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54908"></span>54908</td>
+<td class="instruction">LD BC,<a href="53715.html#53981">53981</a></td>
+<td class="comment-1" rowspan="1">BC=start of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54911"></span>54911</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">HL=address of the end of the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54912"></span>54912</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="1">DE=HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54913"></span>54913</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1">E=the offset of the end of the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54914"></span>54914</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">DE=HL+1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54915"></span>54915</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">BC=number of characters to move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54916"></span>54916</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">BC=the number of characters to move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54918"></span>54918</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Are there any?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54920"></span>54920</td>
+<td class="instruction">JR Z,54928</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54922"></span>54922</td>
+<td class="instruction">LDDR</td>
+<td class="comment-1" rowspan="1">Open a gap at the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54924"></span>54924</td>
+<td class="instruction">RES 6,(IX+0)</td>
+<td class="comment-1" rowspan="1">The cursor has been overwritten</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54928"></span>54928</td>
+<td class="instruction">INC (IX+2)</td>
+<td class="comment-1" rowspan="1">The line is one character longer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54931"></span>54931</td>
+<td class="instruction">INC (IX+1)</td>
+<td class="comment-1" rowspan="1">Move the cursor right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54934"></span>54934</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">A=the character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54935"></span>54935</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Put it in the gap</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54936"></span>54936</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54846.html">54846</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54886">Map</a></td>
+<td class="next">
+Next: <a href="54937.html">54937</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

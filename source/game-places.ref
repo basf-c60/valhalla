@@ -1,0 +1,381 @@
+[MapContent]
+<h2 id="short">Short answers</h2><ul>
+<li><b>Background.</b> The picture of a location is built from four things: its terrain, the terrain of the location to its north (drawn on the skyline), up to five building features stored with the location, and random details. Both random number generators are seeded from the location number, so the random details come out the same on every visit (lines #LINK(BasicListing#l7010)(7010) to #LINK(BasicListing#l7039)(7039)). <a href="#draw">More</a>.</li>
+<li><b>Regions.</b> Only the location number decides the region (line #LINK(BasicListing#l3915)(3915)). Locations 1 to 45 are Hell. Of the rest, the left five columns are Midgard and the right four are Asgard. <a href="#regions">More</a>.</li>
+<li><b>Owners.</b> A location has an owner only in its name. The special-location record holds a word for the name, and a name such as "Krank's" is printed as "Krank's hall". The name has no other effect, and the owner need not live there. <a href="#owners">More</a>.</li>
+<li><b>Getting in.</b> Every location can be entered, but not always freely. A move needs an exit in the map data. A special location has extra exits with conditions: an object must be carried or not carried, or a character must be there or not there. These conditions belong to the location being left. Ringways need the ring, and a player who dies comes back at 30, 39 or 21. <a href="#moves">More</a>.</li>
+</ul>
+<h2 id="grid">The 81 locations</h2>
+<p>The world is a grid of 9 by 9 locations held in the array m$ (#R48951), with one 18-byte record each. North is at the top: a location is 9 more than the one to its south, and 1 more than the one to its west (line #LINK(BasicListing#l3810)(3810)). Each cell below gives the number, the name or the terrain, and (by its colour) the region. A cell with a red edge is a special location, which has a record in s$ as well. "R" marks a ringway, and "D" a place where a dead player comes back.</p>
+<table class="mapgrid" style="border-collapse:collapse;margin:0.5em 0">
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:2px solid #a00;"><b>73</b> R<br>Krank&#x27;s hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>74</b> R<br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>75</b> R<br>mountains</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>76</b> R<br>lakes</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>77</b> R<br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:1px solid #888;"><b>78</b> R<br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:2px solid #a00;"><b>79</b><br>Thor&#x27;s hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:2px solid #a00;"><b>80</b><br>VALHALLA</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:2px solid #a00;"><b>81</b> R<br>Ecstasy</td>
+</tr>
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>64</b> R<br>lakes</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:2px solid #a00;"><b>65</b> R<br>Krank&#x27;s hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:2px solid #a00;"><b>66</b><br>El Vinos</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>67</b><br>forest</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>68</b> R<br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:2px solid #a00;"><b>69</b> R<br>forest</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:1px solid #888;"><b>70</b> R<br>mountains</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:2px solid #a00;"><b>71</b> R<br>Valheim</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:2px solid #a00;"><b>72</b> R<br>Loki&#x27;s hall</td>
+</tr>
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>55</b> R<br>forest</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:2px solid #a00;"><b>56</b> R<br>plain</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>57</b> R<br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>58</b> R<br>plain</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>59</b> R<br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:1px solid #888;"><b>60</b> R<br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:1px solid #888;"><b>61</b><br>forest</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:1px solid #888;"><b>62</b><br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:2px solid #a00;"><b>63</b> R<br>lakes</td>
+</tr>
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>46</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>47</b><br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:2px solid #a00;"><b>48</b><br>Hellgate</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:1px solid #888;"><b>49</b> R<br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#d9ead3;border:2px solid #a00;"><b>50</b> R<br>mountains</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:2px solid #a00;"><b>51</b> R<br>lakes</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:1px solid #888;"><b>52</b><br>lakes</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:1px solid #888;"><b>53</b> R<br>mountains</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#cfe2f3;border:1px solid #888;"><b>54</b><br>marsh</td>
+</tr>
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>37</b><br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>38</b><br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>39</b> D<br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>40</b> R<br>Rankle&#x27;s hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>41</b> R<br>Trouble</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>42</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>43</b> R<br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>44</b> R<br>mountains</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>45</b><br>forest</td>
+</tr>
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>28</b> R<br>Despair</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>29</b> R<br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>30</b> R D<br>Hel&#x27;s hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>31</b><br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>32</b><br>Klepto&#x27;s hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>33</b> R<br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>34</b> R<br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>35</b> R<br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>36</b><br>mountains</td>
+</tr>
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>19</b> R<br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>20</b> R<br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>21</b> D<br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>22</b><br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>23</b> R<br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>24</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>25</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>26</b><br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>27</b><br>lakes</td>
+</tr>
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>10</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>11</b> R<br>the Pits</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>12</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>13</b><br>mountains</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>14</b> R<br>Asnir</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>15</b><br>mountains</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>16</b> R<br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>17</b> R<br>plain</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>18</b><br>mountains</td>
+</tr>
+<tr>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>1</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>2</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>3</b><br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>4</b> R<br>hall</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>5</b> R<br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>6</b> R<br>cave</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>7</b><br>icy waste</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:2px solid #a00;"><b>8</b> R<br>marsh</td>
+<td style="width:6.5em;height:3.2em;vertical-align:top;font-size:0.85em;padding:3px;background:#f4c7c3;border:1px solid #888;"><b>9</b> R<br>plain</td>
+</tr>
+</table>
+<p>The colours are Hell (red), Midgard (green) and Asgard (blue). The exits are drawn on the map on the #LINK(Pictures)(Pictures) page.</p>
+<p>A location record in m$ holds these bytes:</p>
+<ul>
+<li>Byte 1: the terrain (1 to 8), or 128 plus the number of a special-location record.</li>
+<li>Byte 2: the exits, one bit for each direction, from north (bit 7) round to north-west (bit 0). Line #LINK(BasicListing#l3760)(3760) reads them into the array c().</li>
+<li>Byte 3: the ringway destination.</li>
+<li>Bytes 4 and 5: the money on the floor.</li>
+<li>Bytes 6 to 17: six objects, with their positions on the screen (position 255 is inside the chest or cupboard there).</li>
+<li>Byte 18: a building feature.</li>
+</ul>
+<p>There are 36 special-location records in s$ (#R50756), 9 bytes each. A record holds the terrain, a word for the name, the objects or characters o1 and o2 of the conditions, more exits (which line #LINK(BasicListing#l3765)(3765) reads into the array k()), and four more building features.</p>
+<h2 id="regions">Regions</h2>
+<p>The region is not stored anywhere. Line #LINK(BasicListing#l3915)(3915) works it out from the location number when the description is printed. The location is in Hell if the number is 45 or less (the bottom five rows). Otherwise it is in Asgard if the column, (h-1) mod 9, is above 4 (the right four columns), and in Midgard if not. That gives 45 locations in Hell, 20 in Midgard (46 to 50, 55 to 59, 64 to 68 and 73 to 77) and 16 in Asgard (51 to 54, 60 to 63, 69 to 72 and 78 to 81). The region is used for nothing else.</p>
+<p>This was checked in the simulator by walking into every location (see <a href="#gallery">the pictures</a>). For 80 of the 80 locations whose description could be read, the game printed exactly the description worked out here from the data, region and name included. The space in "the Pits" (11) and "El Vinos" (66) is character 128, a blank block graphic, in the name. At 80 (VALHALLA) the description scrolled away at once. Walking in there starts the ending, in which every character arrives and congratulates the player (line #LINK(BasicListing#l5135)(5135); see #LINK(Facts#ending)(The ending)).</p>
+<p>The pictures use a second, different list. Line #LINK(BasicListing#l7010)(7010) sends graphics command 19, which selects the red colours of Hell (#R64450), for the locations below 46. It also sends it for 56 (plain, Midgard), 57 (hall, Midgard), 65 (Krank's hall, Midgard), 66 (El Vinos, Midgard) and 81 (Ecstasy, Asgard). So these five places are drawn in the colours of Hell, although the game says that they are in Midgard or Asgard.</p>
+<h2 id="draw">How the picture is drawn</h2>
+<p>When the player arrives (line #LINK(BasicListing#l5105)(5105)), line #LINK(BasicListing#l3760)(3760) reads the location record: the terrain te, the exits and the ringway. (For a special location the terrain is looked up in s$, and a terrain of 0 becomes 3, a plain.) Line #LINK(BasicListing#l3770)(3770) sets tb, the terrain of the location to the north (3 for the top row, 6 for a hall). Then the subroutine at line #LINK(BasicListing#l7010)(7010) draws the picture:</p><ol>
+<li>RANDOMIZE h*ln*k5, that is 500 times the location number, so that every random choice that follows comes out the same each time the location is drawn.</li>
+<li>Graphics command 19 for the Hell colours, as described under <a href="#regions">Regions</a>.</li>
+<li>Graphics command 1 (#R58051) with the two halves of the location number, te and tb. It seeds the scenery's own random number generator from the location number (#R56885), clears the picture, and draws the terrain te (the routines are listed on the #LINK(Pictures)(Pictures) page). One time in four, by that generator, it adds a yellow band across rows 13 to 15, but never in an icy waste, a cave or a hall. In the pictures below, 13 of the 38 locations where the band can appear have one. Then, if te is below 6 and tb is not below te, it draws the terrain tb as a skyline in the top six rows. For example, there are mountains on the horizon when the location to the north is mountains, and a strip of water when it is lakes. Mountains, caves and halls fill the whole picture, so they show no skyline.</li>
+<li>For a hall (te 8, line #LINK(BasicListing#l7012)(7012)), a row of tall windows (graphics command 18, feature 11). The first is at position 1, 2 or 3, and each of the others is 2 to 5 places further on, up to position 14. The style of the hall's ceiling is chosen by the scenery generator.</li>
+<li>The building feature in byte 18 of the location record, and for a special location the four in its s$ record (lines #LINK(BasicListing#l7015)(7015) and #LINK(BasicListing#l7018)(7018)). Each is a graphics command 18 whose high nibble is the feature and whose low nibble is the position. A castle (features 0 to 3) then gets a row of windows (lines #LINK(BasicListing#l7022)(7022) to #LINK(BasicListing#l7030)(7030)): 4 for feature 0, 6 for feature 1, 3 small ones for feature 2, and 5 in a fixed pattern for feature 3. In features 0 and 1 the second window is tall, the fifth window of feature 1 is small, and the rest are small or tall at random. A low building (feature 4) gets a small window one time in two, and a door one time in four (lines #LINK(BasicListing#l7035)(7035) and #LINK(BasicListing#l7037)(7037)).</li></ol>
+<p>The objects on the floor and the characters present are drawn after that (lines #LINK(BasicListing#l5110)(5110) to #LINK(BasicListing#l5125)(5125)), so they are not part of the background.</p>
+<p>Terrain of the 81 locations: icy waste 9, marsh 12, plain 4, lakes 7, forest 5, mountains 10, cave 11, hall 23. Locations whose picture has a skyline: 31.</p>
+<h3 id="gallery">Every location as the game draws it</h3>
+<p>Each picture was taken in the simulator after the player had walked into the location with a real command, with nobody else there and nothing carried (<code>tools/strategies/s_mapwalk.py</code>). So it shows the background, the objects that lie there at the start, and the player. North is at the top, as in the grid above. Every location was entered a second time from another direction (<code>AGAIN=1</code>), and the two pictures were compared. In 71 of the 81 the background was the same: 1 was identical pixel for pixel, and 70 differed only on the ground where the player stands, because the player walked in from another side. In 4 (31, 50, 68 and 70) only the flag on a tower differed: it waves at random while the game waits (graphics command 20, line #LINK(BasicListing#l8110)(8110)). In 5 (22, 47, 48, 49 and 55) the colours and stippling of the buildings differed, and at 80 the characters of the ending were in the picture. So a building is not always drawn the same way. It also depends on values that the previous picture left in the variables of the graphics code. Location 48, drawn three times in a row, came out one way the first time and another way the next two times. It was also drawn after the scenery flags at #R57151 had been set to ten different values (<code>FLAGS=...</code>), and the pictures fell into three groups: flags 0; flags 1, 2, 3 and 128; and flags 4, 5, 6, 7 and 135. (The first group is the first picture of that run.) One cause is clear in the code. Command 1 keeps bits 0 to 2 of the flags from the picture before (#R58091), and bit 2 is the Hell colours bit set by command 19. So a building drawn while that bit is still set comes out in the colours of Hell. In the game's data this cannot happen, because every location drawn in Hell colours clears the bit again: it is a cave or a hall (#R58759 and #R58968), or it has a castle or a low building, whose colours clear it at #R57223. What else carries over from one picture to the next was not identified.</p><table class="mapvariants" style="width:100%"><tr><td style="width:33%;vertical-align:top;font-size:0.85em;text-align:center"><img style="width:100%" src="../images/locations/var48_0.png" alt="Location 48 drawn with the scenery flags left at 0"><br>flags left at 0</td><td style="width:33%;vertical-align:top;font-size:0.85em;text-align:center"><img style="width:100%" src="../images/locations/var48_1.png" alt="Location 48 drawn with the scenery flags left at 1"><br>flags left at 1</td><td style="width:33%;vertical-align:top;font-size:0.85em;text-align:center"><img style="width:100%" src="../images/locations/var48_4.png" alt="Location 48 drawn with the scenery flags left at 4"><br>flags left at 4</td></tr></table><p></p>
+<table class="mapgallery" style="border-collapse:collapse;width:100%">
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_73.png" alt="Location 73: Krank&#x27;s, hall in Midgard"><br>73 Krank&#x27;s hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_74.png" alt="Location 74: marsh in Midgard"><br>74 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_75.png" alt="Location 75: mountains in Midgard"><br>75 mountains</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_76.png" alt="Location 76: lakes in Midgard"><br>76 lakes</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_77.png" alt="Location 77: hall in Midgard"><br>77 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_78.png" alt="Location 78: hall in Asgard"><br>78 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_79.png" alt="Location 79: Thor&#x27;s, hall in Asgard"><br>79 Thor&#x27;s hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_80.png" alt="Location 80: VALHALLA, hall in Asgard"><br>80 VALHALLA (after the ending)</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_81.png" alt="Location 81: Ecstasy, hall in Asgard"><br>81 Ecstasy</td>
+</tr>
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_64.png" alt="Location 64: lakes in Midgard"><br>64 lakes</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_65.png" alt="Location 65: Krank&#x27;s, hall in Midgard"><br>65 Krank&#x27;s hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_66.png" alt="Location 66: El Vinos, hall in Midgard"><br>66 El Vinos</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_67.png" alt="Location 67: forest in Midgard"><br>67 forest</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_68.png" alt="Location 68: marsh in Midgard"><br>68 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_69.png" alt="Location 69: forest in Asgard"><br>69 forest</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_70.png" alt="Location 70: mountains in Asgard"><br>70 mountains</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_71.png" alt="Location 71: Valheim, lakes in Asgard"><br>71 Valheim</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_72.png" alt="Location 72: Loki&#x27;s, hall in Asgard"><br>72 Loki&#x27;s hall</td>
+</tr>
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_55.png" alt="Location 55: forest in Midgard"><br>55 forest</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_56.png" alt="Location 56: plain in Midgard"><br>56 plain</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_57.png" alt="Location 57: hall in Midgard"><br>57 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_58.png" alt="Location 58: plain in Midgard"><br>58 plain</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_59.png" alt="Location 59: hall in Midgard"><br>59 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_60.png" alt="Location 60: hall in Asgard"><br>60 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_61.png" alt="Location 61: forest in Asgard"><br>61 forest</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_62.png" alt="Location 62: hall in Asgard"><br>62 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_63.png" alt="Location 63: lakes in Asgard"><br>63 lakes</td>
+</tr>
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_46.png" alt="Location 46: cave in Midgard"><br>46 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_47.png" alt="Location 47: marsh in Midgard"><br>47 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_48.png" alt="Location 48: Hellgate, marsh in Midgard"><br>48 Hellgate</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_49.png" alt="Location 49: marsh in Midgard"><br>49 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_50.png" alt="Location 50: mountains in Midgard"><br>50 mountains</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_51.png" alt="Location 51: lakes in Asgard"><br>51 lakes</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_52.png" alt="Location 52: lakes in Asgard"><br>52 lakes</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_53.png" alt="Location 53: mountains in Asgard"><br>53 mountains</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_54.png" alt="Location 54: marsh in Asgard"><br>54 marsh</td>
+</tr>
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_37.png" alt="Location 37: hall in Hell"><br>37 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_38.png" alt="Location 38: hall in Hell"><br>38 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_39.png" alt="Location 39: icy waste in Hell"><br>39 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_40.png" alt="Location 40: Rankle&#x27;s, hall in Hell"><br>40 Rankle&#x27;s hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_41.png" alt="Location 41: Trouble, hall in Hell"><br>41 Trouble</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_42.png" alt="Location 42: cave in Hell"><br>42 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_43.png" alt="Location 43: icy waste in Hell"><br>43 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_44.png" alt="Location 44: mountains in Hell"><br>44 mountains</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_45.png" alt="Location 45: forest in Hell"><br>45 forest</td>
+</tr>
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_28.png" alt="Location 28: Despair, hall in Hell"><br>28 Despair</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_29.png" alt="Location 29: icy waste in Hell"><br>29 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_30.png" alt="Location 30: Hel&#x27;s, hall in Hell"><br>30 Hel&#x27;s hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_31.png" alt="Location 31: icy waste in Hell"><br>31 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_32.png" alt="Location 32: Klepto&#x27;s, hall in Hell"><br>32 Klepto&#x27;s hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_33.png" alt="Location 33: marsh in Hell"><br>33 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_34.png" alt="Location 34: marsh in Hell"><br>34 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_35.png" alt="Location 35: marsh in Hell"><br>35 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_36.png" alt="Location 36: mountains in Hell"><br>36 mountains</td>
+</tr>
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_19.png" alt="Location 19: hall in Hell"><br>19 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_20.png" alt="Location 20: icy waste in Hell"><br>20 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_21.png" alt="Location 21: icy waste in Hell"><br>21 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_22.png" alt="Location 22: marsh in Hell"><br>22 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_23.png" alt="Location 23: marsh in Hell"><br>23 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_24.png" alt="Location 24: cave in Hell"><br>24 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_25.png" alt="Location 25: cave in Hell"><br>25 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_26.png" alt="Location 26: cave in Hell"><br>26 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_27.png" alt="Location 27: lakes in Hell"><br>27 lakes</td>
+</tr>
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_10.png" alt="Location 10: cave in Hell"><br>10 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_11.png" alt="Location 11: the Pits, cave in Hell"><br>11 the Pits</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_12.png" alt="Location 12: cave in Hell"><br>12 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_13.png" alt="Location 13: mountains in Hell"><br>13 mountains</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_14.png" alt="Location 14: Asnir, mountains in Hell"><br>14 Asnir</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_15.png" alt="Location 15: mountains in Hell"><br>15 mountains</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_16.png" alt="Location 16: icy waste in Hell"><br>16 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_17.png" alt="Location 17: plain in Hell"><br>17 plain</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_18.png" alt="Location 18: mountains in Hell"><br>18 mountains</td>
+</tr>
+<tr>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_01.png" alt="Location 1: cave in Hell"><br>1 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_02.png" alt="Location 2: cave in Hell"><br>2 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_03.png" alt="Location 3: hall in Hell"><br>3 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_04.png" alt="Location 4: hall in Hell"><br>4 hall</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_05.png" alt="Location 5: icy waste in Hell"><br>5 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_06.png" alt="Location 6: cave in Hell"><br>6 cave</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_07.png" alt="Location 7: icy waste in Hell"><br>7 icy waste</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_08.png" alt="Location 8: marsh in Hell"><br>8 marsh</td>
+<td style="width:11.1%;vertical-align:top;font-size:0.8em;padding:2px;text-align:center"><img style="width:100%" src="../images/locations/loc_09.png" alt="Location 9: plain in Hell"><br>9 plain</td>
+</tr>
+</table>
+<h2 id="owners">Names and owners</h2>
+<p>Only special locations can have a name. Byte 2 of the s$ record is a word in the vocabulary, and line #LINK(BasicListing#l3905)(3905) prints it in the description. If the word ends in "'s", the game adds " hall". That is the only place where the name is used, so "owning" a location means no more than that. Of the 36 special locations, 16 have a name:</p>
+<table class="default"><tr><th>Location</th><th>Printed as</th><th>Owner</th><th>Terrain</th><th>Region</th><th>The owner's home</th><th>Characters whose home it is</th></tr>
+<tr><td>11</td><td>the Pits</td><td>-</td><td>cave</td><td>Hell</td><td>-</td><td>-</td></tr>
+<tr><td>14</td><td>Asnir</td><td>-</td><td>mountains</td><td>Hell</td><td>-</td><td>-</td></tr>
+<tr><td>28</td><td>Despair</td><td>-</td><td>hall</td><td>Hell</td><td>-</td><td>-</td></tr>
+<tr><td>30</td><td>Hel&#x27;s hall</td><td>Hel</td><td>hall</td><td>Hell</td><td>21</td><td>-</td></tr>
+<tr><td>32</td><td>Klepto&#x27;s hall</td><td>Klepto</td><td>hall</td><td>Hell</td><td>23</td><td>-</td></tr>
+<tr><td>40</td><td>Rankle&#x27;s hall</td><td>Rankle</td><td>hall</td><td>Hell</td><td>40 (here)</td><td>Rankle</td></tr>
+<tr><td>41</td><td>Trouble</td><td>-</td><td>hall</td><td>Hell</td><td>-</td><td>-</td></tr>
+<tr><td>48</td><td>Hellgate</td><td>-</td><td>marsh</td><td>Midgard</td><td>-</td><td>Kon</td></tr>
+<tr><td>65</td><td>Krank&#x27;s hall</td><td>Krank</td><td>hall</td><td>Midgard</td><td>65 (here)</td><td>Krank</td></tr>
+<tr><td>66</td><td>El Vinos</td><td>-</td><td>hall</td><td>Midgard</td><td>-</td><td>Mary</td></tr>
+<tr><td>71</td><td>Valheim</td><td>-</td><td>lakes</td><td>Asgard</td><td>-</td><td>Loki, Thor, Leer, Skadi</td></tr>
+<tr><td>72</td><td>Loki&#x27;s hall</td><td>Loki</td><td>hall</td><td>Asgard</td><td>71</td><td>-</td></tr>
+<tr><td>73</td><td>Krank&#x27;s hall</td><td>Krank</td><td>hall</td><td>Midgard</td><td>65</td><td>-</td></tr>
+<tr><td>79</td><td>Thor&#x27;s hall</td><td>Thor</td><td>hall</td><td>Asgard</td><td>71</td><td>-</td></tr>
+<tr><td>80</td><td>VALHALLA</td><td>-</td><td>hall</td><td>Asgard</td><td>-</td><td>-</td></tr>
+<tr><td>81</td><td>Ecstasy</td><td>-</td><td>hall</td><td>Asgard</td><td>-</td><td>-</td></tr>
+</table>
+<p>So 7 halls have an owner: Hel (30), Klepto (32), Rankle (40), Krank (65), Loki (72), Krank (73), Thor (79). Krank has two. Only Rankle's hall at 40 and Krank's hall at 65 are also the owner's home in the sense of the characters' rule. (That home is byte 3 of the p$ record, which draws a character to the player when the player is there; see the #LINK(Characters#away)(Characters page).) The other halls belong to characters whose home is elsewhere: Hel (30) lives at 21, Klepto (32) lives at 23, Loki (72) lives at 71, Krank (73) lives at 65, Thor (79) lives at 71.</p>
+<p>The conditions of two halls do mention their owner. The special exit out of Loki's hall (72) cannot be used while Loki is there (it also needs Skornir to be carried), and the three special exits out of Krank's hall at 65 cannot be used while Krank is there. These are the ordinary conditions described under <a href="#moves">Getting in and out</a>, not a rule about owners.</p>
+<p>The homes of the characters, by location: 21: Hel, Tyr; 23: Klepto; 29: Gastro; 31: Gore; 38: Gripe; 39: Nidhog, Glut; 40: Rankle; 47: Grunt, Bug; 48: Kon; 49: Bragi, Nasher; 50: Od; 51: Talis; 52: Kir; 53: Idun; 55: Drudge; 58: Thudd; 60: Heimdal; 62: Saga; 64: Boogi; 65: Krank; 66: Mary; 67: Frantic; 68: Klout; 69: Odin, Mistra; 70: Boldir; 71: Loki, Thor, Leer, Skadi; 75: Alvin; 76: Snor.</p>
+<h2 id="moves">Getting in and out</h2>
+<p>A move ("go north", line #LINK(BasicListing#l1065)(1065)) is tested in two steps. First the subroutine at line #LINK(BasicListing#l3860)(3860) (cango) looks at the location the player is leaving:</p><ol>
+<li>If its exit bit for that direction is set (the array c(), from byte 2 of the m$ record), the way is open.</li>
+<li>Otherwise, if it is a special location and its s$ record opens that direction (the array k()), the way is open only if the conditions of that special location hold (lines #LINK(BasicListing#l3870)(3870) to #LINK(BasicListing#l3874)(3874)). If o1 is an object, whoever is moving must carry it; if it is a character, it must be at the location. If o2 is an object, it must not be carried; if it is a character, it must not be at the location. The same two conditions apply to every special exit of that location.</li>
+<li>Otherwise the reply is "The way north is blocked." (error 14).</li></ol>
+<p><b>The reply never says why.</b> Whatever fails, a missing exit or a special exit whose condition is not met, the reply is the same "The way north is blocked." (with the direction that was tried). A wall and a refused special exit cannot be told apart from the text. The player has to work out the condition, for example from the characters listed in the room description or from the objects carried. Checked in the simulator (<code>tools/strategies/s_blocked.py</code>) at Loki's hall (72), where the exit north needs Skornir to be carried and Loki to be absent: with neither condition met, with only one of them met, and in a direction with no exit at all, the reply was exactly "The way north is blocked." (or the direction tried). With both met the player went to 81.</p>
+<p>Then line #LINK(BasicListing#l3810)(3810) (mnex) works out the next location and checks only that it is from 1 to 81. No exit in the data leads off the map or across its east or west edge, so for the player this check never fails. (It matters for characters leaving a crowd, which do not use cango; see the #LINK(Characters#away)(Characters page).)</p>
+<p>Two more ways lead somewhere else. "Jump" (line #LINK(BasicListing#l1505)(1505)) needs the ring (line #LINK(BasicListing#l1510)(1510)) and a ringway in byte 3 of the location record (line #LINK(BasicListing#l1515)(1515)). It takes the player straight to that location, whatever the exits. And a player who dies comes back at 30, 39 or 21, picked at random, but never at the place of death (line #LINK(BasicListing#l5621)(5621)). Other characters are not limited in the same way: they arrive and leave through the rules on the #LINK(Characters#away)(Characters page).</p>
+<p><b>Can the player enter every location?</b> Yes: every location has at least one way in. But 18 of them have no ordinary exit leading in, and can be entered only through a special exit with its condition, by ringway, or after dying:</p>
+<table class="default"><tr><th>Location</th><th>Ways in</th></tr>
+<tr><td>4 hall</td><td>from 3 going east: carry shield and do not carry helmet</td></tr>
+<tr><td>5 icy waste</td><td>from 6 going west: carry key and do not carry Felstrong</td></tr>
+<tr><td>12 cave</td><td>from 11 going east: do not carry Ofnir; by ringway from 19 (with the ring)</td></tr>
+<tr><td>13 mountains</td><td>from 14 going west: carry Skalir</td></tr>
+<tr><td>24 cave</td><td>by ringway from 5 (with the ring)</td></tr>
+<tr><td>28 Despair</td><td>from 19 going north: Hel must be there</td></tr>
+<tr><td>30 Hel&#x27;s hall</td><td>from 21 going north: carry Ofnir; after dying</td></tr>
+<tr><td>37 hall</td><td>from 28 going north: carry food and do not carry Ofnir</td></tr>
+<tr><td>42 cave</td><td>from 41 going east: carry wine and do not carry ring</td></tr>
+<tr><td>44 mountains</td><td>from 35 going north: carry sword and do not carry key</td></tr>
+<tr><td>46 cave</td><td>by ringway from 20 (with the ring); by ringway from 29 (with the ring); by ringway from 75 (with the ring)</td></tr>
+<tr><td>57 hall</td><td>from 48 going north: carry Ofnir</td></tr>
+<tr><td>59 hall</td><td>from 50 going north: carry Ofnir; by ringway from 1 (with the ring); by ringway from 4 (with the ring)</td></tr>
+<tr><td>60 hall</td><td>from 51 going north: do not carry axe</td></tr>
+<tr><td>66 El Vinos</td><td>by ringway from 10 (with the ring); by ringway from 16 (with the ring); by ringway from 17 (with the ring); by ringway from 43 (with the ring); by ringway from 60 (with the ring); by ringway from 76 (with the ring)</td></tr>
+<tr><td>73 Krank&#x27;s hall</td><td>from 65 going northwest: Krank must not be there</td></tr>
+<tr><td>78 hall</td><td>from 69 going north: Odin must be there</td></tr>
+<tr><td>80 VALHALLA</td><td>from 71 going north: carry Grimnir; from 79 going east: carry Grimnir</td></tr>
+</table>
+<p>Locations 46 and 57 have no exit at all. The only ways out are the ringway (to 31 from 46, and to 21 from 57) or dying.
+ Locations 24, 46 and 66 can be reached only by ringway.
+</p>
+<p>Starting from Valheim (71) and using only the free exits, the player can reach 29 locations. With the ring and the ringways it is 34; counting the places where a dead player comes back, 35; and with the special exits as well, all 81, provided that the right objects and characters can be brought along.</p>
+<p>The special exits and their conditions (each condition belongs to the location being left):</p>
+<table class="default"><tr><th>From</th><th>Direction</th><th>To</th><th>Condition</th></tr>
+<tr><td>1 cave</td><td>east</td><td>2</td><td>carry Drapnir and do not carry Ofnir</td></tr>
+<tr><td>3 hall</td><td>east</td><td>4</td><td>carry shield and do not carry helmet</td></tr>
+<tr><td>6 cave</td><td>west</td><td>5</td><td>carry key and do not carry Felstrong</td></tr>
+<tr><td>8 marsh</td><td>east</td><td>9</td><td>do not carry food</td></tr>
+<tr><td>11 the Pits</td><td>east</td><td>12</td><td>do not carry Ofnir</td></tr>
+<tr><td>14 Asnir</td><td>east</td><td>15</td><td>carry Skalir</td></tr>
+<tr><td>14 Asnir</td><td>west</td><td>13</td><td>carry Skalir</td></tr>
+<tr><td>15 mountains</td><td>south</td><td>6</td><td>carry Skornir and do not carry ring</td></tr>
+<tr><td>17 plain</td><td>southwest</td><td>7</td><td>carry Skalir</td></tr>
+<tr><td>17 plain</td><td>west</td><td>16</td><td>carry Skalir</td></tr>
+<tr><td>19 hall</td><td>north</td><td>28</td><td>Hel must be there</td></tr>
+<tr><td>19 hall</td><td>east</td><td>20</td><td>Hel must be there</td></tr>
+<tr><td>19 hall</td><td>south</td><td>10</td><td>Hel must be there</td></tr>
+<tr><td>21 icy waste</td><td>north</td><td>30</td><td>carry Ofnir</td></tr>
+<tr><td>21 icy waste</td><td>east</td><td>22</td><td>carry Ofnir</td></tr>
+<tr><td>21 icy waste</td><td>southwest</td><td>11</td><td>carry Ofnir</td></tr>
+<tr><td>21 icy waste</td><td>west</td><td>20</td><td>carry Ofnir</td></tr>
+<tr><td>24 cave</td><td>east</td><td>25</td><td>carry Skornir</td></tr>
+<tr><td>25 cave</td><td>east</td><td>26</td><td>carry Felstrong</td></tr>
+<tr><td>25 cave</td><td>southeast</td><td>17</td><td>carry Felstrong</td></tr>
+<tr><td>27 lakes</td><td>north</td><td>36</td><td>carry Skalir and do not carry wine</td></tr>
+<tr><td>28 Despair</td><td>north</td><td>37</td><td>carry food and do not carry Ofnir</td></tr>
+<tr><td>32 Klepto&#x27;s hall</td><td>north</td><td>41</td><td>carry Skornir and do not carry Drapnir</td></tr>
+<tr><td>35 marsh</td><td>north</td><td>44</td><td>carry sword and do not carry key</td></tr>
+<tr><td>40 Rankle&#x27;s hall</td><td>north</td><td>49</td><td>carry Skornir</td></tr>
+<tr><td>41 Trouble</td><td>east</td><td>42</td><td>carry wine and do not carry ring</td></tr>
+<tr><td>48 Hellgate</td><td>north</td><td>57</td><td>carry Ofnir</td></tr>
+<tr><td>50 mountains</td><td>north</td><td>59</td><td>carry Ofnir</td></tr>
+<tr><td>51 lakes</td><td>north</td><td>60</td><td>do not carry axe</td></tr>
+<tr><td>56 plain</td><td>north</td><td>65</td><td>Boldir must be there</td></tr>
+<tr><td>63 lakes</td><td>north</td><td>72</td><td>do not carry Skornir</td></tr>
+<tr><td>65 Krank&#x27;s hall</td><td>north</td><td>74</td><td>Krank must not be there</td></tr>
+<tr><td>65 Krank&#x27;s hall</td><td>northeast</td><td>75</td><td>Krank must not be there</td></tr>
+<tr><td>65 Krank&#x27;s hall</td><td>northwest</td><td>73</td><td>Krank must not be there</td></tr>
+<tr><td>66 El Vinos</td><td>north</td><td>75</td><td>do not carry helmet</td></tr>
+<tr><td>66 El Vinos</td><td>northeast</td><td>76</td><td>do not carry helmet</td></tr>
+<tr><td>66 El Vinos</td><td>east</td><td>67</td><td>do not carry helmet</td></tr>
+<tr><td>66 El Vinos</td><td>southeast</td><td>58</td><td>do not carry helmet</td></tr>
+<tr><td>66 El Vinos</td><td>northwest</td><td>74</td><td>do not carry helmet</td></tr>
+<tr><td>69 forest</td><td>north</td><td>78</td><td>Odin must be there</td></tr>
+<tr><td>71 Valheim</td><td>north</td><td>80</td><td>carry Grimnir</td></tr>
+<tr><td>72 Loki&#x27;s hall</td><td>north</td><td>81</td><td>carry Skornir and Loki must not be there</td></tr>
+<tr><td>79 Thor&#x27;s hall</td><td>east</td><td>80</td><td>carry Grimnir</td></tr>
+<tr><td>81 Ecstasy</td><td>south</td><td>72</td><td>carry Grimnir</td></tr>
+<tr><td>81 Ecstasy</td><td>southwest</td><td>71</td><td>carry Grimnir</td></tr>
+</table>
+<h3 id="checks">Checked in the simulator</h3><ul>
+<li>Every direction from every location, carrying nothing and with nobody near (648 moves): in 648 the player ended up where the data says. The player moved through every free exit, and through every special exit whose only condition is something not to carry, and was blocked everywhere else.</li>
+<li>Every special exit (45) with its conditions met and with each of them broken in turn (100 moves): 100 gave the expected result.</li>
+<li>Every ringway (55), jumping with the ring: 55 took the player to the location in the data. Without the ring the jump failed ("You have no ring.").</li>
+<li>Dying of hunger 12 times at various places, including 30, 39 and 21. The player came back at 21, 30 and 39. In 12 of 12 cases it came back at one of 30, 39 and 21, and not where it died.</li>
+</ul>
+<h3 id="realgame">Played in a real game</h3>
+<p>The walkthrough route was typed into the real game from the start (<code>tools/strategies/play3.py</code>; the log is <code>work/playthrough_live.txt</code>). Counting the moves in that log, it crossed 25 of the 45 special exits, with the objects and characters that each one needs gathered on the way. Among them are the exits that need a character: Hel at 19 (exit north), Boldir at 56, and Krank away from 65. The hall of Loki is the hardest. The exit from 63 to the hall needs the player not to carry Skornir, and the exit north out of the hall needs the player to carry it. In the run, the player gave Skornir to Odin before going in, brought Odin into the hall with "summon odin", and asked him to give it back there.</p>
+<p>Every kind of condition (the pair of the two condition codes) was crossed in that run except 3: avoiding an axe (exit north from 51), avoiding a helmet (the five exits from 66) and needing Odin to be there (exit north from 69). Those were crossed in the real game as well, from the start with typed commands (<code>tools/strategies/s_exitplay.py</code>):</p><ul>
+<li>51 north: avoid an axe (carrying nothing): the player ended at 60, as expected (60).</li>
+<li>69 north: Odin must be there (he starts at 69): the player ended at 78, as expected (78).</li>
+<li>66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60): the player ended at 75, as expected (75).</li>
+<li>66 northeast: avoid a helmet (the same route as the one to the north): the player ended at 76, as expected (76).</li>
+<li>66 east: avoid a helmet (the same route as the one to the north): the player ended at 67, as expected (67).</li>
+<li>66 southeast: avoid a helmet (the same route as the one to the north): the player ended at 58, as expected (58).</li>
+<li>66 northwest: avoid a helmet (the same route as the one to the north): the player ended at 74, as expected (74).</li>
+</ul>
+<p>The other special exits were crossed in the real game from the states that the walkthrough run saved after each of its stages (<code>work/ckpt_after_stage1.pkl</code> to <code>stage7.pkl</code>, where the player holds the quest objects as the walkthrough got them). A shortest route on the map from the state that suits each exit was typed in (<code>tools/strategies/s_exitplay2.py</code>), with a "summon" where a character must be present and a "drop" where an object must not be carried:</p><ul>
+<li>Exit west from 14 (from the state after stage 4): the player ended at 13, as expected (13).</li>
+<li>Exit west from 17 (from the state after stage 6): the player ended at 16, as expected (16).</li>
+<li>Exit east from 19 (from the state after stage 1): the player ended at 20, as expected (20).</li>
+<li>Exit south from 19 (from the state after stage 1): the player ended at 10, as expected (10).</li>
+<li>Exit north from 21 (from the state after stage 1): the player ended at 30, as expected (30).</li>
+<li>Exit west from 21 (from the state after stage 1): the player ended at 20, as expected (20).</li>
+<li>Exit north from 40 (from the state after stage 7): the player ended at 49, as expected (49).</li>
+<li>Exit north from 48 (from the state after stage 1): the player ended at 57, as expected (57).</li>
+<li>Exit north from 65 (from the state after stage 1): the player ended at 74, as expected (74).</li>
+<li>Exit northeast from 65 (from the state after stage 1): the player ended at 75, as expected (75).</li>
+<li>Exit east from 79 (from the state after stage 7): the player ended at 80, as expected (80).</li>
+<li>Exit south from 81 (from the state after stage 7): the player ended at 72, as expected (72).</li>
+<li>Exit east from 25 needs Felstrong. The walkthrough carries Felstrong over the other exit (southeast) from 25, so this one was crossed by typing the walkthrough's own steps again from the state after Felstrong was taken (jump to 24, east, summon Odin, get Felstrong from him, east; <code>tools/strategies/s_exit25.py</code>): the player ended at 26, as expected.</li>
+</ul><p>The first try of the helmet route failed at the chest in 51 with "You have no key." because the route had left out the key from 52. The route was corrected and passed. The tests held the other characters still and topped up the player's strength before each command.</p>
+<h2 id="floor">What lies on the floor</h2>
+<p>Each location has room for six objects (bytes 6 to 17 of its record) and some money (bytes 4 and 5). When the player arrives, and the food reserve fo has fallen below 100, empty places may fill with new food or wine (line #LINK(BasicListing#l5112)(5112); see #LINK(Rules#food)(Eating, drinking and the food reserve)). A character that dies leaves its objects on the floors of random locations (line #LINK(BasicListing#l5616)(5616)).</p>
+<h2 id="presence">Pictures with characters and objects</h2>
+<p>The pictures above were taken with nothing carried and nobody present. For each of the 81 locations the picture (the top 17 rows of the screen, pixels and colours) was read again after arriving with 12 characters present, objects on the floor and five objects carried by the player (<code>tools/strategies/s_picpresent.py</code>). It differed in 81 of the 81, by 103 to 566 bytes. The game draws a small figure for every character present, and a small symbol for every object on the floor, along the ground of the scenery. The player is drawn as a figure too, and stood in a different place in the picture of location 1 when objects were present.</p><p><img src="../images/locations/present_01.png" alt="Location 1 drawn empty (above) and with 12 characters and objects present (below)" width="512" height="552"></p>
+<h2 id="limits">Limits of these tests</h2><ul>
+<li>45 of the 45 special exits were crossed in a real game, with typed commands (see "Played in a real game" above). The ones from the later checkpoints start from states saved by the walkthrough run and not from the start of the game, and characters were held still.</li>
+<li>A character asked to go through a special exit uses the same test, with the character as the mover (<code>tools/strategies/s_askexit.py</code>). Each exit was tried with the conditions met by the character and by the player, and broken: with Thor, 45 of the 45 special exits (112 cases, <code>work/objobs/askexit.txt</code>): the result was the one the conditions give in 112 of 112. with Odin, 45 of the 45 special exits (109 cases, <code>work/objobs/askexit_odin.txt</code>): the result was the one the conditions give in 109 of 109. The character moved when it carried the object that the exit asks for (or when the player carried the second object), and stayed when only the player carried the first, or when the character carried the second. A first run with Thor had 5 cases (the exits west from 6, south from 15 and south from 19) in which he left and was back at once. In each of them the exit led to the location that the player had come from, and a character in that location can follow the player back (line #LINK(BasicListing#l4010)(4010)). When the player came from another neighbour, all the cases matched.</li>
+</ul>

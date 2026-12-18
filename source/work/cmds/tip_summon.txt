@@ -1,0 +1,9 @@
+#quiet 5
+#poke 47864 5
+#dump
+summon boldir
+#wait 1500
+#dump
+summon boldir
+#wait 1500
+#dump

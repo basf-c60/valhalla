@@ -1,0 +1,58 @@
+EXITPLAY 51 north: avoid an axe (carrying nothing) | go southwest | now at 61 | d. You go to the southwest. You are in a forest in Asgard. ^you Thor arrives. Idun arrives. Skadi arrives. Loki arrives.
+EXITPLAY 51 north: avoid an axe (carrying nothing) | go southwest | now at 51 | e southwest. You are in an area of lakes in Asgard. ^you ^Talis Thor arrives. Loki arrives. Idun arrives. Skadi arrives.
+EXITPLAY 51 north: avoid an axe (carrying nothing) | go north | now at 60 | You go to the north. You are in Asgard. ^Heimdal^you Thor arrives. Loki arrives. Skadi arrives. Idun arrives.
+EXITPLAY RESULT 51 north: avoid an axe (carrying nothing) | expected 60 | at 60 | OK
+EXITPLAY 69 north: Odin must be there (he starts at 69) | go southwest | now at 61 | d. You go to the southwest. You are in a forest in Asgard. ^you Thor arrives. Idun arrives. Skadi arrives. Loki arrives.
+EXITPLAY 69 north: Odin must be there (he starts at 69) | go northwest | now at 69 | hwest. You are in a forest in Asgard. ^Snake ^you ^Odin Mistra^ Loki arrives. Thor arrives. Skadi arrives. Idun arrives.
+EXITPLAY 69 north: Odin must be there (he starts at 69) | go north | now at 78 | You go to the north. You are in Asgard. ^you Odin arrives. Loki arrives. Idun arrives. Skadi arrives. Thor arrives.
+EXITPLAY RESULT 69 north: Odin must be there (he starts at 69) | expected 78 | at 78 | OK
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | go southwest | now at 61 | d. You go to the southwest. You are in a forest in Asgard. ^you Thor arrives. Idun arrives. Skadi arrives. Loki arrives.
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | go south | now at 52 |  to the south. You are in an area of lakes in Asgard. ^Kir ^you Skadi arrives. Thor arrives. Idun arrives. Loki arrives.
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | get key | now at 52 | You get the key.
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | go west | now at 51 | You are in an area of lakes in Asgard. ^you ^Talis Skadi arrives. Loki arrives. Kir arrives. Thor arrives. Idun arrives.
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | open chest | now at 51 | You open the chest.
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | get ring | now at 51 | You get the ring.
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | go north | now at 60 |  go to the north. You are in Asgard. ^you ^Heimdal Idun arrives. Kir arrives. Skadi arrives. Loki arrives. Thor arrives.
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | jump | now at 66 | , which is in Midgard. ^Mary ^you Kir arrives. Skadi arrives. Loki arrives. Idun arrives. Heimdal arrives. Thor arrives.
+EXITPLAY 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | go north | now at 75 | idgard. ^you ^Alvin Loki arrives. Mary arrives. Skadi arrives. Kir arrives. Heimdal arrives. Idun arrives. Thor arrives.
+EXITPLAY RESULT 66 north: avoid a helmet (key from 52, ring from the chest at 51, jump from 60) | expected 75 | at 75 | OK
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | go southwest | now at 61 | d. You go to the southwest. You are in a forest in Asgard. ^you Thor arrives. Idun arrives. Skadi arrives. Loki arrives.
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | go south | now at 52 |  to the south. You are in an area of lakes in Asgard. ^Kir ^you Skadi arrives. Thor arrives. Idun arrives. Loki arrives.
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | get key | now at 52 | You get the key.
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | go west | now at 51 | You are in an area of lakes in Asgard. ^you ^Talis Skadi arrives. Loki arrives. Kir arrives. Thor arrives. Idun arrives.
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | open chest | now at 51 | You open the chest.
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | get ring | now at 51 | You get the ring.
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | go north | now at 60 |  go to the north. You are in Asgard. ^you ^Heimdal Idun arrives. Kir arrives. Skadi arrives. Loki arrives. Thor arrives.
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | jump | now at 66 | , which is in Midgard. ^Mary ^you Kir arrives. Skadi arrives. Loki arrives. Idun arrives. Heimdal arrives. Thor arrives.
+EXITPLAY 66 northeast: avoid a helmet (the same route as the one to the north) | go northeast | now at 76 | Midgard. ^Snor ^you Loki arrives. Mary arrives. Kir arrives. Skadi arrives. Heimdal arrives. Thor arrives. Idun arrives.
+EXITPLAY RESULT 66 northeast: avoid a helmet (the same route as the one to the north) | expected 76 | at 76 | OK
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | go southwest | now at 61 | d. You go to the southwest. You are in a forest in Asgard. ^you Thor arrives. Idun arrives. Skadi arrives. Loki arrives.
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | go south | now at 52 |  to the south. You are in an area of lakes in Asgard. ^Kir ^you Skadi arrives. Thor arrives. Idun arrives. Loki arrives.
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | get key | now at 52 | You get the key.
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | go west | now at 51 | You are in an area of lakes in Asgard. ^you ^Talis Skadi arrives. Loki arrives. Kir arrives. Thor arrives. Idun arrives.
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | open chest | now at 51 | You open the chest.
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | get ring | now at 51 | You get the ring.
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | go north | now at 60 |  go to the north. You are in Asgard. ^you ^Heimdal Idun arrives. Kir arrives. Skadi arrives. Loki arrives. Thor arrives.
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | jump | now at 66 | , which is in Midgard. ^Mary ^you Kir arrives. Skadi arrives. Loki arrives. Idun arrives. Heimdal arrives. Thor arrives.
+EXITPLAY 66 east: avoid a helmet (the same route as the one to the north) | go east | now at 67 | gard. ^you ^Frantic Loki arrives. Idun arrives. Kir arrives. Thor arrives. Mary arrives. Heimdal arrives. Skadi arrives.
+EXITPLAY RESULT 66 east: avoid a helmet (the same route as the one to the north) | expected 67 | at 67 | OK
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | go southwest | now at 61 | d. You go to the southwest. You are in a forest in Asgard. ^you Thor arrives. Idun arrives. Skadi arrives. Loki arrives.
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | go south | now at 52 |  to the south. You are in an area of lakes in Asgard. ^Kir ^you Skadi arrives. Thor arrives. Idun arrives. Loki arrives.
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | get key | now at 52 | You get the key.
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | go west | now at 51 | You are in an area of lakes in Asgard. ^you ^Talis Skadi arrives. Loki arrives. Kir arrives. Thor arrives. Idun arrives.
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | open chest | now at 51 | You open the chest.
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | get ring | now at 51 | You get the ring.
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | go north | now at 60 |  go to the north. You are in Asgard. ^you ^Heimdal Idun arrives. Kir arrives. Skadi arrives. Loki arrives. Thor arrives.
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | jump | now at 66 | , which is in Midgard. ^Mary ^you Kir arrives. Skadi arrives. Loki arrives. Idun arrives. Heimdal arrives. Thor arrives.
+EXITPLAY 66 southeast: avoid a helmet (the same route as the one to the north) | go southeast | now at 58 | idgard. ^you ^Thudd Kir arrives. Skadi arrives. Idun arrives. Heimdal arrives. Loki arrives. Thor arrives. Mary arrives.
+EXITPLAY RESULT 66 southeast: avoid a helmet (the same route as the one to the north) | expected 58 | at 58 | OK
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | go southwest | now at 61 | d. You go to the southwest. You are in a forest in Asgard. ^you Thor arrives. Idun arrives. Skadi arrives. Loki arrives.
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | go south | now at 52 |  to the south. You are in an area of lakes in Asgard. ^Kir ^you Skadi arrives. Thor arrives. Idun arrives. Loki arrives.
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | get key | now at 52 | You get the key.
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | go west | now at 51 | You are in an area of lakes in Asgard. ^you ^Talis Skadi arrives. Loki arrives. Kir arrives. Thor arrives. Idun arrives.
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | open chest | now at 51 | You open the chest.
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | get ring | now at 51 | You get the ring.
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | go north | now at 60 |  go to the north. You are in Asgard. ^you ^Heimdal Idun arrives. Kir arrives. Skadi arrives. Loki arrives. Thor arrives.
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | jump | now at 66 | , which is in Midgard. ^Mary ^you Kir arrives. Skadi arrives. Loki arrives. Idun arrives. Heimdal arrives. Thor arrives.
+EXITPLAY 66 northwest: avoid a helmet (the same route as the one to the north) | go northwest | now at 74 | sh in Midgard. ^you Thor arrives. Heimdal arrives. Loki arrives. Kir arrives. Mary arrives. Skadi arrives. Idun arrives.
+EXITPLAY RESULT 66 northwest: avoid a helmet (the same route as the one to the north) | expected 74 | at 74 | OK

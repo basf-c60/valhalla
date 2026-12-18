@@ -1,0 +1,12 @@
+go west
+#poke c$:1:20 1
+#poke c$:1:1 65
+#poke c$:1:2 82
+#poke c$:1:4 70
+#poke c$:1:5 63
+#poke c$:1:6 67
+#poke 47864 20
+go east
+go west
+#wait 3500
+#dump

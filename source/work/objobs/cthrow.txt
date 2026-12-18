@@ -1,0 +1,12 @@
+CTHROW far (x 10 and 20) | thor throw rock at loki | try 1 | Thor holds [] | rocks in the game 3 -> 3 | Loki strength 255 -> 221 | You ask Thor to throw the rock at Loki. Loki attacks Thor with the axe. Loki attacks Thor with the axe. Loki defeats Thor. Thor leaves.
+CTHROW near (x 10 and 11) | thor throw rock at loki | try 1 | Thor holds [] | rocks in the game 4 -> 3 | Loki strength 255 -> 253 | You ask Thor to throw the rock at Loki. Thor is too close to throw the rock.
+CTHROW same place (x 10 and 10) | thor throw rock at loki | try 1 | Thor holds [] | rocks in the game 4 -> 3 | Loki strength 255 -> 253 | You ask Thor to throw the rock at Loki. Thor is too close to throw the rock.
+CTHROW an object that is not here (Skalir) | thor throw rock at skalir | try 1 | Thor holds [] | rocks in the game 4 -> 3 | Loki strength 255 -> 255 | You ask Thor to throw the rock at Skalir. There is no Skalir here.
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you^Thor ^Loki')
+(2, 'thor throw rock at loki', 52, 170, 'You ask Thor to throw the rock at Loki. Loki attacks Thor with the axe. Loki attacks Thor with the axe. Loki defeats Thor. Thor leaves.')
+(3, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^Loki      ^Thor ^you')
+(4, 'thor throw rock at loki', 52, 170, 'You ask Thor to throw the rock at Loki. Thor is too close to throw the rock.')
+(5, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^Thor ^Loki      ^you')
+(6, 'thor throw rock at loki', 52, 170, 'You ask Thor to throw the rock at Loki. Thor is too close to throw the rock.')
+(7, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^Loki ^Thor   ^you')
+(8, 'thor throw rock at skalir', 52, 170, 'You ask Thor to throw the rock at Skalir. There is no Skalir here.')

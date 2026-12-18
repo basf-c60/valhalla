@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58471</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58471</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58461.html">58461</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58471">Map</a></td>
+<td class="next">
+Next: <a href="58527.html">58527</a>
+</td>
+</tr>
+</table>
+<div class="description">58471: Terrain 3: plain</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entry 3 in the terrain table at <a href="58192.html">58192</a>. Draws green ground with scattered tufts (<a href="56377.html">56377</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58471"></span>58471</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="1">A=32: black ink on green paper for the ground</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58473"></span>58473</td>
+<td class="instruction">CALL <a href="56634.html">56634</a></td>
+<td class="comment-1" rowspan="1">Fill rows 6-16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58476"></span>58476</td>
+<td class="instruction">LD IX,150</td>
+<td class="comment-1" rowspan="1">IX=150 lines</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58480"></span>58480</td>
+<td class="instruction">LD HL,1027</td>
+<td class="comment-1" rowspan="1">H=4, L=3: the line size limits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58483"></span>58483</td>
+<td class="instruction">LD BC,83</td>
+<td class="comment-1" rowspan="1">B=0, C=83: the corner of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58486"></span>58486</td>
+<td class="instruction">LD DE,65032</td>
+<td class="comment-1" rowspan="1">D=254, E=8: the size of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58489"></span>58489</td>
+<td class="instruction">CALL <a href="56377.html">56377</a></td>
+<td class="comment-1" rowspan="1">Draw short lines across the plain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58492"></span>58492</td>
+<td class="instruction">LD IX,125</td>
+<td class="comment-1" rowspan="1">IX=125 lines</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58496"></span>58496</td>
+<td class="instruction">LD HL,1795</td>
+<td class="comment-1" rowspan="1">H=7, L=3: the line size limits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58499"></span>58499</td>
+<td class="instruction">LD BC,40</td>
+<td class="comment-1" rowspan="1">B=0, C=40: the corner of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58502"></span>58502</td>
+<td class="instruction">LD DE,65032</td>
+<td class="comment-1" rowspan="1">D=254, E=8: the size of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58505"></span>58505</td>
+<td class="instruction">CALL <a href="56377.html">56377</a></td>
+<td class="comment-1" rowspan="1">Draw more lines nearer the front</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58508"></span>58508</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58511"></span>58511</td>
+<td class="instruction">DEFB 160,0,88,0,39,255</td>
+<td class="comment-1" rowspan="1">Parameters: L=160, H=0, C=88, B=0, E=39, D=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58517"></span>58517</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58520"></span>58520</td>
+<td class="instruction">DEFB 160,0,84,0,10,255</td>
+<td class="comment-1" rowspan="1">Parameters: L=160, H=0, C=84, B=0, E=10, D=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58526"></span>58526</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58461.html">58461</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58471">Map</a></td>
+<td class="next">
+Next: <a href="58527.html">58527</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

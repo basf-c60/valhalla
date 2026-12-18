@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Data at 34501</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Data at 34501</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34495.html">34495</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34501">Map</a></td>
+<td class="next">
+Next: <a href="34628.html">34628</a>
+</td>
+</tr>
+</table>
+<div class="description">34501: BASIC line 3810</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+<code>3810 LET e=o: LET x=dir: LET nx=h+mb*((x=nn OR x=nw OR x=ne)-(x=ss OR x=sw OR x=se))+(x=ea OR x=ne OR x=se)-(x=we OR x=nw OR x=sw): IF nx&lt;l OR nx&gt;mb*mb THEN LET e=l4: LET tb=k3: GO TO de</code>
+</div>
+<div class="paragraph">
+mnex: the location next to h in direction dir. It checks only that the number is from 1 to 81 (error 14 otherwise). So moving east from the east edge gives the first location of the next row. The exits are checked separately, at line 3860.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34501"></span>34501</td>
+<td class="instruction">DEFB 14,226,123,0</td>
+<td class="comment-1" rowspan="1">Line number 3810 and length 123</td>
+</tr>
+<tr>
+<td class="address-1"><span id="34505"></span>34505</td>
+<td class="instruction">DEFB 241,101,61,111,58,241,120,61,100,105,114,58,241,110,120,61</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="34521"></span>34521</td>
+<td class="instruction">DEFB 104,43,109,98,42,40,40,120,61,110,110,197,120,61,110,119</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="34537"></span>34537</td>
+<td class="instruction">DEFB 197,120,61,110,101,41,45,40,120,61,115,115,197,120,61,115</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="34553"></span>34553</td>
+<td class="instruction">DEFB 119,197,120,61,115,101,41,41,43,40,120,61,101,97,197,120</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="34569"></span>34569</td>
+<td class="instruction">DEFB 61,110,101,197,120,61,115,101,41,45,40,120,61,119,101,197</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="34585"></span>34585</td>
+<td class="instruction">DEFB 120,61,110,119,197,120,61,115,119,41,58,250,110,120,60,108</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="34601"></span>34601</td>
+<td class="instruction">DEFB 197,110,120,62,109,98,42,109,98,203,241,101,61,108,52,58</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="34617"></span>34617</td>
+<td class="instruction">DEFB 241,116,98,61,107,51,58,236,100,101,13</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="34495.html">34495</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#34501">Map</a></td>
+<td class="next">
+Next: <a href="34628.html">34628</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Trivia</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Facts">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Trivia</h1>
+<ul class="contents">
+<li><a href="#break">BREAK is ignored</a></li>
+<li><a href="#scrollback">Scrolling back through the text</a></li>
+<li><a href="#redword">Unknown words in red</a></li>
+<li><a href="#typos">Spelling mistakes allowed</a></li>
+<li><a href="#sprites">Objects that share a picture</a></li>
+<li><a href="#randomusr">A random number from the graphics interpreter</a></li>
+<li><a href="#mary">Mary is not amused</a></li>
+<li><a href="#containers">Two ways to open a box</a></li>
+<li><a href="#klepto">Klepto tidies up</a></li>
+<li><a href="#kleptoweapons">Klepto leaves weapons alone</a></li>
+<li><a href="#death">Death is not final</a></li>
+<li><a href="#starve">Starving on purpose, says the manual</a></li>
+<li><a href="#weapons">Wine is as good as a sword</a></li>
+<li><a href="#ringway40">Rankle's hall still has its ringway</a></li>
+<li><a href="#hints">Printed hints that match the data</a></li>
+<li><a href="#summoncost">Summoning costs five strength</a></li>
+<li><a href="#line6800">A jump to a line that does not exist</a></li>
+<li><a href="#chartable">The character table on the inlay card</a></li>
+<li><a href="#inlay">The inlay card checked against the game</a></li>
+<li><a href="#walkthrough">The printed walkthrough replayed on the data</a></li>
+<li><a href="#measured">Chances measured in the real game</a></li>
+<li><a href="#ending">The ending</a></li>
+<li><a href="#rem10">The date in line 10</a></li>
+<li><a href="#object84">An object with no name</a></li>
+<li><a href="#credit">The author credit</a></li>
+<li><a href="#im2">The interrupt vector trick</a></li>
+<li><a href="#leftovers">Leftover input</a></li>
+<li><a href="#remx">Padding in the REM line</a></li>
+<li><a href="#unused">An unreferenced routine</a></li>
+<li><a href="#crowns">Numbers mean crowns</a></li>
+<li><a href="#savegame">Saving the game</a></li>
+<li><a href="#memset">Clearing memory with LDI</a></li>
+<li><a href="#scenery">Nearly the same scenery on every visit</a></li>
+</ul>
+<div><span id="break"></span></div>
+<div class="box box-1">
+<div class="box-title">BREAK is ignored</div>
+<div class="paragraph">
+The error handler at <a href="../asm/55868.html">55868</a> checks for error code 20 ("L BREAK into program"). While the line editor is running, it continues the BASIC program from the next statement, so BREAK cannot be used to stop the game. In the
+simulator, holding CAPS SHIFT and SPACE during play ran this path and the game
+carried on. Saving and loading are the exception (see
+<a href="bugs.html#breaksave">BREAK during save or load</a>).
+</div>
+</div>
+<div><span id="scrollback"></span></div>
+<div class="box box-2">
+<div class="box-title">Scrolling back through the text</div>
+<div class="paragraph">
+The text window shows five lines, but the buffer n$ holds the last 20. SYMBOL
+SHIFT+Q (<a href="../asm/55078.html">55078</a>) and SYMBOL SHIFT+A (<a href="../asm/55104.html">55104</a>) move the view back and forward
+one line at a time, and SYMBOL SHIFT+Z (:) jumps back to the latest text
+(<a href="../asm/55019.html">55019</a>). Checked in the simulator: after "list", "who", "where" and "help",
+five presses of SYMBOL SHIFT+Q brought back the description of Valheim that
+had scrolled out of the window.
+</div>
+</div>
+<div><span id="redword"></span></div>
+<div class="box box-1">
+<div class="box-title">Unknown words in red</div>
+<div class="paragraph">
+When a word is not in the vocabulary, <a href="../asm/55496.html">55496</a> shows it on a red background. It puts PAPER 0 and PAPER 2 control codes into the input line around the word, redraws the line, and then removes the codes again. See the
+<a href="../graphics/screens.html">screens</a> for an example.
+</div>
+</div>
+<div><span id="typos"></span></div>
+<div class="box box-2">
+<div class="box-title">Spelling mistakes allowed</div>
+<div class="paragraph">
+The vocabulary search (<a href="../asm/55607.html">55607</a>) allows small spelling mistakes. When two entries match equally well, it keeps the earlier one. In the simulator, "look" (which is not a word the game knows) was read as "lock" (word 124), and the game answered "This doesn't make sense:-" and "You lock.". "go nrth" was answered with "The way north is blocked.". "lok" was read as "Loki" (word 2), which comes before "lock" in the vocabulary, so the game printed nothing. Checked by reading the
+token buffer (<a href="../asm/53715.html#54113">54113</a>) after each command.
+</div>
+</div>
+<div><span id="sprites"></span></div>
+<div class="box box-1">
+<div class="box-title">Objects that share a picture</div>
+<div class="paragraph">
+Several named objects are drawn with the picture of a plain one (<a href="../asm/62040.html">62040</a>):
+Felstrong as an axe, Skalir as a sword, Skornir as a shield, Grimnir as a
+helmet, Drapnir as a ring and Ofnir as a key.
+</div>
+</div>
+<div><span id="randomusr"></span></div>
+<div class="box box-2">
+<div class="box-title">A random number from the graphics interpreter</div>
+<div class="paragraph">
+Graphics command 22 (<a href="../asm/63502.html">63502</a>) is not used by the BASIC program. It removes its own return address from the stack, so it returns straight to BASIC with a random number in BC as the value of USR gi.
+</div>
+</div>
+<div><span id="mary"></span></div>
+<div class="box box-1">
+<div class="box-title">Mary is not amused</div>
+<div class="paragraph">
+Fourteen rude words are in the vocabulary with their own word class (6). When the parser (<a href="../asm/53363.html">53363</a>) finds one, it returns error 4. Line <a href="basic_listing.html#l115">115</a> then sends the game to line <a href="basic_listing.html#l120">120</a>, which prints "Mary is not amused...". Mary walks over to the player (graphics command 3) and puts her arm out and down, with a BEEP in between (line <a href="basic_listing.html#l122">122</a>, commands 10 and 9). Then the player's colours flash (command 13, <a href="../asm/63194.html">63194</a>).
+</div>
+</div>
+<div><span id="containers"></span></div>
+<div class="box box-2">
+<div class="box-title">Two ways to open a box</div>
+<div class="paragraph">
+When a chest or cupboard is opened or closed, line <a href="basic_listing.html#l1980">1980</a> sends two building features: first the picture of the old state, then the picture of the new one. The chest pictures (<a href="../asm/64309.html">64309</a> and <a href="../asm/64317.html">64317</a>) are drawn in XOR mode, so the first call removes the old picture. The cupboard pictures (<a href="../asm/65031.html">65031</a> and <a href="../asm/64965.html">64965</a>) clear their area first, so the second call simply replaces the first. Both give the right
+result. Checked by sending the same sequences to the graphics interpreter in
+the simulator and comparing the screens.
+</div>
+</div>
+<div><span id="klepto"></span></div>
+<div class="box box-1">
+<div class="box-title">Klepto tidies up</div>
+<div class="paragraph">
+A location holds at most six objects. When an object is put down where there is no room (line <a href="basic_listing.html#l3210">3210</a>), line <a href="basic_listing.html#l5300">5300</a> sends Klepto (character 24) to take one. He arrives if he is not already there, and the message "Klepto steals ..." (line <a href="basic_listing.html#l9904">9904</a>) is printed. He then carries the object to a random neighbouring location that has room for it, and leaves it there (lines <a href="basic_listing.html#l5312">5312</a>-<a href="basic_listing.html#l5320">5320</a>). A named object, such as Felstrong, has a capitalised name. If one is put down, it takes the place of an ordinary object at the location, and Klepto steals that one instead (line <a href="basic_listing.html#l5305">5305</a>). Worked out from the BASIC listing.
+</div>
+</div>
+<div><span id="kleptoweapons"></span></div>
+<div class="box box-2">
+<div class="box-title">Klepto leaves weapons alone</div>
+<div class="paragraph">
+Line <a href="basic_listing.html#l4205">4205</a> is part of the "pick something up" action of the other characters. It makes Klepto (character 24) ignore an axe or a sword on the floor. The two objects are tested as CODE "?" (63) and CODE "C" (67).
+</div>
+</div>
+<div><span id="death"></span></div>
+<div class="box box-1">
+<div class="box-title">Death is not final</div>
+<div class="paragraph">
+When the player dies of hunger (line <a href="basic_listing.html#l8402">8402</a>) or is killed in a fight (line <a href="basic_listing.html#l1376">1376</a>),
+the BASIC routine at line <a href="basic_listing.html#l5610">5610</a> does not end the game. For hunger, the game prints
+"You die of hunger." Then:
+<ul class="">
+<li>Lines <a href="basic_listing.html#l5615">5615</a>-<a href="basic_listing.html#l5619">5619</a> move every ordinary object that the dead character carried (slots 4 onwards) to a random location that has a free floor slot. The weapon, shield and helmet in slots 1 to 3 stay.</li>
+<li>A short death jingle of four beeps is played (line <a href="basic_listing.html#l5620">5620</a>).</li>
+<li>The body is drawn lying down (line <a href="basic_listing.html#l5625">5625</a>).</li>
+<li>Line <a href="basic_listing.html#l5630">5630</a> restores the character to full strength (csa with a large amount) and stores a new location. For the player, the new location is chosen at random from locations 30, 39 and 21, and is never the current one (line <a href="basic_listing.html#l5621">5621</a>). Any other character goes to a random location (line <a href="basic_listing.html#l5622">5622</a>).</li>
+</ul>
+</div>
+<div class="paragraph">
+Death by hunger was checked in the simulator. The strength byte of the player (field 20 of c$(1)) was set to 1, and objects were put in slots 1, 2, 4, 5 and 6 of the player record. After the next two commands the game printed "You die of hunger.". Slots 4 to 6 were then empty, slots 1 and 2 were unchanged, and the strength was back to 175 (its value at the start of the game). Twelve runs were made with different timings, and seven of them differed. The player arrived at location 30, 21 or 39 each time, and all three occurred. Where the scattered objects landed was not
+checked. Death in a fight was also checked (EXP=fightdeath). The player, with strength 60 and a jewel in slot 4, attacked Thor, who has 255. The game printed "Thor kills you.", the jewel was moved to another location (the number of jewels in the game did not change), and the player came back at 21, 30 or 39 with strength 175, in all eight runs. The death jingle was not listened to.
+</div>
+</div>
+<div><span id="starve"></span></div>
+<div class="box box-2">
+<div class="box-title">Starving on purpose, says the manual</div>
+<div class="paragraph">
+The instructions admit that the characters look stupid when they die of hunger with food lying around, and then explain it away: dying often gets a character out of a location or a tricky situation, so that it can come straight back with its full strength. That reads as a tactic, but the program has no such thing. A character's strength is read only through FN k, and none of the eight lines that call it (the fight, opening a container, picking up, eating and drinking, the cost of an action, the death check, the words "strong" and "weak", and the player's hunger warning) chooses what a character does. The action is a random one of six (line <a href="basic_listing.html#l4070">4070</a>), and a character eats only when that action is a pick-up and the random floor place it picked holds food or wine (lines <a href="basic_listing.html#l4220">4220</a> and <a href="basic_listing.html#l4222">4222</a>). Food that a character carries is never eaten: the carried slot is used only to drop, give or throw. So a starving character with food in its pocket usually dies: in the simulator Thor, two actions from death with six food in his pocket, died of hunger in 11 of 15 trials, against 1 of 15 with the same food on the floor instead.
+</div>
+<div class="paragraph">
+The second half of the explanation is also wider than the instructions say. A dead character does come back elsewhere with its maximum strength (line <a href="basic_listing.html#l5630">5630</a>), but it does not have to die for that: every character is set to its maximum strength whenever the player walks into its location (line <a href="basic_listing.html#l5122">5122</a>) or it walks in to the player (line <a href="basic_listing.html#l5760">5760</a>). See <a href="characters.html#starve">Starving with food at hand</a> for the code and the tests.
+</div>
+</div>
+<div><span id="weapons"></span></div>
+<div class="box box-1">
+<div class="box-title">Wine is as good as a sword</div>
+<div class="paragraph">
+In a fight (line <a href="basic_listing.html#l1362">1362</a>), the weapon bonus depends only on the code of the object named in the command. It is 40 for a code up to 66 and 80 for 67 or more, and nothing checks that the object is a weapon. So a bottle of wine (code 70) adds 80, the same as a sword (code 67). A helmet (code 82 or 83) also adds 80, while a shield or an axe adds only 40. Checked in the simulator: with 60 strength against Idun's 79, "hit Idun with wine" gave "You defeat Idun", while bare hands led to the player's death. See <a href="rules.html">Fights and trading</a> for the full rules.
+</div>
+</div>
+<div><span id="ringway40"></span></div>
+<div class="box box-2">
+<div class="box-title">Rankle's hall still has its ringway</div>
+<div class="paragraph">
+Location 40, Rankle's hall, has the value 6 in the ringway field of its record in m$
+(<a href="../asm/48951.html">48951</a>). A reader's letter in Micro Adventurer (issue 15) makes three points: a map showing a ringway from this hall to location 6 was a misprint, the reader could not jump from there, and later versions of the game have no such ringway. This copy has it. With the ring in a pocket, "jump" in Rankle's hall prints "You jump." and moves the player to location 6. That is a cave in Hell that holds the cupboard with Felstrong. Line <a href="basic_listing.html#l1510">1510</a> asks only for the ring, and line <a href="basic_listing.html#l1515">1515</a> only for a ringway. Checked in the simulator by walking west into the hall from
+location 41 and typing "jump". Another printed hint, "go to Rankle's hall and
+jump" to look for Felstrong, agrees with this copy.
+</div>
+</div>
+<div><span id="hints"></span></div>
+<div class="box box-1">
+<div class="box-title">Printed hints that match the data</div>
+<div class="paragraph">
+The Tipshop archive collects hints that magazines printed for the game in Sinclair
+User, Crash, Your Spectrum, Your Sinclair, Micro Adventurer and Sinclair Programs.
+Their statements were compared with the game's own data: where the quest objects lie, what the player must carry to go on, and which character must be present. The hints sometimes mix up the names Rankle and Krank. The game has two separate characters (21 and 31), a Rankle's hall (location 40) and a Krank's hall (locations 65 and 73).
+</div>
+<div class="paragraph">
+The object records are in m$ (<a href="../asm/48951.html">48951</a>). Position 255 there means that the object is inside the chest or cupboard listed before it in the record:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Object</th>
+<th colspan="1" rowspan="1">Location</th>
+<th colspan="1" rowspan="1">Where</th>
+<th colspan="1" rowspan="1">What the hints say</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Ofnir</td>
+<td class="" colspan="1" rowspan="1">73</td>
+<td class="" colspan="1" rowspan="1">chest</td>
+<td class="" colspan="1" rowspan="1">in the chest north-west of Krank's hall (65)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Drapnir</td>
+<td class="" colspan="1" rowspan="1">37</td>
+<td class="" colspan="1" rowspan="1">chest</td>
+<td class="" colspan="1" rowspan="1">in a chest north of Despair (28), in Hell</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Skornir</td>
+<td class="" colspan="1" rowspan="1">4</td>
+<td class="" colspan="1" rowspan="1">cupboard</td>
+<td class="" colspan="1" rowspan="1">four locations south of Rankle's hall (40)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Skalir</td>
+<td class="" colspan="1" rowspan="1">44</td>
+<td class="" colspan="1" rowspan="1">chest</td>
+<td class="" colspan="1" rowspan="1">in a chest in the mountains of Hell</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Felstrong</td>
+<td class="" colspan="1" rowspan="1">6</td>
+<td class="" colspan="1" rowspan="1">cupboard</td>
+<td class="" colspan="1" rowspan="1">in a cupboard in a cave in Hell</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Grimnir</td>
+<td class="" colspan="1" rowspan="1">81</td>
+<td class="" colspan="1" rowspan="1">chest</td>
+<td class="" colspan="1" rowspan="1">in the chest in Ecstasy</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The sums in a Sinclair Programs hint (December 1984), 496-423, 2789-2752 and 1984/496,
+work out to 73, 37 and 4: the locations of Ofnir, Drapnir and Skornir. The start of a printed solution also fits. The key and the sword lie in location 52 (south-west and then south of Valheim), and the chest with the ring is in location 51, to its west.
+</div>
+<div class="paragraph">
+The conditions on the way are the object and character fields of the special
+location records in s$ (<a href="../asm/50756.html">50756</a>), tested by lines <a href="basic_listing.html#l3865">3865</a>-<a href="basic_listing.html#l3874">3874</a>:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Location</th>
+<th colspan="1" rowspan="1">Direction</th>
+<th colspan="1" rowspan="1">Condition</th>
+<th colspan="1" rowspan="1">How checked</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">56</td>
+<td class="" colspan="1" rowspan="1">N</td>
+<td class="" colspan="1" rowspan="1">Boldir is present</td>
+<td class="" colspan="1" rowspan="1">simulator: the way is blocked and HELP says "You need Boldir's help if you wish to go north."</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">65</td>
+<td class="" colspan="1" rowspan="1">N, NE, NW</td>
+<td class="" colspan="1" rowspan="1">Krank is not present</td>
+<td class="" colspan="1" rowspan="1">simulator, both ways (see <a href="map.html#checks">the Map page</a>)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">28</td>
+<td class="" colspan="1" rowspan="1">N</td>
+<td class="" colspan="1" rowspan="1">food carried and Ofnir not carried</td>
+<td class="" colspan="1" rowspan="1">simulator, both ways (Map page)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">50</td>
+<td class="" colspan="1" rowspan="1">N</td>
+<td class="" colspan="1" rowspan="1">Ofnir carried</td>
+<td class="" colspan="1" rowspan="1">simulator: reached location 59</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="" colspan="1" rowspan="1">E</td>
+<td class="" colspan="1" rowspan="1">Drapnir carried and Ofnir not carried</td>
+<td class="" colspan="1" rowspan="1">simulator: blocked with Ofnir, open without it</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="" colspan="1" rowspan="1">E</td>
+<td class="" colspan="1" rowspan="1">shield carried and helmet not carried</td>
+<td class="" colspan="1" rowspan="1">simulator: open with the shield; later both ways, with and without the helmet (Map page)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">66</td>
+<td class="" colspan="1" rowspan="1">N, NE, E, SE, NW</td>
+<td class="" colspan="1" rowspan="1">helmet not carried</td>
+<td class="" colspan="1" rowspan="1">simulator, both ways (Map page)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">35</td>
+<td class="" colspan="1" rowspan="1">N</td>
+<td class="" colspan="1" rowspan="1">sword carried and key not carried</td>
+<td class="" colspan="1" rowspan="1">simulator, both ways (Map page)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">41</td>
+<td class="" colspan="1" rowspan="1">E</td>
+<td class="" colspan="1" rowspan="1">wine carried and ring not carried</td>
+<td class="" colspan="1" rowspan="1">simulator, both ways (Map page)</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The route from El Vinos in the Micro Adventurer hint (issue 17) was walked in the simulator. It goes south-east twice and north with Ofnir, jumps to location 1, drops Ofnir, and then goes east three times to location 4, where Skornir lies. The hints about what to do in play were tried in the same way. A hint asks the player to summon Thor or Odin and have him open a chest. Thor and Odin did open the chest at location 73 (see the container strengths in Rules), and so did Boldir, Tyr and Klout; Hel, whom another hint asks the player to summon for a chest, refused all 10 requests at the start of the game, so that hint works only after the player's alignment has changed (see <a href="rules.html#ask">Asking another character</a>). Asking again helps when the refusal is the random one in three, and it does not when it comes from the alignment difference. Summoning was tested in <a href="facts.html#summoncost">Summoning costs five strength</a> and in Rules.
+</div>
+</div>
+<div><span id="summoncost"></span></div>
+<div class="box box-2">
+<div class="box-title">Summoning costs five strength</div>
+<div class="paragraph">
+A hint warns that summoning a god drains the player. The verb (line <a href="basic_listing.html#l2002">2000</a>) goes through the same routine as every other action, which takes 5 strength before anything else (line <a href="basic_listing.html#l5455">5455</a>). Nothing else is charged. This was checked in the simulator: in every one of 80 runs of "summon", the player's strength went from 170 to 165, whether the character arrived, the character was already there, or the reply was "Sorry..." (see <a href="rules.html#help">Help and summoning</a>).
+</div>
+</div>
+<div><span id="line6800"></span></div>
+<div class="box box-1">
+<div class="box-title">A jump to a line that does not exist</div>
+<div class="paragraph">
+A 1992 solution printed in the same archive says that after a crash the player
+can carry on with GO TO 6800. The program has no line 6800. GO TO with a missing
+line number runs the next line, which is <a href="basic_listing.html#l6999">6999</a>, and that is a lone RETURN. After an error the Spectrum keeps the GOSUB stack, so the RETURN carries on after the subroutine call that was running when the program stopped. If the crash was not inside a subroutine, the result is error 7, RETURN without GOSUB. The crash of line <a href="basic_listing.html#l5310">5310</a> was reproduced in the simulator (an ordinary object put in a full chest, see <a href="bugs.html#overflow">the overflow bug</a>; tools/strategies/s_recover.py, work/objobs/recover.txt). The program stopped with error 3 (the system variable ERR_NR held 2) at line <a href="basic_listing.html#l5310">5310</a>. The keys G, 6, 8, 0, 0 and ENTER were then pressed, which makes the editor type GO TO 6800. The program did not carry on: it stopped again with report N (Statement lost, ERR_NR 22) in the typed line, and the game was no longer running. So in this crash the hint does not work as written. A per-frame trace of the system variables shows the cause: the typed GO TO 6800 ran (NEWPPC 6800), the RETURN at line <a href="basic_listing.html#l6999">6999</a> then popped a return address whose line number was 58372, and no such line exists, so the interpreter reported N. The top of the GO SUB stack was not a valid return address after the crash. Why it was not was not worked out.
+</div>
+</div>
+<div><span id="chartable"></span></div>
+<div class="box box-2">
+<div class="box-title">The character table on the inlay card</div>
+<div class="paragraph">
+The inlay card has a table of qualities: badness or goodness, charisma, strength, bravery and brains, each from 1 to 5. It is made from bytes 17 to 19 of the character records in c$ (<a href="../asm/48163.html">48163</a>). Charisma is the low nibble of byte 17. Strength is the high nibble of byte 18, and bravery its low nibble. Brains is the high nibble of byte 19. Each rating is the nibble divided by 3 and rounded up. The high nibble of byte 17 is the alignment. Values 1 to 7 are bad characters (ratings 5, 4, 3, 3, 2, 2 and 1), and 8 to 15 are good ones (ratings 1, 1, 2, 2, 3, 3, 4 and 5). The difference f used in trading and
+asking (see <a href="rules.html">Fights and trading</a>) is taken from this alignment nibble. The
+maximum strength of a character is 16 times the strength nibble plus 15.
+The <a href="characters.html">Characters page</a> lists every character with these numbers and explains what each one does.
+</div>
+<div class="paragraph">
+Compared with the game's data, 34 of the 36 rows in the card agree exactly. The two
+that differ are Gripe, whose charisma is 4 on the card but 1 in the data (nibble
+2), and Tyr, whose bravery is 4 on the card but 5 in the data (nibble 13).
+Two characters in the game, Snake (38) and Raven (39), are not on the card. The stone (object 76) is not in the card's list of objects, and it is never placed anywhere. A script compared every row with the memory image.
+</div>
+</div>
+<div><span id="inlay"></span></div>
+<div class="box box-1">
+<div class="box-title">The inlay card checked against the game</div>
+<div class="paragraph">
+The text of the inlay card was checked against the code and the data. Where the result says it was run, it was played or run in the simulator.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Statement on the card</th>
+<th colspan="1" rowspan="1">Result</th>
+<th colspan="1" rowspan="1">How checked</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">A new game starts with 200 crowns</td>
+<td class="" colspan="1" rowspan="1">true</td>
+<td class="" colspan="1" rowspan="1">data: the money bytes of c$(1)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Ofnir cannot open chests and Drapnir cannot be used to jump</td>
+<td class="" colspan="1" rowspan="1">true</td>
+<td class="" colspan="1" rowspan="1">code: line <a href="basic_listing.html#l1955">1955</a> needs code 80 and line <a href="basic_listing.html#l1510">1510</a> code 85; run (work/objobs/quest.txt): "open chest" holding only Ofnir gave "You have no key." and the chest stayed shut, "jump" at location 53 holding only Drapnir gave "You have no ring." and the player stayed there; with a key and with a ring the same two commands worked</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">The quest objects weigh more than the ordinary ones</td>
+<td class="" colspan="1" rowspan="1">true: 12 against 5 (axe), 14 against 8 (sword), 20 against 12 (shield), 20 against 10 (helmet), 2 against 1 (key), 7 against 5 (ring)</td>
+<td class="" colspan="1" rowspan="1">data: weights in p$</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Death keeps the helmet, the sword or axe and the money</td>
+<td class="" colspan="1" rowspan="1">partly: the shield stays as well</td>
+<td class="" colspan="1" rowspan="1">code: only slots 4 to 12 are scattered (line <a href="basic_listing.html#l5615">5615</a>); run (work/objobs/quest.txt): a player holding Skalir, Skornir, Grimnir, Ofnir and Drapnir was killed by Thor and came back holding Skalir, Skornir and Grimnir; Leer, killed by Thor in the same state, also kept the first three</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Ofnir and Drapnir are lost on death, the other quest objects kept</td>
+<td class="" colspan="1" rowspan="1">true: they are not destroyed, but scattered over the floors (the game still holds two of each)</td>
+<td class="" colspan="1" rowspan="1">code: they are the only quest objects in slots 4 to 12; run, as above</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Food does more good than wine</td>
+<td class="" colspan="1" rowspan="1">true: 64 against 32 strength, to a maximum of 175 for the player</td>
+<td class="" colspan="1" rowspan="1">measured (see Rules)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">There is a fixed amount of food and drink</td>
+<td class="" colspan="1" rowspan="1">false: below a reserve of 100, new food and wine appear</td>
+<td class="" colspan="1" rowspan="1">code, line <a href="basic_listing.html#l5112">5112</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Containers need different strengths and some cannot be opened at all by the player</td>
+<td class="" colspan="1" rowspan="1">true</td>
+<td class="" colspan="1" rowspan="1">code and simulator (see Rules)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">A thrown axe is stronger than a thrown sword</td>
+<td class="" colspan="1" rowspan="1">true: 20 against 10, with lightning 30, a fireball 40 and anything else 2</td>
+<td class="" colspan="1" rowspan="1">code, line <a href="basic_listing.html#l1472">1472</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">A sword is stronger than an axe in a fight</td>
+<td class="" colspan="1" rowspan="1">true if it is the object named: bonus 80 against 40</td>
+<td class="" colspan="1" rowspan="1">code, line <a href="basic_listing.html#l1362">1362</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Your attack depends on carrying a sword or an axe</td>
+<td class="" colspan="1" rowspan="1">not quite: the object named in the command counts, whatever it is</td>
+<td class="" colspan="1" rowspan="1">see <a href="facts.html#weapons">Wine is as good as a sword</a></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Whom you attack changes how the others treat you</td>
+<td class="" colspan="1" rowspan="1">true: an attack typed by the player has a 1 in 2 chance of moving the alignment nibble of byte 17 by one step, up for a bad victim and down for a good one</td>
+<td class="" colspan="1" rowspan="1">measured: see Rules</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Summon can be repeated after "sorry..."</td>
+<td class="" colspan="1" rowspan="1">only if the crowd has changed: "Sorry.." depends on how many others are on screen (none, or more than six), not on chance</td>
+<td class="" colspan="1" rowspan="1">measured: see Rules, "Help and summoning"</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Hardly any location has all eight directions, and one or two have only ringways</td>
+<td class="" colspan="1" rowspan="1">no location has more than six exits; locations 46 and 57 have only ringways</td>
+<td class="" colspan="1" rowspan="1">data</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">The six special objects can only be discovered in order</td>
+<td class="" colspan="1" rowspan="1">false: no exit or chest enforces an order. A search over the places, the objects carried and the quest objects reached (tools/questorder.py) finds that Felstrong can be reached first, and that with helpers who bring objects back five orders are possible (Ofnir, Drapnir, Skornir, Skalir and Grimnir in that order, with Felstrong anywhere before Grimnir). The order printed in the manual is one of them</td>
+<td class="" colspan="1" rowspan="1">code and search; the route to Felstrong's cupboard was typed in the simulator (work/objobs/felstrong.txt): key from location 52, ring from the chest in 51, two jumps by ring (53 to 56, 56 to 39), then south-east, north, and a third jump to location 6, where Thor was placed and opened the cupboard. The player then got Felstrong. See the Map page</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Typing "pause" freezes the game, and any command restarts it</td>
+<td class="" colspan="1" rowspan="1">true: after "pause" the screen read "Enter any command to continue..." and the program waited at line <a href="basic_listing.html#l6040">6040</a>; in 4000 frames no byte of the character data changed and no text appeared (a control run changed 9 bytes and printed 7 sentences). "go west" then moved the player and play went on</td>
+<td class="" colspan="1" rowspan="1">run (work/objobs/pause.txt)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"save" takes about 30 seconds and a container that was open closes; "load" restores the position</td>
+<td class="" colspan="1" rowspan="1">true: the tape signal made 105,307 edges, which is 32.3 seconds, as one block of 6,378 bytes without a header. After "load", played back from that signal, the location, the strength (111), the crowns (777), the pocket, and Thor's place and strength were as saved, and the flag for an open container had gone from 1 to 0</td>
+<td class="" colspan="1" rowspan="1">run, with the tape written and read back (work/objobs/saveload.txt)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"print" prints each line of the text window, "noprint" stops it, "copy" prints the screen</td>
+<td class="" colspan="1" rowspan="1">true: with a printer present, one move after "print" sent 22,627 bytes (11 text lines of 2056 bytes); after "noprint" none; "copy" sent 45,233 bytes (176 rows of 257 bytes and one more)</td>
+<td class="" colspan="1" rowspan="1">run, with a simulated printer (work/objobs/print.txt)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Only two characters can fight at any one time</td>
+<td class="" colspan="1" rowspan="1">true as far as the output shows: 95 "attacks" sentences in the recorded runs were each followed at once by their own result, and none were mixed</td>
+<td class="" colspan="1" rowspan="1">log of the runs (work/objobs/*.txt); code: a whole fight is settled inside one call of the attack routine, lines <a href="basic_listing.html#l1351">1351</a> to <a href="basic_listing.html#l1376">1376</a>, so a second fight cannot start before it ends</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The character table is covered in <a href="facts.html#chartable">The character table on the inlay card</a>.
+</div>
+</div>
+<div><span id="walkthrough"></span></div>
+<div class="box box-2">
+<div class="box-title">The printed walkthrough replayed on the data</div>
+<div class="paragraph">
+The walkthrough on the inlay card and in the archive (112 steps, in work/walk_all.txt)
+was replayed as a path through the game's own data by tools/paperplay.py. The
+replay follows these rules:
+<ul class="">
+<li>Each move must use an ordinary exit from the byte of exits in m$ (<a href="../asm/48951.html">48951</a>), or a special exit of the record in s$ (<a href="../asm/50756.html">50756</a>) whose conditions hold. A condition is an object carried or not carried, or a character present or not present.</li>
+<li>"jump" needs a ring in the pocket and a ringway.</li>
+<li>"summon" counts as having the character present until the next move.</li>
+<li>Giving an item away takes it out of the pocket.</li>
+</ul>
+Every move in the walkthrough is legal, and the
+route ends in location 80 (VALHALLA) with Grimnir, Skalir, Skornir, a key and a ring.
+</div>
+<div class="paragraph">
+As a control, steps were removed one at a time, and the replay then fails where it should. Without getting food, it stops at Despair (location 28) with "needs food". It also stops without summoning Boldir (at the plain, location 56), without dropping the food (at location 8), without dropping the wine (at location 27), without dropping Ofnir (at location 1), without giving Ofnir, Drapnir and the ring away (at location 32), and without getting the shield (at location 3).
+</div>
+<div class="paragraph">
+The replay checks only the map and the items, so the route was also played in the real game with tools/drive.py (strategy tools/strategies/play3.py; the log is work/playthrough_live.txt). One continuous run from the start used 207 typed commands, 23 of them decoy requests (see below). It reached location 80 carrying Skalir, Skornir, Grimnir, a key and a ring, and the other characters arrived and congratulated the player (see <a href="facts.html#ending">The ending</a>).
+The player did not die. The run needed several things that the printed walkthrough does not say:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1">Random actions of the other characters were switched off</td>
+<td class="" colspan="1" rowspan="1">the call at line <a href="basic_listing.html#l8100">8100</a> was patched to jump to a line that only returns; without this the other characters killed or robbed the player in earlier attempts</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Decoy requests</td>
+<td class="" colspan="1" rowspan="1">a repeat request to the same character is refused 11 times in 12 (see <a href="bugs.html#askagain">Asking the same character twice almost always fails</a>), so a request to Raven that Raven refuses was made in between</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Hel never helps</td>
+<td class="" colspan="1" rowspan="1">she always refuses the player, so food was asked from Odin instead</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Weapon and shield slots</td>
+<td class="" colspan="1" rowspan="1">Thor must drop his axe before he can take Skalir, Odin must drop his sword before he can take Felstrong and his shield before he can take Skornir ("Thor has a weapon already")</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Wine in the pocket at location 41</td>
+<td class="" colspan="1" rowspan="1">the exit east needs wine to be carried, so the wine must not be drunk on the way</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Strength</td>
+<td class="" colspan="1" rowspan="1">the player cannot carry Grimnir when weak ("You can't carry Grimnir"), so wine was taken from Thor and drunk first</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The run does not prove that the game is easy: the other characters were frozen, the same seed was used, and only one run was made. Segments of earlier attempts, resumed from saved
+states, gave the same route.
+</div>
+</div>
+<div><span id="measured"></span></div>
+<div class="box box-1">
+<div class="box-title">Chances measured in the real game</div>
+<div class="paragraph">
+The probabilities in the rules were worked out exactly and then checked in the game. The exact figures come from tools/seedcount.py, which counts all 65,536 seeds of the ROM generator. (The new seed is (seed + 1) x 75 mod 65,537, minus 1, and RND is the seed divided by 65,536.) Two RND calls in one BASIC line use consecutive seeds, so their values are linked. The live checks (tools/drive.py, strategy s_seed) were run with the random actions of the other characters switched off. They put a random value into SEED before every trial, so that the trials do not share one fixed sequence.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Test</th>
+<th colspan="1" rowspan="1">Exact chance</th>
+<th colspan="1" rowspan="1">Live count</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Request refused, a different character (line <a href="basic_listing.html#l210">210</a>)</td>
+<td class="" colspan="1" rowspan="1">21,846 of 65,536 = 33.33%</td>
+<td class="" colspan="1" rowspan="1">40 of 120</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Request refused, the same character as last time</td>
+<td class="" colspan="1" rowspan="1">91.67% (accepted 5,461 of 65,536 = 1/12)</td>
+<td class="" colspan="1" rowspan="1">95 of 100</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">First help in a location works (line <a href="basic_listing.html#l6550">6550</a>)</td>
+<td class="" colspan="1" rowspan="1">32,769 of 65,536 = 50.00%</td>
+<td class="" colspan="1" rowspan="1">55 of 100</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">Repeat help works</td>
+<td class="" colspan="1" rowspan="1">3,495 of 65,536 = 5.33%</td>
+<td class="" colspan="1" rowspan="1">7 of 150</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">An attack typed by the player moves the alignment (line <a href="basic_listing.html#l1356">1356</a>)</td>
+<td class="" colspan="1" rowspan="1">32,768 of 65,536 = 50.00%</td>
+<td class="" colspan="1" rowspan="1">51 of 100</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+Every live count is within what chance gives for its sample size, so the code behaves as read. Earlier runs from the fixed starting seed gave similar totals (33 of 100, 38 of 40, 28 of 60, 4 of 100 and 58 of 100). Their draws were tied to the commands, though, so the counts above, with random seeds, are the ones to use. Other results:
+<ul class="">
+<li>An attack ordered for Thor changes Thor's alignment 17 times in 42. The player's alignment never changes.</li>
+<li>Of the 36 characters tested (Snake and Raven were left out), the 16 with an alignment of 7 or less refused every one of six requests, while the other 20 took orders. Snake, with alignment 6, would be the 17th.</li>
+<li>Eating adds 64 and drinking adds 32 to the strength, after the cost of 5, up to 175 for the player.</li>
+<li>No chest or cupboard can be carried.</li>
+</ul>
+The exact figures assume that no other RND call falls between the poke and the test.
+The live counts support this but do not prove it.
+</div>
+</div>
+<div><span id="ending"></span></div>
+<div class="box box-2">
+<div class="box-title">The ending</div>
+<div class="paragraph">
+When the player arrives in location 80, line <a href="basic_listing.html#l5135">5135</a> (the test is h equal to CODE "P") calls each character from 2 to 37 to the hall in turn (line <a href="basic_listing.html#l5140">5140</a>). Each one prints "X congratulates you." (line <a href="basic_listing.html#l5142">5142</a>) and leaves again (line <a href="basic_listing.html#l4110">4110</a>). So 36 characters come, unless the player presses ENTER, which ends the loop early (PEEK fad). Snake (38) and Raven (39) never come, although the walkthrough says that everyone will. Nothing in this code checks for Grimnir. The check is on the way in: both exits into location 80, north from Valheim (71) and east from Thor's hall (79), need it. The game does not stop afterwards. This was checked in the simulator by putting Grimnir in the helmet slot at the start and going north. The characters arrived and congratulated the player one after the other; the last ones visible were Leer, Bug, Skadi, Frantic and Gastro (characters 33 to 37). The game then went on accepting commands.
+</div>
+</div>
+<div><span id="rem10"></span></div>
+<div class="box box-1">
+<div class="box-title">The date in line 10</div>
+<div class="paragraph">
+Line <a href="basic_listing.html#l10">10</a> of the main program is REM LEGEND © 1983 021083. The last six digits
+may be a date (2 October 1983).
+</div>
+</div>
+<div><span id="object84"></span></div>
+<div class="box box-2">
+<div class="box-title">An object with no name</div>
+<div class="paragraph">
+The sprite pool index (<a href="../asm/60300.html">60300</a>) has an entry for object 84, whose picture is a single dot like the jewel's. But entry 84 of the vocabulary is blank, and when the game is loaded the object is not on the map and nobody carries it. It may
+be an object that was dropped from the game. Checked by searching the map, the
+character records and the index.
+</div>
+</div>
+<div><span id="credit"></span></div>
+<div class="box box-1">
+<div class="box-title">The author credit</div>
+<div class="paragraph">
+The text "Jas.Learmont" is stored at <a href="../asm/65116.html">65116</a>, immediately before the two-byte
+JR instruction at <a href="../asm/65116.html#65128">65128</a> that is part of the interrupt routine.
+</div>
+</div>
+<div><span id="im2"></span></div>
+<div class="box box-2">
+<div class="box-title">The interrupt vector trick</div>
+<div class="paragraph">
+The routine at <a href="../asm/54413.html">54413</a> sets I=9 and interrupt mode 2. On each interrupt the processor then reads its vector from ROM addresses 2559 and 2560 (with the usual floating bus value of 255). They hold 105 and 254, so the interrupt goes to <a href="../asm/65129.html">65129</a>. The byte there is 255, which is the offset of the instruction JR <a href="../asm/65129.html">65129</a> at <a href="../asm/65116.html#65128">65128</a>. As an instruction, 255 is RST 56. So the ROM interrupt routine runs first (it scans the keyboard and counts frames), and its RET lands on <a href="../asm/65129.html#65130">65130</a>, where the game's own routine starts.
+Checked against the ROM bytes and by running the game in the simulator.
+</div>
+</div>
+<div><span id="leftovers"></span></div>
+<div class="box box-1">
+<div class="box-title">Leftover input</div>
+<div class="paragraph">
+Text typed while the game was being written is still in memory. "quitt the axe at Nidhogg" is at 53803, in the unused area at <a href="../asm/53715.html">53715</a> before the editor variables. "quitqscbcbcbcb..." is at the start of the input line buffer (<a href="../asm/53715.html#53981">53981</a>). Checked by reading the bytes of the loaded game.
+</div>
+</div>
+<div><span id="remx"></span></div>
+<div class="box box-2">
+<div class="box-title">Padding in the REM line</div>
+<div class="paragraph">
+Between the first two machine code routines in line 1 (<a href="../asm/23779.html">23779</a>) are thirteen "x" characters. They are the placeholder text of the REM statement that the code was poked into. In the BASIC listing they show as "xxxxxxxxxxxxx".
+</div>
+</div>
+<div><span id="unused"></span></div>
+<div class="box box-1">
+<div class="box-title">An unreferenced routine</div>
+<div class="paragraph">
+The routine at <a href="../asm/55414.html">55414</a> saves ATTR-T, MASK-T and P-FLAG, as the interrupt routine does, and then works on the token buffer. But no instruction, table or BASIC line refers to it. It appears to be left over from an earlier version
+of the line editor. There are smaller leftovers too: the bytes at <a href="../asm/55903.html">55903</a> repeat
+54558-54568, and the code at <a href="../asm/57128.html">57128</a> and <a href="../asm/64333.html">64333</a> can never be reached.
+</div>
+</div>
+<div><span id="crowns"></span></div>
+<div class="box box-2">
+<div class="box-title">Numbers mean crowns</div>
+<div class="paragraph">
+When the player types a number, the parser (<a href="../asm/53684.html">53684</a>) stores it and gives it the word code 97, "crown". So "give 5 to Odin" is read as "give 5 crowns to Odin".
+</div>
+</div>
+<div><span id="savegame"></span></div>
+<div class="box box-1">
+<div class="box-title">Saving the game</div>
+<div class="paragraph">
+"save" (<a href="../asm/23792.html">23792</a>) saves the first 6378 bytes of the BASIC variables as a
+headerless tape block. That is exactly the variables n$, d$, l, o, z, p$, c$,
+m$, d() and g$ (646+2813+18+308+788+1466+201+138 bytes): the text window, the
+vocabulary, the objects, the characters, the map and what is on screen. The character pictures built by the machine code are not saved. That is why line <a href="basic_listing.html#l6260">6260</a> rebuilds them after a load ("Please wait for characters to be re-created...").
+</div>
+</div>
+<div><span id="memset"></span></div>
+<div class="box box-2">
+<div class="box-title">Clearing memory with LDI</div>
+<div class="paragraph">
+The routine at <a href="../asm/54727.html">54727</a> and the ENTER handler at <a href="../asm/55172.html">55172</a> clear their buffers with LDI, copying from a single zero byte at <a href="../asm/55282.html">55282</a>. After each LDI, DEC HL steps back, so the same byte is copied over and over.
+</div>
+</div>
+<div><span id="scenery"></span></div>
+<div class="box box-1">
+<div class="box-title">Nearly the same scenery on every visit</div>
+<div class="paragraph">
+Before drawing, line <a href="basic_listing.html#l7010">7010</a> seeds the BASIC random number generator from the location number. Graphics command 1 seeds the scenery generator from it too (<a href="../asm/56885.html">56885</a>). So the layout of each location's picture is the same every time. Not everything is the same, though. When every location was drawn twice in the simulator, the colours and stippling of the buildings differed in a few places. They also depend on values left by the picture drawn before. A flag may also show the other of its two frames (see <a href="map.html#gallery">the Map page</a>).
+</div>
+</div>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

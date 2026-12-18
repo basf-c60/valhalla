@@ -1,0 +1,16 @@
+FELSTRONG go southwest | now at 61 | pocket [] | to the southwest. You are in a forest in Asgard. ^you Skadi arrives. Thor arrives. Loki arrives. Idun arrives.
+FELSTRONG go south | now at 52 | pocket [] | uth. You are in an area of lakes in Asgard. ^Kir you^ Loki arrives. Thor arrives. Idun arrives. Skadi arrives.
+FELSTRONG get key | now at 52 | pocket ['key'] | You get the key.
+FELSTRONG go west | now at 51 | pocket ['key'] |  an area of lakes in Asgard. ^Talis ^you Loki arrives. Kir arrives. Thor arrives. Skadi arrives. Idun arrives.
+FELSTRONG open chest | now at 51 | pocket ['key'] | You open the chest.
+FELSTRONG get ring | now at 51 | pocket ['key', 'ring'] | You get the ring.
+FELSTRONG go east | now at 52 | pocket ['key', 'ring'] |  are in an area of lakes in Asgard. ^you Thor arrives. Skadi arrives. Kir arrives. Loki arrives. Idun arrives.
+FELSTRONG go east | now at 53 | pocket ['key', 'ring'] | You are in the mountains in Asgard. ^you Kir arrives. Loki arrives. Thor arrives. Skadi arrives. Idun arrives.
+FELSTRONG jump | now at 56 | pocket ['key', 'ring'] | ump. You are in a plain in Midgard. ^you Loki arrives. Skadi arrives. Kir arrives. Thor arrives. Idun arrives.
+FELSTRONG jump | now at 39 | pocket ['key', 'ring'] |  an icy waste in Hell. ^Nidhog ^Glut^you Thor arrives. Skadi arrives. Idun arrives. Loki arrives. Kir arrives.
+FELSTRONG go southeast | now at 31 | pocket ['key', 'ring'] | aste in Hell. ^Gore ^you Kir arrives. Loki arrives. Skadi arrives. Thor arrives. Idun arrives. Nidhog arrives.
+FELSTRONG go north | now at 40 | pocket ['key', 'ring'] | ou ^Rankle Kir arrives. Gore arrives. Thor arrives. Nidhog arrives. Skadi arrives. Loki arrives. Idun arrives.
+FELSTRONG jump | now at 6 | pocket ['key', 'ring'] | arrives. Loki arrives. Skadi arrives. Gore arrives. Rankle arrives. Kir arrives. Thor arrives. Nidhog arrives.
+FELSTRONG give key to thor | Thor holds ['key'] | Thor takes the key.
+FELSTRONG thor open cupboard | try 1 | op 1 | You ask Thor to open the cupboard. Thor opens the cupboard.
+FELSTRONG get felstrong | at 6 | pocket ['Felstrong', 'ring'] | You get Felstrong.

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54477</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54477</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54454.html">54454</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54477">Map</a></td>
+<td class="next">
+Next: <a href="54513.html">54513</a>
+</td>
+</tr>
+</table>
+<div class="description">54477: Print text in the lower screen</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the print position to line B of the lower screen with the ROM CL-SET routine and prints the characters whose address and count were pushed on the stack by the caller.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54477"></span>54477</td>
+<td class="instruction">LD A,17</td>
+<td class="comment-1" rowspan="1">A=17</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54479"></span>54479</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add the line number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54480"></span>54480</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=line for CL-SET (17 is the top of the lower screen)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54481"></span>54481</td>
+<td class="instruction">LD C,33</td>
+<td class="comment-1" rowspan="1">C=33: column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54483"></span>54483</td>
+<td class="instruction">CALL 3545</td>
+<td class="comment-1" rowspan="1">Set the print position with the ROM CL-SET routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54486"></span>54486</td>
+<td class="instruction">LD (<a href="53715.html#53944">53944</a>),SP</td>
+<td class="comment-1" rowspan="1">Save the stack pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54490"></span>54490</td>
+<td class="instruction">LD IX,(<a href="53715.html#53944">53944</a>)</td>
+<td class="comment-1" rowspan="1">Point IX at the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54494"></span>54494</td>
+<td class="instruction">LD B,(IX+2)</td>
+<td class="comment-1" rowspan="1">B=number of characters (pushed by the caller)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54497"></span>54497</td>
+<td class="instruction">LD L,(IX+4)</td>
+<td class="comment-1" rowspan="1">L=low byte of the address of the text (pushed by the caller)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54500"></span>54500</td>
+<td class="instruction">LD H,(IX+5)</td>
+<td class="comment-1" rowspan="1">H=high byte of the address of the text</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54503"></span>54503</td>
+<td class="instruction">LD IX,<a href="53715.html#53940">53940</a></td>
+<td class="comment-1" rowspan="1">Point IX at the line editor flags again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54507"></span>54507</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=number of characters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54508"></span>54508</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is it 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54509"></span>54509</td>
+<td class="instruction">CALL NZ,<a href="54561.html">54561</a></td>
+<td class="comment-1" rowspan="1">Print the characters if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54512"></span>54512</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54454.html">54454</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54477">Map</a></td>
+<td class="next">
+Next: <a href="54513.html">54513</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

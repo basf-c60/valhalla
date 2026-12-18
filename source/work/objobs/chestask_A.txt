@@ -1,0 +1,52 @@
+CHESTASK A 73 chest | need 174 | Thor strength 178 | after the cost 173 | open 0 | expect 0 | try 1 | You ask Thor to open the chest. Thor is not strong enough to open the chest.
+CHESTASK A 73 chest | need 174 | Thor strength 179 | after the cost 174 | open 1 | expect 1 | try 2 | You ask Thor to open the chest. Thor opens the chest.
+CHESTASK A 37 chest | need 180 | Thor strength 184 | after the cost 179 | open 0 | expect 0 | try 1 | You ask Thor to open the chest. Thor is not strong enough to open the chest.
+CHESTASK A 37 chest | need 180 | Thor strength 185 | after the cost 180 | open 1 | expect 1 | try 2 | You ask Thor to open the chest. Thor opens the chest.
+CHESTASK A 4 cupboard | need 186 | Thor strength 190 | after the cost 185 | open 0 | expect 0 | try 1 | u ask Thor to open the cupboard. Thor is not strong enough to open the cupboard.
+CHESTASK A 4 cupboard | need 186 | Thor strength 191 | after the cost 186 | open 1 | expect 1 | try 1 | You ask Thor to open the cupboard. Thor opens the cupboard.
+CHESTASK A 44 chest | need 192 | Thor strength 196 | after the cost 191 | open 0 | expect 0 | try 2 | You ask Thor to open the chest. Thor is not strong enough to open the chest.
+CHESTASK A 44 chest | need 192 | Thor strength 197 | after the cost 192 | open 1 | expect 1 | try 1 | You ask Thor to open the chest. Thor opens the chest.
+CHESTASK A 6 cupboard | need 198 | Thor strength 202 | after the cost 197 | open 0 | expect 0 | try 1 | u ask Thor to open the cupboard. Thor is not strong enough to open the cupboard.
+CHESTASK A 6 cupboard | need 198 | Thor strength 203 | after the cost 198 | open 1 | expect 1 | try 2 | You ask Thor to open the cupboard. Thor opens the cupboard.
+CHESTASK A 81 chest | need 204 | Thor strength 208 | after the cost 203 | open 0 | expect 0 | try 1 | You ask Thor to open the chest. Thor is not strong enough to open the chest.
+CHESTASK A 81 chest | need 204 | Thor strength 209 | after the cost 204 | open 1 | expect 1 | try 2 | You ask Thor to open the chest. Thor opens the chest.
+(1, 'go north', 73, 170, "You are in Valheim, which is in an area of lakes in Midgard. You go to the north. You are in Krank's hall, which is in Midgard. ^Thor                 ^you")
+(2, 'go north', 73, 170, "You go to the north. You are in Krank's hall, which is in Midgard. ^you          ^Thor")
+(3, 'thor open chest', 73, 170, 'You ask Thor to open the chest. Thor is not strong enough to open the chest.')
+(4, 'go north', 73, 170, "You go to the north. You are in Krank's hall, which is in Midgard. ^Thor ^you")
+(5, 'thor open chest', 73, 170, 'You ask Thor to open the chest. Thor refuses to open the chest.')
+(6, 'go north', 73, 170, "You go to the north. You are in Krank's hall, which is in Midgard. ^you^Thor")
+(7, 'thor open chest', 73, 170, 'You ask Thor to open the chest. Thor opens the chest.')
+(8, 'go north', 37, 170, 'You go to the north. You are in Hell. ^Thor                  you^')
+(9, 'go north', 37, 170, 'You go to the north. You are in Hell. ^you                 ^Thor')
+(10, 'thor open chest', 37, 170, 'You ask Thor to open the chest. Thor is not strong enough to open the chest.')
+(11, 'go north', 37, 170, 'You go to the north. You are in Hell. ^Thor ^you')
+(12, 'thor open chest', 37, 170, 'You ask Thor to open the chest. Thor refuses to open the chest.')
+(13, 'go north', 37, 170, 'You go to the north. You are in Hell. ^you       ^Thor')
+(14, 'thor open chest', 37, 170, 'You ask Thor to open the chest. Thor opens the chest.')
+(15, 'go east', 4, 170, 'You go to the east. You are in Hell. ^Thor              you^')
+(16, 'go east', 4, 170, 'You go to the east. You are in Hell. ^you ^Thor')
+(17, 'thor open cupboard', 4, 170, 'You ask Thor to open the cupboard. Thor is not strong enough to open the cupboard.')
+(18, 'go east', 4, 170, 'You go to the east. You are in Hell. ^Thor            ^you')
+(19, 'thor open cupboard', 4, 170, 'You ask Thor to open the cupboard. Thor opens the cupboard.')
+(20, 'go north', 44, 170, 'You go to the north. You are in the mountains in Hell. ^Thor      ^you')
+(21, 'go north', 44, 170, 'You go to the north. You are in the mountains in Hell. ^Thor           ^you')
+(22, 'thor open chest', 44, 170, 'You ask Thor to open the chest. Thor refuses to open the chest.')
+(23, 'go north', 44, 170, 'You go to the north. You are in the mountains in Hell. ^Thor^you')
+(24, 'thor open chest', 44, 170, 'You ask Thor to open the chest. Thor is not strong enough to open the chest.')
+(25, 'go north', 44, 170, 'You go to the north. You are in the mountains in Hell. ^you  ^Thor')
+(26, 'thor open chest', 44, 170, 'You ask Thor to open the chest. Thor opens the chest.')
+(27, 'go east', 6, 170, 'You go to the east. You are in a cave in Hell. ^Thor        ^you')
+(28, 'go east', 6, 170, 'You go to the east. You are in a cave in Hell. ^Thor            ^you')
+(29, 'thor open cupboard', 6, 170, 'You ask Thor to open the cupboard. Thor is not strong enough to open the cupboard.')
+(30, 'go east', 6, 170, 'You go to the east. You are in a cave in Hell. ^Thor   ^you')
+(31, 'thor open cupboard', 6, 170, 'You ask Thor to open the cupboard. Thor refuses to open the cupboard.')
+(32, 'go east', 6, 170, 'You go to the east. You are in a cave in Hell. ^you ^Thor')
+(33, 'thor open cupboard', 6, 170, 'You ask Thor to open the cupboard. Thor opens the cupboard.')
+(34, 'go north', 81, 170, 'You go to the north. You are in Ecstasy, which is in Asgard. ^Thor            you^')
+(35, 'go north', 81, 170, 'You go to the north. You are in Ecstasy, which is in Asgard. ^you  ^Thor')
+(36, 'thor open chest', 81, 170, 'You ask Thor to open the chest. Thor is not strong enough to open the chest.')
+(37, 'go north', 81, 170, 'You go to the north. You are in Ecstasy, which is in Asgard. ^Thor         ^you')
+(38, 'thor open chest', 81, 170, 'You ask Thor to open the chest. Thor refuses to open the chest.')
+(39, 'go north', 81, 170, 'You go to the north. You are in Ecstasy, which is in Asgard. ^Thor ^you')
+(40, 'thor open chest', 81, 170, 'You ask Thor to open the chest. Thor opens the chest.')

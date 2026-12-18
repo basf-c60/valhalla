@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63812</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63812</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63764.html">63764</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63812">Map</a></td>
+<td class="next">
+Next: <a href="63845.html">63845</a>
+</td>
+</tr>
+</table>
+<div class="description">63812: Animate the arm and head</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Mirrors the arm animation if needed (<a href="63858.html">63858</a>) and, unless bit 2 of the record is set, draws a head frame (<a href="63895.html">63895</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63812"></span>63812</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63815"></span>63815</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63816"></span>63816</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63817"></span>63817</td>
+<td class="instruction">LD DE,<a href="63753.html">63753</a></td>
+<td class="comment-1" rowspan="1">DE=the arm animation sequence</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63820"></span>63820</td>
+<td class="instruction">LD (<a href="63990.html">63990</a>),DE</td>
+<td class="comment-1" rowspan="1">Make it the current sequence</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63824"></span>63824</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63825"></span>63825</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63827"></span>63827</td>
+<td class="instruction">CALL <a href="63858.html">63858</a></td>
+<td class="comment-1" rowspan="1">Turn the arm sequence that way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63830"></span>63830</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63831"></span>63831</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63832"></span>63832</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63833"></span>63833</td>
+<td class="instruction">AND 4</td>
+<td class="comment-1" rowspan="1">Bit 2 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63835"></span>63835</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63836"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="63667.html">63667</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63836"></span>63836</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63837"></span>63837</td>
+<td class="instruction">LD HL,63754</td>
+<td class="comment-1" rowspan="1">Point HL at the head frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63840"></span>63840</td>
+<td class="instruction">CALL <a href="63895.html">63895</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63843"></span>63843</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63844"></span>63844</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63764.html">63764</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63812">Map</a></td>
+<td class="next">
+Next: <a href="63845.html">63845</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

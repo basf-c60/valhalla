@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56997</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56997</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56981.html">56981</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56997">Map</a></td>
+<td class="next">
+Next: <a href="57038.html">57038</a>
+</td>
+</tr>
+</table>
+<div class="description">56997: Mirror the left half of the picture</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Copies the left 16 columns of each pixel row in the top third of the screen to the right 16 columns, reversing the bits, so that the hall interiors are symmetrical.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56997"></span>56997</td>
+<td class="instruction">LD DE,<a href="16384.html">16384</a></td>
+<td class="comment-1" rowspan="1">DE=start of the display file</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57000"></span>57000</td>
+<td class="instruction">LD HL,31</td>
+<td class="comment-1" rowspan="1">HL=31</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57003"></span>57003</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">HL=address of the last byte of this pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57004"></span>57004</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=start of the row, DE=end of the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57005"></span>57005</td>
+<td class="instruction">LD BC,16</td>
+<td class="comment-1" rowspan="1">C=16 bytes (B is cleared below)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57008"></span>57008</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57009"></span>57009</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">B=8 bits</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57011"></span>57011</td>
+<td class="instruction">RLC (HL)</td>
+<td class="comment-1" rowspan="1">Take the top bit of the byte on the left...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57013"></span>57013</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">...and put it at the top of A, so the bits are reversed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57014"></span>57014</td>
+<td class="instruction">DJNZ 57011</td>
+<td class="comment-1" rowspan="1">Do all eight bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57016"></span>57016</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Store the reversed byte on the right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57017"></span>57017</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Next byte from the right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57018"></span>57018</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next byte from the left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57019"></span>57019</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Count the bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57020"></span>57020</td>
+<td class="instruction">JP NZ,57008</td>
+<td class="comment-1" rowspan="1">Do half the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57023"></span>57023</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=low byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57024"></span>57024</td>
+<td class="instruction">AND 224</td>
+<td class="comment-1" rowspan="1">Back to the start of the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57026"></span>57026</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">L=start of the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57027"></span>57027</td>
+<td class="instruction">LD C,32</td>
+<td class="comment-1" rowspan="1">BC=32</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57029"></span>57029</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the next row (in the display file order)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57030"></span>57030</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=start of the next row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57031"></span>57031</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57032"></span>57032</td>
+<td class="instruction">AND 24</td>
+<td class="comment-1" rowspan="1">Still in the top third of the screen?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57034"></span>57034</td>
+<td class="instruction">JP Z,57000</td>
+<td class="comment-1" rowspan="1">Do the next row if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57037"></span>57037</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56981.html">56981</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56997">Map</a></td>
+<td class="next">
+Next: <a href="57038.html">57038</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

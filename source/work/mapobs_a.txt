@@ -1,0 +1,360 @@
+ARRIVE 1 from 9 at 1 | You are in Valheim, which is in an area of lakes in Hell. You go to the southeast. You are in a cave in Hell. ^you
+MOVE 1 north to 1 | The way north is blocked.
+MOVE 1 northeast to 1 | The way northeast is blocked.
+MOVE 1 east to 1 | The way east is blocked.
+MOVE 1 southeast to 1 | The way southeast is blocked.
+MOVE 1 south to 1 | The way south is blocked.
+MOVE 1 southwest to 1 | The way southwest is blocked.
+MOVE 1 west to 1 | The way west is blocked.
+MOVE 1 northwest to 1 | The way northwest is blocked.
+ARRIVE 2 from 1 at 2 | You go to the east. You are in a cave in Hell. ^you
+MOVE 2 north to 2 | The way north is blocked.
+MOVE 2 northeast to 2 | The way northeast is blocked.
+MOVE 2 east to 3 | You go to the east. You are in Hell. ^you
+MOVE 2 southeast to 2 | The way southeast is blocked.
+MOVE 2 south to 2 | The way south is blocked.
+MOVE 2 southwest to 2 | The way southwest is blocked.
+MOVE 2 west to 1 | You go to the west. You are in a cave in Hell. ^you
+MOVE 2 northwest to 2 | The way northwest is blocked.
+ARRIVE 3 from 2 at 3 | You go to the east. You are in Hell. ^you
+MOVE 3 north to 3 | The way north is blocked.
+MOVE 3 northeast to 3 | The way northeast is blocked.
+MOVE 3 east to 3 | The way east is blocked.
+MOVE 3 southeast to 3 | The way southeast is blocked.
+MOVE 3 south to 3 | The way south is blocked.
+MOVE 3 southwest to 3 | The way southwest is blocked.
+MOVE 3 west to 2 | You go to the west. You are in a cave in Hell. ^you
+MOVE 3 northwest to 3 | The way northwest is blocked.
+ARRIVE 4 from 3 at 4 | You go to the east. You are in Hell. ^you
+MOVE 4 north to 4 | The way north is blocked.
+MOVE 4 northeast to 4 | The way northeast is blocked.
+MOVE 4 east to 4 | The way east is blocked.
+MOVE 4 southeast to 4 | The way southeast is blocked.
+MOVE 4 south to 4 | The way south is blocked.
+MOVE 4 southwest to 4 | The way southwest is blocked.
+MOVE 4 west to 3 | You go to the west. You are in Hell. ^you
+MOVE 4 northwest to 4 | The way northwest is blocked.
+ARRIVE 5 from 4 at 5 | You go to the east. You are in an icy waste in Hell. ^you
+MOVE 5 north to 5 | The way north is blocked.
+MOVE 5 northeast to 5 | The way northeast is blocked.
+MOVE 5 east to 6 | You go to the east. You are in a cave in Hell. ^you
+MOVE 5 southeast to 5 | The way southeast is blocked.
+MOVE 5 south to 5 | The way south is blocked.
+MOVE 5 southwest to 5 | The way southwest is blocked.
+MOVE 5 west to 5 | The way west is blocked.
+MOVE 5 northwest to 5 | The way northwest is blocked.
+ARRIVE 6 from 5 at 6 | You go to the east. You are in a cave in Hell. ^you
+MOVE 6 north to 15 | You go to the north. You are in the mountains in Hell. ^you
+MOVE 6 northeast to 6 | The way northeast is blocked.
+MOVE 6 east to 6 | The way east is blocked.
+MOVE 6 southeast to 6 | The way southeast is blocked.
+MOVE 6 south to 6 | The way south is blocked.
+MOVE 6 southwest to 6 | The way southwest is blocked.
+MOVE 6 west to 6 | The way west is blocked.
+MOVE 6 northwest to 6 | The way northwest is blocked.
+ARRIVE 7 from 6 at 7 | You go to the east. You are in an icy waste in Hell. ^you
+MOVE 7 north to 16 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 7 northeast to 17 | You go to the northeast. You are in a plain in Hell. ^you
+MOVE 7 east to 8 | You go to the east. You are in a marsh in Hell. ^you
+MOVE 7 southeast to 7 | The way southeast is blocked.
+MOVE 7 south to 7 | The way south is blocked.
+MOVE 7 southwest to 7 | The way southwest is blocked.
+MOVE 7 west to 7 | The way west is blocked.
+MOVE 7 northwest to 7 | The way northwest is blocked.
+ARRIVE 8 from 7 at 8 | You go to the east. You are in a marsh in Hell. ^you
+MOVE 8 north to 8 | The way north is blocked.
+MOVE 8 northeast to 8 | The way northeast is blocked.
+MOVE 8 east to 9 | You go to the east. You are in a plain in Hell. ^you
+MOVE 8 southeast to 8 | The way southeast is blocked.
+MOVE 8 south to 8 | The way south is blocked.
+MOVE 8 southwest to 8 | The way southwest is blocked.
+MOVE 8 west to 7 | You go to the west. You are in an icy waste in Hell. ^you
+MOVE 8 northwest to 16 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 9 from 8 at 9 | You go to the east. You are in a plain in Hell. ^you
+MOVE 9 north to 18 | You go to the north. You are in the mountains in Hell. ^you
+MOVE 9 northeast to 9 | The way northeast is blocked.
+MOVE 9 east to 9 | The way east is blocked.
+MOVE 9 southeast to 9 | The way southeast is blocked.
+MOVE 9 south to 9 | The way south is blocked.
+MOVE 9 southwest to 9 | The way southwest is blocked.
+MOVE 9 west to 8 | You go to the west. You are in a marsh in Hell. ^you
+MOVE 9 northwest to 9 | The way northwest is blocked.
+ARRIVE 10 from 1 at 10 | You go to the north. You are in a cave in Hell. ^you
+MOVE 10 north to 10 | The way north is blocked.
+MOVE 10 northeast to 20 | You go to the northeast. You are in an icy waste in Hell. ^you
+MOVE 10 east to 11 | You go to the east. You are in thePits, which is in a cave in Hell. ^you
+MOVE 10 southeast to 10 | The way southeast is blocked.
+MOVE 10 south to 10 | The way south is blocked.
+MOVE 10 southwest to 10 | The way southwest is blocked.
+MOVE 10 west to 10 | The way west is blocked.
+MOVE 10 northwest to 10 | The way northwest is blocked.
+ARRIVE 11 from 2 at 11 | You go to the north. You are in thePits, which is in a cave in Hell. ^you
+MOVE 11 north to 11 | The way north is blocked.
+MOVE 11 northeast to 11 | The way northeast is blocked.
+MOVE 11 east to 12 | You go to the east. You are in a cave in Hell. ^you
+MOVE 11 southeast to 11 | The way southeast is blocked.
+MOVE 11 south to 11 | The way south is blocked.
+MOVE 11 southwest to 11 | The way southwest is blocked.
+MOVE 11 west to 10 | You go to the west. You are in a cave in Hell. ^you
+MOVE 11 northwest to 11 | The way northwest is blocked.
+ARRIVE 12 from 3 at 12 | You go to the north. You are in a cave in Hell. ^you
+MOVE 12 north to 21 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 12 northeast to 12 | The way northeast is blocked.
+MOVE 12 east to 12 | The way east is blocked.
+MOVE 12 southeast to 12 | The way southeast is blocked.
+MOVE 12 south to 12 | The way south is blocked.
+MOVE 12 southwest to 12 | The way southwest is blocked.
+MOVE 12 west to 11 | You go to the west. You are in thePits, which is in a cave in Hell. ^you
+MOVE 12 northwest to 12 | The way northwest is blocked.
+ARRIVE 13 from 4 at 13 | You go to the north. You are in the mountains in Hell. ^you
+MOVE 13 north to 13 | The way north is blocked.
+MOVE 13 northeast to 13 | The way northeast is blocked.
+MOVE 13 east to 14 | You go to the east. You are in Asnir, which is in the mountains in Hell. ^you
+MOVE 13 southeast to 13 | The way southeast is blocked.
+MOVE 13 south to 13 | The way south is blocked.
+MOVE 13 southwest to 13 | The way southwest is blocked.
+MOVE 13 west to 13 | The way west is blocked.
+MOVE 13 northwest to 13 | The way northwest is blocked.
+ARRIVE 14 from 5 at 14 | You go to the north. You are in Asnir, which is in the mountains in Hell. ^you
+MOVE 14 north to 14 | The way north is blocked.
+MOVE 14 northeast to 14 | The way northeast is blocked.
+MOVE 14 east to 14 | The way east is blocked.
+MOVE 14 southeast to 14 | The way southeast is blocked.
+MOVE 14 south to 14 | The way south is blocked.
+MOVE 14 southwest to 14 | The way southwest is blocked.
+MOVE 14 west to 14 | The way west is blocked.
+MOVE 14 northwest to 14 | The way northwest is blocked.
+ARRIVE 15 from 6 at 15 | You go to the north. You are in the mountains in Hell. ^you
+MOVE 15 north to 15 | The way north is blocked.
+MOVE 15 northeast to 15 | The way northeast is blocked.
+MOVE 15 east to 15 | The way east is blocked.
+MOVE 15 southeast to 15 | The way southeast is blocked.
+MOVE 15 south to 15 | The way south is blocked.
+MOVE 15 southwest to 15 | The way southwest is blocked.
+MOVE 15 west to 14 | You go to the west. You are in Asnir, which is in the mountains in Hell. ^you
+MOVE 15 northwest to 15 | The way northwest is blocked.
+ARRIVE 16 from 7 at 16 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 16 north to 16 | The way north is blocked.
+MOVE 16 northeast to 26 | You go to the northeast. You are in a cave in Hell. ^you
+MOVE 16 east to 17 | You go to the east. You are in a plain in Hell. you^
+MOVE 16 southeast to 8 | You go to the southeast. You are in a marsh in Hell. ^you
+MOVE 16 south to 7 | You go to the south. You are in an icy waste in Hell. you^
+MOVE 16 southwest to 16 | The way southwest is blocked.
+MOVE 16 west to 16 | The way west is blocked.
+MOVE 16 northwest to 16 | The way northwest is blocked.
+ARRIVE 17 from 8 at 17 | You go to the north. You are in a plain in Hell. ^you
+MOVE 17 north to 26 | You go to the north. You are in a cave in Hell. ^you
+MOVE 17 northeast to 17 | The way northeast is blocked.
+MOVE 17 east to 17 | The way east is blocked.
+MOVE 17 southeast to 17 | The way southeast is blocked.
+MOVE 17 south to 17 | The way south is blocked.
+MOVE 17 southwest to 17 | The way southwest is blocked.
+MOVE 17 west to 17 | The way west is blocked.
+MOVE 17 northwest to 17 | The way northwest is blocked.
+ARRIVE 18 from 9 at 18 | You go to the north. You are in the mountains in Hell. ^you
+MOVE 18 north to 27 | You go to the north. You are in an area of lakes in Hell. ^you
+MOVE 18 northeast to 18 | The way northeast is blocked.
+MOVE 18 east to 18 | The way east is blocked.
+MOVE 18 southeast to 18 | The way southeast is blocked.
+MOVE 18 south to 9 | You go to the south. You are in a plain in Hell. ^you
+MOVE 18 southwest to 8 | You go to the southwest. You are in a marsh in Hell. ^you
+MOVE 18 west to 18 | The way west is blocked.
+MOVE 18 northwest to 18 | The way northwest is blocked.
+ARRIVE 19 from 10 at 19 | You go to the north. You are in Hell. ^you
+MOVE 19 north to 19 | The way north is blocked.
+MOVE 19 northeast to 19 | The way northeast is blocked.
+MOVE 19 east to 19 | The way east is blocked.
+MOVE 19 southeast to 19 | The way southeast is blocked.
+MOVE 19 south to 19 | The way south is blocked.
+MOVE 19 southwest to 19 | The way southwest is blocked.
+MOVE 19 west to 19 | The way west is blocked.
+MOVE 19 northwest to 19 | The way northwest is blocked.
+ARRIVE 20 from 11 at 20 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 20 north to 29 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 20 northeast to 20 | The way northeast is blocked.
+MOVE 20 east to 21 | You go to the east. You are in an icy waste in Hell. ^you
+MOVE 20 southeast to 20 | The way southeast is blocked.
+MOVE 20 south to 20 | The way south is blocked.
+MOVE 20 southwest to 10 | You go to the southwest. You are in a cave in Hell. ^you
+MOVE 20 west to 20 | The way west is blocked.
+MOVE 20 northwest to 20 | The way northwest is blocked.
+ARRIVE 21 from 12 at 21 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 21 north to 21 | The way north is blocked.
+MOVE 21 northeast to 31 | You go to the northeast. You are in an icy waste in Hell. ^you
+MOVE 21 east to 21 | The way east is blocked.
+MOVE 21 southeast to 21 | The way southeast is blocked.
+MOVE 21 south to 21 | The way south is blocked.
+MOVE 21 southwest to 21 | The way southwest is blocked.
+MOVE 21 west to 21 | The way west is blocked.
+MOVE 21 northwest to 29 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 22 from 13 at 22 | You go to the north. You are in a marsh in Hell. ^you
+MOVE 22 north to 22 | The way north is blocked.
+MOVE 22 northeast to 22 | The way northeast is blocked.
+MOVE 22 east to 23 | You go to the east. You are in a marsh in Hell. ^you
+MOVE 22 southeast to 22 | The way southeast is blocked.
+MOVE 22 south to 22 | The way south is blocked.
+MOVE 22 southwest to 22 | The way southwest is blocked.
+MOVE 22 west to 21 | You go to the west. You are in an icy waste in Hell. ^you
+MOVE 22 northwest to 22 | The way northwest is blocked.
+ARRIVE 23 from 14 at 23 | You go to the north. You are in a marsh in Hell. ^you
+MOVE 23 north to 32 | You go to the north. You are in Klepto's hall, which is in Hell. ^you
+MOVE 23 northeast to 23 | The way northeast is blocked.
+MOVE 23 east to 23 | The way east is blocked.
+MOVE 23 southeast to 23 | The way southeast is blocked.
+MOVE 23 south to 23 | The way south is blocked.
+MOVE 23 southwest to 23 | The way southwest is blocked.
+MOVE 23 west to 22 | You go to the west. You are in a marsh in Hell. ^you
+MOVE 23 northwest to 23 | The way northwest is blocked.
+ARRIVE 24 from 15 at 24 | You go to the north. You are in a cave in Hell. you^
+MOVE 24 north to 24 | The way north is blocked.
+MOVE 24 northeast to 24 | The way northeast is blocked.
+MOVE 24 east to 24 | The way east is blocked.
+MOVE 24 southeast to 24 | The way southeast is blocked.
+MOVE 24 south to 24 | The way south is blocked.
+MOVE 24 southwest to 24 | The way southwest is blocked.
+MOVE 24 west to 24 | The way west is blocked.
+MOVE 24 northwest to 24 | The way northwest is blocked.
+ARRIVE 25 from 16 at 25 | You go to the north. You are in a cave in Hell. ^you
+MOVE 25 north to 25 | The way north is blocked.
+MOVE 25 northeast to 25 | The way northeast is blocked.
+MOVE 25 east to 25 | The way east is blocked.
+MOVE 25 southeast to 25 | The way southeast is blocked.
+MOVE 25 south to 25 | The way south is blocked.
+MOVE 25 southwest to 25 | The way southwest is blocked.
+MOVE 25 west to 25 | The way west is blocked.
+MOVE 25 northwest to 25 | The way northwest is blocked.
+ARRIVE 26 from 17 at 26 | You go to the north. You are in a cave in Hell. ^you
+MOVE 26 north to 26 | The way north is blocked.
+MOVE 26 northeast to 26 | The way northeast is blocked.
+MOVE 26 east to 26 | The way east is blocked.
+MOVE 26 southeast to 26 | The way southeast is blocked.
+MOVE 26 south to 17 | You go to the south. You are in a plain in Hell. ^you
+MOVE 26 southwest to 26 | The way southwest is blocked.
+MOVE 26 west to 25 | You go to the west. You are in a cave in Hell. ^you
+MOVE 26 northwest to 26 | The way northwest is blocked.
+ARRIVE 27 from 18 at 27 | You go to the north. You are in an area of lakes in Hell. ^you
+MOVE 27 north to 27 | The way north is blocked.
+MOVE 27 northeast to 27 | The way northeast is blocked.
+MOVE 27 east to 27 | The way east is blocked.
+MOVE 27 southeast to 27 | The way southeast is blocked.
+MOVE 27 south to 18 | You go to the south. You are in the mountains in Hell. ^you
+MOVE 27 southwest to 27 | The way southwest is blocked.
+MOVE 27 west to 26 | You go to the west. You are in a cave in Hell. ^you
+MOVE 27 northwest to 27 | The way northwest is blocked.
+ARRIVE 28 from 19 at 28 | You go to the north. You are in Despair, which is in Hell. ^you
+MOVE 28 north to 28 | The way north is blocked.
+MOVE 28 northeast to 28 | The way northeast is blocked.
+MOVE 28 east to 28 | The way east is blocked.
+MOVE 28 southeast to 28 | The way southeast is blocked.
+MOVE 28 south to 19 | You go to the south. You are in Hell. ^you
+MOVE 28 southwest to 28 | The way southwest is blocked.
+MOVE 28 west to 28 | The way west is blocked.
+MOVE 28 northwest to 28 | The way northwest is blocked.
+ARRIVE 29 from 20 at 29 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 29 north to 38 | You go to the north. You are in Hell. ^you
+MOVE 29 northeast to 39 | You go to the northeast. You are in an icy waste in Hell. you^
+MOVE 29 east to 29 | The way east is blocked.
+MOVE 29 southeast to 21 | You go to the southeast. You are in an icy waste in Hell. you^
+MOVE 29 south to 29 | The way south is blocked.
+MOVE 29 southwest to 29 | The way southwest is blocked.
+MOVE 29 west to 29 | The way west is blocked.
+MOVE 29 northwest to 29 | The way northwest is blocked.
+ARRIVE 30 from 21 at 30 | You go to the north. You are in Hel's hall, which is in Hell. ^you
+MOVE 30 north to 39 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 30 northeast to 30 | The way northeast is blocked.
+MOVE 30 east to 30 | The way east is blocked.
+MOVE 30 southeast to 30 | The way southeast is blocked.
+MOVE 30 south to 21 | You go to the south. You are in an icy waste in Hell. ^you
+MOVE 30 southwest to 30 | The way southwest is blocked.
+MOVE 30 west to 30 | The way west is blocked.
+MOVE 30 northwest to 30 | The way northwest is blocked.
+ARRIVE 31 from 22 at 31 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 31 north to 40 | You go to the north. You are in Rankle's hall, which is in Hell. ^you
+MOVE 31 northeast to 31 | The way northeast is blocked.
+MOVE 31 east to 31 | The way east is blocked.
+MOVE 31 southeast to 31 | The way southeast is blocked.
+MOVE 31 south to 31 | The way south is blocked.
+MOVE 31 southwest to 21 | You go to the southwest. You are in an icy waste in Hell. ^you
+MOVE 31 west to 31 | The way west is blocked.
+MOVE 31 northwest to 39 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 32 from 23 at 32 | You go to the north. You are in Klepto's hall, which is in Hell. ^you
+MOVE 32 north to 32 | The way north is blocked.
+MOVE 32 northeast to 32 | The way northeast is blocked.
+MOVE 32 east to 32 | The way east is blocked.
+MOVE 32 southeast to 32 | The way southeast is blocked.
+MOVE 32 south to 23 | You go to the south. You are in a marsh in Hell. ^you
+MOVE 32 southwest to 32 | The way southwest is blocked.
+MOVE 32 west to 32 | The way west is blocked.
+MOVE 32 northwest to 32 | The way northwest is blocked.
+ARRIVE 33 from 24 at 33 | You go to the north. You are in a marsh in Hell. ^you
+MOVE 33 north to 33 | The way north is blocked.
+MOVE 33 northeast to 43 | You go to the northeast. You are in an icy waste in Hell. ^you
+MOVE 33 east to 34 | You go to the east. You are in a marsh in Hell. ^you
+MOVE 33 southeast to 33 | The way southeast is blocked.
+MOVE 33 south to 33 | The way south is blocked.
+MOVE 33 southwest to 33 | The way southwest is blocked.
+MOVE 33 west to 33 | The way west is blocked.
+MOVE 33 northwest to 33 | The way northwest is blocked.
+ARRIVE 34 from 25 at 34 | You go to the north. You are in a marsh in Hell. ^you
+MOVE 34 north to 43 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 34 northeast to 34 | The way northeast is blocked.
+MOVE 34 east to 35 | You go to the east. You are in a marsh in Hell. ^you
+MOVE 34 southeast to 34 | The way southeast is blocked.
+MOVE 34 south to 34 | The way south is blocked.
+MOVE 34 southwest to 34 | The way southwest is blocked.
+MOVE 34 west to 33 | You go to the west. You are in a marsh in Hell. ^you
+MOVE 34 northwest to 34 | The way northwest is blocked.
+ARRIVE 35 from 26 at 35 | You go to the north. You are in a marsh in Hell. ^you
+MOVE 35 north to 35 | The way north is blocked.
+MOVE 35 northeast to 35 | The way northeast is blocked.
+MOVE 35 east to 35 | The way east is blocked.
+MOVE 35 southeast to 35 | The way southeast is blocked.
+MOVE 35 south to 35 | The way south is blocked.
+MOVE 35 southwest to 35 | The way southwest is blocked.
+MOVE 35 west to 34 | You go to the west. You are in a marsh in Hell. ^you
+MOVE 35 northwest to 43 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 36 from 27 at 36 | You go to the north. You are in the mountains in Hell. ^you
+MOVE 36 north to 45 | You go to the north. You are in a forest in Hell. ^you
+MOVE 36 northeast to 36 | The way northeast is blocked.
+MOVE 36 east to 36 | The way east is blocked.
+MOVE 36 southeast to 36 | The way southeast is blocked.
+MOVE 36 south to 27 | You go to the south. You are in an area of lakes in Hell. ^you
+MOVE 36 southwest to 36 | The way southwest is blocked.
+MOVE 36 west to 36 | The way west is blocked.
+MOVE 36 northwest to 36 | The way northwest is blocked.
+ARRIVE 37 from 28 at 37 | You go to the north. You are in Hell. ^you
+MOVE 37 north to 37 | The way north is blocked.
+MOVE 37 northeast to 37 | The way northeast is blocked.
+MOVE 37 east to 38 | You go to the east. You are in Hell. you^
+MOVE 37 southeast to 37 | The way southeast is blocked.
+MOVE 37 south to 37 | The way south is blocked.
+MOVE 37 southwest to 37 | The way southwest is blocked.
+MOVE 37 west to 37 | The way west is blocked.
+MOVE 37 northwest to 37 | The way northwest is blocked.
+ARRIVE 38 from 29 at 38 | You go to the north. You are in Hell. ^you
+MOVE 38 north to 38 | The way north is blocked.
+MOVE 38 northeast to 38 | The way northeast is blocked.
+MOVE 38 east to 38 | The way east is blocked.
+MOVE 38 southeast to 38 | The way southeast is blocked.
+MOVE 38 south to 29 | You go to the south. You are in an icy waste in Hell. ^you
+MOVE 38 southwest to 38 | The way southwest is blocked.
+MOVE 38 west to 38 | The way west is blocked.
+MOVE 38 northwest to 38 | The way northwest is blocked.
+ARRIVE 39 from 30 at 39 | You go to the north. You are in an icy waste in Hell. ^you
+MOVE 39 north to 48 | You go to the north. You are in Hellgate, which is in a marsh in Midgard. ^you
+MOVE 39 northeast to 39 | The way northeast is blocked.
+MOVE 39 east to 39 | The way east is blocked.
+MOVE 39 southeast to 31 | You go to the southeast. You are in an icy waste in Hell. ^you
+MOVE 39 south to 39 | The way south is blocked.
+MOVE 39 southwest to 29 | You go to the southwest. You are in an icy waste in Hell. ^you
+MOVE 39 west to 39 | The way west is blocked.
+MOVE 39 northwest to 47 | You go to the northwest. You are in a marsh in Midgard. ^you
+ARRIVE 40 from 31 at 40 | You go to the north. You are in Rankle's hall, which is in Hell. ^you
+MOVE 40 north to 40 | The way north is blocked.
+MOVE 40 northeast to 40 | The way northeast is blocked.
+MOVE 40 east to 40 | The way east is blocked.
+MOVE 40 southeast to 40 | The way southeast is blocked.
+MOVE 40 south to 31 | You go to the south. You are in an icy waste in Hell. ^you
+MOVE 40 southwest to 40 | The way southwest is blocked.
+MOVE 40 west to 40 | The way west is blocked.
+MOVE 40 northwest to 40 | The way northwest is blocked.

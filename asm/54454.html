@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54454</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54454</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54413.html">54413</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54454">Map</a></td>
+<td class="next">
+Next: <a href="54477.html">54477</a>
+</td>
+</tr>
+</table>
+<div class="description">54454: Redraw the input line</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by the interrupt routine (<a href="65129.html">65129</a>) and <a href="55496.html">55496</a>. Opens channel K (the lower screen), clears the line first if bit 0 of <a href="53715.html#53963">53963</a> is set, and falls through to <a href="54477.html">54477</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54454"></span>54454</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: channel K (the lower screen)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54455"></span>54455</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the line number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54456"></span>54456</td>
+<td class="instruction">CALL 5633</td>
+<td class="comment-1" rowspan="1">Open channel K</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54459"></span>54459</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the line number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54460"></span>54460</td>
+<td class="instruction">BIT 0,(IX+23)</td>
+<td class="comment-1" rowspan="1">Does the input line need clearing first (bit 0 of <a href="53715.html#53963">53963</a>)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54464"></span>54464</td>
+<td class="instruction">JR Z,<a href="54477.html">54477</a></td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54466"></span>54466</td>
+<td class="instruction">CALL 3652</td>
+<td class="comment-1" rowspan="1">Clear the bottom lines with the ROM CL-LINE routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54469"></span>54469</td>
+<td class="instruction">RES 0,(IX+23)</td>
+<td class="comment-1" rowspan="1">Reset the clearing flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54473"></span>54473</td>
+<td class="instruction">RES 6,(IX+0)</td>
+<td class="comment-1" rowspan="1">The cursor is no longer on screen</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54413.html">54413</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54454">Map</a></td>
+<td class="next">
+Next: <a href="54477.html">54477</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

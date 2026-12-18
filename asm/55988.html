@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55988</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55988</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55984.html">55984</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55988">Map</a></td>
+<td class="next">
+Next: <a href="56027.html">56027</a>
+</td>
+</tr>
+</table>
+<div class="description">55988: Generate a random number</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Advances the shift register at <a href="55984.html">55984</a> (four bytes, with bit 7 of the fourth always 0, so 31 bits) by 16 steps, feeding back bits 3 and 6 of the fourth byte. Used by the scenery routines.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55988"></span>55988</td>
+<td class="instruction">LD B,16</td>
+<td class="comment-1" rowspan="1">B=16 steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55990"></span>55990</td>
+<td class="instruction">LD HL,<a href="55984.html#55987">55987</a></td>
+<td class="comment-1" rowspan="1">Point HL at the fourth byte of the state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55993"></span>55993</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=fourth byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55994"></span>55994</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Move bit 3...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55995"></span>55995</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Second step of the shift</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55996"></span>55996</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Third step: bit 3 is now in bit 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55997"></span>55997</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">...to bit 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55999"></span>55999</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=bit 3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56000"></span>56000</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=fourth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56001"></span>56001</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Move bit 6 to bit 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56002"></span>56002</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second step: bit 6 is now in bit 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56003"></span>56003</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Keep it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56005"></span>56005</td>
+<td class="instruction">XOR C</td>
+<td class="comment-1" rowspan="1">Combine it with bit 3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56006"></span>56006</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Put the result in the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56007"></span>56007</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56008"></span>56008</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56009"></span>56009</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the first byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56010"></span>56010</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Save the step counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56011"></span>56011</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">B=3 bytes</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56013"></span>56013</td>
+<td class="instruction">RL (HL)</td>
+<td class="comment-1" rowspan="1">Shift the carry in at the bottom</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56015"></span>56015</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56016"></span>56016</td>
+<td class="instruction">DJNZ 56013</td>
+<td class="comment-1" rowspan="1">Do the first three bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56018"></span>56018</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">Restore the step counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56019"></span>56019</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=fourth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56020"></span>56020</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Shift the carry in</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56021"></span>56021</td>
+<td class="instruction">AND 127</td>
+<td class="comment-1" rowspan="1">Keep bit 7 reset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56023"></span>56023</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the fourth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56024"></span>56024</td>
+<td class="instruction">DJNZ 55994</td>
+<td class="comment-1" rowspan="1">Do 16 steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56026"></span>56026</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55984.html">55984</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55988">Map</a></td>
+<td class="next">
+Next: <a href="56027.html">56027</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,54 @@
+MORE jump from 1 to 59 (ringway 59 ) new ['wine'] fo 50 -> 52 | You jump. You are in Midgard. ^you
+MORE jump from 2 to 1 (ringway 1 ) new ['food'] fo 50 -> 51 | You jump. You are in a cave in Hell. ^you
+MORE jump from 4 to 59 (ringway 59 ) new ['food', 'food'] fo 50 -> 52 | You jump. You are in Midgard. ^you
+MORE jump from 5 to 24 (ringway 24 ) new ['food', 'wine', 'wine'] fo 50 -> 55 | You jump. You are in a cave in Hell. ^you
+MORE jump from 6 to 71 (ringway 71 ) new ['wine', 'wine', 'wine'] fo 50 -> 56 | are in Valheim, which is in an area of lakes in Asgard. ^you
+MORE jump from 8 to 21 (ringway 21 ) new [] fo 50 -> 50 | You jump. You are in an icy waste in Hell. ^you
+MORE jump from 9 to 18 (ringway 18 ) new ['food', 'wine'] fo 50 -> 53 | You jump. You are in the mountains in Hell. ^you
+MORE jump from 10 to 66 (ringway 66 ) new ['wine', 'food'] fo 50 -> 53 | You jump. You are in ElVinos, which is in Midgard. ^you
+MORE jump from 11 to 22 (ringway 22 ) new ['wine', 'wine', 'food'] fo 50 -> 55 | You jump. You are in a marsh in Hell. ^you
+MORE jump from 12 to 19 (ringway 19 ) new ['wine'] fo 50 -> 52 | You jump. You are in Hell. ^you
+MORE death at 52 -> player at 52 new ['key', 'sword'] fo 50 -> 50 | 
+MORE death at 53 -> player at 53 new ['food', 'wine', 'key', 'wine', 'wine'] fo 50 -> 50 | 
+MORE death at 54 -> player at 54 new ['key', 'food', 'food', 'food', 'food'] fo 50 -> 50 | 
+MORE death at 61 -> player at 61 new ['food', 'wine'] fo 50 -> 50 | 
+MORE death at 62 -> player at 62 new ['key', 'sword', 'food', 'food', 'wine'] fo 50 -> 50 | 
+MORE death at 63 -> player at 63 new ['chest', 'food', 'wine'] fo 50 -> 50 | 
+(1, 'go southeast', 1, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the southeast. You are in a cave in Hell. ^you')
+(2, 'jump', 59, 170, 'You jump. You are in Midgard. ^you')
+(3, 'go east', 2, 170, 'You go to the east. You are in a cave in Hell. ^you')
+(4, 'jump', 1, 170, 'You jump. You are in a cave in Hell. ^you')
+(5, 'go east', 4, 170, 'You go to the east. You are in Hell. ^you')
+(6, 'jump', 59, 170, 'You jump. You are in Midgard. ^you')
+(7, 'go east', 5, 170, 'You go to the east. You are in an icy waste in Hell. ^you')
+(8, 'jump', 24, 170, 'You jump. You are in a cave in Hell. ^you')
+(9, 'go east', 6, 170, 'You go to the east. You are in a cave in Hell. ^you')
+(10, 'jump', 71, 170, 'You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you')
+(11, 'go east', 8, 170, 'You go to the east. You are in a marsh in Hell. ^you')
+(12, 'jump', 21, 170, 'You jump. You are in an icy waste in Hell. ^you')
+(13, 'go east', 9, 170, 'You go to the east. You are in a plain in Hell. ^you')
+(14, 'jump', 18, 170, 'You jump. You are in the mountains in Hell. ^you')
+(15, 'go north', 10, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(16, 'jump', 66, 170, 'You jump. You are in El\x80Vinos, which is in Midgard. ^you')
+(17, 'go north', 11, 170, 'You go to the north. You are in the\x80Pits, which is in a cave in Hell. ^you')
+(18, 'jump', 22, 170, 'You jump. You are in a marsh in Hell. ^you')
+(19, 'go north', 12, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(20, 'jump', 19, 170, 'You jump. You are in Hell. ^you')
+(21, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you')
+(22, 'l', 52, 3, '')
+(23, 'l', 52, 3, '')
+(24, 'go north', 53, 170, 'You go to the north. You are in the mountains in Asgard. ^you')
+(25, 'l', 53, 3, '')
+(26, 'l', 53, 3, '')
+(27, 'go north', 54, 170, 'You go to the north. You are in a marsh in Asgard. ^you')
+(28, 'l', 54, 3, '')
+(29, 'l', 54, 3, '')
+(30, 'go north', 61, 170, 'You go to the north. You are in a forest in Asgard. ^you')
+(31, 'l', 61, 3, '')
+(32, 'l', 61, 3, '')
+(33, 'go north', 62, 170, 'You go to the north. You are in Asgard. ^you')
+(34, 'l', 62, 3, '')
+(35, 'l', 62, 3, '')
+(36, 'go north', 63, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you')
+(37, 'l', 63, 3, '')
+(38, 'l', 63, 3, '')

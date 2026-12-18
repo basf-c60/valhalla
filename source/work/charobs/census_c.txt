@@ -1,0 +1,290 @@
+EV 600 30 Nidhog arrives.
+EV 1800 30 Nidhog arrives.
+EV 1900 30 Frantic refuses to drop the jewel. Boldir asks Frantic to eat the food. Frantic refuses to eat the food. Frantic drinks the wine. Boldir asks Frantic to eat the food. Frantic refuses to eat the food. Boldir attacks Frantic. The fight is drawn. Boldir asks Frantic to drop the ring. Frantic refuses to drop the ring. Frantic attacks Boldir. Boldir kills Frantic. Nidhog arrives. Nidhog asks Boldir to get the cupboard.
+EV 2000 30 Boldir refuses to get the cupboard.
+EV 3000 30 Nidhog attacks Boldir.
+EV 3800 30 Boldir defeats Nidhog.
+EV 4100 30 Nidhog leaves.
+EV 6500 30 Leer arrives.
+EV 7600 30 Boldir attacks Leer.
+EV 8600 30 Leer kills Boldir.
+EV 9300 30 Nasher arrives.
+EV 10800 30 Nasher gives the food to Leer.
+EV 17000 30 Leer eats the food.
+EV 17300 30 Leer drops the fireball.
+EV 20800 30 Leer gets the fireball.
+EV 22600 30 Nasher drops the fireball.
+EV 23300 30 Nasher asks Leer to get the cupboard.
+EV 23500 30 Leer refuses to get the cupboard.
+EV 25000 30 Leer gets the fireball.
+EV 26100 30 Nasher eats the food.
+EV 27000 30 Nasher asks Leer to get the cupboard.
+EV 27200 30 Leer refuses to get the cupboard.
+EV 30400 30 Nasher throws the jewel at you.
+EV 30700 30 You attack Nasher.
+EV 31400 30 You kill Nasher.
+EV 34900 30 Snake arrives.
+EV 35700 30 Snake asks Leer to drop the
+EV 35800 30 fireball.
+EV 35900 30 Leer drops the fireball.
+EV 37000 30 Snake gets the jewel.
+EV 37500 30 Leer eats the food.
+EV 39100 30 Snake gets the fireball.
+EV 43200 30 Leer gives the fireball to Snake.
+EV 45400 30 Snake asks Leer to get the cupboard.
+EV 46000 30 Leer can't carry the cupboard.
+EV 50000 30 Leer asks Snake to get the cupboard.
+EV 50200 30 Snake can't carry the cupboard.
+EV 50500 30 Leer asks Snake to give the fireball to Leer.
+EV 50700 30 Snake refuses to give the fireball to Leer.
+EV 51100 30 Leer asks Snake to attack you.
+EV 51800 30 You kill Snake.
+EV 52500 30 Gore arrives.
+EV 53000 30 Gore attacks you.
+EV 54100 30 You defeat Gore.
+EV 54300 30 Gore leaves.
+EV 55700 30 Odin arrives.
+EV 56600 30 Leer asks Odin to drop the
+EV 56700 30 jewel.
+EV 56800 30 Odin refuses to drop the jewel.
+EV 58200 30 Leer asks Odin to get the ring.
+EV 58300 30 Odin refuses to get the ring.
+EV 59300 30 Leer attacks you.
+EV 60000 30 You kill Leer.
+EV 61800 30 Krank arrives.
+EV 62100 30 Odin attacks Krank.
+EV 62800 30 Odin defeats Krank.
+EV 63000 30 Krank leaves.
+EV 66300 30 Thor arrives.
+EV 67700 30 Odin gives the food to Thor.
+EV 68700 30 Thor asks Odin to give the
+EV 68800 30 lightning to you.
+EV 70400 30 Thor asks Odin to drop the ring.
+EV 70600 30 Odin drops the ring.
+EV 72400 30 Thor gives the lightning to you.
+EV 76900 30 Thor gets the ring.
+EV 77900 30 Thor gives the food to Odin.
+EV 79800 30 Thor gives the food to Odin.
+EV 82600 30 Odin gives the food to you.
+EV 83500 30 Thor gives the ring to Odin.
+EV 84300 30 Thor gives the food to you.
+EV 86200 30 Odin gives the food to you.
+EV 88100 30 Odin gives the food to Thor.
+EV 89100 30 Thor gives the wine to Odin.
+EV 100600 30 Thor drops the food.
+EV 101700 30 Thor asks Odin to give the wine to you.
+EV 107000 30 Odin drops the ring.
+EV 110600 30 Thor gets the ring.
+EV 113500 30 Thor gives the wine to Odin.
+EV 116000 30 Odin drops the wine.
+EV 117000 30 Thor eats the food.
+EV 117200 30 Odin gives the wine to you.
+EV 120300 30 Thor asks Odin to get the ring.
+EV 120400 30 Odin refuses to get the ring.
+EV 123500 30 Odin drinks the wine.
+EV 129900 30 Thor gives the ring to you.
+EV 131600 30 Odin gives the key to Thor.
+EV 144800 30 Thor asks Odin to get the ring.
+EV 144900 30 There is no ring here.
+EV 147500 30 Thor asks Odin to get the ring.
+EV 147600 30 There is no ring here.
+EV 155100 30 Thor gives the key to Odin.
+EV 155700 30 Odin can't carry the key.
+EV 160400 30 Thor gives the key to Odin.
+EV 161300 30 Odin dies of hunger.
+EV 162000 30 Leer arrives.
+EV 163200 30 Thor attacks Leer.
+EV 164000 30 Leer defeats Thor.
+EV 164400 30 Thor leaves.
+EV 164600 30 Krank arrives.
+EV 165300 30 Krank gives the fireball to
+EV 165400 30 Leer.
+EV 167100 30 Leer asks Krank to attack you.
+EV 167900 30 The fight is drawn.
+EV 175100 30 Leer asks Krank to drop the fireball.
+EV 175300 30 Krank drops the fireball.
+EV 176100 30 Leer attacks you.
+EV 177000 30 You kill Leer.
+EV 178500 30 Talis arrives.
+EV 181500 30 Talis arrives.
+EV 181600 30 Odin can't carry the key. Thor gives the key to Odin. Odin dies of hunger. Leer arrives. Thor attacks Leer. Leer defeats Thor. Thor leaves. Krank arrives. Krank gives the fireball to Leer. Leer asks Krank to attack you. The fight is drawn. Leer asks Krank to drop the fireball. Krank drops the fireball. Leer attacks you. You kill Leer. Talis arrives. Krank asks Talis to drop the fireball.
+EV 181700 30 Talis refuses to drop the fireball.
+EV 183300 30 Talis attacks Krank.
+EV 184200 30 Krank defeats Talis.
+EV 184600 30 Talis leaves.
+EV 186800 30 Hel arrives.
+EV 189700 30 Krank asks He
+EV 189800 30 Krank gives the fireball to Leer. Leer asks Krank to attack you. The fight is drawn. Leer asks Krank to drop the fireball. Krank drops the fireball. Leer attacks you. You kill Leer. Talis arrives. Krank asks Talis to drop the fireball. Talis refuses to drop the fireball. Talis attacks Krank. Krank defeats Talis. Talis leaves. Hel arrives. Krank asks Hel to drop the jewel.
+EV 190000 30 Hel drops the jewel.
+EV 191900 30 Krank gives the wine to Hel.
+EV 193800 30 Krank gets the fireball.
+EV 194500 30 Krank drops the key.
+EV 196500 30 Hel gives the wine to Krank.
+EV 197500 30 Hel gives the wine to Krank.
+EV 198200 30 Krank asks Hel to drop the key.
+EV 198300 30 Hel drops the key.
+EV 199500 30 Krank gets the jewel.
+EV 201600 30 Krank gets the key.
+EV 201800 30 Hel asks Krank to get the Hel asks Krank to get the
+EV 201900 30 Talis refuses to drop the fireball. Talis attacks Krank. Krank defeats Talis. Talis leaves. Hel arrives. Krank asks Hel to drop the jewel. Hel drops the jewel. Krank gives the wine to Hel. Krank gets the fireball. Krank drops the key. Hel gives the wine to Krank. Hel gives the wine to Krank. Krank asks Hel to drop the key. Hel drops the key. Krank gets the jewel. Krank gets the key. Hel asks Krank to get the cupboard.
+EV 202200 30 Krank can't carry the cupboard.
+EV 203100 30 Hel throws the jewel at you.
+EV 203300 30 You attack Hel.
+EV 204000 30 Hel kills you.
+EV 204900 39 You are in an icy waste in Hell.
+EV 205800 39 ^you^Boldir^Glut
+EV 206600 39 Boldir attacks Glut.
+EV 207500 39 The fight is drawn.
+EV 208600 39 Glut attacks Boldir.
+EV 209200 39 Boldir kills Glut.
+EV 209900 39 Nidhog arrives.
+EV 211600 39 Nidhog throws the wine at Boldir.
+EV 211900 39 Boldir attacks Nidhog with the sword.
+EV 212500 39 Boldir defeats Nidhog.
+EV 213100 39 Nidhog leaves.
+EV 213400 39 Bragi arrives.
+EV 214400 39 Nidhog arrives.
+EV 216600 39 Nidhog gets the sword.
+EV 217000 39 Bragi attacks Nidhog.
+EV 218100 39 Nidhog kills Bragi.
+EV 219000 39 Nidhog throws the jewel at Boldir.
+EV 219400 39 Boldir attacks Nidhog with the sword.
+EV 220000 39 The fight is drawn.
+EV 222800 39 Nidhog attacks Boldir.
+EV 224800 39 Nidhog attacks Boldir.
+EV 224900 39 Boldir kills Glut. Nidhog arrives. Nidhog throws the wine at Boldir. Boldir attacks Nidhog with the sword. Boldir defeats Nidhog. Nidhog leaves. Bragi arrives. Nidhog arrives. Nidhog gets the sword. Bragi attacks Nidhog. Nidhog kills Bragi. Nidhog throws the jewel at Boldir. Boldir attacks Nidhog with the sword. The fight is drawn. Nidhog attacks Boldir. The fight is drawn.
+EV 230600 39 Boldir attacks Nidhog.
+EV 231500 39 Nidhog kills Boldir.
+EV 232100 39 Glut arrives.
+EV 233500 39 Glut gets the jewel.
+EV 235400 39 Nidhog drops the fireball.
+EV 237700 39 Glut drinks the wine.
+EV 240100 39 Nidhog throws the fireball at
+EV 240200 39 you.
+EV 240400 39 You attack Nidhog.
+EV 240900 39 You defeat Nidhog.
+EV 241200 39 Nidhog leaves.
+EV 241300 39 Nidhog arrives.
+EV 250200 39 Glut asks Nidhog to get the fireball.
+EV 250400 39 Nidhog refuses to get the fireball.
+EV 256800 39 Glut attacks you.
+EV 257400 39 You defeat Glut.
+EV 257700 39 Glut leaves.
+EV 258200 39 Frantic arrives.
+EV 259800 39 Frantic gets the fireball.
+EV 260400 39 Frantic asks Nidhog to drop the lightning.
+EV 260600 39 Nidhog drops the lightning.
+EV 266900 39 Nidhog drops the key.
+EV 267500 39 Glut arrives.
+EV 268800 39 Frantic gets the lightning.
+EV 269400 39 Nidhog asks Frantic to get the axe.
+EV 269900 39 Frantic gets the axe.
+EV 270700 39 Frantic asks Nidhog to attack you.
+EV 271600 39 The fight is drawn.
+EV 273000 39 Nidhog asks Glut to get the key.
+EV 273100 39 Nidhog asks Glut to get the key.
+EV 273200 39 fireball. Glut attacks you. You defeat Glut. Glut leaves. Frantic arrives. Frantic gets the fireball. Frantic asks Nidhog to drop the lightning. Nidhog drops the lightning. Nidhog drops the key. Glut arrives. Frantic gets the lightning. Nidhog asks Frantic to get the axe. Frantic gets the axe. Frantic asks Nidhog to attack you. The fight is drawn. Nidhog asks Glut to get the key. Glut refuses to get the key.
+EV 275200 39 Nidhog gets the key.
+EV 276100 39 Glut drops the jewel.
+EV 277200 39 Nidhog gives the fireball to Frantic.
+EV 279000 39 Nidhog gets the jewel.
+EV 281700 39 Glut attacks you.
+EV 282900 39 You defeat Glut.
+EV 283100 39 Glut leaves.
+EV 283600 39 Nidhog throws the key at you.
+EV 283900 39 You attack Nidhog.
+EV 284900 39 Nidhog kills you.
+EV 285700 21 You are in an icy waste in Hell.
+EV 286600 21 ^you
+EV 288400 21 Tyr arrives.
+EV 289000 21 Gastro arrives.
+EV 289900 21 Tyr gets the ring.
+EV 291900 21 Gastro attacks Tyr.
+EV 292800 21 Tyr kills Gastro.
+EV 293600 21 Mistra arrives.
+EV 295700 21 Mistra drops the food.
+EV 296800 21 Mistra gets the fireball.
+EV 298300 21 Tyr drops the food.
+EV 298500 21 Mistra gives the food to Tyr.
+EV 300200 21 Tyr eats the food.
+EV 301600 21 Hel arrives.
+EV 303100 21 Tyr attacks Hel.
+EV 303900 21 Tyr defeats Hel.
+EV 304200 21 Hel leaves.
+EV 306100 21 Mistra gives the fireball to Tyr.
+EV 307600 21 Tyr drops the ring.
+EV 308400 21 Mistra gets the ring.
+EV 309400 21 Mistra eats the food.
+EV 309700 21 Hel arrives.
+EV 312400 21 Tyr eats the food.
+EV 313100 21 Mistra eats the food.
+EV 314100 21 Mistra attacks Hel.
+EV 314900 21 Hel kills Mistra.
+EV 316000 21 Tyr attacks Hel.
+EV 316500 21 Tyr kills Hel.
+EV 317500 21 Odin arrives.
+EV 320300 21 Hel arrives.
+EV 320800 21 Tyr gives the fireball to Odin.
+EV 321500 21 Hel attacks Tyr.
+EV 322300 21 Tyr kills Hel.
+EV 325400 21 Odin gives the fireball to Tyr.
+EV 335600 21 Hel arrives.
+EV 336300 21 Tyr asks Hel to attack Odin.
+EV 336500 21 Hel refuses to attack Odin.
+EV 338000 21 Tyr attacks Hel.
+EV 339200 21 Hel defeats Tyr.
+EV 339700 21 Tyr leaves.
+EV 341100 21 Hel attacks Odin.
+EV 341800 21 Odin defeats Hel.
+EV 342300 21 Hel leaves.
+EV 342900 21 Hel arrives.
+EV 344800 21 Hel attacks Odin.
+EV 345700 21 The fight is drawn.
+EV 350300 21 Hel attacks you.
+EV 350900 21 Hel kills you.
+EV 351600 30 You are in Hel's hall, which is in Hell.
+EV 352600 30 Hel arrives. Tyr asks Hel to attack Odin. Hel refuses to attack Odin. Tyr attacks Hel. Hel defeats Tyr. Tyr leaves. Hel attacks Odin. Odin defeats Hel. Hel leaves. Hel arrives. Hel attacks Odin. The fight is drawn. Hel attacks you. Hel kills you. You are in Hel's hall, which is in Hell. ^Klepto ^Boogi
+EV 352700 30 ^Mary    ^Thudd ^you ^Idun
+EV 352800 30 ^Od ^Gripe
+EV 352900 30 ^Krank
+EV 355000 30 Krank drops the key.
+EV 355500 30 Mary asks Thudd to get the cupboard.
+EV 355700 30 Thudd refuses to get the cupboard.
+EV 355900 30 Mary gives the wine to Idun.
+EV 357400 30 Od asks Mary to get the cupboard.
+EV 357700 30 Mary can't carry the cupboard.
+EV 359500 30 Krank leaves.
+EV 361400 30 Boogi asks Od to attack Thudd.
+EV 362100 30 Thudd kills Od.
+EV 363300 30 Gripe leaves.
+EV 364600 30 Idun asks Klepto to give the ring to Thudd.
+EV 364700 30 ring to Thudd.
+EV 364800 30 ^Gripe ^Krank Krank drops the key. Mary asks Thudd to get the cupboard. Thudd refuses to get the cupboard. Mary gives the wine to Idun. Od asks Mary to get the cupboard. Mary can't carry the cupboard. Krank leaves. Boogi asks Od to attack Thudd. Thudd kills Od. Gripe leaves. Idun asks Klepto to give the ring to Thudd. Klepto refuses to give the ring to Thudd.
+EV 365200 30 Idun gets the key.
+EV 366100 30 Mary gets the jewel.
+EV 367000 30 Thudd leaves.
+EV 367700 30 Klepto asks Mary to get the
+EV 367800 30 ring.
+EV 367900 30 There is no ring here.
+EV 368800 30 Idun attacks Boogi.
+EV 369600 30 The fight is drawn.
+EV 370300 30 The fight is drawn.
+EV 370400 30 Od asks Mary to get the cupboard. Mary can't carry the cupboard. Krank leaves. Boogi asks Od to attack Thudd. Thudd kills Od. Gripe leaves. Idun asks Klepto to give the ring to Thudd. Klepto refuses to give the ring to Thudd. Idun gets the key. Mary gets the jewel. Thudd leaves. Klepto asks Mary to get the ring. There is no ring here. Idun attacks Boogi. The fight is drawn. Boogi dies of hunger.
+EV 372700 30 Mary gives the wine to Idun.
+EV 374300 30 Idun asks Klepto to drop the key.
+EV 374400 30 Klepto refuses to drop the key.
+EV 375200 30 Idun gets the key.
+EV 377000 30 Idun attacks Klepto.
+EV 378000 30 Klepto kills Idun.
+EV 380500 30 Mary asks Klepto to get the
+EV 380600 30 ring.
+EV 380700 30 Klepto refuses to get the ring.
+EV 384500 30 Mary gives the jewel to you.
+EV 386000 30 Klepto drops the food.
+EV 386900 30 Klepto asks Mary to drop the lightning.
+EV 387100 30 Mary drops the lightning.
+EV 389500 30 Mary dies of hunger.
+EV 394400 30 Krank arrives.
+EV 398500 30 Klepto asks Krank to drop the fireball.
+EV 398700 30 Krank drops the fireball.
+(1, 'go east', 30, 170, 'Boldir gives the jewel to you. Boldir asks Frantic to drop the jewel. Frantic refuses to drop the jewel. Boldir asks Frantic to eat the food. Frantic refuses to eat the food. Frantic drinks the wine. Boldir asks Frantic to eat the food. Frantic refuses to eat the food. Boldir attacks Frantic. The fight is drawn. Boldir asks Frantic to drop the ring. Frantic refuses to drop the ring. Frantic attacks Boldir. Boldir kills Frantic.')

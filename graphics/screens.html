@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Screens</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Screens">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Screens</h1>
+<p>These screens come from the simulated play that was used to map the code. The game's own routines drew them.</p>
+<p><img src="../images/screens/valheim.png" alt="Valheim, an area of lakes in Asgard, with Loki, Odin, Thor and Idun"></p>
+<p><img src="../images/screens/marsh.png" alt="A castle on a green plain with three characters"></p>
+<p><img src="../images/screens/icywaste.png" alt="A red castle in an icy waste in Hell"></p>
+<p><img src="../images/screens/unknown_word.png" alt="The input line go nrth xyzzy, with xyzzy on a red background"></p>
+<p>Typing "go nrth xyzzy": "nrth" is accepted as "north" (<a href="../asm/55607.html">55607</a>), and the
+unknown word "xyzzy" is shown on a red background (<a href="../asm/55496.html">55496</a>).</p>
+<p>Hell's pictures use the red colour scheme selected by graphics command 19 (<a href="../asm/64450.html">64450</a> and <a href="../asm/57163.html">57163</a>). Line <a href="../reference/basic_listing.html#l7010">7010</a> also sends this command for five locations outside Hell (56, 57, 65, 66 and 81).</p>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

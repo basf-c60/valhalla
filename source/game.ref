@@ -1,0 +1,763 @@
+[Config]
+GameDir=valhalla
+HtmlWriterClass=skoolkit.skoolhtml.HtmlWriter
+
+[Game]
+Game=Valhalla
+Copyright=&copy; 1983 Legend. Disassembly &copy; 2026.
+Release=Valhalla disassembly 1.0 (SkoolKit 10.2)
+LinkOperands=CALL,DEFW,DJNZ,JP,JR,LD
+StyleSheet=skoolkit.css;valhalla.css
+JavaScript=valhalla.js
+
+[Index]
+GameAndCode
+Browse
+Reference
+
+[Index:GameAndCode:The game and the code]
+Overview
+BasicListing
+BasicCommands
+Characters
+Map
+Objects
+Rules
+GraphicsCommands
+Vocabulary
+Pictures
+Screens
+
+[Index:Browse:Browse the disassembly]
+RoutinesMap
+DataMap
+MessagesMap
+MemoryMap
+
+[Index:Reference:Reference]
+Bugs
+Facts
+
+[Template:Layout]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>{Game[Game]}: {SkoolKit[title]}</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<# foreach($css,SkoolKit[stylesheets]) #>
+<link rel="stylesheet" type="text/css" href="{$css[href]}" />
+<# endfor #>
+<# foreach($js,SkoolKit[javascripts]) #>
+<script type="text/javascript" src="{$js[src]}" defer></script>
+<# endfor #>
+</head>
+<body class="{SkoolKit[page_id]}">
+<header class="site"><div class="bar"><a class="brand" href="{SkoolKit[index_href]}">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<# if(SkoolKit[page_id]!='GameIndex') #>
+<h1 class="page-title">{SkoolKit[title]}</h1>
+<# endif #>
+<# include({SkoolKit[include]}) #>
+</main>
+<# include(footer) #>
+</body>
+</html>
+
+[Paths]
+Overview=reference/overview.html
+GraphicsCommands=reference/graphics_commands.html
+BasicListing=reference/basic_listing.html
+BasicCommands=reference/commands.html
+Characters=reference/characters.html
+Map=reference/map.html
+Objects=reference/objects.html
+Rules=reference/rules.html
+Vocabulary=reference/vocabulary.html
+Screens=graphics/screens.html
+Pictures=graphics/pictures.html
+
+[PageHeaders]
+BasicListing=The BASIC program, line by line
+BasicCommands=Commands in the BASIC program
+Characters=Characters and how they behave
+Map=The map: regions, pictures, owners and the ways in
+Objects=Objects: what they are, where they start and what uses them up
+Rules=Fights and trading
+Pictures=Pictures
+GraphicsCommands=Graphics commands
+Screens=Screens
+
+[Titles]
+BasicListing=The BASIC program, line by line
+BasicCommands=Commands in the BASIC program
+Characters=Characters and how they behave
+Map=The map: regions, pictures, owners and the ways in
+Objects=Objects: what they are, where they start and what uses them up
+Rules=Fights and trading
+Pictures=Pictures
+GraphicsCommands=Graphics commands
+Screens=Screens
+
+[Page:Overview]
+SectionPrefix=Overview
+
+[Page:GraphicsCommands]
+PageContent=#INCLUDE(GraphicsCommandsContent)
+
+[Page:BasicListing]
+PageContent=#INCLUDE(BasicListingContent)
+
+[Page:BasicCommands]
+SectionPrefix=Cmd
+
+[Page:Characters]
+PageContent=#INCLUDE(CharactersContent)
+
+[Page:Map]
+PageContent=#INCLUDE(MapContent)
+
+[Page:Objects]
+PageContent=#INCLUDE(ObjectsContent)
+
+[Page:Rules]
+SectionPrefix=Rules
+
+[Page:Vocabulary]
+SectionPrefix=Vocab
+
+[Page:Pictures]
+PageContent=#INCLUDE(PicturesContent)
+
+[Page:Screens]
+PageContent=#INCLUDE(ScreensContent)
+
+[Overview:game:The game]
+Valhalla was published by Legend in 1983 for the 48K Spectrum. The world is taken from Norse myth: Midgard, Asgard and Hell, laid out as a grid of 9 by 9 locations. The player talks to and fights with 38 other characters (gods, giants and monsters), who act on their own while the player types. Commands are typed in English, such as "give the wine to Odin". Every location has an animated picture in the top part of the screen.
+
+The text "Jas.Learmont" is stored just before the interrupt routine (see
+#LINK(Facts#credit)(the author credit)).
+
+[Overview:loading:Loading]
+The tape holds four blocks:
+
+#TABLE(default,centre,,)
+{ =h Block | =h Type | =h Address | =h Length | =h Contents }
+{ VALHALLA | BASIC | 23755 | 203 | A loader that does CLEAR 53349 and loads the other three blocks }
+{ vlogo | CODE | 16384 | 6,912 | The loading screen (#R16384) }
+{ vmc | CODE | 53350 | 12,185 | The machine code: line editor, word lookup, parser and graphics }
+{ vdrive | BASIC | 23755 | 28,456 | The game itself, with its variables, starting at line #LINK(BasicListing#l9800)(9800) }
+TABLE#
+
+The last block is a BASIC program saved with its variables. The program is 20,623 bytes long. The variables (the map, the characters, the objects and the vocabulary) fill the other 7,833 bytes, from #R44378 to 52210.
+
+[Overview:organisation:How the program is organised]
+Almost all of the game logic is in BASIC. The main loop is at line #LINK(BasicListing#l8100)(8100) (mx), the commands start at line #LINK(BasicListing#l1055)(1000), the behaviour of the other characters starts at line #LINK(BasicListing#l4010)(4000), and the messages are in DATA statements at lines #LINK(BasicListing#l9901)(9901)-#LINK(BasicListing#l9918)(9918) (see #LINK(BasicCommands)(Commands in the BASIC program)). BASIC calls the machine code with USR, for four services:
+
+#LIST
+{ The line editor, which runs in the interrupt routine (#R65129) so that the
+  player can type while the other characters act. }
+{ The word lookup (#R55172) and the parser (#R53363), which turn the typed line
+  into word codes for the BASIC program. }
+{ The text window (#R23760 and #R55019). }
+{ The graphics interpreter (#R63407), which draws the scenery and animates the
+  characters. See #LINK(GraphicsCommands)(Graphics commands). }
+LIST#
+
+The BASIC program keeps the addresses of these routines in variables:
+rad=53350, syntad=53363, ioad=54413, priad=55019, fad=53939, tokad=54113,
+brkad=54749 and gi=63407. The line numbers of its subroutines are kept in variables too (for example gx=15, pr=5010 and gm=7100). Small numbers are also written as variables (l=1, z=2, k3=3 and so on up to z0=20), which saves memory.
+
+[Overview:map:Memory map]
+#TABLE(default,centre,,)
+{ =h Address | =h Length | =h Contents }
+{ #R16384 | 6,912 | Loading screen }
+{ 23296 | 459 | Printer buffer, system variables and channel information (not part of the disassembly) }
+{ #R23755 | 103 | BASIC line 1: a REM statement holding machine code (4 bytes of line number and length, then 99 bytes of text) }
+{ #R23858 | 20,520 | The rest of the BASIC program (lines #LINK(BasicListing#l10)(10)-#LINK(BasicListing#l9918)(9918)) }
+{ #R44378 | 7,833 | BASIC variables }
+{ 52211 | 1,139 | Free memory up to the CLEAR address 53349 (not part of the disassembly) }
+{ #R53350 | 13 | Parser results }
+{ #R53363 | 352 | Parser }
+{ #R53715 | 698 | Line editor and parser workspace }
+{ #R54413 | 1,490 | Line editor, word lookup and text printer }
+{ #R55903 | 7,550 | Graphics routines and data }
+{ #R63453 | 44 | Graphics command jump table }
+{ #R63497 | 1,619 | More graphics routines and data }
+{ #R65116 | 13 | Author credit }
+{ #R65129 | 184 | Interrupt routine }
+{ #R65313 | 223 | Unused }
+TABLE#
+
+[Overview:input:Input]
+The routine at #R54413 switches to interrupt mode 2. Every interrupt runs the
+ROM keyboard scan and then #R65129, which hands a new key to the line editor
+(#R54571). Letters are inserted at the cursor. The cursor keys, DELETE and EDIT work as in BASIC, except that EDIT clears the line (and keeps it so that it can be recalled). When
+ENTER is pressed, #R55172 converts each word of the line to lower case and
+looks it up in the vocabulary array d$ (#R55607). If a word is not found, it
+is shown on a red background (#R55496) and the line stays on screen to be
+corrected. Otherwise the word codes go to the token buffer at #R54113 and bit 1 of the flag byte at #R53939 (fad) is set. The BASIC program checks PEEK fad between the actions of the other characters, so a new command interrupts them. Line #LINK(BasicListing#l100)(100) then calls the parser with USR syntad.
+
+[Overview:text:Text]
+Messages are built in BASIC with the help of user-defined functions: for example, FN t$ adds "the" and FN a$ adds "a", "an" or "some". Line #LINK(BasicListing#l5010)(5010) prints them. It breaks each message into lines of 32 characters, scrolls the 640-character buffer n$ with #R23760, and prints the new line with #R55019.
+
+[Overview:random:Random numbers]
+The game logic uses the BASIC RND function. Several lines call RANDOMIZE with
+no argument, which reseeds from the frame counter. Line #LINK(BasicListing#l7010)(7010), which draws the scenery, first does RANDOMIZE h*ln*k5 (the location number times 500). So the random details of a location's picture come out nearly the same on every visit (see #LINK(Facts#scenery)(Nearly the same scenery on every visit)). The
+scenery drawing code also has its own generator, a 31-bit shift register
+(#R55988), which #R56885 seeds from the two nibbles of the location number.
+
+[Overview:method:How this disassembly was made]
+The tape was loaded into a snapshot with SkoolKit's tap2sna.py. The game was then played in SkoolKit's C simulator with scripted keypresses over several sessions, and every executed address was recorded. Branches were then followed from those addresses, and from the entries of the three jump tables, without running the code. Routines that read parameter bytes placed after the CALL
+instruction (#R56027, #R56286, #R57040, #R57463 and #R57670) were taken into
+account. Of the #INCLUDE(NInstr) instructions found, #INCLUDE(NExec) were executed in play.
+
+The titles, descriptions and nearly all of the instruction comments were written from reading the code. A few hundred single steps (such as RLCA or INC HL inside a commented group) have comments made by rules, which name the registers, memory locations and routines involved. The graphics were checked by
+calling the graphics interpreter in the simulator with the same command strings
+the BASIC program sends (see the #LINK(Pictures)(pictures)).
+
+[Vocab:words:Vocabulary]
+The vocabulary is the character array d$ (#R45024). Its entries are also the
+names of the characters, objects and directions, so the word code of "Odin" is
+also his character number. Entries 1-39 are characters, 40-47 are compass abbreviations, 63-97 are objects and directions, and 99-177 are verbs and other words. Entry 178 (Ecstasy) and most of the later entries are place names. The exceptions are 241-254: these are the rude words that bring Mary (see #LINK(Facts#mary)(Mary is not amused)). Two place names, El Vinos (187) and the Pits (210), have character 128 (a blank block graphic) where the space should be. Typing them with a space does not match them, so they are left out of the table below.
+
+#INCLUDE(VocabTable)
+
+[Cmd:verbs:Verbs]
+After the parser (#R53363) has filled in the sentence, line #LINK(BasicListing#l8420)(8420) calls the routine at line #LINK(BasicListing#l5450)(5450) (dov). This routine ends with GO TO VAL "50*v-4000", where v is the code of the verb. The other characters use the same routine for their own
+actions. A GO TO to a line that does not exist continues at the next line, so several verbs share code. "get" and "take" both reach line #LINK(BasicListing#l1201)(1201); "hit", "attack" and "kill" reach line #LINK(BasicListing#l1351)(1351); and "close" and "shut" reach line #LINK(BasicListing#l2102)(2102).
+"unlock" and "lock" end up at "open" and "close".
+
+#INCLUDE(CommandsTable)
+
+[Cmd:special:Commands]
+Words of class 7 are stored by the parser as the special command number sc,
+and line #LINK(BasicListing#l100)(100) does GO TO VAL "sc*50-700". So "l" and "r" (lines #LINK(BasicListing#l5900)(5900) and #LINK(BasicListing#l5950)(5950))
+move the player left or right across the picture (lines #LINK(BasicListing#l600)(600) and #LINK(BasicListing#l620)(620)).
+
+#INCLUDE(SpecialTable)
+
+[Bug:graphics2324:Graphics commands 23 and 24]
+The graphics interpreter (#R63407) accepts command numbers up to 24 (the check is CP 25 at #R63415), but the jump table at #R63453 has only 22 entries. For commands 23 and 24 it reads the first four bytes of the code at #R63497 as addresses. These are 12926 (in the ROM) and 61146 (the operand of the ADD A,20 instruction at #R61145), so the two commands would run code that was never meant to be called. Command 0 is not rejected either. DEC A at #R63420 turns it into 255, RLCA leaves it at 255, and the address read from 63708 is 8669, another ROM address. The BASIC program never sends 0, 23 or 24: the commands it builds in x$ and y$ are 1 to 11, 13, 14 and 17 to 20. So the fault never shows in play. Checked by reading the code, the table
+bytes and every LET x$ and LET y$ in the program.
+
+[Bug:breaksave:BREAK during save or load]
+Before calling the ROM save or load routine, #R23792 and #R23819 change the low byte of the error return address on the machine stack to 37. The address there is #R55868 (set by #R54413), so the change makes it #R55845. That is an instruction in the middle of the vocabulary search (#R55808). If BREAK is pressed while the game is being saved or loaded, the ROM reports error D (BREAK - CONT repeats). The error return then goes to #R55845 instead of #R55868, and the code there returns to whatever address is on the stack. In the simulator the game was lost
+and the screen was left blank with a corrupted line at the bottom.
+
+<img src="../images/screens/break_save.png" alt="The blank screen left after BREAK was pressed during a save">
+
+Confirmed by typing "save" in the simulator and holding CAPS SHIFT and SPACE:
+the trace shows #R23814 (CALL 1218) followed by #R55845-55867. With the original address, the error would have gone to #R55868. Error D is not the error that 55868 ignores, so it would have switched back to interrupt mode 1 and reported the error. The game would have stopped with a message instead of being lost.
+
+[Bug:askagain:Asking the same character twice almost always fails]
+Line #LINK(BasicListing#l210)(210) refuses a request in three cases (see #LINK(Rules#ask)(Asking another character)): when RND is below 1/3; when the player asks the same character as last time and a second, separate call of RND is above 1/8; and when the alignment difference f minus half the asker's charisma (<code>FN f(ll,s)-FN h(ll)/2</code>) is above 2. The figures below are for a character that passes the third test. For a different character only the first
+test applies, so one request in three is refused. For the character asked last time, the request goes through only when both calls pass. The chance of that is (2/3) x (1/8) = 1/12, so 11 requests in 12 (92%) are refused. Over all 65,536 seeds of the generator, 5,461 accept, which is the nearest whole number to 1/12 of them. Line #LINK(BasicListing#l215)(215) and line #LINK(BasicListing#l210)(210)
+both store the character in la, so the refusal also keeps la set. The test was probably meant to be a single RND below 1/8 (a one in eight chance). That would make a second request to the same character less likely to be refused, not more. Selling is affected too, because a sale is turned into a request.
+
+This was measured in the simulator with the random actions of the other characters switched off. Of 100 requests that alternated between Thor and Odin ("thor go east", "odin go east"), 33 were refused. Of 40 requests to Thor in a row, 38 were refused, with la equal to Thor each time; each of these used a different direction, so that the replies could be told apart. The expected numbers are 33 of 100 and 37 of 40. The game was run from a fixed starting seed, so the draws are not independent of the commands. In the alternating run the refusals came at nearly regular intervals of three requests. That agrees with the average, but it shows that the sample is not a random one.
+
+[Bug:overflow:Putting an object in an open container at a full location stops the program]
+A location record in m$ (#R48951) has six object slots. The objects inside an open chest or cupboard use slots of their own, marked with position 255. When an object is
+put down and no slot is free, line #LINK(BasicListing#l3210)(3210) jumps to line #LINK(BasicListing#l5300)(5300), which sends Klepto to take
+an object away (see #LINK(Facts#klepto)(Klepto tidies up)). That works for an object put on the floor. But when the object is being put into a container, the BASIC program stops at line #LINK(BasicListing#l5310)(5310) with error report 3, Subscript wrong. The code shows why. An ordinary object is one whose name is not capitalised. When one goes into a container, line #LINK(BasicListing#l1240)(1240) sets its position x to con (255, the mark for "inside"), and line #LINK(BasicListing#l3210)(3210) passes it on as y. Line #LINK(BasicListing#l5309)(5309) then works out Klepto's place next to the object as <code>x2=y-SGN (y-x)</code>, or <code>y-d+NOT d</code> if Klepto is elsewhere. That gives 254 or 256, and line #LINK(BasicListing#l5310)(5310) reads <code>g$(l,x2+l)</code>, far beyond the 32 places of a screen row. For an object put on the floor, y is its place on the screen, so the same lines work. A named object goes through line #LINK(BasicListing#l5306)(5306) first, which changes a position of 255 into cx, the container's own place. That a named object can go into
+a full container without the error was checked in the simulator (work/objobs/overflow_named.txt): with the floor full of the chest and five contents, "put skalir in chest" and then "put grimnir in chest" made Klepto steal the wine and then the ring, and the two named objects went in with no error. The next command, "put wine in chest", stopped the program with the error at line #LINK(BasicListing#l5310)(5310).
+
+This was confirmed in the simulator with the random actions of the other characters
+switched off (the call in line #LINK(BasicListing#l8100)(8100) was patched; see #LINK(Facts#walkthrough)(The printed
+walkthrough replayed on the data)). There were six runs:
+#LIST
+{ Six ordinary objects on the floor of a location with no container, then a seventh
+  dropped: "Klepto steals the lightning", and no error. }
+{ A closed chest and five ordinary objects, then an object dropped: the same, and no
+  error. }
+{ An open chest whose five contents filled the floor, then four objects dropped on the
+  floor: Klepto stole each one, and no error. }
+{ The same open chest, then a rock put into it: error 3 at line #LINK(BasicListing#l5310)(5310). }
+{ The same, but with five other objects inside the chest (Ofnir, Drapnir, Skornir, Skalir
+  and Grimnir), then wine put in: error 3 at line #LINK(BasicListing#l5310)(5310). }
+{ An open chest with two objects inside and three ordinary objects on the floor, then a
+  ring put into it: error 3 at line #LINK(BasicListing#l5310)(5310). }
+LIST#
+Each run was made once, so the test shows that the error can happen, not how often.
+After the error, the commands that followed printed nothing.
+
+The list of known errors on the Tipshop page says that this error is caused by the player dropping a container with objects inside. That cannot happen. The chest (68) and the cupboard (73) have weight 0 in p$ (#R47863), and line #LINK(BasicListing#l3110)(3110) does not let anyone carry an object of weight 0. In the simulator, with the strength set to 175 and the carried weight
+to 0, "get chest" and "take chest" gave "You can't carry the chest." and "get cupboard"
+gave "You can't carry the cupboard.". The runs above show that putting an object into an open container at a full location is enough to stop the program.
+
+[Bug:chestdup:A named object put in a full chest is copied]
+This was found in the test of #LINK(Bugs#overflow)(Putting an object in an open container at a full location stops the program). After "put skalir in chest", Skalir was in the chest and was also still in the player's pocket, and the game had one more object than before (tools/strategies/s_overflow4.py, CASE=chest, log work/objobs/overflow4.txt: Skalir 1 to 2, all objects 432 to 433; the first test, work/objobs/overflow3.txt, gave the same for Grimnir). Line #LINK(BasicListing#l5320)(5320) ends the Klepto routine with e set to 1, which is the mark for "failed". The "put" verb (line #LINK(BasicListing#l1620)(1620)) returns when it sees e, before line #LINK(BasicListing#l1625)(1625) takes the object out of the pocket. So the object has been put in the chest, and the player still carries it. The same put on a floor that is not full takes the object out of the pocket as it should, and so does a drop on a full floor. The crash on the ordinary object loses nothing: in the run above the number of objects was 433 before and 433 after "put wine in chest", and the wine was still in the pocket, because the program stops at line #LINK(BasicListing#l5310)(5310) before line #LINK(BasicListing#l1625)(1625) is reached.
+
+[Bug:money:Picking up money adds the wrong amount]
+Line #LINK(BasicListing#l1231)(1231) removes the money from the location (moms, line #LINK(BasicListing#l3555)(3550)). Line #LINK(BasicListing#l1232)(1232) then goes to moba (line #LINK(BasicListing#l3410)(3400)) to add it to the character. Line #LINK(BasicListing#l3410)(3410) is LET x=FN m(n)+n, which adds n, the number of the character, instead of m, the amount. So the player (character 1) always gains one crown, whatever the amount picked up, and the rest disappears. Any other character gains as many crowns as its own number. Line #LINK(BasicListing#l3460)(3460), which takes money away, correctly uses m. Trades are affected too, because every payment in crowns is handed over as money dropped and picked up (lines #LINK(BasicListing#l1786)(1786) and #LINK(BasicListing#l1790)(1790)). So whoever receives a payment gains only its own number of crowns: the seller of an object, or the player when the player sells.
+
+<img src="../images/screens/money_bug.png" alt="The text window after dropping 5 crowns and picking them up again">
+
+Confirmed in the simulator. The player started with 200 crowns and typed "drop 5 crowns" (195 left) and then "get 5 crowns". The game replied "You get 5 crowns." and "You have 196 crowns.". In a trade (tools/strategies/s_objects.py, EXP=trade), the player paid 300 crowns for Felstrong, and Thor, who is character 4, gained 4. When Thor paid 10 crowns for an axe, the player gained 1.
+
+[Bug:throwlost:A refused throw loses the object]
+"throw" (line #LINK(BasicListing#l1455)(1455)) takes the object out of the thrower's pocket at line #LINK(BasicListing#l1460)(1460), before it has checked that the throw can be made. Two of the checks that follow then give up without putting the object back. If the target is an object that is not at the location, line #LINK(BasicListing#l1465)(1465) calls mfi (line #LINK(BasicListing#l3287)(3285)), which reports "There is no sword here." (for example) and returns. If the target is less than two places away, line #LINK(BasicListing#l1482)(1482) reports "You are too close to throw the rock." In both cases the object is no longer carried and is not on the floor: it has gone from the game. Only one check puts the object back: line #LINK(BasicListing#l1462)(1462), when the target is a character who is somewhere else ("Odin is not here.").
+
+The other characters throw things too (line #LINK(BasicListing#l4430)(4430)), through the same lines, so an object that one of them throws at a character standing next to it is lost in the same way. This was checked in the simulator with Thor as the thrower (tools/strategies/s_cthrow.py, log work/objobs/cthrow.txt): when Thor was less than two places from the target, or when the target object was not in the location, the rock was gone from the game (4 rocks became 3) and was not on the floor. A second test (tools/strategies/s_cthrow2.py, log work/objobs/cthrow2.txt) let Thor and Loki act on their own: Loki held a rock in each of nine slots and the player walked into the location again 100 times, so that the characters acted ten times after each walk. The characters chose 45 throws by themselves ("Loki throws the rock at Thor."), 6 of them followed by "Loki is too close to throw the rock.". The screen text of 51 of the 100 passes was complete, and in all 51 the number of rocks in the game fell by exactly the number of "too close" messages. So a throw that a character chooses behaves like one that the player asks for.
+
+A throw that fails because the thrower is too close also hurts the target. Line #LINK(BasicListing#l1473)(1473) takes strength from the target before the distance is tested at line #LINK(BasicListing#l1482)(1482). In the simulator (tools/strategies/s_cthrow3.py, log work/objobs/cthrow3.txt) Thor was too close to Loki, who had 255 strength, and the throw took 2 for a rock, 10 for a sword and 20 for an axe, the same amounts as a throw that hits. The object was lost each time.
+
+Confirmed in the simulator (tools/strategies/s_objects.py, EXP=throw), counting every object in the game before and after each command. The player carried four rocks and dropped one, which landed next to him. "throw rock at rock" gave "You are too close to throw the rock.", and the rocks in the game went from 6 to 5. "throw rock at sword", with no sword there, gave "There is no sword here.", and they went from 5 to 4. "throw rock at odin", with Odin elsewhere, gave "Odin is not here." and the rock was kept. In each case the floor and the player's pocket were checked as well. See the #LINK(Objects#thrown)(Objects page).
+
+[Bug:tradefail:A trade goes ahead when the object cannot be handed over]
+A trade is made of two gifts (lines #LINK(BasicListing#l1135)(1135) and #LINK(BasicListing#l1140)(1140)). In a purchase, the buyer first hands over the payment, and then the seller hands over the object. In a sale by the player (line #LINK(BasicListing#l1829)(1829)) the order is the other way round: the object goes first, and then the payment. Each gift is a drop followed by a pick-up (lines #LINK(BasicListing#l1786)(1786) and #LINK(BasicListing#l1790)(1790)). If the receiver cannot take the object, for example because it already has a weapon, line #LINK(BasicListing#l1790)(1790) gives the object back to the giver. That second pick-up works, so it clears the error flag e. Line #LINK(BasicListing#l1135)(1135) stops the trade, and line #LINK(BasicListing#l1140)(1140) returns the payment, only if e is set. By then it is 0, so the trade goes on as if the object had been handed over. In a purchase the buyer loses the payment, and in a sale the buyer pays and gets nothing.
+
+Confirmed in the simulator (tools/strategies/s_objects.py, EXP=trade). The player held an axe and 400 crowns, and Thor held Felstrong and 150 crowns. "buy felstrong from thor for 300 crowns" gave "Thor accepts. You have a weapon already. Thor takes Felstrong." The player was left with the axe and 100 crowns. "sell axe to thor" gave "You ask Thor to buy the axe from you. Thor accepts. Thor has a weapon already. You take 10 crowns." The player kept the axe, and Thor's money went from 150 to 140. With Thor's weapon slot empty, the same sale worked and Thor took the axe. The other refusals behave in the same way (EXP=refuse, with a jewel of value 50). When the receiver has no free slot or cannot carry the weight, a purchase still takes the payment (the buyer went from 400 to 340 crowns, and Thor took the jewel back), and a sale still pays the player's price from Thor (150 to 100 crowns) while the player keeps the jewel. A refused plain gift is harmless. (The payments arrive short because of #LINK(Bugs#money)(Picking up money adds the wrong amount).) See the #LINK(Objects#slots)(Objects page).
+
+[Fact:break:BREAK is ignored]
+The error handler at #R55868 checks for error code 20 ("L BREAK into program"). While the line editor is running, it continues the BASIC program from the next statement, so BREAK cannot be used to stop the game. In the
+simulator, holding CAPS SHIFT and SPACE during play ran this path and the game
+carried on. Saving and loading are the exception (see
+#LINK(Bugs#breaksave)(BREAK during save or load)).
+
+[Fact:scrollback:Scrolling back through the text]
+The text window shows five lines, but the buffer n$ holds the last 20. SYMBOL
+SHIFT+Q (#R55078) and SYMBOL SHIFT+A (#R55104) move the view back and forward
+one line at a time, and SYMBOL SHIFT+Z (:) jumps back to the latest text
+(#R55019). Checked in the simulator: after "list", "who", "where" and "help",
+five presses of SYMBOL SHIFT+Q brought back the description of Valheim that
+had scrolled out of the window.
+
+[Fact:redword:Unknown words in red]
+When a word is not in the vocabulary, #R55496 shows it on a red background. It puts PAPER 0 and PAPER 2 control codes into the input line around the word, redraws the line, and then removes the codes again. See the
+#LINK(Screens)(screens) for an example.
+
+[Fact:typos:Spelling mistakes allowed]
+The vocabulary search (#R55607) allows small spelling mistakes. When two entries match equally well, it keeps the earlier one. In the simulator, "look" (which is not a word the game knows) was read as "lock" (word 124), and the game answered "This doesn't make sense:-" and "You lock.". "go nrth" was answered with "The way north is blocked.". "lok" was read as "Loki" (word 2), which comes before "lock" in the vocabulary, so the game printed nothing. Checked by reading the
+token buffer (#R54113) after each command.
+
+[Fact:sprites:Objects that share a picture]
+Several named objects are drawn with the picture of a plain one (#R62040):
+Felstrong as an axe, Skalir as a sword, Skornir as a shield, Grimnir as a
+helmet, Drapnir as a ring and Ofnir as a key.
+
+[Fact:randomusr:A random number from the graphics interpreter]
+Graphics command 22 (#R63502) is not used by the BASIC program. It removes its own return address from the stack, so it returns straight to BASIC with a random number in BC as the value of USR gi.
+
+[Fact:mary:Mary is not amused]
+Fourteen rude words are in the vocabulary with their own word class (6). When the parser (#R53363) finds one, it returns error 4. Line #LINK(BasicListing#l115)(115) then sends the game to line #LINK(BasicListing#l120)(120), which prints "Mary is not amused...". Mary walks over to the player (graphics command 3) and puts her arm out and down, with a BEEP in between (line #LINK(BasicListing#l122)(122), commands 10 and 9). Then the player's colours flash (command 13, #R63194).
+
+[Fact:containers:Two ways to open a box]
+When a chest or cupboard is opened or closed, line #LINK(BasicListing#l1980)(1980) sends two building features: first the picture of the old state, then the picture of the new one. The chest pictures (#R64309 and #R64317) are drawn in XOR mode, so the first call removes the old picture. The cupboard pictures (#R65031 and #R64965) clear their area first, so the second call simply replaces the first. Both give the right
+result. Checked by sending the same sequences to the graphics interpreter in
+the simulator and comparing the screens.
+
+[Fact:klepto:Klepto tidies up]
+A location holds at most six objects. When an object is put down where there is no room (line #LINK(BasicListing#l3210)(3210)), line #LINK(BasicListing#l5300)(5300) sends Klepto (character 24) to take one. He arrives if he is not already there, and the message "Klepto steals ..." (line #LINK(BasicListing#l9904)(9904)) is printed. He then carries the object to a random neighbouring location that has room for it, and leaves it there (lines #LINK(BasicListing#l5312)(5312)-#LINK(BasicListing#l5320)(5320)). A named object, such as Felstrong, has a capitalised name. If one is put down, it takes the place of an ordinary object at the location, and Klepto steals that one instead (line #LINK(BasicListing#l5305)(5305)). Worked out from the BASIC listing.
+
+[Fact:kleptoweapons:Klepto leaves weapons alone]
+Line #LINK(BasicListing#l4205)(4205) is part of the "pick something up" action of the other characters. It makes Klepto (character 24) ignore an axe or a sword on the floor. The two objects are tested as CODE "?" (63) and CODE "C" (67).
+
+[Fact:death:Death is not final]
+When the player dies of hunger (line #LINK(BasicListing#l8402)(8402)) or is killed in a fight (line #LINK(BasicListing#l1376)(1376)),
+the BASIC routine at line #LINK(BasicListing#l5610)(5610) does not end the game. For hunger, the game prints
+"You die of hunger." Then:
+#LIST
+{ Lines #LINK(BasicListing#l5615)(5615)-#LINK(BasicListing#l5619)(5619) move every ordinary object that the dead character carried
+  (slots 4 onwards) to a random location that has a free floor slot. The weapon,
+  shield and helmet in slots 1 to 3 stay. }
+{ A short death jingle of four beeps is played (line #LINK(BasicListing#l5620)(5620)). }
+{ The body is drawn lying down (line #LINK(BasicListing#l5625)(5625)). }
+{ Line #LINK(BasicListing#l5630)(5630) restores the character to full strength (csa with a large amount) and
+  stores a new location. For the player, the new location is chosen at random from
+  locations 30, 39 and 21, and is never the current one (line #LINK(BasicListing#l5621)(5621)). Any other
+  character goes to a random location (line #LINK(BasicListing#l5622)(5622)). }
+LIST#
+
+Death by hunger was checked in the simulator. The strength byte of the player (field 20 of c$(1)) was set to 1, and objects were put in slots 1, 2, 4, 5 and 6 of the player record. After the next two commands the game printed "You die of hunger.". Slots 4 to 6 were then empty, slots 1 and 2 were unchanged, and the strength was back to 175 (its value at the start of the game). Twelve runs were made with different timings, and seven of them differed. The player arrived at location 30, 21 or 39 each time, and all three occurred. Where the scattered objects landed was not
+checked. Death in a fight was also checked (EXP=fightdeath). The player, with strength 60 and a jewel in slot 4, attacked Thor, who has 255. The game printed "Thor kills you.", the jewel was moved to another location (the number of jewels in the game did not change), and the player came back at 21, 30 or 39 with strength 175, in all eight runs. The death jingle was not listened to.
+
+[Fact:starve:Starving on purpose, says the manual]
+The instructions admit that the characters look stupid when they die of hunger with food lying around, and then explain it away: dying often gets a character out of a location or a tricky situation, so that it can come straight back with its full strength. That reads as a tactic, but the program has no such thing. A character's strength is read only through FN k, and none of the eight lines that call it (the fight, opening a container, picking up, eating and drinking, the cost of an action, the death check, the words "strong" and "weak", and the player's hunger warning) chooses what a character does. The action is a random one of six (line #LINK(BasicListing#l4070)(4070)), and a character eats only when that action is a pick-up and the random floor place it picked holds food or wine (lines #LINK(BasicListing#l4220)(4220) and #LINK(BasicListing#l4222)(4222)). Food that a character carries is never eaten: the carried slot is used only to drop, give or throw. So a starving character with food in its pocket usually dies: in the simulator Thor, two actions from death with six food in his pocket, died of hunger in 11 of 15 trials, against 1 of 15 with the same food on the floor instead.
+
+The second half of the explanation is also wider than the instructions say. A dead character does come back elsewhere with its maximum strength (line #LINK(BasicListing#l5630)(5630)), but it does not have to die for that: every character is set to its maximum strength whenever the player walks into its location (line #LINK(BasicListing#l5122)(5122)) or it walks in to the player (line #LINK(BasicListing#l5760)(5760)). See #LINK(Characters#starve)(Starving with food at hand) for the code and the tests.
+
+[Fact:weapons:Wine is as good as a sword]
+In a fight (line #LINK(BasicListing#l1362)(1362)), the weapon bonus depends only on the code of the object named in the command. It is 40 for a code up to 66 and 80 for 67 or more, and nothing checks that the object is a weapon. So a bottle of wine (code 70) adds 80, the same as a sword (code 67). A helmet (code 82 or 83) also adds 80, while a shield or an axe adds only 40. Checked in the simulator: with 60 strength against Idun's 79, "hit Idun with wine" gave "You defeat Idun", while bare hands led to the player's death. See #LINK(Rules)(Fights and trading) for the full rules.
+
+[Fact:ringway40:Rankle's hall still has its ringway]
+Location 40, Rankle's hall, has the value 6 in the ringway field of its record in m$
+(#R48951). A reader's letter in Micro Adventurer (issue 15) makes three points: a map showing a ringway from this hall to location 6 was a misprint, the reader could not jump from there, and later versions of the game have no such ringway. This copy has it. With the ring in a pocket, "jump" in Rankle's hall prints "You jump." and moves the player to location 6. That is a cave in Hell that holds the cupboard with Felstrong. Line #LINK(BasicListing#l1510)(1510) asks only for the ring, and line #LINK(BasicListing#l1515)(1515) only for a ringway. Checked in the simulator by walking west into the hall from
+location 41 and typing "jump". Another printed hint, "go to Rankle's hall and
+jump" to look for Felstrong, agrees with this copy.
+
+[Fact:hints:Printed hints that match the data]
+The Tipshop archive collects hints that magazines printed for the game in Sinclair
+User, Crash, Your Spectrum, Your Sinclair, Micro Adventurer and Sinclair Programs.
+Their statements were compared with the game's own data: where the quest objects lie, what the player must carry to go on, and which character must be present. The hints sometimes mix up the names Rankle and Krank. The game has two separate characters (21 and 31), a Rankle's hall (location 40) and a Krank's hall (locations 65 and 73).
+
+The object records are in m$ (#R48951). Position 255 there means that the object is inside the chest or cupboard listed before it in the record:
+
+#TABLE(default,centre,,)
+{ =h Object | =h Location | =h Where | =h What the hints say }
+{ Ofnir | 73 | chest | in the chest north-west of Krank's hall (65) }
+{ Drapnir | 37 | chest | in a chest north of Despair (28), in Hell }
+{ Skornir | 4 | cupboard | four locations south of Rankle's hall (40) }
+{ Skalir | 44 | chest | in a chest in the mountains of Hell }
+{ Felstrong | 6 | cupboard | in a cupboard in a cave in Hell }
+{ Grimnir | 81 | chest | in the chest in Ecstasy }
+TABLE#
+
+The sums in a Sinclair Programs hint (December 1984), 496-423, 2789-2752 and 1984/496,
+work out to 73, 37 and 4: the locations of Ofnir, Drapnir and Skornir. The start of a printed solution also fits. The key and the sword lie in location 52 (south-west and then south of Valheim), and the chest with the ring is in location 51, to its west.
+
+The conditions on the way are the object and character fields of the special
+location records in s$ (#R50756), tested by lines #LINK(BasicListing#l3865)(3865)-#LINK(BasicListing#l3874)(3874):
+
+#TABLE(default,centre,,,)
+{ =h Location | =h Direction | =h Condition | =h How checked }
+{ 56 | N | Boldir is present | simulator: the way is blocked and HELP says "You need Boldir's help if you wish to go north." }
+{ 65 | N, NE, NW | Krank is not present | simulator, both ways (see #LINK(Map#checks)(the Map page)) }
+{ 28 | N | food carried and Ofnir not carried | simulator, both ways (Map page) }
+{ 50 | N | Ofnir carried | simulator: reached location 59 }
+{ 1 | E | Drapnir carried and Ofnir not carried | simulator: blocked with Ofnir, open without it }
+{ 3 | E | shield carried and helmet not carried | simulator: open with the shield; later both ways, with and without the helmet (Map page) }
+{ 66 | N, NE, E, SE, NW | helmet not carried | simulator, both ways (Map page) }
+{ 35 | N | sword carried and key not carried | simulator, both ways (Map page) }
+{ 41 | E | wine carried and ring not carried | simulator, both ways (Map page) }
+TABLE#
+
+The route from El Vinos in the Micro Adventurer hint (issue 17) was walked in the simulator. It goes south-east twice and north with Ofnir, jumps to location 1, drops Ofnir, and then goes east three times to location 4, where Skornir lies. The hints about what to do in play were tried in the same way. A hint asks the player to summon Thor or Odin and have him open a chest. Thor and Odin did open the chest at location 73 (see the container strengths in Rules), and so did Boldir, Tyr and Klout; Hel, whom another hint asks the player to summon for a chest, refused all 10 requests at the start of the game, so that hint works only after the player's alignment has changed (see #LINK(Rules#ask)(Asking another character)). Asking again helps when the refusal is the random one in three, and it does not when it comes from the alignment difference. Summoning was tested in #LINK(Facts#summoncost)(Summoning costs five strength) and in Rules.
+
+[Fact:summoncost:Summoning costs five strength]
+A hint warns that summoning a god drains the player. The verb (line #LINK(BasicListing#l2002)(2000)) goes through the same routine as every other action, which takes 5 strength before anything else (line #LINK(BasicListing#l5455)(5455)). Nothing else is charged. This was checked in the simulator: in every one of 80 runs of "summon", the player's strength went from 170 to 165, whether the character arrived, the character was already there, or the reply was "Sorry..." (see #LINK(Rules#help)(Help and summoning)).
+
+[Fact:line6800:A jump to a line that does not exist]
+A 1992 solution printed in the same archive says that after a crash the player
+can carry on with GO TO 6800. The program has no line 6800. GO TO with a missing
+line number runs the next line, which is #LINK(BasicListing#l6999)(6999), and that is a lone RETURN. After an error the Spectrum keeps the GOSUB stack, so the RETURN carries on after the subroutine call that was running when the program stopped. If the crash was not inside a subroutine, the result is error 7, RETURN without GOSUB. The crash of line #LINK(BasicListing#l5310)(5310) was reproduced in the simulator (an ordinary object put in a full chest, see #LINK(Bugs#overflow)(the overflow bug); tools/strategies/s_recover.py, work/objobs/recover.txt). The program stopped with error 3 (the system variable ERR_NR held 2) at line #LINK(BasicListing#l5310)(5310). The keys G, 6, 8, 0, 0 and ENTER were then pressed, which makes the editor type GO TO 6800. The program did not carry on: it stopped again with report N (Statement lost, ERR_NR 22) in the typed line, and the game was no longer running. So in this crash the hint does not work as written. A per-frame trace of the system variables shows the cause: the typed GO TO 6800 ran (NEWPPC 6800), the RETURN at line #LINK(BasicListing#l6999)(6999) then popped a return address whose line number was 58372, and no such line exists, so the interpreter reported N. The top of the GO SUB stack was not a valid return address after the crash. Why it was not was not worked out.
+
+[Fact:chartable:The character table on the inlay card]
+The inlay card has a table of qualities: badness or goodness, charisma, strength, bravery and brains, each from 1 to 5. It is made from bytes 17 to 19 of the character records in c$ (#R48163). Charisma is the low nibble of byte 17. Strength is the high nibble of byte 18, and bravery its low nibble. Brains is the high nibble of byte 19. Each rating is the nibble divided by 3 and rounded up. The high nibble of byte 17 is the alignment. Values 1 to 7 are bad characters (ratings 5, 4, 3, 3, 2, 2 and 1), and 8 to 15 are good ones (ratings 1, 1, 2, 2, 3, 3, 4 and 5). The difference f used in trading and
+asking (see #LINK(Rules)(Fights and trading)) is taken from this alignment nibble. The
+maximum strength of a character is 16 times the strength nibble plus 15.
+The #LINK(Characters)(Characters page) lists every character with these numbers and explains what each one does.
+
+Compared with the game's data, 34 of the 36 rows in the card agree exactly. The two
+that differ are Gripe, whose charisma is 4 on the card but 1 in the data (nibble
+2), and Tyr, whose bravery is 4 on the card but 5 in the data (nibble 13).
+Two characters in the game, Snake (38) and Raven (39), are not on the card. The stone (object 76) is not in the card's list of objects, and it is never placed anywhere. A script compared every row with the memory image.
+
+[Fact:inlay:The inlay card checked against the game]
+The text of the inlay card was checked against the code and the data. Where the result says it was run, it was played or run in the simulator.
+
+#TABLE(default,centre,,)
+{ =h Statement on the card | =h Result | =h How checked }
+{ A new game starts with 200 crowns | true | data: the money bytes of c$(1) }
+{ Ofnir cannot open chests and Drapnir cannot be used to jump | true | code: line #LINK(BasicListing#l1955)(1955) needs code 80 and line #LINK(BasicListing#l1510)(1510) code 85; run (work/objobs/quest.txt): "open chest" holding only Ofnir gave "You have no key." and the chest stayed shut, "jump" at location 53 holding only Drapnir gave "You have no ring." and the player stayed there; with a key and with a ring the same two commands worked }
+{ The quest objects weigh more than the ordinary ones | true: 12 against 5 (axe), 14 against 8 (sword), 20 against 12 (shield), 20 against 10 (helmet), 2 against 1 (key), 7 against 5 (ring) | data: weights in p$ }
+{ Death keeps the helmet, the sword or axe and the money | partly: the shield stays as well | code: only slots 4 to 12 are scattered (line #LINK(BasicListing#l5615)(5615)); run (work/objobs/quest.txt): a player holding Skalir, Skornir, Grimnir, Ofnir and Drapnir was killed by Thor and came back holding Skalir, Skornir and Grimnir; Leer, killed by Thor in the same state, also kept the first three }
+{ Ofnir and Drapnir are lost on death, the other quest objects kept | true: they are not destroyed, but scattered over the floors (the game still holds two of each) | code: they are the only quest objects in slots 4 to 12; run, as above }
+{ Food does more good than wine | true: 64 against 32 strength, to a maximum of 175 for the player | measured (see Rules) }
+{ There is a fixed amount of food and drink | false: below a reserve of 100, new food and wine appear | code, line #LINK(BasicListing#l5112)(5112) }
+{ Containers need different strengths and some cannot be opened at all by the player | true | code and simulator (see Rules) }
+{ A thrown axe is stronger than a thrown sword | true: 20 against 10, with lightning 30, a fireball 40 and anything else 2 | code, line #LINK(BasicListing#l1472)(1472) }
+{ A sword is stronger than an axe in a fight | true if it is the object named: bonus 80 against 40 | code, line #LINK(BasicListing#l1362)(1362) }
+{ Your attack depends on carrying a sword or an axe | not quite: the object named in the command counts, whatever it is | see #LINK(Facts#weapons)(Wine is as good as a sword) }
+{ Whom you attack changes how the others treat you | true: an attack typed by the player has a 1 in 2 chance of moving the alignment nibble of byte 17 by one step, up for a bad victim and down for a good one | measured: see Rules }
+{ Summon can be repeated after "sorry..." | only if the crowd has changed: "Sorry.." depends on how many others are on screen (none, or more than six), not on chance | measured: see Rules, "Help and summoning" }
+{ Hardly any location has all eight directions, and one or two have only ringways | no location has more than six exits; locations 46 and 57 have only ringways | data }
+{ The six special objects can only be discovered in order | false: no exit or chest enforces an order. A search over the places, the objects carried and the quest objects reached (tools/questorder.py) finds that Felstrong can be reached first, and that with helpers who bring objects back five orders are possible (Ofnir, Drapnir, Skornir, Skalir and Grimnir in that order, with Felstrong anywhere before Grimnir). The order printed in the manual is one of them | code and search; the route to Felstrong's cupboard was typed in the simulator (work/objobs/felstrong.txt): key from location 52, ring from the chest in 51, two jumps by ring (53 to 56, 56 to 39), then south-east, north, and a third jump to location 6, where Thor was placed and opened the cupboard. The player then got Felstrong. See the Map page }
+{ Typing "pause" freezes the game, and any command restarts it | true: after "pause" the screen read "Enter any command to continue..." and the program waited at line #LINK(BasicListing#l6040)(6040); in 4000 frames no byte of the character data changed and no text appeared (a control run changed 9 bytes and printed 7 sentences). "go west" then moved the player and play went on | run (work/objobs/pause.txt) }
+{ "save" takes about 30 seconds and a container that was open closes; "load" restores the position | true: the tape signal made 105,307 edges, which is 32.3 seconds, as one block of 6,378 bytes without a header. After "load", played back from that signal, the location, the strength (111), the crowns (777), the pocket, and Thor's place and strength were as saved, and the flag for an open container had gone from 1 to 0 | run, with the tape written and read back (work/objobs/saveload.txt) }
+{ "print" prints each line of the text window, "noprint" stops it, "copy" prints the screen | true: with a printer present, one move after "print" sent 22,627 bytes (11 text lines of 2056 bytes); after "noprint" none; "copy" sent 45,233 bytes (176 rows of 257 bytes and one more) | run, with a simulated printer (work/objobs/print.txt) }
+{ Only two characters can fight at any one time | true as far as the output shows: 95 "attacks" sentences in the recorded runs were each followed at once by their own result, and none were mixed | log of the runs (work/objobs/*.txt); code: a whole fight is settled inside one call of the attack routine, lines #LINK(BasicListing#l1351)(1351) to #LINK(BasicListing#l1376)(1376), so a second fight cannot start before it ends }
+TABLE#
+
+The character table is covered in #LINK(Facts#chartable)(The character table on the inlay card).
+
+[Fact:walkthrough:The printed walkthrough replayed on the data]
+The walkthrough on the inlay card and in the archive (112 steps, in work/walk_all.txt)
+was replayed as a path through the game's own data by tools/paperplay.py. The
+replay follows these rules:
+#LIST
+{ Each move must use an ordinary exit from the byte of exits in m$ (#R48951), or a
+  special exit of the record in s$ (#R50756) whose conditions hold. A condition is an
+  object carried or not carried, or a character present or not present. }
+{ "jump" needs a ring in the pocket and a ringway. }
+{ "summon" counts as having the character present until the next move. }
+{ Giving an item away takes it out of the pocket. }
+LIST#
+Every move in the walkthrough is legal, and the
+route ends in location 80 (VALHALLA) with Grimnir, Skalir, Skornir, a key and a ring.
+
+As a control, steps were removed one at a time, and the replay then fails where it should. Without getting food, it stops at Despair (location 28) with "needs food". It also stops without summoning Boldir (at the plain, location 56), without dropping the food (at location 8), without dropping the wine (at location 27), without dropping Ofnir (at location 1), without giving Ofnir, Drapnir and the ring away (at location 32), and without getting the shield (at location 3).
+
+The replay checks only the map and the items, so the route was also played in the real game with tools/drive.py (strategy tools/strategies/play3.py; the log is work/playthrough_live.txt). One continuous run from the start used 207 typed commands, 23 of them decoy requests (see below). It reached location 80 carrying Skalir, Skornir, Grimnir, a key and a ring, and the other characters arrived and congratulated the player (see #LINK(Facts#ending)(The ending)).
+The player did not die. The run needed several things that the printed walkthrough does not say:
+
+#TABLE(default,centre)
+{ Random actions of the other characters were switched off | the call at line #LINK(BasicListing#l8100)(8100) was patched to jump to a line that only returns; without this the other characters killed or robbed the player in earlier attempts }
+{ Decoy requests | a repeat request to the same character is refused 11 times in 12 (see #LINK(Bugs#askagain)(Asking the same character twice almost always fails)), so a request to Raven that Raven refuses was made in between }
+{ Hel never helps | she always refuses the player, so food was asked from Odin instead }
+{ Weapon and shield slots | Thor must drop his axe before he can take Skalir, Odin must drop his sword before he can take Felstrong and his shield before he can take Skornir ("Thor has a weapon already") }
+{ Wine in the pocket at location 41 | the exit east needs wine to be carried, so the wine must not be drunk on the way }
+{ Strength | the player cannot carry Grimnir when weak ("You can't carry Grimnir"), so wine was taken from Thor and drunk first }
+TABLE#
+
+The run does not prove that the game is easy: the other characters were frozen, the same seed was used, and only one run was made. Segments of earlier attempts, resumed from saved
+states, gave the same route.
+
+[Fact:measured:Chances measured in the real game]
+The probabilities in the rules were worked out exactly and then checked in the game. The exact figures come from tools/seedcount.py, which counts all 65,536 seeds of the ROM generator. (The new seed is (seed + 1) x 75 mod 65,537, minus 1, and RND is the seed divided by 65,536.) Two RND calls in one BASIC line use consecutive seeds, so their values are linked. The live checks (tools/drive.py, strategy s_seed) were run with the random actions of the other characters switched off. They put a random value into SEED before every trial, so that the trials do not share one fixed sequence.
+
+#TABLE(default,centre)
+{ =h Test | =h Exact chance | =h Live count }
+{ Request refused, a different character (line #LINK(BasicListing#l210)(210)) | 21,846 of 65,536 = 33.33% | 40 of 120 }
+{ Request refused, the same character as last time | 91.67% (accepted 5,461 of 65,536 = 1/12) | 95 of 100 }
+{ First help in a location works (line #LINK(BasicListing#l6550)(6550)) | 32,769 of 65,536 = 50.00% | 55 of 100 }
+{ Repeat help works | 3,495 of 65,536 = 5.33% | 7 of 150 }
+{ An attack typed by the player moves the alignment (line #LINK(BasicListing#l1356)(1356)) | 32,768 of 65,536 = 50.00% | 51 of 100 }
+TABLE#
+
+Every live count is within what chance gives for its sample size, so the code behaves as read. Earlier runs from the fixed starting seed gave similar totals (33 of 100, 38 of 40, 28 of 60, 4 of 100 and 58 of 100). Their draws were tied to the commands, though, so the counts above, with random seeds, are the ones to use. Other results:
+#LIST
+{ An attack ordered for Thor changes Thor's alignment 17 times in 42. The player's
+  alignment never changes. }
+{ Of the 36 characters tested (Snake and Raven were left out), the 16 with an
+  alignment of 7 or less refused every one of six requests, while the other 20 took
+  orders. Snake, with alignment 6, would be the 17th. }
+{ Eating adds 64 and drinking adds 32 to the strength, after the cost of 5, up to 175
+  for the player. }
+{ No chest or cupboard can be carried. }
+LIST#
+The exact figures assume that no other RND call falls between the poke and the test.
+The live counts support this but do not prove it.
+
+[Fact:ending:The ending]
+When the player arrives in location 80, line #LINK(BasicListing#l5135)(5135) (the test is h equal to CODE "P") calls each character from 2 to 37 to the hall in turn (line #LINK(BasicListing#l5140)(5140)). Each one prints "X congratulates you." (line #LINK(BasicListing#l5142)(5142)) and leaves again (line #LINK(BasicListing#l4110)(4110)). So 36 characters come, unless the player presses ENTER, which ends the loop early (PEEK fad). Snake (38) and Raven (39) never come, although the walkthrough says that everyone will. Nothing in this code checks for Grimnir. The check is on the way in: both exits into location 80, north from Valheim (71) and east from Thor's hall (79), need it. The game does not stop afterwards. This was checked in the simulator by putting Grimnir in the helmet slot at the start and going north. The characters arrived and congratulated the player one after the other; the last ones visible were Leer, Bug, Skadi, Frantic and Gastro (characters 33 to 37). The game then went on accepting commands.
+
+[Fact:rem10:The date in line 10]
+Line #LINK(BasicListing#l10)(10) of the main program is REM LEGEND © 1983 021083. The last six digits
+may be a date (2 October 1983).
+
+[Fact:object84:An object with no name]
+The sprite pool index (#R60300) has an entry for object 84, whose picture is a single dot like the jewel's. But entry 84 of the vocabulary is blank, and when the game is loaded the object is not on the map and nobody carries it. It may
+be an object that was dropped from the game. Checked by searching the map, the
+character records and the index.
+
+[Fact:credit:The author credit]
+The text "Jas.Learmont" is stored at #R65116, immediately before the two-byte
+JR instruction at #R65128 that is part of the interrupt routine.
+
+[Fact:im2:The interrupt vector trick]
+The routine at #R54413 sets I=9 and interrupt mode 2. On each interrupt the processor then reads its vector from ROM addresses 2559 and 2560 (with the usual floating bus value of 255). They hold 105 and 254, so the interrupt goes to #R65129. The byte there is 255, which is the offset of the instruction JR #R65129 at #R65128. As an instruction, 255 is RST 56. So the ROM interrupt routine runs first (it scans the keyboard and counts frames), and its RET lands on #R65130, where the game's own routine starts.
+Checked against the ROM bytes and by running the game in the simulator.
+
+[Fact:leftovers:Leftover input]
+Text typed while the game was being written is still in memory. "quitt the axe at Nidhogg" is at 53803, in the unused area at #R53715 before the editor variables. "quitqscbcbcbcb..." is at the start of the input line buffer (#R53981). Checked by reading the bytes of the loaded game.
+
+[Fact:remx:Padding in the REM line]
+Between the first two machine code routines in line 1 (#R23779) are thirteen "x" characters. They are the placeholder text of the REM statement that the code was poked into. In the BASIC listing they show as "xxxxxxxxxxxxx".
+
+[Fact:unused:An unreferenced routine]
+The routine at #R55414 saves ATTR-T, MASK-T and P-FLAG, as the interrupt routine does, and then works on the token buffer. But no instruction, table or BASIC line refers to it. It appears to be left over from an earlier version
+of the line editor. There are smaller leftovers too: the bytes at #R55903 repeat
+54558-54568, and the code at #R57128 and #R64333 can never be reached.
+
+[Fact:crowns:Numbers mean crowns]
+When the player types a number, the parser (#R53684) stores it and gives it the word code 97, "crown". So "give 5 to Odin" is read as "give 5 crowns to Odin".
+
+[Fact:savegame:Saving the game]
+"save" (#R23792) saves the first 6378 bytes of the BASIC variables as a
+headerless tape block. That is exactly the variables n$, d$, l, o, z, p$, c$,
+m$, d() and g$ (646+2813+18+308+788+1466+201+138 bytes): the text window, the
+vocabulary, the objects, the characters, the map and what is on screen. The character pictures built by the machine code are not saved. That is why line #LINK(BasicListing#l6260)(6260) rebuilds them after a load ("Please wait for characters to be re-created...").
+
+[Fact:memset:Clearing memory with LDI]
+The routine at #R54727 and the ENTER handler at #R55172 clear their buffers with LDI, copying from a single zero byte at #R55282. After each LDI, DEC HL steps back, so the same byte is copied over and over.
+
+[Fact:scenery:Nearly the same scenery on every visit]
+Before drawing, line #LINK(BasicListing#l7010)(7010) seeds the BASIC random number generator from the location number. Graphics command 1 seeds the scenery generator from it too (#R56885). So the layout of each location's picture is the same every time. Not everything is the same, though. When every location was drawn twice in the simulator, the colours and stippling of the buildings differed in a few places. They also depend on values left by the picture drawn before. A flag may also show the other of its two frames (see #LINK(Map#gallery)(the Map page)).
+
+[GraphicsCommandsContent]
+<p>The BASIC program draws everything by setting x$ to a command string and
+calling <code>GO SUB gx</code> (line #LINK(BasicListing#l15)(15), <code>LET x$=STR$ USR gi</code>). The
+first character of x$ is the command number. These are the commands the BASIC
+program uses, with the lines that send them:</p>
+<table class="default">
+<tr><th>Command</th><th>Handler</th><th>BASIC lines</th><th>Purpose</th></tr>
+<tr><td>1</td><td>#R58051</td><td>7011</td><td>Draw the scenery (the two nibbles of the location number, its terrain, and the terrain of the location to the north)</td></tr>
+<tr><td>2</td><td>#R61977</td><td>1243, 1380, 1625, 7050 (gp)</td><td>Place a character or object</td></tr>
+<tr><td>3</td><td>#R62878</td><td>7101 (gm)</td><td>Move a character</td></tr>
+<tr><td>4</td><td>#R62469</td><td>7120 (glie)</td><td>Lay a character down</td></tr>
+<tr><td>5</td><td>#R63667</td><td>1249, 7150, 7170 (geat, geatp)</td><td>Eat</td></tr>
+<tr><td>6</td><td>#R63735</td><td>1249, 7200, 7220 (gdrink, gdrinkp)</td><td>Drink</td></tr>
+<tr><td>7</td><td>#R62189</td><td>1247, 7250, 7270 (ggeto, gget)</td><td>Pick up an object</td></tr>
+<tr><td>8</td><td>#R62189</td><td>1625, 7300, 7320 (gdropo, gdrop)</td><td>Put down an object</td></tr>
+<tr><td>9</td><td>#R63291</td><td>7370 (garmd)</td><td>Arm down</td></tr>
+<tr><td>10</td><td>#R63291</td><td>7420 (garmo)</td><td>Arm out</td></tr>
+<tr><td>11</td><td>#R63511</td><td>1380</td><td>Fighting pose (1 to 3, chosen with FN r(3))</td></tr>
+<tr><td>13</td><td>#R63194</td><td>7550 (gemb)</td><td>Flash the colours of a character (used on the player after "Mary is not amused...")</td></tr>
+<tr><td>14</td><td>#R65086</td><td>6260</td><td>Build a character's picture after loading a saved game</td></tr>
+<tr><td>17</td><td>#R63128</td><td>7750 (gfire)</td><td>Fire a fireball or a lightning bolt</td></tr>
+<tr><td>18</td><td>#R64207</td><td>1980, 7012, 7020, 7029, 7035, 7037</td><td>Draw a building feature or door</td></tr>
+<tr><td>19</td><td>#R64450</td><td>7010</td><td>Select the Hell colours (sent for locations 1-45, which are Hell, and for locations 56, 57, 65, 66 and 81)</td></tr>
+<tr><td>20</td><td>#R64459</td><td>8110</td><td>Wave the flag (sent at random from the main loop)</td></tr>
+</table>
+<p>Four commands have handlers but are not used by the BASIC program: 12 (#R62670, fade a character), 16 (#R63069, set a character's walking speed), 21 (#R63497, set the walking speed) and 22 (#R63502, return a random number). Command 15 goes straight to the
+exit at #R56932. See also #LINK(Bugs#graphics2324)(Graphics commands 23 and
+24).</p>
+
+[PicturesContent]
+<p>These pictures were drawn by calling the game's graphics interpreter (#R63407) in SkoolKit's simulator (<code>tools/render.py</code>). The command strings are the same as those the BASIC program sends. The scenery is seeded from the location number,
+so the details differ from place to place.</p>
+<h3>The characters (graphics command 2)</h3>
+<p><img src="../images/pictures/characters.png" alt="All 39 characters, from you and Loki to Snake and Raven, drawn on a plain"></p>
+<p>Each character is drawn from its record at #R59562 as it was when the game was loaded. So some characters carry objects, and some parts are hidden. The #LINK(Characters)(Characters page) shows each
+picture next to the character's numbers and says how the characters behave.</p>
+<h3>The objects (graphics command 2, enlarged)</h3>
+<p><img src="../images/pictures/objects.png" alt="The 17 objects that have a picture, from the axe to the food"></p>
+<p>Only these 17 objects have a picture (#R62040); the others are never drawn.</p>
+<h3>Terrain (graphics command 1)</h3>
+<table class="default">
+<tr><td><img src="../images/pictures/terrain_1.png" alt="Terrain 1: an icy waste"><br>1: icy waste (#R58226)</td><td><img src="../images/pictures/terrain_2.png" alt="Terrain 2: a marsh"><br>2: marsh (#R58309)</td></tr>
+<tr><td><img src="../images/pictures/terrain_3.png" alt="Terrain 3: a plain"><br>3: plain (#R58471)</td><td><img src="../images/pictures/terrain_4.png" alt="Terrain 4: an area of lakes"><br>4: lakes (#R58538)</td></tr>
+<tr><td><img src="../images/pictures/terrain_5.png" alt="Terrain 5: a forest"><br>5: forest (#R57783)</td><td><img src="../images/pictures/terrain_6.png" alt="Terrain 6: the mountains"><br>6: mountains (#R58647)</td></tr>
+<tr><td><img src="../images/pictures/terrain_7.png" alt="Terrain 7: a cave"><br>7: cave (#R58754)</td><td><img src="../images/pictures/terrain_8.png" alt="Terrain 8: inside a hall"><br>8: inside a hall (#R58867)</td></tr>
+</table>
+<h3>Hall interiors (terrain 8)</h3>
+<table class="default">
+<tr><td><img src="../images/pictures/hall_0.png" alt="A hall with a ceiling beam"><br>Style 0: ceiling beam (#R58993)</td><td><img src="../images/pictures/hall_1.png" alt="A hall with a vaulted ceiling"><br>Style 1: vaulted ceiling (#R59056)</td></tr>
+<tr><td><img src="../images/pictures/hall_2.png" alt="A hall with rafters"><br>Style 2: rafters (#R59121)</td><td><img src="../images/pictures/hall_3.png" alt="A hall with an arched ceiling"><br>Style 3: arched ceiling (#R59234)</td></tr>
+</table>
+<h3>Buildings (graphics command 18, on a plain)</h3>
+<table class="default">
+<tr><td><img src="../images/pictures/feature_0.png" alt="Feature 0: a tower with a flag"><br>Feature 0 (#R64582)</td><td><img src="../images/pictures/feature_1.png" alt="Feature 1: two towers joined by a wall"><br>Feature 1 (#R64608)</td></tr>
+<tr><td><img src="../images/pictures/feature_2.png" alt="Feature 2: a tower on a battlemented wall"><br>Feature 2 (#R64652)</td><td><img src="../images/pictures/feature_3.png" alt="Feature 3: two towers and a gateway with a portcullis"><br>Feature 3 (#R64690)</td></tr>
+</table>
+<h3>Other features (graphics command 18, on a plain, enlarged)</h3>
+<table class="default">
+<tr><td><img src="../images/pictures/feature_4.png" alt="Feature 4: a low building"><br>4: low building (#R64523)</td><td><img src="../images/pictures/feature_7.png" alt="Feature 7: a door"><br>7: door (#R64734)</td><td><img src="../images/pictures/feature_12.png" alt="Feature 12: a portcullis"><br>12: portcullis (#R64919)</td></tr>
+<tr><td><img src="../images/pictures/feature_6.png" alt="Feature 6: a shut cupboard"><br>6: shut cupboard (#R64965)</td><td><img src="../images/pictures/feature_5.png" alt="Feature 5: an open cupboard"><br>5: open cupboard (#R65031)</td><td><img src="../images/pictures/feature_10.png" alt="Feature 10: a small window"><br>10: small window (#R64859)</td></tr>
+<tr><td><img src="../images/pictures/feature_9.png" alt="Feature 9: a shut chest"><br>9: shut chest (#R64317)</td><td><img src="../images/pictures/feature_8.png" alt="Feature 8: an open chest"><br>8: open chest (#R64309)</td><td><img src="../images/pictures/feature_11.png" alt="Feature 11: a tall window"><br>11: tall window (#R64798)</td></tr>
+</table>
+<p>Feature 13 (#R64514) blacks out the sky.</p>
+<h3>Animations</h3>
+<p>These were recorded frame by frame in the simulator while the graphics interpreter ran (<code>tools/render_anim.py</code>). The flicker is real: each step is drawn and then
+removed in XOR mode.</p>
+<table class="default">
+<tr><td><img src="../images/pictures/walk.png" alt="Thor walking from left to right"><br>Thor walks (command 3, #R61071)</td></tr>
+<tr><td><img src="../images/pictures/eat.png" alt="Thor eating"><br>Thor eats (command 5, #R63667)</td></tr>
+<tr><td><img src="../images/pictures/fireball.png" alt="Odin throwing a fireball at Loki"><br>A fireball from Odin to Loki (command 17, #R63128)</td></tr>
+</table>
+<h3>The waving flag (graphics command 20)</h3>
+<p><img src="../images/pictures/flag.png" alt="The flag on a tower, animated by graphics command 20"></p>
+<p>Graphics command 20 (#R64459) swaps the two flag sprites at #R64434.</p>
+#INCLUDE(MapSection)
+
+[ScreensContent]
+<p>These screens come from the simulated play that was used to map the code. The game's own routines drew them.</p>
+<p><img src="../images/screens/valheim.png" alt="Valheim, an area of lakes in Asgard, with Loki, Odin, Thor and Idun"></p>
+<p><img src="../images/screens/marsh.png" alt="A castle on a green plain with three characters"></p>
+<p><img src="../images/screens/icywaste.png" alt="A red castle in an icy waste in Hell"></p>
+<p><img src="../images/screens/unknown_word.png" alt="The input line go nrth xyzzy, with xyzzy on a red background"></p>
+<p>Typing "go nrth xyzzy": "nrth" is accepted as "north" (#R55607), and the
+unknown word "xyzzy" is shown on a red background (#R55496).</p>
+<p>Hell's pictures use the red colour scheme selected by graphics command 19 (#R64450 and #R57163). Line #LINK(BasicListing#l7010)(7010) also sends this command for five locations outside Hell (56, 57, 65, 66 and 81).</p>
+
+[Rules:intro:About these rules]
+The BASIC program decides fights and trades with a few short formulas. This page sets them out, with tables worked out from the game's data. Each rule was read from the listing and then checked by running the game in the simulator with chosen strengths. The notes under each heading say how. Numbers in the BASIC program
+are written with variables: ww is 32, z is 2, z0 is 20 and co is 1.
+
+[Rules:strength:Strength]
+The strength of a character is byte 20 of its record in c$ (read by FN k, line
+62). The maximum is 16 times the high nibble of byte 18, plus 15. Line #LINK(BasicListing#l63)(63) works it out, and csa at line #LINK(BasicListing#l3355)(3355) stops the strength at that value. The player starts
+with 175, which is also its maximum. Before every action, line #LINK(BasicListing#l5455)(5455) takes 5
+strength from the character that acts (css with m=k5). If a strength is poked above the maximum, the game cuts it back. Idun, whose maximum is 79, went from a poked 175 to 79 before a fight.
+
+[Rules:fight:Fights]
+The verbs "hit", "attack" and "kill" share line #LINK(BasicListing#l1351)(1351). Line #LINK(BasicListing#l1362)(1362) works out a total
+for each side: the strength (after the 5 has been taken off) plus a weapon bonus.
+For the attacker, the weapon is the object named in the command ("hit Idun with the axe"). For the defender, it is the first byte of its record, the weapon slot. The bonus is 0 for no weapon, 40 for an object code up to 66, and 80 for a code of 67 or more. Any object counts as a weapon, so wine (code 70) gives 80,
+the same as a sword.
+
+#INCLUDE(Weapons)
+
+The side with the lower total may then get an armour bonus (lines #LINK(BasicListing#l1363)(1363) to #LINK(BasicListing#l1367)(1367)).
+The bonus applies only when that side has something in its weapon slot. It is 32 if the shield slot is not empty, plus 64 if the helmet slot is not empty. This can
+turn a defeat into a win.
+
+The gap between the two totals then gives the result (lines #LINK(BasicListing#l1372)(1372) to #LINK(BasicListing#l1376)(1376)).
+
+#INCLUDE(FightTable)
+
+The rules are not even-handed. A fight that the player loses by 20 or more always kills the player, because the "defeat" result needs a loser who is not the player. The player does come back, though (see #LINK(Facts#death)(Death is not final)).
+
+This was checked in the simulator, with all other characters removed from the location and with the player and Idun both unarmed. Idun had 79 strength, and the player's total was 5 less than its strength. A player strength of 100 gave a draw (both lost 32). 105 gave "You defeat Idun" (Idun lost 64 and left). 150 gave "You kill Idun". 60 gave "Idun kills you", and the player then arrived at location 39 with 175 strength. With a poked strength of 60, "hit Idun with wine" gave "You defeat Idun". With Idun holding a sword, and the player holding an axe with 100 strength, the player lost. With a shield and a helmet as well, the player won ("You kill Idun"). Fights that the other characters start themselves were not tested.
+
+Line #LINK(BasicListing#l1356)(1356) also changes the alignment. When the player typed the attack, there is a chance of 1 in 2 that the alignment nibble of byte 17 of the attacker moves by one step. It moves up (towards good) if the victim is bad (alignment below 8), and down if the victim is good. This was measured in the simulator with the random actions of the other characters switched off. With Loki set to alignment 3, 50 attacks by the player on Loki changed the player's alignment 32 times, all upward. With Loki set to alignment 12, 50 attacks changed it 26 times, all downward. That is 58 changes in 100 attacks, against an expected 50. Each attack started from the same state (the player at alignment 8, both fighters at 255 strength, Loki unarmed), so the fights were all drawn. When the player orders another character to attack ("thor attack loki"), that character is the attacker, and it is its alignment that moves, not the player's. This was measured with the same set-up and Thor as the attacker, with a request to Odin between attacks so that the repeat rule did not apply. Against a bad Loki, 22 orders were obeyed and Thor's alignment moved 9 times, all upward. Against a good Loki, 20 were obeyed and it moved 8 times, all downward. The player's own alignment never moved. That is 17 changes in 42 attacks, against an expected 21.
+
+[Rules:ask:Asking another character]
+Any command that makes another character act goes through the request at lines #LINK(BasicListing#l200)(200) to #LINK(BasicListing#l215)(215). So does a sale by the player, which becomes "Idun, buy the axe". The game prints "You ask Idun to ..." and pauses for 32 frames. Then line #LINK(BasicListing#l210)(210) refuses the request, with the message "Idun refuses to ...", when any of these is true:
+<ul>
+<li>RND is below 1/3, which happens in one case out of three;</li>
+<li>the player is asking, the character is the same one as in the last request
+(the variable la) and RND is above 1/8;</li>
+<li>f, as above, minus half the low nibble of byte 17 of the player, is above 2.</li>
+</ul>
+The two RND tests use separate calls. So a request to the character asked last time is accepted only when both miss, which is (2/3) x (1/8) = 1/12 of the time; it is refused 11 times in 12. (Line #LINK(BasicListing#l215)(215) stores the character in la after an accepted request, and line #LINK(BasicListing#l210)(210) does the same after a refusal.) The programmer probably meant a single RND below 1/8. The player's low nibble is 10, so the third test means that a character whose f is 8 or more never takes orders from the player. The last column of the table below shows which
+characters those are.
+
+This was measured in the simulator, with the random actions of the other characters switched off (see #LINK(Bugs#askagain)(Asking the same character twice almost always fails)). There were 33 refusals in 100 requests to alternating characters, and 38 in 40 repeats to the same character. Selling an axe to Idun three times in a row gave one sale (Idun paid 10 crowns) and then two refusals. With the player's byte 17 changed to 100 (f of 9), the first sale was refused at once.
+
+The third test was then checked for all 36 characters from Loki to Gastro (Raven and Snake were left out), with the player's real byte 17 (alignment 15, low nibble 10, and co equal to 1).
+Each character was asked up to six times, with requests to a second character in between so
+that the repeat rule did not apply. Sixteen characters have f of 8 or more; they are the characters with an alignment of 7 or less (Loki, Kon, Thudd, Hel, Gore, Nidhog, Gripe, Nasher, Rankle, Boogi, Klepto, Grunt, Krank, Leer, Frantic and Gastro). They refused all six requests every time. The other 20 characters took an order, 17 of them within six tries. The other three (Boldir, Bragi and Skadi) refused all six requests in the first run. When this was repeated with other starting seeds, Bragi and Skadi obeyed at the first request and Boldir at the ninth. So those refusals came from the draws of the fixed seed, not from the rule. The player starts with alignment 15, so at the start of the game the rule means that no bad character ever takes orders from the player.
+
+[Rules:trade:Trading]
+A purchase ("buy", or "offer" for an item) is worked out at lines #LINK(BasicListing#l1126)(1126) to #LINK(BasicListing#l1140)(1140). The difference f between the player and the seller is the difference between the high nibbles of byte 17 of their records, divided by co (FN f, line #LINK(BasicListing#l59)(59)). The price is the value of the item (byte 3 of its record in p$) multiplied by 1 plus f/32 (line #LINK(BasicListing#l1129)(1129)). The offer is accepted when it is at least that price (line #LINK(BasicListing#l1132)(1132)). Before that, the seller may refuse to sell at all: line #LINK(BasicListing#l1129)(1129) makes it refuse when RND*f is above 9. When the player sells (line #LINK(BasicListing#l1830)(1830)), the buyer is first asked to buy (see
+"Asking another character" below). If it agrees, the price paid is the value
+multiplied by 1 minus f/32, rounded down.
+
+#INCLUDE(TradeTable)
+
+The chance of a refusal can be worked out exactly. The ROM random number generator steps through all 65,536 seeds before it repeats, and RND is the seed divided by 65,536. So counting the seeds for which RND*f is above 9 gives the chance. It is
+0 for f up to 9, and 1 minus 9/f above that. The
+refusal chance is a calculation and has not been measured in play.
+
+Checked in the simulator by asking Idun to sell food (value 5) for crowns. With f at 0, 4 crowns gave "Idun says: 4 crowns is not enough." and 5 crowns gave "Idun accepts." With f at 9 (the high nibble of byte 17 of the player changed to 6), 6 crowns was refused as not enough and 7 was accepted. That fits a price of 6.41.
+Selling an axe (value 10) to Idun at f of 0 took 10 crowns from Idun's money. The player did not gain 10 crowns, though: payments go through the money pick-up, which adds the receiver's own character number (see #LINK(Bugs#money)(Picking up money adds the wrong amount)). And if the object cannot be handed over, the payment is made anyway (see #LINK(Bugs#tradefail)(A trade goes ahead when the object cannot be handed over)).
+
+The values of f for the characters, with their strength and weapons, are in this
+table. The last column says whether the character can be asked to do anything at all.
+
+#INCLUDE(CharacterTable)
+
+[Rules:containers:Opening chests and cupboards]
+To open a chest or cupboard (lines #LINK(BasicListing#l1955)(1955) to #LINK(BasicListing#l1980)(1980)), the character who opens it needs a key (code 80) in the pocket; Ofnir and Drapnir are not keys. Line #LINK(BasicListing#l1969)(1969) then works out (35 minus sp) times 6, where sp is the number of the special location. (In an ordinary location sp is 0, which gives 210.) If this is more than the character's strength, the action is refused with the message "... not strong enough to open ...". The 5 strength taken by the action itself (line #LINK(BasicListing#l5455)(5455)) is deducted first, so the test uses the strength that is left. The player cannot have more than 175 strength, which is 170 after that cost. So the player can never open a container in special locations 1 to 6. Those are the six quest containers:
+
+#TABLE(default,centre,,,)
+{ =h Location | =h Contents | =h Strength needed | =h Characters whose starting strength is enough }
+{ 73 | chest with Ofnir | 174 | Loki, Odin, Thor, Boldir, Hel, Nidhog, Gripe, Rankle, Tyr, Grunt, Krank, Klout }
+{ 37 | chest with Drapnir | 180 | the same twelve }
+{ 4 | cupboard with Skornir | 186 | the same twelve }
+{ 44 | chest with Skalir | 192 | Loki, Thor, Hel, Nidhog, Gripe, Tyr, Grunt, Krank }
+{ 6 | cupboard with Felstrong | 198 | the same eight }
+{ 81 | chest with Grimnir | 204 | Thor only }
+TABLE#
+
+A helper must also be asked, and may refuse (see "Asking another character" above). A character that has lost strength since the start of the game may no longer be strong enough; the table uses the strengths at the start. It agrees with the
+printed hints, which name Thor or Odin for the chest with Ofnir and Thor for the one
+with Grimnir.
+
+This was checked in the simulator for the player at location 73, where 174 is needed. With a poked strength of 170, 172, 174, 175, 176, 177 or 178 before the command, the chest stayed shut. With 179, 180 or 181 (174, 175 or 176 left after the cost), it opened. (A run with 173 was spoiled by another character.) At locations 37, 4, 44 and 6 no
+strength up to 181 opened the container. The same test for other characters was run (tools/strategies/s_chestask.py, logs chestask_A.txt and chestask_B*.txt in work/objobs). At each of the six locations with a quest container, Thor, holding a key, was asked to open it with a strength of 4 above the need and with 5 above it (the action costs 5 first). In all 12 cases the container stayed shut with the first strength and opened with the second. At location 73 each of the 38 other characters was then asked, holding a key and with the strength it has at the start of the game. A request is repeated up to 10 times when it is refused by chance. 21 characters gave a clear answer: 5 opened the chest (Odin, Thor, Boldir, Tyr and Klout) and 16 said they were not strong enough, and in every one of the 21 the result was what the rule gives. The other 17 refused all 10 requests, because the rule of line #LINK(BasicListing#l210)(210) refuses a request when the alignment difference is large; they include Loki, Hel, Nidhog and Gripe, who are strong enough but evil, so that they would never open a chest for the player at the start of the game.
+
+[Rules:food:Eating, drinking and the food reserve]
+Eating takes the food from the pocket and adds 64 strength (line #LINK(BasicListing#l7160)(7160)). Drinking adds 32 (line #LINK(BasicListing#l7210)(7210)). The strength cannot go above the maximum for the character (line #LINK(BasicListing#l3355)(3355)). Both also change the variable fo, a reserve of food that starts at 230: eating takes 2 off it, and drinking takes 1. Line #LINK(BasicListing#l5112)(5112) is part of the arrival routine at line #LINK(BasicListing#l5105)(5100), which only the player's moves call. When the player enters a location and fo is below 100, it gives each empty floor slot a chance of about 1 in 3 of receiving a new object. The object is food or wine, with equal chances, and fo goes up by 1 for food and 2 for wine. So the amount of food in the game is not fixed, as the inlay card says. Once enough has been eaten and drunk for fo to fall below 100, new food and wine appear as the player walks around.
+
+This was measured in the simulator with the random actions of the other characters switched off. The player started at 10, 50, 100, 140, 150 and 175 strength. Eating gave 69, 109, 159, 175, 175 and 175, and drinking gave 37, 77, 127, 167, 175 and 175. So the result is the strength, minus the usual action cost of 5, plus 64 (food) or 32 (wine), limited to the maximum. The maximum for the player is 175 (the high nibble of byte 18 is 10, and 16 x 10 + 15 = 175). A blocked move from the same strengths cost exactly 5. The rule for the reserve fo is read from the listing. In an earlier run, fo stayed at 230 across twelve arrivals, apart from what the characters ate. With fo set to 10, it rose on arrival in the cases where nobody ate.
+
+[Rules:help:Help and summoning]
+"help" (line #LINK(BasicListing#l6550)(6550)) prints "Sorry.." when RND is above 1/2, or when the variable he is set and RND is above 1/10. The first successful help sets he, and it is cleared whenever the player arrives. So the first help in a location works about half the time, and a repeat in the same location only about one time in twenty. (The inlay card says that repeating may get results.) The two tests are separate RND calls, so a repeat needs RND below 1/10 and a second RND below 1/2. The two calls use consecutive seeds, so they are linked. Counting all 65,536 seeds of the ROM generator gives 3,495 successes, or 5.33%, a little above (1/10) x (1/2) = 5%. In the simulator, with he cleared before each request, 28 of 60 helps worked (47%); with he set, 4 of 100 worked (4%).
+
+"summon" (line #LINK(BasicListing#l2005)(2005)) works in two steps. If nobody else is on screen, or more than six others are, it prints "Sorry.." at once. (The string a$ lists the characters drawn on the screen; it is empty when nobody else is there.) Otherwise it prints "You summon Idun." (line #LINK(BasicListing#l2010)(2010) calls the routine rep, which is line #LINK(BasicListing#l5050)(5050) and only builds that sentence), and the character arrives unless it is already in the room (line #LINK(BasicListing#l2010)(2010)). There is no request test: summon never goes through lines #LINK(BasicListing#l200)(200) to #LINK(BasicListing#l215)(215), so it is never refused and the alignment of the character makes no difference. The other characters are asked in a different way ("Idun, buy the axe"), and only that way is tested for refusal. Summoning costs the usual 5 strength and nothing else (see #LINK(Facts#summoncost)(Summoning costs five strength)).
+
+Checked in the simulator (tools/strategies/s_summon.py, 20 seeds for each case, logs in work/objobs/summon.txt and summon_crowd.txt). With one bystander on screen and Idun parked at 81, Idun arrived in 20 of 20 runs ("You summon Idun. Idun arrives."). Loki, whose alignment gap from the player is far above the refusal limit for requests, arrived in 20 of 20 runs too. With nobody else on screen the reply was "Sorry..." in 20 of 20 runs, and nobody arrived. With Idun already in the room the reply was "You summon Idun." and nothing else happened. With 5 or 6 other characters present the summon worked in all 3 runs of each; with 7 or 8 it printed "Sorry..." in all 3 runs of each. So the limit is 6 others, as the listing says, and the first summon of a game fails only because nobody else is there yet. The character came from location 81 in every run; summons from other distances were not tried.

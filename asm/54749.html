@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54749</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54749</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54727.html">54727</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54749">Map</a></td>
+<td class="next">
+Next: <a href="54757.html">54757</a>
+</td>
+</tr>
+</table>
+<div class="description">54749: Key SYMBOL SHIFT+S (NOT): back to interrupt mode 1</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Also called from BASIC as brkad. If interrupt mode 2 is active (bit 7 of the line editor flags), switches to interrupt mode 1, which stops the line editor.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54749"></span>54749</td>
+<td class="instruction">BIT 7,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is interrupt mode 2 active?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54753"></span>54753</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54754"></span>54754</td>
+<td class="instruction">IM 1</td>
+<td class="comment-1" rowspan="1">Switch to interrupt mode 1 (the line editor stops)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54756"></span>54756</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54727.html">54727</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54749">Map</a></td>
+<td class="next">
+Next: <a href="54757.html">54757</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

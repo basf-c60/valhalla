@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55808</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55808</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55607.html">55607</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55808">Map</a></td>
+<td class="next">
+Next: <a href="55868.html">55868</a>
+</td>
+</tr>
+</table>
+<div class="description">55808: Multiply the number being read by 10</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="55283.html">55283</a>. Continues at <a href="55808.html#55825">55825</a> with the end of the vocabulary search loop (<a href="55607.html">55607</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55808"></span>55808</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55809"></span>55809</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55810"></span>55810</td>
+<td class="instruction">LD HL,(<a href="53715.html#53950">53950</a>)</td>
+<td class="comment-1" rowspan="1">HL=the number so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55813"></span>55813</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">Times 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55814"></span>55814</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55815"></span>55815</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">Times 4...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55816"></span>55816</td>
+<td class="instruction">ADD HL,HL</td>
+<td class="comment-1" rowspan="1">...is times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55817"></span>55817</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">BC=number times 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55818"></span>55818</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">HL=number times 10</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55819"></span>55819</td>
+<td class="instruction">LD (<a href="53715.html#53950">53950</a>),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55822"></span>55822</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55823"></span>55823</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55824"></span>55824</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55825"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="55607.html">55607</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55825"></span>55825</td>
+<td class="instruction">LD DE,11</td>
+<td class="comment-1" rowspan="1">Each entry is 11 bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55828"></span>55828</td>
+<td class="instruction">LD HL,(<a href="53715.html#53954">53954</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55831"></span>55831</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Move to the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55832"></span>55832</td>
+<td class="instruction">LD (<a href="53715.html#53954">53954</a>),HL</td>
+<td class="comment-1" rowspan="1">Store its address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55835"></span>55835</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=address of the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55836"></span>55836</td>
+<td class="instruction">RES 3,(IX+0)</td>
+<td class="comment-1" rowspan="1">Clear the mismatch flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55840"></span>55840</td>
+<td class="instruction">LD A,(53957)</td>
+<td class="comment-1" rowspan="1">A=entry counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55843"></span>55843</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Have all 255 entries been tried?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55845"></span>55845</td>
+<td class="instruction">JP C,<a href="55607.html">55607</a></td>
+<td class="comment-1" rowspan="1">Try the next entry if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55848"></span>55848</td>
+<td class="instruction">LD A,(<a href="53715.html#53959">53959</a>)</td>
+<td class="comment-1" rowspan="1">A=letters matched by the best entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55851"></span>55851</td>
+<td class="instruction">SUB (IX+3)</td>
+<td class="comment-1" rowspan="1">Subtract the length of the typed word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55854"></span>55854</td>
+<td class="instruction">JP NC,55859</td>
+<td class="comment-1" rowspan="1">Jump if the difference is not negative</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55857"></span>55857</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">Make it positive</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55859"></span>55859</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Is the difference 3 or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55861"></span>55861</td>
+<td class="instruction">LD A,(53956)</td>
+<td class="comment-1" rowspan="1">A=code of the best entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55864"></span>55864</td>
+<td class="instruction">JR C,55867</td>
+<td class="comment-1" rowspan="1">Return it if the difference is less than 3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55866"></span>55866</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">Otherwise return 0 (not found)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55867"></span>55867</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55607.html">55607</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55808">Map</a></td>
+<td class="next">
+Next: <a href="55868.html">55868</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

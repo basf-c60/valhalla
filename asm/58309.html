@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58309</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58309</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58296.html">58296</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58309">Map</a></td>
+<td class="next">
+Next: <a href="58459.html">58459</a>
+</td>
+</tr>
+</table>
+<div class="description">58309: Terrain 2: marsh</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entry 2 in the terrain table at <a href="58192.html">58192</a>. Draws green ground with dark stippling and small pools.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58309"></span>58309</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="1">A=32: black ink on green paper for the ground</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58311"></span>58311</td>
+<td class="instruction">CALL <a href="56634.html">56634</a></td>
+<td class="comment-1" rowspan="1">Fill rows 6-16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58314"></span>58314</td>
+<td class="instruction">LD A,37</td>
+<td class="comment-1" rowspan="1">A=37: cyan ink on green paper for the pools</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58316"></span>58316</td>
+<td class="instruction">LD DE,288</td>
+<td class="comment-1" rowspan="1">D=1 row, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58319"></span>58319</td>
+<td class="instruction">CALL <a href="56637.html">56637</a></td>
+<td class="comment-1" rowspan="1">Colour the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58322"></span>58322</td>
+<td class="instruction">CALL <a href="56815.html">56815</a></td>
+<td class="comment-1" rowspan="1">Switch the scatter routine to dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58325"></span>58325</td>
+<td class="instruction">CALL <a href="56027.html">56027</a></td>
+<td class="comment-1" rowspan="1">Scatter dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58328"></span>58328</td>
+<td class="instruction">DEFB 1,1,45,51,7,50</td>
+<td class="comment-1" rowspan="1">Parameters: L=1, H=1, C=45, B=51, E=7, D=50</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58334"></span>58334</td>
+<td class="instruction">CALL <a href="56027.html">56027</a></td>
+<td class="comment-1" rowspan="1">Scatter dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58337"></span>58337</td>
+<td class="instruction">DEFB 1,1,98,103,3,100</td>
+<td class="comment-1" rowspan="1">Parameters: L=1, H=1, C=98, B=103, E=3, D=100</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58343"></span>58343</td>
+<td class="instruction">CALL <a href="56815.html">56815</a></td>
+<td class="comment-1" rowspan="1">Switch the scatter routine back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58346"></span>58346</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58349"></span>58349</td>
+<td class="instruction">DEFB 40,0,127,0,1,255</td>
+<td class="comment-1" rowspan="1">Parameters: L=40, H=0, C=127, B=0, E=1, D=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58355"></span>58355</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58358"></span>58358</td>
+<td class="instruction">DEFB 44,1,80,0,47,255</td>
+<td class="comment-1" rowspan="1">Parameters: L=44, H=1, C=80, B=0, E=47, D=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58364"></span>58364</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58367"></span>58367</td>
+<td class="instruction">DEFB 113,2,81,0,15,254</td>
+<td class="comment-1" rowspan="1">Parameters: L=113, H=2, C=81, B=0, E=15, D=254</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58373"></span>58373</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58374"></span>58374</td>
+<td class="instruction">LD (58460),A</td>
+<td class="comment-1" rowspan="1">Start with no pool</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58377"></span>58377</td>
+<td class="instruction">LD (<a href="58459.html">58459</a>),A</td>
+<td class="comment-1" rowspan="1">Start at column 0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58380"></span>58380</td>
+<td class="instruction">CALL <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">Next random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58383"></span>58383</td>
+<td class="instruction">LD A,(<a href="58459.html">58459</a>)</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58386"></span>58386</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58387"></span>58387</td>
+<td class="instruction">CP 31</td>
+<td class="comment-1" rowspan="1">Has the right edge been reached?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58389"></span>58389</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58390"></span>58390</td>
+<td class="instruction">LD A,(<a href="55984.html">55984</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58393"></span>58393</td>
+<td class="instruction">AND 7</td>
+<td class="comment-1" rowspan="1">Keep bits 0-2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58395"></span>58395</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Plus one: the width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58396"></span>58396</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58397"></span>58397</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58398"></span>58398</td>
+<td class="instruction">LD (58416),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD A,0 instruction at <a href="58309.html#58415">58415</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58401"></span>58401</td>
+<td class="instruction">AND 224</td>
+<td class="comment-1" rowspan="1">Past column 31?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58403"></span>58403</td>
+<td class="instruction">JR NZ,58380</td>
+<td class="comment-1" rowspan="1">Try again if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58405"></span>58405</td>
+<td class="instruction">LD A,(58460)</td>
+<td class="comment-1" rowspan="1">A=pool flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58408"></span>58408</td>
+<td class="instruction">XOR 1</td>
+<td class="comment-1" rowspan="1">Switch between pool and grass</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58410"></span>58410</td>
+<td class="instruction">LD (58460),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58413"></span>58413</td>
+<td class="instruction">JR Z,58422</td>
+<td class="comment-1" rowspan="1">Draw a pool if the flag was set</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58415"></span>58415</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=next column (the operand is written by the instruction at <a href="58309.html#58398">58398</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58417"></span>58417</td>
+<td class="instruction">LD (<a href="58459.html">58459</a>),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58420"></span>58420</td>
+<td class="instruction">JR 58380</td>
+<td class="comment-1" rowspan="1">Next stretch</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58422"></span>58422</td>
+<td class="instruction">LD E,C</td>
+<td class="comment-1" rowspan="1">E=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58423"></span>58423</td>
+<td class="instruction">LD D,1</td>
+<td class="comment-1" rowspan="1">D=1 row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58425"></span>58425</td>
+<td class="instruction">LD L,B</td>
+<td class="comment-1" rowspan="1">L=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58426"></span>58426</td>
+<td class="instruction">LD H,10</td>
+<td class="comment-1" rowspan="1">H=row 10</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58428"></span>58428</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the column and width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58429"></span>58429</td>
+<td class="instruction">LD A,37</td>
+<td class="comment-1" rowspan="1">A=37: cyan ink on green paper</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58431"></span>58431</td>
+<td class="instruction">CALL <a href="57131.html">57131</a></td>
+<td class="comment-1" rowspan="1">Colour the cells and clear their pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58434"></span>58434</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the column and width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58435"></span>58435</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58436"></span>58436</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58437"></span>58437</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58438"></span>58438</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=width*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58439"></span>58439</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=width in pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58440"></span>58440</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58441"></span>58441</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58442"></span>58442</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58443"></span>58443</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=column*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58444"></span>58444</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=x in pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58445"></span>58445</td>
+<td class="instruction">LD C,88</td>
+<td class="comment-1" rowspan="1">C=88: the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58447"></span>58447</td>
+<td class="instruction">LD E,8</td>
+<td class="comment-1" rowspan="1">E=8: the height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58449"></span>58449</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=width in pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58450"></span>58450</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Half of it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58451"></span>58451</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">L=number of runs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58452"></span>58452</td>
+<td class="instruction">LD H,0</td>
+<td class="comment-1" rowspan="1">H=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58454"></span>58454</td>
+<td class="instruction">CALL <a href="56525.html">56525</a></td>
+<td class="comment-1" rowspan="1">Draw the ripples of the pool</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58457"></span>58457</td>
+<td class="instruction">JR 58415</td>
+<td class="comment-1" rowspan="1">Next stretch</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58296.html">58296</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58309">Map</a></td>
+<td class="next">
+Next: <a href="58459.html">58459</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

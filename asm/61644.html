@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61644</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61644</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61613.html">61613</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61644">Map</a></td>
+<td class="next">
+Next: <a href="61708.html">61708</a>
+</td>
+</tr>
+</table>
+<div class="description">61644: Choose which limb positions are shown</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The second list of a character sprite definition holds limb sprites from the set for the body type. Entries with bit 7 set are optional, and bit 6 says whether they are shown. This routine sets bit 6 from the bits of the fourth and fifth bytes of the character record.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61644"></span>61644</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61647"></span>61647</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the fourth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61648"></span>61648</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the fourth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61649"></span>61649</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the fourth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61650"></span>61650</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=fourth byte (limb positions)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61651"></span>61651</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the fifth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61652"></span>61652</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=fifth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61653"></span>61653</td>
+<td class="instruction">AND 63</td>
+<td class="comment-1" rowspan="1">Keep bits 0-5 (bits 6 and 7 are the walking speed)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61655"></span>61655</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=more limb positions</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61656"></span>61656</td>
+<td class="instruction">LD HL,(<a href="61416.html">61416</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61659"></span>61659</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the length of the first list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61660"></span>61660</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=number of entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61661"></span>61661</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="1">Two bytes each</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61663"></span>61663</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61665"></span>61665</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Skip the first list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61666"></span>61666</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61667"></span>61667</td>
+<td class="instruction">LD C,1</td>
+<td class="comment-1" rowspan="1">C=1: the mask for the first optional entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61669"></span>61669</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=entry type and flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61670"></span>61670</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is it 0 (the end of the list)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61671"></span>61671</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61672"></span>61672</td>
+<td class="instruction">BIT 7,(HL)</td>
+<td class="comment-1" rowspan="1">Is it optional (bit 7)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61674"></span>61674</td>
+<td class="instruction">JR NZ,61693</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61676"></span>61676</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">A=3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61678"></span>61678</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1">A=entry type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61679"></span>61679</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Is it type 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61680"></span>61680</td>
+<td class="instruction">JR Z,61684</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61682"></span>61682</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the extra bytes of an animated entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61683"></span>61683</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the second extra byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61684"></span>61684</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the flags, offset and sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61685"></span>61685</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61686"></span>61686</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the sprite number byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61687"></span>61687</td>
+<td class="instruction">JR 61669</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61689"></span>61689</td>
+<td class="instruction">RES 6,(HL)</td>
+<td class="comment-1" rowspan="1">Hide it (reset bit 6)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61691"></span>61691</td>
+<td class="instruction">JR 61699</td>
+<td class="comment-1" rowspan="1">Next mask</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61693"></span>61693</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=limb positions</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61694"></span>61694</td>
+<td class="instruction">AND C</td>
+<td class="comment-1" rowspan="1">Is this one shown?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61695"></span>61695</td>
+<td class="instruction">JR Z,61689</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61697"></span>61697</td>
+<td class="instruction">SET 6,(HL)</td>
+<td class="comment-1" rowspan="1">Show it (set bit 6)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61699"></span>61699</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="1">Mask for the next optional entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61701"></span>61701</td>
+<td class="instruction">JR NC,61676</td>
+<td class="comment-1" rowspan="1">Carry on until all eight bits of D have been used</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61703"></span>61703</td>
+<td class="instruction">LD C,1</td>
+<td class="comment-1" rowspan="1">C=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61705"></span>61705</td>
+<td class="instruction">LD D,E</td>
+<td class="comment-1" rowspan="1">Then use the bits of E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61706"></span>61706</td>
+<td class="instruction">JR 61676</td>
+<td class="comment-1" rowspan="1">Carry on</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61613.html">61613</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61644">Map</a></td>
+<td class="next">
+Next: <a href="61708.html">61708</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

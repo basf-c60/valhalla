@@ -1,0 +1,21 @@
+TRADE2 2 Loki sell | try 8 | f 14.0 value 50 expected 28 | player ['jewel'] 0 crowns | char [] 0 crowns | weights 1 1 0 0 | jewels in game 32 | You ask Loki to buy the jewel from you. Loki refuses to buy the jewel from you.
+TRADE2 2 Loki give | try 1 | f 14.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 32 | Loki takes the jewel.
+TRADE2 2 Loki buy | try 1 | f 14.0 value 50 expected 71.875 | player ['jewel'] -2000 crowns | char [] 2 crowns | weights 1 1 0 0 | jewels in game 32 | Loki accepts. You take the jewel.
+TRADE2 3 Odin sell | try 1 | f 2.0 value 50 expected 46 | player [] 1 crowns | char ['jewel'] -46 crowns | weights 0 0 1 1 | jewels in game 31 | You ask Odin to buy the jewel from you. Odin accepts. You take 46 crowns.
+TRADE2 3 Odin give | try 1 | f 2.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 31 | Odin takes the jewel.
+TRADE2 3 Odin buy | try 1 | f 2.0 value 50 expected 53.125 | player ['jewel'] -2000 crowns | char [] 3 crowns | weights 1 1 0 0 | jewels in game 31 | Odin accepts. You take the jewel.
+TRADE2 4 Thor sell | try 1 | f 0.0 value 50 expected 50 | player [] 1 crowns | char ['jewel'] -50 crowns | weights 0 0 1 1 | jewels in game 31 | You ask Thor to buy the jewel from you. Thor accepts. You take 50 crowns.
+TRADE2 4 Thor give | try 1 | f 0.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 31 | Thor takes the jewel.
+TRADE2 4 Thor buy | try 1 | f 0.0 value 50 expected 50.0 | player ['jewel'] -2000 crowns | char [] 4 crowns | weights 1 1 0 0 | jewels in game 31 | Thor accepts. You take the jewel.
+TRADE2 5 Boldir sell | try 2 | f 0.0 value 50 expected 50 | player [] 1 crowns | char ['jewel'] -50 crowns | weights 0 0 1 1 | jewels in game 30 | You ask Boldir to buy the jewel from you. Boldir accepts. You take 50 crowns.
+TRADE2 5 Boldir give | try 1 | f 0.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 30 | Boldir takes the jewel.
+TRADE2 5 Boldir buy | try 1 | f 0.0 value 50 expected 50.0 | player ['jewel'] -2000 crowns | char [] 5 crowns | weights 1 1 0 0 | jewels in game 30 | Boldir accepts. You take the jewel.
+TRADE2 6 Saga sell | try 1 | f 1.0 value 50 expected 48 | player [] 1 crowns | char ['jewel'] -48 crowns | weights 0 0 1 1 | jewels in game 30 | You ask Saga to buy the jewel from you. Saga accepts. You take 48 crowns.
+TRADE2 6 Saga give | try 1 | f 1.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 30 | Saga takes the jewel.
+TRADE2 6 Saga buy | try 1 | f 1.0 value 50 expected 51.5625 | player ['jewel'] -2000 crowns | char [] 6 crowns | weights 1 1 0 0 | jewels in game 30 | Saga accepts. You take the jewel.
+TRADE2 7 Kon sell | try 8 | f 13.0 value 50 expected 29 | player ['jewel'] 0 crowns | char [] 0 crowns | weights 1 1 0 0 | jewels in game 28 | You ask Kon to buy the jewel from you. Kon refuses to buy the jewel from you.
+TRADE2 7 Kon give | try 1 | f 13.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 28 | Kon takes the jewel.
+TRADE2 7 Kon buy | try 1 | f 13.0 value 50 expected 70.3125 | player ['jewel'] -2000 crowns | char [] 7 crowns | weights 1 1 0 0 | jewels in game 28 | Kon accepts. You take the jewel.
+TRADE2 8 Kir sell | try 1 | f 1.0 value 50 expected 48 | player [] 1 crowns | char ['jewel'] -48 crowns | weights 0 0 1 1 | jewels in game 27 | You ask Kir to buy the jewel from you. Kir accepts. You take 48 crowns.
+TRADE2 8 Kir give | try 1 | f 1.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 27 | Kir takes the jewel.
+TRADE2 8 Kir buy | try 1 | f 1.0 value 50 expected 51.5625 | player ['jewel'] -2000 crowns | char [] 8 crowns | weights 1 1 0 0 | jewels in game 27 | Kir accepts. You take the jewel.

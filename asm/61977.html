@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61977</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61977</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61906.html">61906</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61977">Map</a></td>
+<td class="next">
+Next: <a href="62013.html">62013</a>
+</td>
+</tr>
+</table>
+<div class="description">61977: Graphics command 2: place a character or object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by line <a href="../reference/basic_listing.html#l7050">7050</a> (gp) with x$=CHR$ 2+CHR$ g+CHR$ x+CHR$ y+CHR$ d. A number below 63 is a character (<a href="61249.html#61324">61324</a>); 63 and above are objects, drawn with their own sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61977"></span>61977</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="1">Is the command string x$ exactly 5 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61979"></span>61979</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if x$ is not 5 characters long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61982"></span>61982</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=character or object number (g)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61983"></span>61983</td>
+<td class="instruction">CP 63</td>
+<td class="comment-1" rowspan="1">Is it a character (below 63)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61985"></span>61985</td>
+<td class="instruction">JP C,<a href="61249.html#61324">61324</a></td>
+<td class="comment-1" rowspan="1">Place the character if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61988"></span>61988</td>
+<td class="instruction">CALL <a href="62040.html">62040</a></td>
+<td class="comment-1" rowspan="1">Find the sprite of the object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61991"></span>61991</td>
+<td class="instruction">CALL <a href="62138.html">62138</a></td>
+<td class="comment-1" rowspan="1">Set the sprite position from x and y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61994"></span>61994</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=direction (d)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61995"></span>61995</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing left or right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61997"></span>61997</td>
+<td class="instruction">CALL <a href="62167.html">62167</a></td>
+<td class="comment-1" rowspan="1">Turn the sprite to face that way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62000"></span>62000</td>
+<td class="instruction">LD BC,(<a href="62136.html">62136</a>)</td>
+<td class="comment-1" rowspan="1">BC=sprite position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62004"></span>62004</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62007"></span>62007</td>
+<td class="instruction">LD HL,(<a href="62035.html#62037">62037</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62010"></span>62010</td>
+<td class="instruction">JP <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw the object</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61906.html">61906</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61977">Map</a></td>
+<td class="next">
+Next: <a href="62013.html">62013</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

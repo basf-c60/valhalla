@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62040</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62040</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62035.html">62035</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62040">Map</a></td>
+<td class="next">
+Next: <a href="62136.html">62136</a>
+</td>
+</tr>
+</table>
+<div class="description">62040: Find the sprite of an object</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Some objects share a sprite: Felstrong (64) is drawn as an axe, Skalir (69) as a sword, Skornir (72) as a shield, Grimnir (82) as a helmet, Drapnir (78) as a ring and Ofnir (79) as a key. Returns to BASIC if the object has no sprite.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62040"></span>62040</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=object code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62041"></span>62041</td>
+<td class="instruction">CP 64</td>
+<td class="comment-1" rowspan="1">Is it Felstrong (64)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62043"></span>62043</td>
+<td class="instruction">JR NZ,62046</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62045"></span>62045</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Use the axe (63)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62046"></span>62046</td>
+<td class="instruction">CP 69</td>
+<td class="comment-1" rowspan="1">Is it Skalir (69)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62048"></span>62048</td>
+<td class="instruction">JR NZ,62052</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62050"></span>62050</td>
+<td class="instruction">LD A,67</td>
+<td class="comment-1" rowspan="1">Use the sword (67)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62052"></span>62052</td>
+<td class="instruction">CP 72</td>
+<td class="comment-1" rowspan="1">Is it Skornir (72)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62054"></span>62054</td>
+<td class="instruction">JR NZ,62058</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62056"></span>62056</td>
+<td class="instruction">LD A,65</td>
+<td class="comment-1" rowspan="1">Use the shield (65)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62058"></span>62058</td>
+<td class="instruction">CP 82</td>
+<td class="comment-1" rowspan="1">Is it Grimnir (82)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62060"></span>62060</td>
+<td class="instruction">JR NZ,62063</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62062"></span>62062</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Use the helmet (83)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62063"></span>62063</td>
+<td class="instruction">CP 78</td>
+<td class="comment-1" rowspan="1">Is it Drapnir (78)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62065"></span>62065</td>
+<td class="instruction">JR NZ,62069</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62067"></span>62067</td>
+<td class="instruction">LD A,85</td>
+<td class="comment-1" rowspan="1">Use the ring (85)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62069"></span>62069</td>
+<td class="instruction">CP 79</td>
+<td class="comment-1" rowspan="1">Is it Ofnir (79)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62071"></span>62071</td>
+<td class="instruction">JR NZ,62074</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62073"></span>62073</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Use the key (80)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62074"></span>62074</td>
+<td class="instruction">SUB 62</td>
+<td class="comment-1" rowspan="1">Subtract 62</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62076"></span>62076</td>
+<td class="instruction">AND 127</td>
+<td class="comment-1" rowspan="1">Keep bits 0-6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62078"></span>62078</td>
+<td class="instruction">SLA A</td>
+<td class="comment-1" rowspan="1">Times 2: the identifier in the sprite pool index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62080"></span>62080</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0: position in the index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62082"></span>62082</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62085"></span>62085</td>
+<td class="instruction">LD HL,<a href="60300.html">60300</a></td>
+<td class="comment-1" rowspan="1">Point HL at the sprite pool index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62088"></span>62088</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=identifier</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62089"></span>62089</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="1">A=254</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62091"></span>62091</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1">A=identifier of this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62092"></span>62092</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Is it the object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62093"></span>62093</td>
+<td class="instruction">JR Z,62103</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62095"></span>62095</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is it 0 (the end of the index)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62096"></span>62096</td>
+<td class="instruction">JP Z,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if so: the object has no sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62099"></span>62099</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62100"></span>62100</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Count it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62101"></span>62101</td>
+<td class="instruction">JR 62089</td>
+<td class="comment-1" rowspan="1">Keep looking</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62103"></span>62103</td>
+<td class="instruction">LD (<a href="62035.html">62035</a>),HL</td>
+<td class="comment-1" rowspan="1">Store the address of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62106"></span>62106</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62107"></span>62107</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: the facing of the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62109"></span>62109</td>
+<td class="instruction">LD (<a href="62035.html#62039">62039</a>),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62112"></span>62112</td>
+<td class="instruction">LD C,B</td>
+<td class="comment-1" rowspan="1">C=position in the index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62113"></span>62113</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62115"></span>62115</td>
+<td class="instruction">LD HL,<a href="60348.html">60348</a></td>
+<td class="comment-1" rowspan="1">Point HL at the sprite pool</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62118"></span>62118</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="1">BC=position*4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62120"></span>62120</td>
+<td class="instruction">RL B</td>
+<td class="comment-1" rowspan="1">Shift the top bit into B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62122"></span>62122</td>
+<td class="instruction">SLA C</td>
+<td class="comment-1" rowspan="1">Shift the position left again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62124"></span>62124</td>
+<td class="instruction">RL B</td>
+<td class="comment-1" rowspan="1">Shift the top bit into B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62126"></span>62126</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite (8 bytes each)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62127"></span>62127</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Add the position*4 again, so that HL points at the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62128"></span>62128</td>
+<td class="instruction">LD (<a href="62035.html#62037">62037</a>),HL</td>
+<td class="comment-1" rowspan="1">Store its address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62131"></span>62131</td>
+<td class="instruction">LD HL,(<a href="61366.html#61367">61367</a>)</td>
+<td class="comment-1" rowspan="1">Restore the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62134"></span>62134</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the next parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62135"></span>62135</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62035.html">62035</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62040">Map</a></td>
+<td class="next">
+Next: <a href="62136.html">62136</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

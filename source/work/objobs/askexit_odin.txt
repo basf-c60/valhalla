@@ -1,0 +1,109 @@
+ASKEXIT_odin 1 east 2 o1 Drapnir o2 Ofnir thor | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 1 east 2 o1 Drapnir o2 Ofnir player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 1 east 2 o1 Drapnir o2 Ofnir o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 1 east 2 o1 Drapnir o2 Ofnir o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 3 east 4 o1 shield o2 helmet thor | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 3 east 4 o1 shield o2 helmet player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 3 east 4 o1 shield o2 helmet o2thor | expect blocked | Odin stayed | try 2 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 3 east 4 o1 shield o2 helmet o2play | expect moved | Odin moved | try 2 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 6 west 5 o1 key o2 Felstrong thor | expect moved | Odin moved | try 3 | You ask Odin to go to the west. Odin goes to the west. Odin leaves.
+ASKEXIT_odin 6 west 5 o1 key o2 Felstrong player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the west. The way west is blocked.
+ASKEXIT_odin 6 west 5 o1 key o2 Felstrong o2thor | expect blocked | Odin stayed | try 2 | You ask Odin to go to the west. The way west is blocked.
+ASKEXIT_odin 6 west 5 o1 key o2 Felstrong o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the west. Odin goes to the west. Odin leaves.
+ASKEXIT_odin 8 east 9 o1 - o2 food thor | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 8 east 9 o1 - o2 food o2thor | expect blocked | Odin stayed | try 2 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 8 east 9 o1 - o2 food o2play | expect moved | Odin moved | try 2 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 11 east 12 o1 - o2 Ofnir thor | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 11 east 12 o1 - o2 Ofnir o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 11 east 12 o1 - o2 Ofnir o2play | expect moved | Odin moved | try 2 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 14 east 15 o1 Skalir o2 - thor | expect moved | Odin moved | try 2 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 14 east 15 o1 Skalir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 14 west 13 o1 Skalir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the west. Odin goes to the west. Odin leaves.
+ASKEXIT_odin 14 west 13 o1 Skalir o2 - player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the west. The way west is blocked.
+ASKEXIT_odin 15 south 6 o1 Skornir o2 ring thor | expect moved | Odin moved | try 1 | You ask Odin to go to the south. Odin goes to the south. Odin leaves.
+ASKEXIT_odin 15 south 6 o1 Skornir o2 ring player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the south. The way south is blocked.
+ASKEXIT_odin 15 south 6 o1 Skornir o2 ring o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the south. The way south is blocked.
+ASKEXIT_odin 15 south 6 o1 Skornir o2 ring o2play | expect moved | Odin moved | try 3 | You ask Odin to go to the south. Odin goes to the south. Odin leaves.
+ASKEXIT_odin 17 southwest 7 o1 Skalir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the southwest. Odin goes to the southwest. Odin leaves.
+ASKEXIT_odin 17 southwest 7 o1 Skalir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the southwest. The way southwest is blocked.
+ASKEXIT_odin 17 west 16 o1 Skalir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the west. Odin goes to the west. Odin leaves.
+ASKEXIT_odin 17 west 16 o1 Skalir o2 - player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the west. The way west is blocked.
+ASKEXIT_odin 19 north 28 o1 Hel o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 19 east 20 o1 Hel o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 19 south 10 o1 Hel o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the south. Odin goes to the south. Odin leaves.
+ASKEXIT_odin 21 north 30 o1 Ofnir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 21 north 30 o1 Ofnir o2 - player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 21 east 22 o1 Ofnir o2 - thor | expect moved | Odin moved | try 2 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 21 east 22 o1 Ofnir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 21 southwest 11 o1 Ofnir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the southwest. Odin goes to the southwest. Odin leaves.
+ASKEXIT_odin 21 southwest 11 o1 Ofnir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the southwest. The way southwest is blocked.
+ASKEXIT_odin 21 west 20 o1 Ofnir o2 - thor | expect moved | Odin moved | try 2 | You ask Odin to go to the west. Odin goes to the west. Odin leaves.
+ASKEXIT_odin 21 west 20 o1 Ofnir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the west. The way west is blocked.
+ASKEXIT_odin 24 east 25 o1 Skornir o2 - thor | expect moved | Odin moved | try 2 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 24 east 25 o1 Skornir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 25 east 26 o1 Felstrong o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 25 east 26 o1 Felstrong o2 - player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 25 southeast 17 o1 Felstrong o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the southeast. Odin goes to the southeast. Odin leaves.
+ASKEXIT_odin 25 southeast 17 o1 Felstrong o2 - player | expect blocked | Odin stayed | try 3 | You ask Odin to go to the southeast. The way southeast is blocked.
+ASKEXIT_odin 27 north 36 o1 Skalir o2 wine thor | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 27 north 36 o1 Skalir o2 wine player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 27 north 36 o1 Skalir o2 wine o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 27 north 36 o1 Skalir o2 wine o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 28 north 37 o1 food o2 Ofnir thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 28 north 37 o1 food o2 Ofnir player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 28 north 37 o1 food o2 Ofnir o2thor | expect blocked | Odin stayed | try 2 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 28 north 37 o1 food o2 Ofnir o2play | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 32 north 41 o1 Skornir o2 Drapnir thor | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 32 north 41 o1 Skornir o2 Drapnir player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 32 north 41 o1 Skornir o2 Drapnir o2thor | expect blocked | Odin stayed | try 2 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 32 north 41 o1 Skornir o2 Drapnir o2play | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 35 north 44 o1 sword o2 key thor | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 35 north 44 o1 sword o2 key player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 35 north 44 o1 sword o2 key o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 35 north 44 o1 sword o2 key o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 40 north 49 o1 Skornir o2 - thor | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 40 north 49 o1 Skornir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 41 east 42 o1 wine o2 ring thor | expect moved | Odin moved | try 2 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 41 east 42 o1 wine o2 ring player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 41 east 42 o1 wine o2 ring o2thor | expect blocked | Odin stayed | try 2 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 41 east 42 o1 wine o2 ring o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 48 north 57 o1 Ofnir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 48 north 57 o1 Ofnir o2 - player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 50 north 59 o1 Ofnir o2 - thor | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 50 north 59 o1 Ofnir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 51 north 60 o1 - o2 axe thor | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 51 north 60 o1 - o2 axe o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 51 north 60 o1 - o2 axe o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 56 north 65 o1 Boldir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 63 north 72 o1 - o2 Skornir thor | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 63 north 72 o1 - o2 Skornir o2thor | expect blocked | Odin stayed | try 2 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 63 north 72 o1 - o2 Skornir o2play | expect moved | Odin moved | try 2 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 65 north 74 o1 - o2 Krank thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 65 northeast 75 o1 - o2 Krank thor | expect moved | Odin moved | try 2 | You ask Odin to go to the northeast. Odin goes to the northeast. Odin leaves.
+ASKEXIT_odin 65 northwest 73 o1 - o2 Krank thor | expect moved | Odin moved | try 1 | You ask Odin to go to the northwest. Odin goes to the northwest. Odin leaves.
+ASKEXIT_odin 66 north 75 o1 - o2 helmet thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 66 north 75 o1 - o2 helmet o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 66 north 75 o1 - o2 helmet o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 66 northeast 76 o1 - o2 helmet thor | expect moved | Odin moved | try 1 | You ask Odin to go to the northeast. Odin goes to the northeast. Odin leaves.
+ASKEXIT_odin 66 northeast 76 o1 - o2 helmet o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the northeast. The way northeast is blocked.
+ASKEXIT_odin 66 northeast 76 o1 - o2 helmet o2play | expect moved | Odin moved | try 2 | You ask Odin to go to the northeast. Odin goes to the northeast. Odin leaves.
+ASKEXIT_odin 66 east 67 o1 - o2 helmet thor | expect moved | Odin moved | try 2 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 66 east 67 o1 - o2 helmet o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 66 east 67 o1 - o2 helmet o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 66 southeast 58 o1 - o2 helmet thor | expect moved | Odin moved | try 1 | You ask Odin to go to the southeast. Odin goes to the southeast. Odin leaves.
+ASKEXIT_odin 66 southeast 58 o1 - o2 helmet o2thor | expect blocked | Odin stayed | try 1 | You ask Odin to go to the southeast. The way southeast is blocked.
+ASKEXIT_odin 66 southeast 58 o1 - o2 helmet o2play | expect moved | Odin moved | try 2 | You ask Odin to go to the southeast. Odin goes to the southeast. Odin leaves.
+ASKEXIT_odin 66 northwest 74 o1 - o2 helmet thor | expect moved | Odin moved | try 1 | You ask Odin to go to the northwest. Odin goes to the northwest. Odin leaves.
+ASKEXIT_odin 66 northwest 74 o1 - o2 helmet o2thor | expect blocked | Odin stayed | try 2 | You ask Odin to go to the northwest. The way northwest is blocked.
+ASKEXIT_odin 66 northwest 74 o1 - o2 helmet o2play | expect moved | Odin moved | try 1 | You ask Odin to go to the northwest. Odin goes to the northwest. Odin leaves.
+ASKEXIT_odin 69 north 78 o1 Odin o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 71 north 80 o1 Grimnir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 71 north 80 o1 Grimnir o2 - player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 72 north 81 o1 Skornir o2 Loki thor | expect moved | Odin moved | try 1 | You ask Odin to go to the north. Odin goes to the north. Odin leaves.
+ASKEXIT_odin 72 north 81 o1 Skornir o2 Loki player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the north. The way north is blocked.
+ASKEXIT_odin 79 east 80 o1 Grimnir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the east. Odin goes to the east. Odin leaves.
+ASKEXIT_odin 79 east 80 o1 Grimnir o2 - player | expect blocked | Odin stayed | try 1 | You ask Odin to go to the east. The way east is blocked.
+ASKEXIT_odin 81 south 72 o1 Grimnir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the south. Odin goes to the south. Odin leaves.
+ASKEXIT_odin 81 south 72 o1 Grimnir o2 - player | expect blocked | Odin stayed | try 2 | You ask Odin to go to the south. The way south is blocked.
+ASKEXIT_odin 81 southwest 71 o1 Grimnir o2 - thor | expect moved | Odin moved | try 1 | You ask Odin to go to the southwest. Odin goes to the southwest. Odin leaves.
+ASKEXIT_odin 81 southwest 71 o1 Grimnir o2 - player | expect blocked | Odin stayed | try 3 | You ask Odin to go to the southwest. The way southwest is blocked.

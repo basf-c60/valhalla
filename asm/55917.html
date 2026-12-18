@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55917</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55917</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55914.html">55914</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55917">Map</a></td>
+<td class="next">
+Next: <a href="55966.html">55966</a>
+</td>
+</tr>
+</table>
+<div class="description">55917: Fill part of the picture with a dither pattern</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Masks the display bytes from the start address in HL with alternating 01010101/10101010 patterns, for the number of rows in D. Used by the forest (<a href="57783.html">57783</a>) and a hall interior (<a href="59234.html">59234</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55917"></span>55917</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55918"></span>55918</td>
+<td class="instruction">LD (55958),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD L,0 instruction at <a href="55917.html#55957">55957</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55921"></span>55921</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55922"></span>55922</td>
+<td class="instruction">LD (55953),A</td>
+<td class="comment-1" rowspan="1">Write the right edge into the CP 32 instruction at <a href="55917.html#55952">55952</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55925"></span>55925</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55926"></span>55926</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55927"></span>55927</td>
+<td class="instruction">LD (55962),A</td>
+<td class="comment-1" rowspan="1">Write the bottom edge into the CP 6 instruction at <a href="55917.html#55961">55961</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="55930"></span>55930</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="1">B=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55931"></span>55931</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1">C=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55932"></span>55932</td>
+<td class="instruction">CALL <a href="55966.html">55966</a></td>
+<td class="comment-1" rowspan="1">DE=display file address of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55935"></span>55935</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=that address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55936"></span>55936</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">B=8 pixel rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55938"></span>55938</td>
+<td class="instruction">LD C,85</td>
+<td class="comment-1" rowspan="1">C=01010101</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55940"></span>55940</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=display byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55941"></span>55941</td>
+<td class="instruction">AND C</td>
+<td class="comment-1" rowspan="1">Mask it with the pattern</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55942"></span>55942</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55943"></span>55943</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=pattern</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55944"></span>55944</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Invert it for the next pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55945"></span>55945</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=new pattern</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55946"></span>55946</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Next pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55947"></span>55947</td>
+<td class="instruction">DJNZ 55940</td>
+<td class="comment-1" rowspan="1">Do all eight rows of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55949"></span>55949</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Restore the row and column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55950"></span>55950</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Next column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55951"></span>55951</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55952"></span>55952</td>
+<td class="instruction">CP 32</td>
+<td class="comment-1" rowspan="1">Past the right edge? (the operand is written by the instruction at <a href="55917.html#55922">55922</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55954"></span>55954</td>
+<td class="instruction">JP NZ,55930</td>
+<td class="comment-1" rowspan="1">Next cell if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55957"></span>55957</td>
+<td class="instruction">LD L,0</td>
+<td class="comment-1" rowspan="1">Back to the left column (the operand is written by the instruction at <a href="55917.html#55918">55918</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55959"></span>55959</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Next row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55960"></span>55960</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55961"></span>55961</td>
+<td class="instruction">CP 6</td>
+<td class="comment-1" rowspan="1">Past the bottom edge? (the operand is written by the instruction at <a href="55917.html#55927">55927</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55963"></span>55963</td>
+<td class="instruction">JR NZ,55930</td>
+<td class="comment-1" rowspan="1">Next row of cells if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55965"></span>55965</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55914.html">55914</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55917">Map</a></td>
+<td class="next">
+Next: <a href="55966.html">55966</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

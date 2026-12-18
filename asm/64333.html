@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64333</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64333</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64317.html">64317</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64333">Map</a></td>
+<td class="next">
+Next: <a href="64381.html">64381</a>
+</td>
+</tr>
+</table>
+<div class="description">64333: Unreferenced position-saving code</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Skipped by the JR at 64329, and not referred to anywhere else. It saves the drawing position like the code at <a href="64317.html#64323">64323</a>, then calls <a href="56981.html">56981</a> and stores the result.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64333"></span>64333</td>
+<td class="instruction">LD DE,(<a href="57141.html#57144">57144</a>)</td>
+<td class="comment-1" rowspan="1">DE=drawing position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64337"></span>64337</td>
+<td class="instruction">LD (<a href="64381.html">64381</a>),DE</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64341"></span>64341</td>
+<td class="instruction">CALL <a href="56981.html">56981</a></td>
+<td class="comment-1" rowspan="1">Convert the cell in BC to pixel coordinates</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64344"></span>64344</td>
+<td class="instruction">LD (<a href="57141.html#57144">57144</a>),BC</td>
+<td class="comment-1" rowspan="1">Make that the drawing position</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64348"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="64317.html">64317</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64348"></span>64348</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=offset byte of the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64349"></span>64349</td>
+<td class="instruction">AND 8</td>
+<td class="comment-1" rowspan="1">Bit 3 set (the end of the list)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64351"></span>64351</td>
+<td class="instruction">JR NZ,64372</td>
+<td class="comment-1" rowspan="1">Finish if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64353"></span>64353</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64354"></span>64354</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64355"></span>64355</td>
+<td class="instruction">CALL <a href="61708.html">61708</a></td>
+<td class="comment-1" rowspan="1">Work out the screen position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64358"></span>64358</td>
+<td class="instruction">JR C,64364</td>
+<td class="comment-1" rowspan="1">Skip the sprite if it is off the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64360"></span>64360</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64361"></span>64361</td>
+<td class="instruction">CALL <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64364"></span>64364</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64365"></span>64365</td>
+<td class="instruction">LD DE,9</td>
+<td class="comment-1" rowspan="1">Each entry is 9 bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64368"></span>64368</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64369"></span>64369</td>
+<td class="instruction">JP 64348</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64372"></span>64372</td>
+<td class="instruction">LD DE,(<a href="64381.html">64381</a>)</td>
+<td class="comment-1" rowspan="1">DE=saved drawing position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64376"></span>64376</td>
+<td class="instruction">LD (<a href="57141.html#57144">57144</a>),DE</td>
+<td class="comment-1" rowspan="1">Restore it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64380"></span>64380</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64317.html">64317</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64333">Map</a></td>
+<td class="next">
+Next: <a href="64381.html">64381</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

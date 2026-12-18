@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61708</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61708</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61644.html">61644</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61708">Map</a></td>
+<td class="next">
+Next: <a href="61756.html">61756</a>
+</td>
+</tr>
+</table>
+<div class="description">61708: Convert a sprite offset to screen coordinates</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Adds the offset in A to the drawing position. Returns with the carry flag set if the result is off the picture.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61708"></span>61708</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61709"></span>61709</td>
+<td class="instruction">AND 7</td>
+<td class="comment-1" rowspan="1">Bits 0-2: the y offset in cells</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61711"></span>61711</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61712"></span>61712</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61713"></span>61713</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=y offset*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61714"></span>61714</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=y offset in pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61715"></span>61715</td>
+<td class="instruction">LD A,(<a href="57141.html#57145">57145</a>)</td>
+<td class="comment-1" rowspan="1">A=drawing y coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61718"></span>61718</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61719"></span>61719</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61720"></span>61720</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61721"></span>61721</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="1">Bit 7 set (a negative x offset)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61723"></span>61723</td>
+<td class="instruction">JR NZ,61744</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61725"></span>61725</td>
+<td class="instruction">AND 112</td>
+<td class="comment-1" rowspan="1">Bits 4-6: the x offset in cells</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61727"></span>61727</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Times 8 (it is in bits 3-5 now)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61728"></span>61728</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=x offset in pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61729"></span>61729</td>
+<td class="instruction">LD A,(<a href="57141.html#57144">57144</a>)</td>
+<td class="comment-1" rowspan="1">A=drawing x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61732"></span>61732</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the offset</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61733"></span>61733</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61734"></span>61734</td>
+<td class="instruction">JR C,61742</td>
+<td class="comment-1" rowspan="1">Off the right edge if it overflowed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61736"></span>61736</td>
+<td class="instruction">CP 249</td>
+<td class="comment-1" rowspan="1">Is x 249 or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61738"></span>61738</td>
+<td class="instruction">JR NC,61742</td>
+<td class="comment-1" rowspan="1">Off the picture if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61740"></span>61740</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0, carry clear: on the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61741"></span>61741</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61742"></span>61742</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Carry set: off the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61743"></span>61743</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61744"></span>61744</td>
+<td class="instruction">AND 112</td>
+<td class="comment-1" rowspan="1">Bits 4-6: the x offset in cells</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61746"></span>61746</td>
+<td class="instruction">JR Z,61727</td>
+<td class="comment-1" rowspan="1">Treat a zero offset as positive</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61748"></span>61748</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Times 8 (it is in bits 3-5 now)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61749"></span>61749</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=x offset in pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61750"></span>61750</td>
+<td class="instruction">LD A,(<a href="57141.html#57144">57144</a>)</td>
+<td class="comment-1" rowspan="1">A=drawing x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61753"></span>61753</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1">Subtract the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61754"></span>61754</td>
+<td class="instruction">JR 61733</td>
+<td class="comment-1" rowspan="1">Check the result</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61644.html">61644</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61708">Map</a></td>
+<td class="next">
+Next: <a href="61756.html">61756</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

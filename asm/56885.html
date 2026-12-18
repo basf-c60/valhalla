@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56885</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56885</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56841.html">56841</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56885">Map</a></td>
+<td class="next">
+Next: <a href="56921.html">56921</a>
+</td>
+</tr>
+</table>
+<div class="description">56885: Seed the scenery random number generator</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by graphics command 1 (<a href="58051.html">58051</a>). Sets the four bytes at <a href="55984.html">55984</a> from the two nibbles of the location number (B and C), so that each location always gets the same picture.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56885"></span>56885</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=high nibble of the location number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56886"></span>56886</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56887"></span>56887</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Mix it into a seed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56888"></span>56888</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Shift the row again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56889"></span>56889</td>
+<td class="instruction">SBC A,B</td>
+<td class="comment-1" rowspan="1">Subtract the row to scramble the bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56890"></span>56890</td>
+<td class="instruction">JR NZ,56894</td>
+<td class="comment-1" rowspan="1">Jump unless the result is zero</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56892"></span>56892</td>
+<td class="instruction">LD A,10</td>
+<td class="comment-1" rowspan="1">Use 10 instead of 0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56894"></span>56894</td>
+<td class="instruction">LD (<a href="55984.html">55984</a>),A</td>
+<td class="comment-1" rowspan="1">Store byte 1 of the generator state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56897"></span>56897</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Byte 3 is its complement</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56898"></span>56898</td>
+<td class="instruction">LD (<a href="55984.html#55986">55986</a>),A</td>
+<td class="comment-1" rowspan="1">Store byte 3 of the generator state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56901"></span>56901</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=low nibble of the location number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56902"></span>56902</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Mix it into a seed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56903"></span>56903</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">Rotate the column bits through the carry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56904"></span>56904</td>
+<td class="instruction">ADC A,C</td>
+<td class="comment-1" rowspan="1">Add the column to scramble the bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56905"></span>56905</td>
+<td class="instruction">JR NZ,56909</td>
+<td class="comment-1" rowspan="1">Jump unless the result is zero</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56907"></span>56907</td>
+<td class="instruction">LD A,237</td>
+<td class="comment-1" rowspan="1">Use 237 instead of 0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56909"></span>56909</td>
+<td class="instruction">LD (<a href="55984.html#55985">55985</a>),A</td>
+<td class="comment-1" rowspan="1">Store byte 2 of the generator state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56912"></span>56912</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Byte 4 is its complement, without bit 7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56913"></span>56913</td>
+<td class="instruction">AND 127</td>
+<td class="comment-1" rowspan="1">Drop bit 7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56915"></span>56915</td>
+<td class="instruction">LD (<a href="55984.html#55987">55987</a>),A</td>
+<td class="comment-1" rowspan="1">Store byte 4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56918"></span>56918</td>
+<td class="instruction">JP <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">Generate the first number</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56841.html">56841</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56885">Map</a></td>
+<td class="next">
+Next: <a href="56921.html">56921</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

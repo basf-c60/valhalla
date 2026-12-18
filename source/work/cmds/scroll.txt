@@ -1,0 +1,15 @@
+list
+who
+where
+help
+#wait 200
+#hold $+q 25
+#wait 15
+#hold $+q 25
+#wait 15
+#hold $+q 25
+#wait 15
+#hold $+q 25
+#wait 15
+#hold $+q 25
+#wait 50

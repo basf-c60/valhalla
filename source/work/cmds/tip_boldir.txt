@@ -1,0 +1,12 @@
+#quiet 14
+#setvar h 57
+#poke c$:1:13 57
+#poke 47864 5
+go west
+#wait 1200
+go north
+#wait 1200
+#dump
+help
+#wait 1200
+#dump

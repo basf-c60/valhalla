@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57463</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57463</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57458.html">57458</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57463">Map</a></td>
+<td class="next">
+Next: <a href="57471.html">57471</a>
+</td>
+</tr>
+</table>
+<div class="description">57463: Draw a building wall (three inline parameter bytes)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reads the width (E), height (D) and position (B: column in bits 0-4, flags in bits 5-7) after the CALL instruction, and continues at <a href="57471.html">57471</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57463"></span>57463</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=address of the parameters (the return address)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57464"></span>57464</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57465"></span>57465</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57466"></span>57466</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57467"></span>57467</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57468"></span>57468</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=position and flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57469"></span>57469</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">HL=the real return address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57470"></span>57470</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Put it on the stack</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57458.html">57458</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57463">Map</a></td>
+<td class="next">
+Next: <a href="57471.html">57471</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

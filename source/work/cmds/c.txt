@@ -1,0 +1,70 @@
+drop rock
+n
+throw shield at Hel
+e
+nw
+throw key at Mary
+se
+se
+get axe
+list
+buy axe from Odin
+nw
+n
+give food to Boldir
+eat food
+give axe to Thor
+se
+l
+Boldir{$+n} get axe
+give rock to Boldir
+give key to Saga
+w
+e
+sw
+n
+attack Idun
+sw
+eat food
+get helmet
+nw
+Loki{$+n} get sword
+give food to Idun
+throw food at Mary
+eat food
+n
+get rock
+se
+se
+give ring to Idun
+l
+list
+nw
+sw
+throw food at Heimdal
+give wine to Boldir
+sw
+list
+ne
+sw
+ne
+drop rock
+Skadi{$+n} get axe
+buy wine from Klepto
+l
+get shield
+buy helmet from Saga
+get key
+n
+eat food
+se
+e
+drop key
+w
+n
+throw sword at Thor
+get crown
+throw jewel at Skadi
+give rock to Idun
+get sword
+get axe

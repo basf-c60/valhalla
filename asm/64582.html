@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64582</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64582</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64523.html">64523</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64582">Map</a></td>
+<td class="next">
+Next: <a href="64608.html">64608</a>
+</td>
+</tr>
+</table>
+<div class="description">64582: Feature 0: a tower</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Building features 0-3 are drawn from wall sections (<a href="57463.html">57463</a>) and rows of battlements (<a href="57670.html">57670</a>), and may get a flag (<a href="64383.html">64383</a>). They end by setting the column of the gate (<a href="64859.html#64908">64908</a>) and drawing it with the portcullis code (<a href="64919.html">64919</a>). See the <a href="../graphics/pictures.html">pictures</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64582"></span>64582</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: building 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64583"></span>64583</td>
+<td class="instruction">CALL <a href="57644.html">57644</a></td>
+<td class="comment-1" rowspan="1">Set up the building</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64586"></span>64586</td>
+<td class="instruction">CALL <a href="57463.html">57463</a></td>
+<td class="comment-1" rowspan="1">Draw a wall section</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64589"></span>64589</td>
+<td class="instruction">DEFB 9,9,129</td>
+<td class="comment-1" rowspan="1">Wall section: E=9, D=9, B=129</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64592"></span>64592</td>
+<td class="instruction">CALL <a href="57670.html">57670</a></td>
+<td class="comment-1" rowspan="1">Draw a row of battlements</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64595"></span>64595</td>
+<td class="instruction">DEFB 128,129</td>
+<td class="comment-1" rowspan="1">Tower: C=128, B=129</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64597"></span>64597</td>
+<td class="instruction">LD BC,261</td>
+<td class="comment-1" rowspan="1">B=1, C=5: the tower for the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64600"></span>64600</td>
+<td class="instruction">CALL <a href="64383.html">64383</a></td>
+<td class="comment-1" rowspan="1">Put a flag on it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64603"></span>64603</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">A=5: the column of the gate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64605"></span>64605</td>
+<td class="instruction">JP <a href="64859.html#64908">64908</a></td>
+<td class="comment-1" rowspan="1">Draw the gate</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64523.html">64523</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64582">Map</a></td>
+<td class="next">
+Next: <a href="64608.html">64608</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

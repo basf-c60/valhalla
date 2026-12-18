@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64383</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64383</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64381.html">64381</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64383">Map</a></td>
+<td class="next">
+Next: <a href="64434.html">64434</a>
+</td>
+</tr>
+</table>
+<div class="description">64383: Put a flag on a tower</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws a flagpole and remembers its position at <a href="57141.html#57146">57146</a> for graphics command 20 (<a href="64459.html">64459</a>), unless the random number generator says the tower has no flag.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64383"></span>64383</td>
+<td class="instruction">LD A,(<a href="57642.html">57642</a>)</td>
+<td class="comment-1" rowspan="1">A=building column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64386"></span>64386</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add the column of the tower</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64387"></span>64387</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=column of the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64388"></span>64388</td>
+<td class="instruction">LD A,(<a href="55984.html#55985">55985</a>)</td>
+<td class="comment-1" rowspan="1">A=random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64391"></span>64391</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Keep bits 0 and 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64393"></span>64393</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">No flag if they are both 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64394"></span>64394</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1">The flag goes in the cell above</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64395"></span>64395</td>
+<td class="instruction">LD (<a href="57141.html#57146">57146</a>),BC</td>
+<td class="comment-1" rowspan="1">Remember where it is for graphics command 20</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64399"></span>64399</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64402"></span>64402</td>
+<td class="instruction">OR 64</td>
+<td class="comment-1" rowspan="1">Bit 6: the picture has a flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64404"></span>64404</td>
+<td class="instruction">LD (<a href="57141.html#57151">57151</a>),A</td>
+<td class="comment-1" rowspan="1">Store the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64407"></span>64407</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">B=row of the tower top</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64408"></span>64408</td>
+<td class="instruction">CALL <a href="55966.html">55966</a></td>
+<td class="comment-1" rowspan="1">DE=display file address of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64411"></span>64411</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=that address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64412"></span>64412</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">B=8 pixel rows</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64414"></span>64414</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=display byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64415"></span>64415</td>
+<td class="instruction">OR 128</td>
+<td class="comment-1" rowspan="1">Set the leftmost pixel: the flagpole</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64417"></span>64417</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store the byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64418"></span>64418</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Next pixel row down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64419"></span>64419</td>
+<td class="instruction">DJNZ 64414</td>
+<td class="comment-1" rowspan="1">Draw the whole pole</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64421"></span>64421</td>
+<td class="instruction">LD BC,(<a href="57141.html#57146">57146</a>)</td>
+<td class="comment-1" rowspan="1">BC=position of the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64425"></span>64425</td>
+<td class="instruction">CALL <a href="56981.html">56981</a></td>
+<td class="comment-1" rowspan="1">Convert it to pixel coordinates</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64428"></span>64428</td>
+<td class="instruction">LD HL,<a href="64434.html">64434</a></td>
+<td class="comment-1" rowspan="1">Point HL at the first flag sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64431"></span>64431</td>
+<td class="instruction">JP <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw the flag</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64381.html">64381</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64383">Map</a></td>
+<td class="next">
+Next: <a href="64434.html">64434</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

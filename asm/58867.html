@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58867</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58867</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58754.html">58754</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58867">Map</a></td>
+<td class="next">
+Next: <a href="58993.html">58993</a>
+</td>
+</tr>
+</table>
+<div class="description">58867: Terrain 8: inside a hall</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entry 8 in the terrain table at <a href="58192.html">58192</a>. The BASIC program uses terrain 8 for the inside of a hall, and line <a href="../reference/basic_listing.html#l3910">3910</a> gives no terrain words for it. The routine picks one of four interiors with the random number generator: a ceiling beam (<a href="58993.html">58993</a>), a vaulted ceiling (<a href="59056.html">59056</a>), rafters (<a href="59121.html">59121</a>) or an arched ceiling (<a href="59234.html">59234</a>). See the <a href="../graphics/pictures.html">pictures</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58867"></span>58867</td>
+<td class="instruction">CALL <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">Next random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58870"></span>58870</td>
+<td class="instruction">CALL <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">And another</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58873"></span>58873</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58875"></span>58875</td>
+<td class="instruction">CALL <a href="57163.html">57163</a></td>
+<td class="comment-1" rowspan="1">Choose the scenery colours</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58878"></span>58878</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58881"></span>58881</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Bits 0 and 1: the hall style</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58883"></span>58883</td>
+<td class="instruction">LD HL,58900</td>
+<td class="comment-1" rowspan="1">HL=58900</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58886"></span>58886</td>
+<td class="instruction">JR Z,58900</td>
+<td class="comment-1" rowspan="1">Style 0: jump straight to the common part</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58888"></span>58888</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Return to <a href="58867.html#58900">58900</a> after the other styles</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58889"></span>58889</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Is it style 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58890"></span>58890</td>
+<td class="instruction">JP Z,<a href="59056.html">59056</a></td>
+<td class="comment-1" rowspan="1">Draw a vaulted ceiling if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58893"></span>58893</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Is it style 2?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58894"></span>58894</td>
+<td class="instruction">JP Z,<a href="59121.html">59121</a></td>
+<td class="comment-1" rowspan="1">Draw rafters if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58897"></span>58897</td>
+<td class="instruction">JP <a href="59234.html">59234</a></td>
+<td class="comment-1" rowspan="1">Draw an arched ceiling</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58900"></span>58900</td>
+<td class="instruction">LD A,(<a href="55984.html#55985">55985</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58903"></span>58903</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58905"></span>58905</td>
+<td class="instruction">JR NZ,58916</td>
+<td class="comment-1" rowspan="1">Jump if it is set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58907"></span>58907</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58910"></span>58910</td>
+<td class="instruction">DEFB 190,0,80,0,56,255</td>
+<td class="comment-1" rowspan="1">Parameters: L=190, H=0, C=80, B=0, E=56, D=255</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58916"></span>58916</td>
+<td class="instruction">LD HL,4096</td>
+<td class="comment-1" rowspan="1">H=row 16, L=column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58919"></span>58919</td>
+<td class="instruction">LD DE,288</td>
+<td class="comment-1" rowspan="1">D=1 row, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58922"></span>58922</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58923"></span>58923</td>
+<td class="instruction">CALL <a href="56640.html">56640</a></td>
+<td class="comment-1" rowspan="1">Colour the bottom row of the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58926"></span>58926</td>
+<td class="instruction">LD A,(<a href="57141.html#57150">57150</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery colour 3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58929"></span>58929</td>
+<td class="instruction">LD HL,3072</td>
+<td class="comment-1" rowspan="1">H=row 12, L=column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58932"></span>58932</td>
+<td class="instruction">LD DE,1056</td>
+<td class="comment-1" rowspan="1">D=4 rows, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58935"></span>58935</td>
+<td class="instruction">CALL <a href="56640.html">56640</a></td>
+<td class="comment-1" rowspan="1">Colour the floor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58938"></span>58938</td>
+<td class="instruction">LD A,(<a href="57141.html#57148">57148</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery colour 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58941"></span>58941</td>
+<td class="instruction">LD DE,3104</td>
+<td class="comment-1" rowspan="1">D=12 rows, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58944"></span>58944</td>
+<td class="instruction">CALL <a href="58290.html">58290</a></td>
+<td class="comment-1" rowspan="1">Colour the walls</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58947"></span>58947</td>
+<td class="instruction">LD A,(<a href="55984.html">55984</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58950"></span>58950</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58952"></span>58952</td>
+<td class="instruction">JR NZ,58968</td>
+<td class="comment-1" rowspan="1">Jump if it is set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58954"></span>58954</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">A=3: the longest run</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58956"></span>58956</td>
+<td class="instruction">LD HL,20</td>
+<td class="comment-1" rowspan="1">HL=20 runs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58959"></span>58959</td>
+<td class="instruction">LD BC,48</td>
+<td class="comment-1" rowspan="1">B=0, C=48: the corner of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58962"></span>58962</td>
+<td class="instruction">LD DE,65288</td>
+<td class="comment-1" rowspan="1">D=255, E=8: the size of the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58965"></span>58965</td>
+<td class="instruction">CALL <a href="56525.html">56525</a></td>
+<td class="comment-1" rowspan="1">Draw marks on the floor</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58968"></span>58968</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58971"></span>58971</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Keep bits 0 and 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58973"></span>58973</td>
+<td class="instruction">LD (<a href="57141.html#57151">57151</a>),A</td>
+<td class="comment-1" rowspan="1">Store the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58976"></span>58976</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="1">Is the style 2 or 3?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58978"></span>58978</td>
+<td class="instruction">JR NC,58991</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58980"></span>58980</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is it style 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58981"></span>58981</td>
+<td class="instruction">CALL Z,<a href="58993.html">58993</a></td>
+<td class="comment-1" rowspan="1">Draw the ceiling beam if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58984"></span>58984</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: black</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58985"></span>58985</td>
+<td class="instruction">LD DE,288</td>
+<td class="comment-1" rowspan="1">D=1 row, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58988"></span>58988</td>
+<td class="instruction">CALL <a href="58290.html">58290</a></td>
+<td class="comment-1" rowspan="1">Colour the top row</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58991"></span>58991</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address to <a href="58051.html#58124">58124</a>, so no far terrain is drawn inside a hall</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58992"></span>58992</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58754.html">58754</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58867">Map</a></td>
+<td class="next">
+Next: <a href="58993.html">58993</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

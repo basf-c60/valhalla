@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55496</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55496</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55414.html">55414</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55496">Map</a></td>
+<td class="next">
+Next: <a href="55607.html">55607</a>
+</td>
+</tr>
+</table>
+<div class="description">55496: Show an unknown word</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Puts the cursor on the unknown word and inserts the control codes PAPER 0 and PAPER 2 around it. It redraws the input line, so that the word appears on a red background, and then deletes the control codes again. Clears bit 1 of fad so that the BASIC program waits for the corrected line.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55496"></span>55496</td>
+<td class="instruction">LD BC,<a href="53715.html#53981">53981</a></td>
+<td class="comment-1" rowspan="1">BC=start of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55499"></span>55499</td>
+<td class="instruction">LD A,64</td>
+<td class="comment-1" rowspan="1">Is the character at HL a letter?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55501"></span>55501</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Compare the character with 64: letters are above it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55502"></span>55502</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save the result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55503"></span>55503</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55504"></span>55504</td>
+<td class="instruction">SBC HL,BC</td>
+<td class="comment-1" rowspan="1">L=position of HL in the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55506"></span>55506</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the result</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55507"></span>55507</td>
+<td class="instruction">JR NC,55510</td>
+<td class="comment-1" rowspan="1">Jump if it is not a letter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55509"></span>55509</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">A letter: move one character on</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55510"></span>55510</td>
+<td class="instruction">LD (IX+1),L</td>
+<td class="comment-1" rowspan="1">Put the cursor after the unknown word</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55513"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="55414.html">55414</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55513"></span>55513</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55514"></span>55514</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55515"></span>55515</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55516"></span>55516</td>
+<td class="instruction">BIT 6,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is the cursor showing?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55520"></span>55520</td>
+<td class="instruction">CALL NZ,<a href="54513.html">54513</a></td>
+<td class="comment-1" rowspan="1">Remove it if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55523"></span>55523</td>
+<td class="instruction">RES 1,(IX-1)</td>
+<td class="comment-1" rowspan="1">Clear bit 1 of fad: no command for the BASIC program</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55527"></span>55527</td>
+<td class="instruction">LD A,17</td>
+<td class="comment-1" rowspan="1">Insert PAPER (17)...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55529"></span>55529</td>
+<td class="instruction">CALL <a href="54886.html">54886</a></td>
+<td class="comment-1" rowspan="1">Insert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55532"></span>55532</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">...0 (black) after the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55534"></span>55534</td>
+<td class="instruction">CALL <a href="54886.html">54886</a></td>
+<td class="comment-1" rowspan="1">Insert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55537"></span>55537</td>
+<td class="instruction">LD A,(<a href="53715.html#53941">53941</a>)</td>
+<td class="comment-1" rowspan="1">A=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55540"></span>55540</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55541"></span>55541</td>
+<td class="instruction">LD B,(IX+3)</td>
+<td class="comment-1" rowspan="1">B=length of the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55544"></span>55544</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">Move back over the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55545"></span>55545</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">and over the two codes just inserted</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55546"></span>55546</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Back one more</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55547"></span>55547</td>
+<td class="instruction">LD (<a href="53715.html#53941">53941</a>),A</td>
+<td class="comment-1" rowspan="1">Put the cursor before the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55550"></span>55550</td>
+<td class="instruction">LD A,17</td>
+<td class="comment-1" rowspan="1">Insert PAPER (17)...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55552"></span>55552</td>
+<td class="instruction">CALL <a href="54886.html">54886</a></td>
+<td class="comment-1" rowspan="1">Insert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55555"></span>55555</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">...2 (red) before the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55557"></span>55557</td>
+<td class="instruction">CALL <a href="54886.html">54886</a></td>
+<td class="comment-1" rowspan="1">Insert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55560"></span>55560</td>
+<td class="instruction">LD BC,(<a href="53715.html#53942">53942</a>)</td>
+<td class="comment-1" rowspan="1">C=cursor position, B=line length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55564"></span>55564</td>
+<td class="instruction">LD HL,<a href="53715.html#53981">53981</a></td>
+<td class="comment-1" rowspan="1">Point HL at the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55567"></span>55567</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Push the address and length of the text for <a href="54477.html">54477</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55568"></span>55568</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Push the line length for <a href="54477.html">54477</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="55569"></span>55569</td>
+<td class="instruction">LD B,2</td>
+<td class="comment-1" rowspan="1">B=2: line 2 of the lower screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55571"></span>55571</td>
+<td class="instruction">CALL <a href="54454.html">54454</a></td>
+<td class="comment-1" rowspan="1">Redraw the input line with the word in red</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55574"></span>55574</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Drop the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55575"></span>55575</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Drop the other parameter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55576"></span>55576</td>
+<td class="instruction">CALL <a href="54846.html">54846</a></td>
+<td class="comment-1" rowspan="1">Delete the PAPER 2 codes before the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55579"></span>55579</td>
+<td class="instruction">CALL <a href="54846.html">54846</a></td>
+<td class="comment-1" rowspan="1">Delete the second code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55582"></span>55582</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the cursor position after the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55583"></span>55583</td>
+<td class="instruction">LD (<a href="53715.html#53941">53941</a>),A</td>
+<td class="comment-1" rowspan="1">Restore the cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55586"></span>55586</td>
+<td class="instruction">CALL <a href="54846.html">54846</a></td>
+<td class="comment-1" rowspan="1">Delete the PAPER 0 codes after the word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55589"></span>55589</td>
+<td class="instruction">CALL <a href="54846.html">54846</a></td>
+<td class="comment-1" rowspan="1">Delete the second code</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55592"></span>55592</td>
+<td class="instruction">RES 5,(IY+1)</td>
+<td class="comment-1" rowspan="1">Do not redraw the line again (the red word stays on screen)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55596"></span>55596</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Seven NOPs</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55597"></span>55597</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55598"></span>55598</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55599"></span>55599</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55600"></span>55600</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55601"></span>55601</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55602"></span>55602</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55603"></span>55603</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55604"></span>55604</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55605"></span>55605</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55606"></span>55606</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55414.html">55414</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55496">Map</a></td>
+<td class="next">
+Next: <a href="55607.html">55607</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

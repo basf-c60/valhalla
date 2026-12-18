@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62754</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62754</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62747.html">62747</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62754">Map</a></td>
+<td class="next">
+Next: <a href="62837.html">62837</a>
+</td>
+</tr>
+</table>
+<div class="description">62754: Fade the colours of a character one step</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by graphics command 12 (<a href="62670.html">62670</a>). Moves the ink of each visible body part one step towards its paper (<a href="62837.html">62837</a>), then pauses.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62754"></span>62754</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62757"></span>62757</td>
+<td class="instruction">LD HL,(<a href="61416.html">61416</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62760"></span>62760</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the length of the first list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62761"></span>62761</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=number of entries</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62762"></span>62762</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62763"></span>62763</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62764"></span>62764</td>
+<td class="instruction">BIT 3,(HL)</td>
+<td class="comment-1" rowspan="1">Is this sprite shown?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62766"></span>62766</td>
+<td class="instruction">JR Z,62777</td>
+<td class="comment-1" rowspan="1">Skip it if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62768"></span>62768</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62769"></span>62769</td>
+<td class="instruction">CALL <a href="61708.html">61708</a></td>
+<td class="comment-1" rowspan="1">Work out the screen position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62772"></span>62772</td>
+<td class="instruction">JR C,62777</td>
+<td class="comment-1" rowspan="1">Skip it if it is off the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62774"></span>62774</td>
+<td class="instruction">CALL <a href="62837.html">62837</a></td>
+<td class="comment-1" rowspan="1">Fade the cell</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62777"></span>62777</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62778"></span>62778</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62779"></span>62779</td>
+<td class="instruction">DJNZ 62762</td>
+<td class="comment-1" rowspan="1">Do the whole first list</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62781"></span>62781</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next entry of the second list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62782"></span>62782</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=entry type and flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62783"></span>62783</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is it 0 (the end of the list)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62784"></span>62784</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62785"></span>62785</td>
+<td class="instruction">JR Z,62823</td>
+<td class="comment-1" rowspan="1">Finish if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62787"></span>62787</td>
+<td class="instruction">BIT 7,A</td>
+<td class="comment-1" rowspan="1">Is it optional (bit 7)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62789"></span>62789</td>
+<td class="instruction">JR NZ,62812</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62791"></span>62791</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">A=entry type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62793"></span>62793</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Is it type 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62794"></span>62794</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62795"></span>62795</td>
+<td class="instruction">JR NZ,62807</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62797"></span>62797</td>
+<td class="instruction">CALL <a href="61708.html">61708</a></td>
+<td class="comment-1" rowspan="1">Work out the screen position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62800"></span>62800</td>
+<td class="instruction">JR C,62809</td>
+<td class="comment-1" rowspan="1">Skip it if it is off the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62802"></span>62802</td>
+<td class="instruction">CALL <a href="62837.html">62837</a></td>
+<td class="comment-1" rowspan="1">Fade the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62805"></span>62805</td>
+<td class="instruction">JR 62809</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62807"></span>62807</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the extra bytes of an animated entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62808"></span>62808</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the second extra byte</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62809"></span>62809</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the sprite number byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62810"></span>62810</td>
+<td class="instruction">JR 62781</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62812"></span>62812</td>
+<td class="instruction">BIT 6,A</td>
+<td class="comment-1" rowspan="1">Is the optional entry shown?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62814"></span>62814</td>
+<td class="instruction">JR NZ,62791</td>
+<td class="comment-1" rowspan="1">Fade it if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62816"></span>62816</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">A=entry type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62818"></span>62818</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Is it type 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62819"></span>62819</td>
+<td class="instruction">JR NZ,62807</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62821"></span>62821</td>
+<td class="instruction">JR 62809</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62823"></span>62823</td>
+<td class="instruction">LD B,100</td>
+<td class="comment-1" rowspan="1">B=100</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62825"></span>62825</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the outer counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62826"></span>62826</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62828"></span>62828</td>
+<td class="instruction">DJNZ 62828</td>
+<td class="comment-1" rowspan="1">Inner delay loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62830"></span>62830</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the outer counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62831"></span>62831</td>
+<td class="instruction">DJNZ 62825</td>
+<td class="comment-1" rowspan="1">Outer delay loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62833"></span>62833</td>
+<td class="instruction">LD HL,(<a href="61366.html#61367">61367</a>)</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62836"></span>62836</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62747.html">62747</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62754">Map</a></td>
+<td class="next">
+Next: <a href="62837.html">62837</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

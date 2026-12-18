@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57163</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57163</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57152.html">57152</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57163">Map</a></td>
+<td class="next">
+Next: <a href="57232.html">57232</a>
+</td>
+</tr>
+</table>
+<div class="description">57163: Choose the scenery colours</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sets the low bits of the scenery flags from B and the random number generator, and sets the three scenery colours at 57148-57150. Normally colour 3 is 48 or 56 (black ink on yellow or white paper), colour 2 is the same, and colour 1 is the other of the two. When bit 2 of the scenery flags is set (by graphics command 19, for Hell), colour 1 is 2 (red ink on black paper) and colour 2 is 6 or 7 (yellow or white ink on black). The bit is then reset.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57163"></span>57163</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57166"></span>57166</td>
+<td class="instruction">AND 4</td>
+<td class="comment-1" rowspan="1">Keep bit 2 (the Hell colours)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57168"></span>57168</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=bit 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57169"></span>57169</td>
+<td class="instruction">LD A,(<a href="55984.html#55985">55985</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57172"></span>57172</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Keep bits 0 and 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57174"></span>57174</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Add B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57175"></span>57175</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Add bit 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57176"></span>57176</td>
+<td class="instruction">LD (<a href="57141.html#57151">57151</a>),A</td>
+<td class="comment-1" rowspan="1">Store the new scenery flags</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="57179"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="57644.html">57644</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57179"></span>57179</td>
+<td class="instruction">LD A,(<a href="55984.html#55986">55986</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57182"></span>57182</td>
+<td class="instruction">AND 8</td>
+<td class="comment-1" rowspan="1">Bit 3: 0 or 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57184"></span>57184</td>
+<td class="instruction">ADD A,48</td>
+<td class="comment-1" rowspan="1">A=48 (yellow paper) or 56 (white paper)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57186"></span>57186</td>
+<td class="instruction">LD (<a href="57141.html#57150">57150</a>),A</td>
+<td class="comment-1" rowspan="1">Store colour 3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57189"></span>57189</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57192"></span>57192</td>
+<td class="instruction">AND 4</td>
+<td class="comment-1" rowspan="1">Is bit 2 set (Hell)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57194"></span>57194</td>
+<td class="instruction">JR NZ,57208</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57196"></span>57196</td>
+<td class="instruction">LD A,(<a href="57141.html#57150">57150</a>)</td>
+<td class="comment-1" rowspan="1">A=colour 3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57199"></span>57199</td>
+<td class="instruction">LD (<a href="57141.html#57149">57149</a>),A</td>
+<td class="comment-1" rowspan="1">Colour 2 is the same</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57202"></span>57202</td>
+<td class="instruction">XOR 8</td>
+<td class="comment-1" rowspan="1">Switch between yellow and white</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57204"></span>57204</td>
+<td class="instruction">LD (<a href="57141.html#57148">57148</a>),A</td>
+<td class="comment-1" rowspan="1">Colour 1 is the other</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57207"></span>57207</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57208"></span>57208</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">A=2: red ink on black paper</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57210"></span>57210</td>
+<td class="instruction">LD (<a href="57141.html#57148">57148</a>),A</td>
+<td class="comment-1" rowspan="1">Store colour 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57213"></span>57213</td>
+<td class="instruction">LD A,(<a href="55984.html#55986">55986</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57216"></span>57216</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57218"></span>57218</td>
+<td class="instruction">ADD A,6</td>
+<td class="comment-1" rowspan="1">A=6 (yellow ink) or 7 (white ink) on black paper</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57220"></span>57220</td>
+<td class="instruction">LD (<a href="57141.html#57149">57149</a>),A</td>
+<td class="comment-1" rowspan="1">Store colour 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57223"></span>57223</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57226"></span>57226</td>
+<td class="instruction">AND 251</td>
+<td class="comment-1" rowspan="1">Reset bit 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57228"></span>57228</td>
+<td class="instruction">LD (<a href="57141.html#57151">57151</a>),A</td>
+<td class="comment-1" rowspan="1">Store the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57231"></span>57231</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57152.html">57152</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57163">Map</a></td>
+<td class="next">
+Next: <a href="57232.html">57232</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

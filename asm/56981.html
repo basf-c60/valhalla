@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56981</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56981</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56962.html">56962</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56981">Map</a></td>
+<td class="next">
+Next: <a href="56997.html">56997</a>
+</td>
+</tr>
+</table>
+<div class="description">56981: Convert a character cell to pixel coordinates</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Converts row B, column C into the pixel coordinates of the bottom left corner of the cell: C=8*column and B=168-8*row.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56981"></span>56981</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56982"></span>56982</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56983"></span>56983</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56984"></span>56984</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=8*column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56985"></span>56985</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56986"></span>56986</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56987"></span>56987</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56988"></span>56988</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56989"></span>56989</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=8*row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56990"></span>56990</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">A=-8*row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56992"></span>56992</td>
+<td class="instruction">ADD A,168</td>
+<td class="comment-1" rowspan="1">A=168-8*row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56994"></span>56994</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56995"></span>56995</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56996"></span>56996</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56962.html">56962</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56981">Map</a></td>
+<td class="next">
+Next: <a href="56997.html">56997</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

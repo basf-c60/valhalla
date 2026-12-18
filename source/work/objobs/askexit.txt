@@ -1,0 +1,112 @@
+ASKEXIT 1 east 2 o1 Drapnir o2 Ofnir thor | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 1 east 2 o1 Drapnir o2 Ofnir player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 1 east 2 o1 Drapnir o2 Ofnir o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 1 east 2 o1 Drapnir o2 Ofnir o2play | expect moved | Thor moved | try 2 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 3 east 4 o1 shield o2 helmet thor | expect moved | Thor moved | try 2 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 3 east 4 o1 shield o2 helmet player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 3 east 4 o1 shield o2 helmet o2thor | expect blocked | Thor stayed | try 2 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 3 east 4 o1 shield o2 helmet o2play | expect moved | Thor moved | try 2 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 6 west 5 o1 key o2 Felstrong thor | expect moved | Thor moved | try 1 | You ask Thor to go to the west. Thor goes to the west. Thor leaves.
+ASKEXIT 6 west 5 o1 key o2 Felstrong player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the west. The way west is blocked.
+ASKEXIT 6 west 5 o1 key o2 Felstrong o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the west. The way west is blocked.
+ASKEXIT 6 west 5 o1 key o2 Felstrong o2play | expect moved | Thor moved | try 2 | You ask Thor to go to the west. Thor goes to the west. Thor leaves.
+ASKEXIT 8 east 9 o1 - o2 food thor | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 8 east 9 o1 - o2 food o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 8 east 9 o1 - o2 food o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 11 east 12 o1 - o2 Ofnir thor | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 11 east 12 o1 - o2 Ofnir o2thor | expect blocked | Thor stayed | try 2 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 11 east 12 o1 - o2 Ofnir o2play | expect moved | Thor moved | try 2 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 14 east 15 o1 Skalir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 14 east 15 o1 Skalir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 14 west 13 o1 Skalir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the west. Thor goes to the west. Thor leaves.
+ASKEXIT 14 west 13 o1 Skalir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the west. The way west is blocked.
+ASKEXIT 15 south 6 o1 Skornir o2 ring thor | expect moved | Thor moved | try 1 | You ask Thor to go to the south. Thor goes to the south. Thor leaves.
+ASKEXIT 15 south 6 o1 Skornir o2 ring player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the south. The way south is blocked.
+ASKEXIT 15 south 6 o1 Skornir o2 ring o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the south. The way south is blocked.
+ASKEXIT 15 south 6 o1 Skornir o2 ring o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the south. Thor goes to the south. Thor leaves.
+ASKEXIT 17 southwest 7 o1 Skalir o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the southwest. Thor goes to the southwest. Thor leaves.
+ASKEXIT 17 southwest 7 o1 Skalir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the southwest. The way southwest is blocked.
+ASKEXIT 17 west 16 o1 Skalir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the west. Thor goes to the west. Thor leaves.
+ASKEXIT 17 west 16 o1 Skalir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the west. The way west is blocked.
+ASKEXIT 19 north 28 o1 Hel o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 19 east 20 o1 Hel o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 19 south 10 o1 Hel o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the south. Thor goes to the south. Thor leaves.
+ASKEXIT 21 north 30 o1 Ofnir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 21 north 30 o1 Ofnir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 21 east 22 o1 Ofnir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 21 east 22 o1 Ofnir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 21 southwest 11 o1 Ofnir o2 - thor | expect moved | Thor moved | try 3 | You ask Thor to go to the southwest. Thor goes to the southwest. Thor leaves.
+ASKEXIT 21 southwest 11 o1 Ofnir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the southwest. The way southwest is blocked.
+ASKEXIT 21 west 20 o1 Ofnir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the west. Thor goes to the west. Thor leaves.
+ASKEXIT 21 west 20 o1 Ofnir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the west. The way west is blocked.
+ASKEXIT 24 east 25 o1 Skornir o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 24 east 25 o1 Skornir o2 - player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 25 east 26 o1 Felstrong o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 25 east 26 o1 Felstrong o2 - player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 25 southeast 17 o1 Felstrong o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the southeast. Thor goes to the southeast. Thor leaves.
+ASKEXIT 25 southeast 17 o1 Felstrong o2 - player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the southeast. The way southeast is blocked.
+ASKEXIT 27 north 36 o1 Skalir o2 wine thor | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 27 north 36 o1 Skalir o2 wine player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 27 north 36 o1 Skalir o2 wine o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 27 north 36 o1 Skalir o2 wine o2play | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 28 north 37 o1 food o2 Ofnir thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 28 north 37 o1 food o2 Ofnir player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 28 north 37 o1 food o2 Ofnir o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 28 north 37 o1 food o2 Ofnir o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 32 north 41 o1 Skornir o2 Drapnir thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 32 north 41 o1 Skornir o2 Drapnir player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 32 north 41 o1 Skornir o2 Drapnir o2thor | expect blocked | Thor stayed | try 2 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 32 north 41 o1 Skornir o2 Drapnir o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 35 north 44 o1 sword o2 key thor | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 35 north 44 o1 sword o2 key player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 35 north 44 o1 sword o2 key o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 35 north 44 o1 sword o2 key o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 40 north 49 o1 Skornir o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 40 north 49 o1 Skornir o2 - player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 41 east 42 o1 wine o2 ring thor | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 41 east 42 o1 wine o2 ring player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 41 east 42 o1 wine o2 ring o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 41 east 42 o1 wine o2 ring o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 48 north 57 o1 Ofnir o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 48 north 57 o1 Ofnir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 50 north 59 o1 Ofnir o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 50 north 59 o1 Ofnir o2 - player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 51 north 60 o1 - o2 axe thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 51 north 60 o1 - o2 axe o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 51 north 60 o1 - o2 axe o2play | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 56 north 65 o1 Boldir o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 63 north 72 o1 - o2 Skornir thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 63 north 72 o1 - o2 Skornir o2thor | expect blocked | Thor stayed | try 2 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 63 north 72 o1 - o2 Skornir o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 65 north 74 o1 - o2 Krank thor | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 65 northeast 75 o1 - o2 Krank thor | expect moved | Thor moved | try 1 | You ask Thor to go to the northeast. Thor goes to the northeast. Thor leaves.
+ASKEXIT 65 northwest 73 o1 - o2 Krank thor | expect moved | Thor moved | try 3 | You ask Thor to go to the northwest. Thor goes to the northwest. Thor leaves.
+ASKEXIT 66 north 75 o1 - o2 helmet thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 66 north 75 o1 - o2 helmet o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 66 north 75 o1 - o2 helmet o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 66 north 75 o1 - o2 helmet thor | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 66 north 75 o1 - o2 helmet o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 66 north 75 o1 - o2 helmet o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 66 northeast 76 o1 - o2 helmet thor | expect moved | Thor moved | try 2 | You ask Thor to go to the northeast. Thor goes to the northeast. Thor leaves.
+ASKEXIT 66 northeast 76 o1 - o2 helmet o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the northeast. The way northeast is blocked.
+ASKEXIT 66 northeast 76 o1 - o2 helmet o2play | expect moved | Thor moved | try 2 | You ask Thor to go to the northeast. Thor goes to the northeast. Thor leaves.
+ASKEXIT 66 east 67 o1 - o2 helmet thor | expect moved | Thor moved | try 2 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 66 east 67 o1 - o2 helmet o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 66 east 67 o1 - o2 helmet o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 66 southeast 58 o1 - o2 helmet thor | expect moved | Thor moved | try 1 | You ask Thor to go to the southeast. Thor goes to the southeast. Thor leaves.
+ASKEXIT 66 southeast 58 o1 - o2 helmet o2thor | expect blocked | Thor stayed | try 1 | You ask Thor to go to the southeast. The way southeast is blocked.
+ASKEXIT 66 southeast 58 o1 - o2 helmet o2play | expect moved | Thor moved | try 2 | You ask Thor to go to the southeast. Thor goes to the southeast. Thor leaves.
+ASKEXIT 66 northwest 74 o1 - o2 helmet thor | expect moved | Thor moved | try 1 | You ask Thor to go to the northwest. Thor goes to the northwest. Thor leaves.
+ASKEXIT 66 northwest 74 o1 - o2 helmet o2thor | expect blocked | Thor stayed | try 2 | You ask Thor to go to the northwest. The way northwest is blocked.
+ASKEXIT 66 northwest 74 o1 - o2 helmet o2play | expect moved | Thor moved | try 1 | You ask Thor to go to the northwest. Thor goes to the northwest. Thor leaves.
+ASKEXIT 69 north 78 o1 Odin o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 71 north 80 o1 Grimnir o2 - thor | expect moved | Thor moved | try 2 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 71 north 80 o1 Grimnir o2 - player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 72 north 81 o1 Skornir o2 Loki thor | expect moved | Thor moved | try 1 | You ask Thor to go to the north. Thor goes to the north. Thor leaves.
+ASKEXIT 72 north 81 o1 Skornir o2 Loki player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the north. The way north is blocked.
+ASKEXIT 79 east 80 o1 Grimnir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the east. Thor goes to the east. Thor leaves.
+ASKEXIT 79 east 80 o1 Grimnir o2 - player | expect blocked | Thor stayed | try 1 | You ask Thor to go to the east. The way east is blocked.
+ASKEXIT 81 south 72 o1 Grimnir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the south. Thor goes to the south. Thor leaves.
+ASKEXIT 81 south 72 o1 Grimnir o2 - player | expect blocked | Thor stayed | try 3 | You ask Thor to go to the south. The way south is blocked.
+ASKEXIT 81 southwest 71 o1 Grimnir o2 - thor | expect moved | Thor moved | try 1 | You ask Thor to go to the southwest. Thor goes to the southwest. Thor leaves.
+ASKEXIT 81 southwest 71 o1 Grimnir o2 - player | expect blocked | Thor stayed | try 2 | You ask Thor to go to the southwest. The way southwest is blocked.

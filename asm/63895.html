@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63895</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63895</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63858.html">63858</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63895">Map</a></td>
+<td class="next">
+Next: <a href="63938.html">63938</a>
+</td>
+</tr>
+</table>
+<div class="description">63895: Draw one frame of an animation sequence</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws each sprite of the frame at HL at its offset (<a href="61708.html">61708</a>), skipping any that would be off the picture. Each entry is ten bytes: a frame byte (bits 0-3 are the frame number, and bit 4 is set on the last entry of the sequence), an offset, and an eight-byte sprite. Returns with HL pointing at the next frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63895"></span>63895</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save the frame pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63898"></span>63898</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63899"></span>63899</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Bits 0-3: the frame number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63901"></span>63901</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=frame number</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63902"></span>63902</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=frame byte of this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63903"></span>63903</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63904"></span>63904</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Bits 0-3: its frame number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63906"></span>63906</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="1">Is it still the same frame?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63907"></span>63907</td>
+<td class="instruction">JR NZ,63933</td>
+<td class="comment-1" rowspan="1">Finish if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63909"></span>63909</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63910"></span>63910</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63911"></span>63911</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the frame details</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63912"></span>63912</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63913"></span>63913</td>
+<td class="instruction">CALL <a href="61708.html">61708</a></td>
+<td class="comment-1" rowspan="1">Work out the screen position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63916"></span>63916</td>
+<td class="instruction">JR C,63923</td>
+<td class="comment-1" rowspan="1">Skip the sprite if it is off the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63918"></span>63918</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63919"></span>63919</td>
+<td class="instruction">CALL <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63922"></span>63922</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pointer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63923"></span>63923</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the frame details</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63924"></span>63924</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63925"></span>63925</td>
+<td class="instruction">LD BC,8</td>
+<td class="comment-1" rowspan="1">Eight bytes of sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63928"></span>63928</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63929"></span>63929</td>
+<td class="instruction">AND 16</td>
+<td class="comment-1" rowspan="1">Was this the last entry of the sequence (bit 4)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63931"></span>63931</td>
+<td class="instruction">JR Z,63902</td>
+<td class="comment-1" rowspan="1">Next entry if not</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63933"></span>63933</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">DE=address of the next frame</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63934"></span>63934</td>
+<td class="instruction">LD HL,(<a href="61366.html#61367">61367</a>)</td>
+<td class="comment-1" rowspan="1">Restore the frame pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63937"></span>63937</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63858.html">63858</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63895">Map</a></td>
+<td class="next">
+Next: <a href="63938.html">63938</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

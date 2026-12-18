@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55123</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55123</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55104.html">55104</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55123">Map</a></td>
+<td class="next">
+Next: <a href="55172.html">55172</a>
+</td>
+</tr>
+</table>
+<div class="description">55123: Store a number in the token buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used when a number has been read from the input line. Writes a five-byte entry: the position after the number in the line, the word count, 255 (the number marker) and the two-byte value.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55123"></span>55123</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55124"></span>55124</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55125"></span>55125</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55126"></span>55126</td>
+<td class="instruction">LD E,(IX+24)</td>
+<td class="comment-1" rowspan="1">E=position of the number in the line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55129"></span>55129</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">Plus one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55130"></span>55130</td>
+<td class="instruction">LD BC,(<a href="53715.html#53950">53950</a>)</td>
+<td class="comment-1" rowspan="1">BC=the number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55134"></span>55134</td>
+<td class="instruction">LD HL,0</td>
+<td class="comment-1" rowspan="1">HL=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55137"></span>55137</td>
+<td class="instruction">LD (<a href="53715.html#53950">53950</a>),HL</td>
+<td class="comment-1" rowspan="1">Reset the number for the next one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55140"></span>55140</td>
+<td class="instruction">LD HL,(<a href="53715.html#53952">53952</a>)</td>
+<td class="comment-1" rowspan="1">HL=next free entry in the token buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55143"></span>55143</td>
+<td class="instruction">LD D,(IX+3)</td>
+<td class="comment-1" rowspan="1">D=word count flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55146"></span>55146</td>
+<td class="instruction">LD (HL),E</td>
+<td class="comment-1" rowspan="1">Store the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55147"></span>55147</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the flag byte of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55148"></span>55148</td>
+<td class="instruction">LD (HL),D</td>
+<td class="comment-1" rowspan="1">Store the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55149"></span>55149</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the class byte of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55150"></span>55150</td>
+<td class="instruction">LD (HL),255</td>
+<td class="comment-1" rowspan="1">Store 255: the class of a number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55152"></span>55152</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the first code byte of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55153"></span>55153</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Store the low byte of the number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55154"></span>55154</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the second code byte of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55155"></span>55155</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1">Store the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55156"></span>55156</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the next free entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55157"></span>55157</td>
+<td class="instruction">LD (<a href="53715.html#53952">53952</a>),HL</td>
+<td class="comment-1" rowspan="1">Store the token buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55160"></span>55160</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55161"></span>55161</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55162"></span>55162</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55163"></span>55163</td>
+<td class="instruction">RES 5,(IX+0)</td>
+<td class="comment-1" rowspan="1">No number is being read now</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55167"></span>55167</td>
+<td class="instruction">LD (IX+3),0</td>
+<td class="comment-1" rowspan="1">Reset the letter count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55171"></span>55171</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55104.html">55104</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55123">Map</a></td>
+<td class="next">
+Next: <a href="55172.html">55172</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+#quiet 14
+#poke c$:1:20 60
+#poke c$:14:20 79
+#poke c$:1:4 70
+#poke 47864 1
+hit idun with wine
+#wait 1200
+#dump

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63511</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63511</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63502.html">63502</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63511">Map</a></td>
+<td class="next">
+Next: <a href="63608.html">63608</a>
+</td>
+</tr>
+</table>
+<div class="description">63511: Graphics command 11: fighting pose</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by line <a href="../reference/basic_listing.html#l1380">1380</a> with a random pose from 1 to 3. Patches the operands at 63546 and 63579 according to the length of x$.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63511"></span>63511</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="1">Is x$ 4 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63513"></span>63513</td>
+<td class="instruction">JR Z,63520</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63515"></span>63515</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Is it 3 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63517"></span>63517</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if not</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63520"></span>63520</td>
+<td class="instruction">SUB 3</td>
+<td class="comment-1" rowspan="1">A=0 for 3 characters, 1 for 4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63522"></span>63522</td>
+<td class="instruction">LD (63546),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD A,0 instruction at <a href="63511.html#63545">63545</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="63525"></span>63525</td>
+<td class="instruction">LD (63579),A</td>
+<td class="comment-1" rowspan="1">and into the LD A,0 instruction at <a href="63511.html#63578">63578</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="63528"></span>63528</td>
+<td class="instruction">CALL <a href="63262.html">63262</a></td>
+<td class="comment-1" rowspan="1">Find the character and prepare it for drawing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63531"></span>63531</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=pose (1-3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63532"></span>63532</td>
+<td class="instruction">LD (<a href="63608.html">63608</a>),A</td>
+<td class="comment-1" rowspan="1">Store it for <a href="63649.html">63649</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="63535"></span>63535</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63536"></span>63536</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63537"></span>63537</td>
+<td class="instruction">AND 31</td>
+<td class="comment-1" rowspan="1">Keep bits 0-4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63539"></span>63539</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63540"></span>63540</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63541"></span>63541</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=x*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63542"></span>63542</td>
+<td class="instruction">LD (<a href="57141.html#57144">57144</a>),A</td>
+<td class="comment-1" rowspan="1">...gives the drawing x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63545"></span>63545</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0 or 1 (the operand is written by the instruction at <a href="63511.html#63522">63522</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63547"></span>63547</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is it 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63548"></span>63548</td>
+<td class="instruction">JR Z,63556</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63550"></span>63550</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63553"></span>63553</td>
+<td class="instruction">CALL <a href="61906.html">61906</a></td>
+<td class="comment-1" rowspan="1">Erase the character</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63556"></span>63556</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63559"></span>63559</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63560"></span>63560</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63561"></span>63561</td>
+<td class="instruction">AND 254</td>
+<td class="comment-1" rowspan="1">Bits 1-7: body type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63563"></span>63563</td>
+<td class="instruction">JR NZ,63593</td>
+<td class="comment-1" rowspan="1">Jump unless body type 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63565"></span>63565</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63566"></span>63566</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63567"></span>63567</td>
+<td class="instruction">AND 82</td>
+<td class="comment-1" rowspan="1">Any of bits 1, 4 and 6 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63569"></span>63569</td>
+<td class="instruction">CALL NZ,<a href="63609.html">63609</a></td>
+<td class="comment-1" rowspan="1">Apply pattern 1 if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63572"></span>63572</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63573"></span>63573</td>
+<td class="instruction">AND 168</td>
+<td class="comment-1" rowspan="1">Any of bits 3, 5 and 7 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63575"></span>63575</td>
+<td class="instruction">CALL NZ,<a href="63619.html">63619</a></td>
+<td class="comment-1" rowspan="1">Apply pattern 2 if so</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63578"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="63649.html">63649</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63578"></span>63578</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0 or 1 (the operand is written by the instruction at <a href="63511.html#63525">63525</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63580"></span>63580</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Is it 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63581"></span>63581</td>
+<td class="instruction">JR Z,63592</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63583"></span>63583</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63586"></span>63586</td>
+<td class="instruction">CALL <a href="61613.html">61613</a></td>
+<td class="comment-1" rowspan="1">Choose which body parts are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63589"></span>63589</td>
+<td class="instruction">CALL <a href="61906.html">61906</a></td>
+<td class="comment-1" rowspan="1">Draw the character in its new pose</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63592"></span>63592</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63593"></span>63593</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63594"></span>63594</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63595"></span>63595</td>
+<td class="instruction">AND 21</td>
+<td class="comment-1" rowspan="1">Any of bits 0, 2 and 4 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63597"></span>63597</td>
+<td class="instruction">CALL NZ,<a href="63629.html">63629</a></td>
+<td class="comment-1" rowspan="1">Apply pattern 3 if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63600"></span>63600</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=third byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63601"></span>63601</td>
+<td class="instruction">AND 42</td>
+<td class="comment-1" rowspan="1">Any of bits 1, 3 and 5 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63603"></span>63603</td>
+<td class="instruction">CALL NZ,<a href="63639.html">63639</a></td>
+<td class="comment-1" rowspan="1">Apply pattern 4 if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63606"></span>63606</td>
+<td class="instruction">JR 63578</td>
+<td class="comment-1" rowspan="1">Finish</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63502.html">63502</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63511">Map</a></td>
+<td class="next">
+Next: <a href="63608.html">63608</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

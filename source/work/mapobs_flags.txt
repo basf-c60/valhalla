@@ -1,0 +1,5 @@
+# Location 48 drawn after poking the scenery flags at 57151 (s_mapwalk.py with LOCS=48 FLAGS=...);
+# pictures compared above pixel row 100 (scaled 200), with the flag sprite masked out
+GROUP 0
+GROUP 1 2 3 128
+GROUP 4 5 6 7 135

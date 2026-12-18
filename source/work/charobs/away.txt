@@ -1,0 +1,5 @@
+AT 39 present ['Nidhog', 'Glut']
+CHANGED ['Nidhog', 'Bragi', 'Glut']
+NAMED IN TEXT ['Bragi', 'Glut', 'Nidhog']
+UNSEEN []
+UNCHANGED 35 of 38; text: Glut drops the jewel. Nidhog gets the jewel. Glut attacks you. You defeat Glut. Glut leaves. Glut arrives. Nidhog gets the jewel. Glut attacks you. You defeat Glut. Glut leaves. Bragi arrives. Glut arrives. Nidhog attacks you. You kill Nidhog. Bragi drops the food. Nidhog arrives. Glut asks Bragi to attack Nidhog. Nidhog kills Bragi. Glut gets the lightning. Nidhog eats the food.

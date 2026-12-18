@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63667</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63667</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63649.html">63649</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63667">Map</a></td>
+<td class="next">
+Next: <a href="63733.html">63733</a>
+</td>
+</tr>
+</table>
+<div class="description">63667: Graphics command 5: eating animation</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by lines <a href="../reference/basic_listing.html#l7150">7150</a> and <a href="../reference/basic_listing.html#l7170">7170</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63667"></span>63667</td>
+<td class="instruction">CALL <a href="63764.html">63764</a></td>
+<td class="comment-1" rowspan="1">Check x$, find the character and set its position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63670"></span>63670</td>
+<td class="instruction">LD BC,<a href="64025.html">64025</a></td>
+<td class="comment-1" rowspan="1">BC=address of the eating sequence</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63673"></span>63673</td>
+<td class="instruction">LD (<a href="62664.html#62666">62666</a>),BC</td>
+<td class="comment-1" rowspan="1">Store it for <a href="63848.html">63848</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="63677"></span>63677</td>
+<td class="instruction">CALL <a href="63848.html">63848</a></td>
+<td class="comment-1" rowspan="1">Select the eating sequence and turn it to face the right way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63680"></span>63680</td>
+<td class="instruction">LD HL,<a href="63733.html">63733</a></td>
+<td class="comment-1" rowspan="1">Point HL at the code for food (96)</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="63683"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="63735.html">63735</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63683"></span>63683</td>
+<td class="instruction">CALL <a href="62040.html">62040</a></td>
+<td class="comment-1" rowspan="1">Find the sprite of the food or wine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63686"></span>63686</td>
+<td class="instruction">LD HL,(<a href="63845.html">63845</a>)</td>
+<td class="comment-1" rowspan="1">HL=parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63689"></span>63689</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=direction (d)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63690"></span>63690</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: facing left or right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63692"></span>63692</td>
+<td class="instruction">CALL <a href="62167.html">62167</a></td>
+<td class="comment-1" rowspan="1">Turn the object sprite that way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63695"></span>63695</td>
+<td class="instruction">CALL <a href="62013.html">62013</a></td>
+<td class="comment-1" rowspan="1">Move it to the hand</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63698"></span>63698</td>
+<td class="instruction">LD BC,(<a href="62136.html">62136</a>)</td>
+<td class="comment-1" rowspan="1">BC=sprite position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63702"></span>63702</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63705"></span>63705</td>
+<td class="instruction">LD HL,(<a href="62035.html#62037">62037</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the object sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63708"></span>63708</td>
+<td class="instruction">LD IX,<a href="63845.html#63847">63847</a></td>
+<td class="comment-1" rowspan="1">Point IX at the eating and drinking flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63712"></span>63712</td>
+<td class="instruction">BIT 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is this the 5-character form (bit 0 reset)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63716"></span>63716</td>
+<td class="instruction">CALL Z,<a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw the food or wine in the hand if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63719"></span>63719</td>
+<td class="instruction">BIT 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Was only the object to be drawn (bit 1)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63723"></span>63723</td>
+<td class="instruction">RET NZ</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63724"></span>63724</td>
+<td class="instruction">CALL <a href="63938.html">63938</a></td>
+<td class="comment-1" rowspan="1">Play the eating or drinking sequence</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63727"></span>63727</td>
+<td class="instruction">CALL <a href="63812.html">63812</a></td>
+<td class="comment-1" rowspan="1">Turn the arm and head the right way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63730"></span>63730</td>
+<td class="instruction">JR Z,<a href="63812.html#63836">63836</a></td>
+<td class="comment-1" rowspan="1">Draw the head frame if needed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63732"></span>63732</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63649.html">63649</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63667">Map</a></td>
+<td class="next">
+Next: <a href="63733.html">63733</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

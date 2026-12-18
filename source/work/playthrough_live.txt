@@ -1,0 +1,240 @@
+  1 go southwest                   h=61  str=170 | You are in Valheim, which is in an area of lakes in Asgard. You go to the southwest. You are in a fo
+  2 get food                       h=61  str=165 | You get the food.
+  3 get wine                       h=61  str=160 | You get the wine.
+  4 go south                       h=52  str=155 | You go to the south. You are in an area of lakes in Asgard. ^Kir    ^Raven ^you
+  5 get key                        h=52  str=150 | You get the key.
+  6 get sword                      h=52  str=145 | You get the sword.
+  7 go west                        h=51  str=140 | You go to the west. You are in an area of lakes in Asgard. ^Raven ^Talis    ^you
+  8 open chest                     h=51  str=135 | You open the chest.
+  9 get ring                       h=51  str=130 | You get the ring.
+STAGE start kit (key, sword, ring) OK
+ 10 go west                        h=50  str=125 | You go to the west. You are in the mountains in Midgard. ^you     ^Od ^Raven
+ 11 go west                        h=49  str=120 | You go to the west. You are in a marsh in Midgard. ^Bragi ^Nasher ^you  ^Raven
+ 12 jump                           h=47  str=115 | You jump. You are in a marsh in Midgard. ^Bug ^Grunt ^you ^Raven
+ 13 go north                       h=56  str=110 | You go to the north. You are in a plain in Midgard. ^Raven ^you Bug arrives.
+ 14 summon boldir                  h=56  str=105 | You summon Boldir. Boldir arrives.
+ 15 go north                       h=65  str=100 | You go to the north. You are in Krank's hall, which is in Midgard. ^Krank^you          ^Raven
+Krank here: True Boldir here: False
+ 16 summon odin                    h=65  str=95  | You summon Odin. Odin arrives.
+ 17 odin attack krank              h=65  str=95  | You ask Odin to attack Krank. Odin attacks Krank. Odin defeats Krank. Krank leaves.
+STAGE Krank removed from the hall OK
+ 18 drink wine                     h=65  str=122 | You drink the wine.
+ 19 go northwest                   h=73  str=117 | You go to the northwest. You are in Krank's hall, which is in Midgard. ^you       ^Raven Krank^
+ 20 summon thor                    h=73  str=112 | You summon Thor. Thor arrives.
+ 21 give key to thor               h=73  str=102 | Thor takes the key.
+ 22 thor open chest                h=73  str=102 | You ask Thor to open the chest. Thor opens the chest.
+ 23 get ofnir                      h=73  str=97  | You get Ofnir.
+STAGE quest 1: Ofnir OK
+ 24 go southeast                   h=65  str=92  | You go to the southeast. You are in Krank's hall, which is in Midgard. ^Odin             ^Raven ^you
+ 25 jump                           h=39  str=87  | You jump. You are in an icy waste in Hell. ^Nidhog ^Glut^Raven ^you
+ 26 go southeast                   h=31  str=82  | You go to the southeast. You are in an icy waste in Hell. ^you  ^Gore         ^Raven
+ 27 go southwest                   h=21  str=77  | You go to the southwest. You are in an icy waste in Hell. ^Hel     ^you     ^RavenTyr^
+ 28 go southwest                   h=11  str=72  | You go to the southwest. You are in thePits, which is in a cave in Hell. ^Raven ^you Hel arrives.
+ 29 summon odin                    h=11  str=67  | You summon Odin. Odin arrives.
+ 30 give ofnir to odin             h=11  str=57  | Odin takes Ofnir.
+ 31 eat food                       h=11  str=116 | You eat the food.
+ 32 go east                        h=12  str=111 | You go to the east. You are in a cave in Hell. ^Raven ^you Krank arrives.
+ 33 jump                           h=19  str=106 | You jump. You are in Hell. ^Raven ^you Odin arrives.
+after the jump at 12: h = 19
+ 34 summon hel                     h=19  str=101 | You summon Hel. Hel arrives.
+ 35 odin give food to me           h=19  str=96  | You ask Odin to give the food to you. You take the food.
+food now True
+ 36 go north                       h=28  str=91  | You go to the north. You are in Despair, which is in Hell. ^you ^Raven Frantic arrives.
+ 37 go north                       h=37  str=86  | You go to the north. You are in Hell. ^you ^Raven Leer arrives.
+ 38 summon thor                    h=37  str=81  | You are getting weak - you need to eat or drink. You summon Thor. Thor arrives.
+Thor has the key: True
+ 39 thor open chest                h=37  str=81  | You ask Thor to open the chest. Thor refuses to open the chest.
+ 40 raven go east                  h=37  str=81  | You ask Raven to go to the east. Raven goes to the east. Raven leaves.
+ 41 raven go east                  h=37  str=81  | You ask Raven to go to the east. Raven refuses to go to the east.
+ 42 thor open chest                h=37  str=81  | You ask Thor to open the chest. Thor opens the chest.
+ 43 get drapnir                    h=37  str=76  | You get Drapnir.
+STAGE quest 2: Drapnir OK
+ 44 go east                        h=38  str=71  | You go to the east. You are in Hell. ^you ^Gripe ^Raven
+ 45 go south                       h=29  str=66  | You go to the south. You are in an icy waste in Hell. ^Gastro ^Raven ^you
+ 46 go northeast                   h=39  str=61  | You go to the northeast. You are in an icy waste in Hell. ^you     ^Nidhog ^Glut   ^Raven
+ 47 go northwest                   h=47  str=56  | You go to the northwest. You are in a marsh in Midgard. ^Grunt ^you      ^Raven
+ 48 eat food                       h=47  str=115 | You eat the food.
+ 49 go northwest                   h=55  str=110 | You go to the northwest. You are in a forest in Midgard. ^Drudge ^Raven you^
+ 50 jump                           h=58  str=105 | You jump. You are in a plain in Midgard. ^Thudd    ^Raven you^
+ 51 go southeast                   h=50  str=100 | You go to the southeast. You are in the mountains in Midgard. ^you      ^Od ^Raven
+ 52 summon odin                    h=50  str=95  | You summon Odin. Odin arrives.
+ 53 odin give ofnir to me          h=50  str=95  | You ask Odin to give Ofnir to you. Odin refuses to give Ofnir to you.
+ 54 raven go east                  h=50  str=95  | You ask Raven to go to the east. Raven goes to the east. Raven leaves.
+ 55 raven go east                  h=50  str=95  | You ask Raven to go to the east. Raven refuses to go to the east.
+ 56 odin give ofnir to me          h=50  str=90  | You ask Odin to give Ofnir to you. You take Ofnir.
+ 57 go north                       h=59  str=85  | You go to the north. You are in Midgard. ^Raven           ^you Boldir arrives.
+ 58 drop ofnir                     h=59  str=80  | You are getting weak - you need to eat or drink. You drop Ofnir.
+ 59 jump                           h=1   str=75  | You jump. You are in a cave in Hell. ^Raven               ^you Heimdal arrives.
+ 60 get food                       h=1   str=70  | You get the food.
+ 61 get wine                       h=1   str=65  | You get the wine.
+ 62 drink wine                     h=1   str=92  | You drink the wine.
+ 63 go east                        h=2   str=87  | You go to the east. You are in a cave in Hell. ^Raven  ^you Boogi arrives.
+ 64 get wine                       h=2   str=82  | You get the wine.
+ 65 drink wine                     h=2   str=109 | You drink the wine.
+ 66 go east                        h=3   str=104 | You go to the east. You are in Hell. ^Raven                 ^you Hel arrives.
+ 67 summon thor                    h=3   str=99  | You summon Thor. Thor arrives.
+ 68 thor open chest                h=3   str=99  | You ask Thor to open the chest. Thor opens the chest.
+ 69 get shield                     h=3   str=94  | You get the shield.
+ 70 go east                        h=4   str=89  | You go to the east. You are in Hell. ^Raven                 ^you Hel arrives.
+ 71 get wine                       h=4   str=84  | You get the wine.
+ 72 drink wine                     h=4   str=111 | You are getting weak - you need to eat or drink. You drink the wine.
+ 73 summon thor                    h=4   str=106 | You summon Thor. Thor arrives.
+ 74 thor open cupboard             h=4   str=106 | You ask Thor to open the cupboard. Thor refuses to open the cupboard.
+ 75 raven go east                  h=4   str=106 | You ask Raven to go to the east. Raven refuses to go to the east.
+ 76 thor open cupboard             h=4   str=106 | You ask Thor to open the cupboard. Thor opens the cupboard.
+ 77 drop shield                    h=4   str=101 | You drop the shield.
+ 78 get skornir                    h=4   str=96  | You get Skornir.
+STAGE quest 3: Skornir OK
+ 79 jump                           h=59  str=91  | You jump. You are in Midgard. ^Raven ^you     ^Boldir
+ 80 get ofnir                      h=59  str=86  | You get Ofnir.
+ 81 go south                       h=50  str=81  | You are getting weak - you need to eat or drink. You go to the south. You are in the mountains in Mi
+ 82 jump                           h=21  str=76  | You jump. You are in an icy waste in Hell. ^Raven        ^you      Tyr^
+ 83 go east                        h=22  str=71  | You go to the east. You are in a marsh in Hell. ^Raven              ^you Alvin arrives.
+ 84 go east                        h=23  str=66  | You go to the east. You are in a marsh in Hell. ^Raven        ^Klepto   ^you
+ 85 get food                       h=23  str=61  | You get the food.
+ 86 go north                       h=32  str=56  | You go to the north. You are in Klepto's hall, which is in Hell. ^you ^Raven Idun arrives.
+ 87 eat food                       h=32  str=115 | You eat the food.
+ 88 summon odin                    h=32  str=110 | You summon Odin. Odin arrives.
+ 89 give ofnir to odin             h=32  str=100 | Odin takes Ofnir.
+ 90 give drapnir to odin           h=32  str=90  | Odin takes Drapnir.
+ 91 give ring to odin              h=32  str=80  | Odin takes the ring.
+ 92 go north                       h=41  str=75  | You are getting weak - you need to eat or drink. You go to the north. You are in Trouble, which is i
+ 93 get wine                       h=41  str=70  | You get the wine.
+ 94 get wine                       h=41  str=65  | There is no wine here.
+ 95 go east                        h=42  str=60  | You go to the east. You are in a cave in Hell. ^Raven         ^you Kon arrives.
+ 96 drink wine                     h=42  str=87  | You drink the wine.
+ 97 summon odin                    h=42  str=82  | You summon Odin. Odin arrives.
+ 98 odin give ring to me           h=42  str=77  | You ask Odin to give the ring to you. You take the ring.
+ 99 get key                        h=42  str=72  | You get the key.
+100 jump                           h=43  str=67  | You jump. You are in an icy waste in Hell. ^Raven             ^you Gastro arrives.
+101 get food                       h=43  str=62  | You get the food.
+102 go southeast                   h=35  str=57  | You go to the southeast. You are in a marsh in Hell. ^Raven                   you^ Saga arrives.
+103 eat food                       h=35  str=116 | You eat the food.
+104 drop key                       h=35  str=111 | You drop the key.
+105 go north                       h=44  str=106 | You go to the north. You are in the mountains in Hell. ^Raven        ^you Tyr arrives.
+106 summon thor                    h=44  str=101 | You summon Thor. Thor arrives.
+107 thor open chest                h=44  str=101 | You ask Thor to open the chest. Thor refuses to open the chest.
+108 raven go east                  h=44  str=101 | You ask Raven to go to the east. The way east is blocked.
+109 raven go east                  h=44  str=101 | You ask Raven to go to the east. Raven refuses to go to the east.
+110 thor open chest                h=44  str=101 | You ask Thor to open the chest. Thor refuses to open the chest.
+111 raven go east                  h=44  str=101 | You ask Raven to go to the east. The way east is blocked.
+112 raven go east                  h=44  str=101 | You ask Raven to go to the east. Raven refuses to go to the east.
+113 thor open chest                h=44  str=101 | You ask Thor to open the chest. Thor opens the chest.
+114 drop sword                     h=44  str=96  | You drop the sword.
+115 get wine                       h=44  str=91  | You get the wine.
+116 drink wine                     h=44  str=118 | You drink the wine.
+117 get skalir                     h=44  str=113 | You get Skalir.
+STAGE quest 4: Skalir OK
+118 go south                       h=35  str=108 | You go to the south. You are in a marsh in Hell. ^Raven       ^you    ^Saga
+119 get key                        h=35  str=103 | You get the key.
+120 jump                           h=71  str=98  | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^Raven  ^Loki ^you   Skadi^
+121 get food                       h=71  str=93  | You get the food.
+122 get wine                       h=71  str=88  | You get the wine.
+123 drink wine                     h=71  str=115 | You drink the wine.
+124 jump                           h=14  str=110 | You jump. You are in Asnir, which is in the mountains in Hell. ^you ^Raven Thudd arrives.
+125 go east                        h=15  str=105 | You go to the east. You are in the mountains in Hell. ^Raven ^you Frantic arrives.
+126 summon odin                    h=15  str=100 | You summon Odin. Odin arrives.
+127 give ring to odin              h=15  str=90  | Odin takes the ring.
+128 go south                       h=6   str=85  | You go to the south. You are in a cave in Hell. ^Raven                   ^you Od arrives.
+129 get wine                       h=6   str=80  | You are getting weak - you need to eat or drink. You get the wine.
+130 drink wine                     h=6   str=107 | You drink the wine.
+131 summon thor                    h=6   str=102 | You summon Thor. Thor arrives.
+132 thor open cupboard             h=6   str=102 | You ask Thor to open the cupboard. Thor refuses to open the cupboard.
+133 raven go east                  h=6   str=102 | You ask Raven to go to the east. Raven refuses to go to the east.
+134 thor open cupboard             h=6   str=102 | You ask Thor to open the cupboard. Thor opens the cupboard.
+135 thor drop axe                  h=6   str=102 | You ask Thor to drop the axe. Thor refuses to drop the axe.
+136 raven go east                  h=6   str=102 | You ask Raven to go to the east. The way east is blocked.
+137 raven go east                  h=6   str=102 | You ask Raven to go to the east. Raven refuses to go to the east.
+138 thor drop axe                  h=6   str=102 | You ask Thor to drop the axe. Thor drops the axe.
+139 give skalir to thor            h=6   str=92  | Thor takes Skalir.
+140 get felstrong                  h=6   str=87  | You get Felstrong.
+STAGE quest 5: Felstrong OK
+141 summon odin                    h=6   str=82  | You summon Odin. Odin arrives.
+142 odin drop sword                h=6   str=82  | You ask Odin to drop the sword. Odin drops the sword.
+143 odin give ring to me           h=6   str=82  | You ask Odin to give the ring to you. Odin refuses to give the ring to you.
+144 raven go east                  h=6   str=82  | You ask Raven to go to the east. The way east is blocked.
+145 raven go east                  h=6   str=82  | You ask Raven to go to the east. Raven refuses to go to the east.
+146 odin give ring to me           h=6   str=77  | You ask Odin to give the ring to you. You take the ring.
+147 give felstrong to odin         h=6   str=67  | Odin takes Felstrong.
+148 go west                        h=5   str=62  | You go to the west. You are in an icy waste in Hell. ^Raven              ^you Alvin arrives.
+149 get food                       h=5   str=57  | You get the food.
+150 eat food                       h=5   str=116 | You eat the food.
+151 jump                           h=24  str=111 | You jump. You are in a cave in Hell. ^Raven                  you^ Gripe arrives.
+152 go east                        h=25  str=106 | You go to the east. You are in a cave in Hell. ^you ^Raven Skadi arrives.
+153 summon odin                    h=25  str=101 | You summon Odin. Odin arrives.
+154 odin give felstrong to me      h=25  str=101 | You ask Odin to give Felstrong to you. Odin refuses to give Felstrong to you.
+155 raven go east                  h=25  str=101 | You ask Raven to go to the east. Raven refuses to go to the east.
+156 odin give felstrong to me      h=25  str=101 | You ask Odin to give Felstrong to you. Odin refuses to give Felstrong to you.
+157 raven go east                  h=25  str=101 | You ask Raven to go to the east. The way east is blocked.
+158 raven go east                  h=25  str=101 | You ask Raven to go to the east. Raven refuses to go to the east.
+159 odin give felstrong to me      h=25  str=96  | You ask Odin to give Felstrong to you. You take Felstrong.
+160 go southeast                   h=17  str=91  | You go to the southeast. You are in a plain in Hell. ^Raven              ^you Idun arrives.
+161 drop felstrong                 h=17  str=86  | You drop Felstrong.
+162 summon thor                    h=17  str=81  | You are getting weak - you need to eat or drink. You summon Thor. Thor arrives.
+163 thor give skalir to me         h=17  str=76  | You ask Thor to give Skalir to you. You take Skalir.
+164 go southwest                   h=7   str=71  | You go to the southwest. You are in an icy waste in Hell. ^Raven ^you Gastro arrives.
+165 go east                        h=8   str=66  | You go to the east. You are in a marsh in Hell. ^Raven ^you Mistra arrives.
+166 drop food                      h=8   str=61  | You drop the food.
+167 get food                       h=8   str=56  | You get the food.
+168 eat food                       h=8   str=115 | You eat the food.
+169 drop food                      h=8   str=110 | You drop the food.
+170 go east                        h=9   str=105 | You go to the east. You are in a plain in Hell. ^Raven ^you Alvin arrives.
+171 go north                       h=18  str=100 | You go to the north. You are in the mountains in Hell. ^Raven   ^you Bragi arrives.
+172 go north                       h=27  str=95  | You go to the north. You are in an area of lakes in Hell. ^Raven       ^you Bragi arrives.
+173 drop wine                      h=27  str=90  | You have no wine.
+174 go north                       h=36  str=85  | You go to the north. You are in the mountains in Hell. ^Raven                  ^you Mistra arrives.
+175 go north                       h=45  str=80  | You are getting weak - you need to eat or drink. You go to the north. You are in a forest in Hell. ^
+176 go north                       h=54  str=75  | You go to the north. You are in a marsh in Asgard. ^you ^Raven Talis arrives.
+177 go north                       h=63  str=70  | You go to the north. You are in an area of lakes in Asgard. ^Raven ^you Nasher arrives.
+178 summon odin                    h=63  str=65  | You summon Odin. Odin arrives.
+179 odin drop shield               h=63  str=65  | You ask Odin to drop the shield. Odin drops the shield.
+180 give skornir to odin           h=63  str=55  | Odin takes Skornir.
+181 odin give wine to me           h=63  str=55  | You ask Odin to give the wine to you. Odin refuses to give the wine to you.
+182 raven go east                  h=63  str=55  | You ask Raven to go to the east. Raven refuses to go to the east.
+183 odin give wine to me           h=63  str=50  | You ask Odin to give the wine to you. You take the wine.
+184 drink wine                     h=63  str=77  | You drink the wine.
+185 go north                       h=72  str=72  | You go to the north. You are in Loki's hall, which is in Asgard. ^Raven   ^you Gastro arrives.
+186 summon odin                    h=72  str=67  | You summon Odin. Odin arrives.
+187 odin give skornir to me        h=72  str=67  | You ask Odin to give Skornir to you. Odin refuses to give Skornir to you.
+188 raven go east                  h=72  str=67  | You ask Raven to go to the east. The way east is blocked.
+189 raven go east                  h=72  str=67  | You ask Raven to go to the east. Raven refuses to go to the east.
+190 odin give skornir to me        h=72  str=62  | You ask Odin to give Skornir to you. You take Skornir.
+AT72 has skornir True items [69, 72, 85, 80] str 62
+191 go north                       h=81  str=57  | You go to the north. You are in Ecstasy, which is in Asgard. ^Raven                  ^you Bragi arri
+192 summon thor                    h=81  str=52  | You summon Thor. Thor arrives.
+193 thor open chest                h=81  str=52  | You ask Thor to open the chest. Thor opens the chest.
+194 thor give wine to me           h=81  str=52  | You ask Thor to give the wine to you. Thor refuses to give the wine to you.
+195 raven go east                  h=81  str=52  | You ask Raven to go to the east. The way east is blocked.
+196 raven go east                  h=81  str=52  | You ask Raven to go to the east. Raven refuses to go to the east.
+197 thor give wine to me           h=81  str=47  | You ask Thor to give the wine to you. You take the wine.
+198 drink wine                     h=81  str=74  | You drink the wine.
+199 get wine                       h=81  str=69  | You get the wine.
+200 drink wine                     h=81  str=96  | You drink the wine.
+201 thor give wine to me           h=81  str=96  | You ask Thor to give the wine to you. Thor refuses to give the wine to you.
+202 raven go east                  h=81  str=96  | You ask Raven to go to the east. Raven refuses to go to the east.
+203 thor give wine to me           h=81  str=91  | You ask Thor to give the wine to you. You take the wine.
+204 drink wine                     h=81  str=118 | You drink the wine.
+STRENGTH before Grimnir 118
+205 get grimnir                    h=81  str=113 | You get Grimnir.
+STAGE quest 6: Grimnir OK
+206 go southwest                   h=71  str=108 | You go to the southwest. You are in Valheim, which is in an area of lakes in Asgard. ^Raven  ^Loki  
+207 go north                       h=80  str=103 | Klout arrives. Klout congratulates you. Klout leaves. Leer arrives. Leer congratulates you. Leer lea
+STAGE quest 7: Valhalla reached OK
+FINAL items [69, 72, 82, 85, 80] h 80
+RESULT items ['skalir', 'skornir', 'grimnir', 'ring', 'key'] h 80 strength 103
+Traceback (most recent call last):
+  File "/home/claude/tools/drive.py", line 217, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/tools/drive.py", line 211, in main
+    g.run()
+    ~~~~~^^
+  File "/home/claude/tools/drive.py", line 204, in run
+    self.sim.trace(self.sim.registers[24], -1, 0, 0, True, self.draw, set(), self.tracer.keyboard, None, None)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tools/drive.py", line 196, in draw
+    if not self.next_step():
+           ~~~~~~~~~~~~~~^^
+  File "/home/claude/tools/drive.py", line 174, in next_step
+    item = next(self.gen)
+StopIteration

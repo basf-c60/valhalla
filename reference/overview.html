@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Overview</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Overview">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Overview</h1>
+<ul class="contents">
+<li><a href="#game">The game</a></li>
+<li><a href="#loading">Loading</a></li>
+<li><a href="#organisation">How the program is organised</a></li>
+<li><a href="#map">Memory map</a></li>
+<li><a href="#input">Input</a></li>
+<li><a href="#text">Text</a></li>
+<li><a href="#random">Random numbers</a></li>
+<li><a href="#method">How this disassembly was made</a></li>
+</ul>
+<div><span id="game"></span></div>
+<div class="box box-1">
+<div class="box-title">The game</div>
+<div class="paragraph">
+Valhalla was published by Legend in 1983 for the 48K Spectrum. The world is taken from Norse myth: Midgard, Asgard and Hell, laid out as a grid of 9 by 9 locations. The player talks to and fights with 38 other characters (gods, giants and monsters), who act on their own while the player types. Commands are typed in English, such as "give the wine to Odin". Every location has an animated picture in the top part of the screen.
+</div>
+<div class="paragraph">
+The text "Jas.Learmont" is stored just before the interrupt routine (see
+<a href="facts.html#credit">the author credit</a>).
+</div>
+</div>
+<div><span id="loading"></span></div>
+<div class="box box-2">
+<div class="box-title">Loading</div>
+<div class="paragraph">
+The tape holds four blocks:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Block</th>
+<th colspan="1" rowspan="1">Type</th>
+<th colspan="1" rowspan="1">Address</th>
+<th colspan="1" rowspan="1">Length</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">VALHALLA</td>
+<td class="" colspan="1" rowspan="1">BASIC</td>
+<td class="" colspan="1" rowspan="1">23755</td>
+<td class="" colspan="1" rowspan="1">203</td>
+<td class="" colspan="1" rowspan="1">A loader that does CLEAR 53349 and loads the other three blocks</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">vlogo</td>
+<td class="" colspan="1" rowspan="1">CODE</td>
+<td class="" colspan="1" rowspan="1">16384</td>
+<td class="" colspan="1" rowspan="1">6,912</td>
+<td class="" colspan="1" rowspan="1">The loading screen (<a href="../asm/16384.html">16384</a>)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">vmc</td>
+<td class="" colspan="1" rowspan="1">CODE</td>
+<td class="" colspan="1" rowspan="1">53350</td>
+<td class="" colspan="1" rowspan="1">12,185</td>
+<td class="" colspan="1" rowspan="1">The machine code: line editor, word lookup, parser and graphics</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">vdrive</td>
+<td class="" colspan="1" rowspan="1">BASIC</td>
+<td class="" colspan="1" rowspan="1">23755</td>
+<td class="" colspan="1" rowspan="1">28,456</td>
+<td class="" colspan="1" rowspan="1">The game itself, with its variables, starting at line <a href="basic_listing.html#l9800">9800</a></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The last block is a BASIC program saved with its variables. The program is 20,623 bytes long. The variables (the map, the characters, the objects and the vocabulary) fill the other 7,833 bytes, from <a href="../asm/44378.html">44378</a> to 52210.
+</div>
+</div>
+<div><span id="organisation"></span></div>
+<div class="box box-1">
+<div class="box-title">How the program is organised</div>
+<div class="paragraph">
+Almost all of the game logic is in BASIC. The main loop is at line <a href="basic_listing.html#l8100">8100</a> (mx), the commands start at line <a href="basic_listing.html#l1055">1000</a>, the behaviour of the other characters starts at line <a href="basic_listing.html#l4010">4000</a>, and the messages are in DATA statements at lines <a href="basic_listing.html#l9901">9901</a>-<a href="basic_listing.html#l9918">9918</a> (see <a href="commands.html">Commands in the BASIC program</a>). BASIC calls the machine code with USR, for four services:
+</div>
+<div class="paragraph">
+<ul class="">
+<li>The line editor, which runs in the interrupt routine (<a href="../asm/65129.html">65129</a>) so that the player can type while the other characters act.</li>
+<li>The word lookup (<a href="../asm/55172.html">55172</a>) and the parser (<a href="../asm/53363.html">53363</a>), which turn the typed line into word codes for the BASIC program.</li>
+<li>The text window (<a href="../asm/23760.html">23760</a> and <a href="../asm/55019.html">55019</a>).</li>
+<li>The graphics interpreter (<a href="../asm/63407.html">63407</a>), which draws the scenery and animates the characters. See <a href="graphics_commands.html">Graphics commands</a>.</li>
+</ul>
+</div>
+<div class="paragraph">
+The BASIC program keeps the addresses of these routines in variables:
+rad=53350, syntad=53363, ioad=54413, priad=55019, fad=53939, tokad=54113,
+brkad=54749 and gi=63407. The line numbers of its subroutines are kept in variables too (for example gx=15, pr=5010 and gm=7100). Small numbers are also written as variables (l=1, z=2, k3=3 and so on up to z0=20), which saves memory.
+</div>
+</div>
+<div><span id="map"></span></div>
+<div class="box box-2">
+<div class="box-title">Memory map</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Address</th>
+<th colspan="1" rowspan="1">Length</th>
+<th colspan="1" rowspan="1">Contents</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/16384.html">16384</a></td>
+<td class="" colspan="1" rowspan="1">6,912</td>
+<td class="" colspan="1" rowspan="1">Loading screen</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">23296</td>
+<td class="" colspan="1" rowspan="1">459</td>
+<td class="" colspan="1" rowspan="1">Printer buffer, system variables and channel information (not part of the disassembly)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/23755.html">23755</a></td>
+<td class="" colspan="1" rowspan="1">103</td>
+<td class="" colspan="1" rowspan="1">BASIC line 1: a REM statement holding machine code (4 bytes of line number and length, then 99 bytes of text)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/23858.html">23858</a></td>
+<td class="" colspan="1" rowspan="1">20,520</td>
+<td class="" colspan="1" rowspan="1">The rest of the BASIC program (lines <a href="basic_listing.html#l10">10</a>-<a href="basic_listing.html#l9918">9918</a>)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/44378.html">44378</a></td>
+<td class="" colspan="1" rowspan="1">7,833</td>
+<td class="" colspan="1" rowspan="1">BASIC variables</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">52211</td>
+<td class="" colspan="1" rowspan="1">1,139</td>
+<td class="" colspan="1" rowspan="1">Free memory up to the CLEAR address 53349 (not part of the disassembly)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/53350.html">53350</a></td>
+<td class="" colspan="1" rowspan="1">13</td>
+<td class="" colspan="1" rowspan="1">Parser results</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/53363.html">53363</a></td>
+<td class="" colspan="1" rowspan="1">352</td>
+<td class="" colspan="1" rowspan="1">Parser</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/53715.html">53715</a></td>
+<td class="" colspan="1" rowspan="1">698</td>
+<td class="" colspan="1" rowspan="1">Line editor and parser workspace</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/54413.html">54413</a></td>
+<td class="" colspan="1" rowspan="1">1,490</td>
+<td class="" colspan="1" rowspan="1">Line editor, word lookup and text printer</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/55903.html">55903</a></td>
+<td class="" colspan="1" rowspan="1">7,550</td>
+<td class="" colspan="1" rowspan="1">Graphics routines and data</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/63453.html">63453</a></td>
+<td class="" colspan="1" rowspan="1">44</td>
+<td class="" colspan="1" rowspan="1">Graphics command jump table</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/63497.html">63497</a></td>
+<td class="" colspan="1" rowspan="1">1,619</td>
+<td class="" colspan="1" rowspan="1">More graphics routines and data</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/65116.html">65116</a></td>
+<td class="" colspan="1" rowspan="1">13</td>
+<td class="" colspan="1" rowspan="1">Author credit</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/65129.html">65129</a></td>
+<td class="" colspan="1" rowspan="1">184</td>
+<td class="" colspan="1" rowspan="1">Interrupt routine</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><a href="../asm/65313.html">65313</a></td>
+<td class="" colspan="1" rowspan="1">223</td>
+<td class="" colspan="1" rowspan="1">Unused</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="input"></span></div>
+<div class="box box-1">
+<div class="box-title">Input</div>
+<div class="paragraph">
+The routine at <a href="../asm/54413.html">54413</a> switches to interrupt mode 2. Every interrupt runs the
+ROM keyboard scan and then <a href="../asm/65129.html">65129</a>, which hands a new key to the line editor
+(<a href="../asm/54571.html">54571</a>). Letters are inserted at the cursor. The cursor keys, DELETE and EDIT work as in BASIC, except that EDIT clears the line (and keeps it so that it can be recalled). When
+ENTER is pressed, <a href="../asm/55172.html">55172</a> converts each word of the line to lower case and
+looks it up in the vocabulary array d$ (<a href="../asm/55607.html">55607</a>). If a word is not found, it
+is shown on a red background (<a href="../asm/55496.html">55496</a>) and the line stays on screen to be
+corrected. Otherwise the word codes go to the token buffer at <a href="../asm/53715.html#54113">54113</a> and bit 1 of the flag byte at <a href="../asm/53715.html#53939">53939</a> (fad) is set. The BASIC program checks PEEK fad between the actions of the other characters, so a new command interrupts them. Line <a href="basic_listing.html#l100">100</a> then calls the parser with USR syntad.
+</div>
+</div>
+<div><span id="text"></span></div>
+<div class="box box-2">
+<div class="box-title">Text</div>
+<div class="paragraph">
+Messages are built in BASIC with the help of user-defined functions: for example, FN t$ adds "the" and FN a$ adds "a", "an" or "some". Line <a href="basic_listing.html#l5010">5010</a> prints them. It breaks each message into lines of 32 characters, scrolls the 640-character buffer n$ with <a href="../asm/23760.html">23760</a>, and prints the new line with <a href="../asm/55019.html">55019</a>.
+</div>
+</div>
+<div><span id="random"></span></div>
+<div class="box box-1">
+<div class="box-title">Random numbers</div>
+<div class="paragraph">
+The game logic uses the BASIC RND function. Several lines call RANDOMIZE with
+no argument, which reseeds from the frame counter. Line <a href="basic_listing.html#l7010">7010</a>, which draws the scenery, first does RANDOMIZE h*ln*k5 (the location number times 500). So the random details of a location's picture come out nearly the same on every visit (see <a href="facts.html#scenery">Nearly the same scenery on every visit</a>). The
+scenery drawing code also has its own generator, a 31-bit shift register
+(<a href="../asm/55988.html">55988</a>), which <a href="../asm/56885.html">56885</a> seeds from the two nibbles of the location number.
+</div>
+</div>
+<div><span id="method"></span></div>
+<div class="box box-2">
+<div class="box-title">How this disassembly was made</div>
+<div class="paragraph">
+The tape was loaded into a snapshot with SkoolKit's tap2sna.py. The game was then played in SkoolKit's C simulator with scripted keypresses over several sessions, and every executed address was recorded. Branches were then followed from those addresses, and from the entries of the three jump tables, without running the code. Routines that read parameter bytes placed after the CALL
+instruction (<a href="../asm/56027.html">56027</a>, <a href="../asm/56286.html">56286</a>, <a href="../asm/57040.html">57040</a>, <a href="../asm/57463.html">57463</a> and <a href="../asm/57670.html">57670</a>) were taken into
+account. Of the 4,418 instructions found, 3,651 were executed in play.
+</div>
+<div class="paragraph">
+The titles, descriptions and nearly all of the instruction comments were written from reading the code. A few hundred single steps (such as RLCA or INC HL inside a commented group) have comments made by rules, which name the registers, memory locations and routines involved. The graphics were checked by
+calling the graphics interpreter in the simulator with the same command strings
+the BASIC program sends (see the <a href="../graphics/pictures.html">pictures</a>).
+</div>
+</div>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

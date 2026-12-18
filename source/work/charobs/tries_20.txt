@@ -1,0 +1,1 @@
+TRIES 20 Nasher arrivals 65 of 100 tries in total 5689 arrivals per try 0.011425558094568465

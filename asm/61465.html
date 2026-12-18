@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61465</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61465</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61420.html">61420</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61465">Map</a></td>
+<td class="next">
+Next: <a href="61613.html">61613</a>
+</td>
+</tr>
+</table>
+<div class="description">61465: Turn a character to face left or right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Mirrors the sprites of the character (<a href="56793.html">56793</a>) if its facing direction differs from C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61465"></span>61465</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=facing wanted</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61466"></span>61466</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61469"></span>61469</td>
+<td class="instruction">LD HL,(<a href="61416.html">61416</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61472"></span>61472</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the number of entries in the first list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61473"></span>61473</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=that number</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61474"></span>61474</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61475"></span>61475</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the offset byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61476"></span>61476</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=object sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61477"></span>61477</td>
+<td class="instruction">LD IX,<a href="60300.html">60300</a></td>
+<td class="comment-1" rowspan="1">Point IX at the object sprite table</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61481"></span>61481</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="1">D=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61483"></span>61483</td>
+<td class="instruction">ADD IX,DE</td>
+<td class="comment-1" rowspan="1">Point IX at the entry for this sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61485"></span>61485</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61487"></span>61487</td>
+<td class="instruction">AND (IX+0)</td>
+<td class="comment-1" rowspan="1">A=facing of this sprite (bit 0)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61490"></span>61490</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Is it facing the right way already?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61491"></span>61491</td>
+<td class="instruction">JR Z,61524</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61493"></span>61493</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61494"></span>61494</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61495"></span>61495</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="1">A=254</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61497"></span>61497</td>
+<td class="instruction">AND (IX+0)</td>
+<td class="comment-1" rowspan="1">Keep bits 1-7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61500"></span>61500</td>
+<td class="instruction">ADD A,C</td>
+<td class="comment-1" rowspan="1">Set bit 0 to the new facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61501"></span>61501</td>
+<td class="instruction">LD (IX+0),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61504"></span>61504</td>
+<td class="instruction">LD HL,<a href="60348.html">60348</a></td>
+<td class="comment-1" rowspan="1">Point HL at the sprite pool</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61507"></span>61507</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="1">DE=sprite number*4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61509"></span>61509</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Shift the sprite number into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61511"></span>61511</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="1">Shift the sprite number left again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61513"></span>61513</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Shift the top bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61515"></span>61515</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite (8 bytes each)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61516"></span>61516</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the sprite number again: DE*8 in total, so HL points at the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61517"></span>61517</td>
+<td class="instruction">LD B,1</td>
+<td class="comment-1" rowspan="1">B=1 sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61519"></span>61519</td>
+<td class="instruction">CALL <a href="56793.html">56793</a></td>
+<td class="comment-1" rowspan="1">Mirror it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61522"></span>61522</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61523"></span>61523</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pointer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61524"></span>61524</td>
+<td class="instruction">DJNZ 61474</td>
+<td class="comment-1" rowspan="1">Do the whole first list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61526"></span>61526</td>
+<td class="instruction">LD B,C</td>
+<td class="comment-1" rowspan="1">B=facing wanted</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61527"></span>61527</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61530"></span>61530</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61531"></span>61531</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61532"></span>61532</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: the facing it had</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61534"></span>61534</td>
+<td class="instruction">LD (<a href="61247.html#61248">61248</a>),A</td>
+<td class="comment-1" rowspan="1">Remember it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61537"></span>61537</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61538"></span>61538</td>
+<td class="instruction">AND 254</td>
+<td class="comment-1" rowspan="1">Keep bits 1-7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61540"></span>61540</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Set bit 0 to the new facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61541"></span>61541</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61542"></span>61542</td>
+<td class="instruction">LD HL,(<a href="61416.html">61416</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61545"></span>61545</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=first byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61546"></span>61546</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61547"></span>61547</td>
+<td class="instruction">RRA</td>
+<td class="comment-1" rowspan="1">A=body type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61548"></span>61548</td>
+<td class="instruction">CALL <a href="61420.html">61420</a></td>
+<td class="comment-1" rowspan="1">Get the limb sprite set for it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61551"></span>61551</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61552"></span>61552</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=first byte of the definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61553"></span>61553</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: the facing of the limb sprites</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61555"></span>61555</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1">Is it the facing wanted?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61556"></span>61556</td>
+<td class="instruction">JR NZ,61562</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61558"></span>61558</td>
+<td class="instruction">LD HL,(<a href="61366.html#61367">61367</a>)</td>
+<td class="comment-1" rowspan="1">Restore the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61561"></span>61561</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61562"></span>61562</td>
+<td class="instruction">LD A,254</td>
+<td class="comment-1" rowspan="1">A=254</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61564"></span>61564</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1">Keep bits 1-7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61565"></span>61565</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Set bit 0 to the new facing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61566"></span>61566</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61567"></span>61567</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the number of body parts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61568"></span>61568</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=that number</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61569"></span>61569</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="1">A=128</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61571"></span>61571</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the offset of the next part</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61572"></span>61572</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="1">Flip the sign of its x offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61573"></span>61573</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61574"></span>61574</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61575"></span>61575</td>
+<td class="instruction">DJNZ 61569</td>
+<td class="comment-1" rowspan="1">Do all the body parts</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61577"></span>61577</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next entry of the second (limb) list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61578"></span>61578</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">A=3</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61580"></span>61580</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1">A=entry type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61581"></span>61581</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61582"></span>61582</td>
+<td class="instruction">JR Z,61601</td>
+<td class="comment-1" rowspan="1">Jump at the end of the list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61584"></span>61584</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Is it type 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61585"></span>61585</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="1">A=128</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61587"></span>61587</td>
+<td class="instruction">JR NZ,61595</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61589"></span>61589</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="1">Flip the sign of the x offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61590"></span>61590</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61591"></span>61591</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61592"></span>61592</td>
+<td class="instruction">JP 61577</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61595"></span>61595</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="1">Flip the sign of the x offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61596"></span>61596</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61597"></span>61597</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the extra bytes of this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61598"></span>61598</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61599"></span>61599</td>
+<td class="instruction">JR 61591</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61601"></span>61601</td>
+<td class="instruction">LD A,(<a href="57141.html#57143">57143</a>)</td>
+<td class="comment-1" rowspan="1">A=number of sprites in the set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61604"></span>61604</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=that number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61605"></span>61605</td>
+<td class="instruction">LD HL,(<a href="57141.html">57141</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61608"></span>61608</td>
+<td class="instruction">CALL <a href="56793.html">56793</a></td>
+<td class="comment-1" rowspan="1">Mirror all the limb sprites</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61611"></span>61611</td>
+<td class="instruction">JR 61558</td>
+<td class="comment-1" rowspan="1">Finish</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61420.html">61420</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61465">Map</a></td>
+<td class="next">
+Next: <a href="61613.html">61613</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

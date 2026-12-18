@@ -1,0 +1,1 @@
+CALIB frames 3000 visits to line 4010 77 frames per try 38.96103896103896 frames per pass of ten tries 389.61038961038963

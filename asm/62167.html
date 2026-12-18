@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62167</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62167</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62138.html">62138</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62167">Map</a></td>
+<td class="next">
+Next: <a href="62188.html">62188</a>
+</td>
+</tr>
+</table>
+<div class="description">62167: Turn an object sprite to face left or right</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Mirrors the object sprite (<a href="56793.html">56793</a>) and flips its facing bit if the facing differs from A.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62167"></span>62167</td>
+<td class="instruction">LD HL,(<a href="62035.html">62035</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the entry in the sprite pool index</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62170"></span>62170</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=facing wanted</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62171"></span>62171</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62172"></span>62172</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: the facing now</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62174"></span>62174</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1">Is it the facing wanted?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62175"></span>62175</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62176"></span>62176</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62177"></span>62177</td>
+<td class="instruction">XOR 1</td>
+<td class="comment-1" rowspan="1">Flip the facing bit</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62179"></span>62179</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62180"></span>62180</td>
+<td class="instruction">LD HL,(<a href="62035.html#62037">62037</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62183"></span>62183</td>
+<td class="instruction">LD B,1</td>
+<td class="comment-1" rowspan="1">B=1 sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62185"></span>62185</td>
+<td class="instruction">JP <a href="56793.html">56793</a></td>
+<td class="comment-1" rowspan="1">Mirror it</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62138.html">62138</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62167">Map</a></td>
+<td class="next">
+Next: <a href="62188.html">62188</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

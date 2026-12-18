@@ -1,0 +1,30 @@
+lisx{^+0}t
+wh{^+5}{^+5}{^+8}{^+8}o
+go nrth{^+5}{^+5}{^+5}{^+0}{^+8}o{^+8}{^+8}
+{^+6}{^+7}
+{^+2}
+{^+3}{^+4}
+{^+9}
+Odin{$+n} go north
+Loki{$+n} get food
+Thor{$+n} hit Loki
+Idun{$+n} give food to me
+get crown
+get 5 crowns
+drop crown
+eat
+drink
+l
+open chest
+get key
+unlock chest with key
+get jewel from chest
+list
+attack Thor
+go east
+go east
+go east
+go south
+go south
+l
+where

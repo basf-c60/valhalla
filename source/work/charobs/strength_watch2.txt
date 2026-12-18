@@ -1,0 +1,85 @@
+BEFORE Loki (71, 207, ['axe', 'shield', 'helmet']) floor objects on the map 218
+CHG 40769 Loki 207 -> 175 | at 71 | player at 71 | recent lines [15, 1390, 1370, 1372, 3380, 3385, 3360]
+STR 20 Loki 207 -> 175 |  | at 71
+CHG 40779 Thor 144 -> 112 | at 71 | player at 71 | recent lines [15, 1390, 1370, 1372, 3380, 3385, 3360, 1372, 3380, 3385, 3360, 1372]
+TXT 30 Thor attacks Loki.
+STR 30 Thor 144 -> 112 | Thor attacks Loki. | at 71
+TXT 40 Loki refuses to attack Skadi. Thor drinks the wine. Loki eats the food. Thor eats the food. Thor eats the food. Thor attacks Loki. Thor kills Loki. Loki arrives. Idun eats the food. Thor attacks Loki.
+TXT 1310 Idun attacks Loki.
+CHG 43103 Loki 175 -> 143 | at 71 | player at 71 | recent lines [1380, 15, 1380, 15, 1390, 1370, 1372, 1374, 1376, 3380, 3385, 3360]
+STR 2350 Loki 175 -> 143 |  | at 71
+TXT 2370 Loki kills Idun.
+TXT 3260 Skadi attacks Loki.
+CHG 44041 Skadi 175 -> 170 | at 71 | player at 71 | recent lines [5065, 5055, 5007, 5010, 5020, 5021, 4420, 5450, 5455, 3380, 3385, 3360]
+STR 3290 Skadi 175 -> 170 |  | at 71
+CHG 44850 Loki 143 -> 111 | at 71 | player at 71 | recent lines [15, 1380, 15, 1380, 15, 1390, 1370, 1372, 3380, 3385, 3360, 1372]
+STR 4100 Loki 143 -> 111 |  | at 71
+CHG 44859 Skadi 170 -> 138 | at 71 | player at 71 | recent lines [15, 1390, 1370, 1372, 3380, 3385, 3360, 1372, 3380, 3385, 3360, 1372]
+TXT 4110 Skadi attacks Loki.
+STR 4110 Skadi 170 -> 138 | Skadi attacks Loki. | at 71
+TXT 4120 Thor eats the food. Thor attacks Loki. Thor kills Loki. Loki arrives. Idun eats the food. Thor attacks Loki. Thor defeats Loki. Loki leaves. Loki arrives. Skadi asks Loki to eat the food. Loki refuses
+CHG 45675 Thor 112 -> 107 | at 71 | player at 71 | recent lines [4057, 4060, 4070, 4205, 4220, 4223, 4225, 5450, 5455, 3380, 3385, 3360]
+STR 4920 Thor 112 -> 107 |  | at 71
+TXT 7100 Thor attacks Loki.
+CHG 47881 Thor 107 -> 102 | at 71 | player at 71 | recent lines [5065, 5055, 5007, 5010, 5020, 5021, 4420, 5450, 5455, 3380, 3385, 3360]
+STR 7130 Thor 107 -> 102 |  | at 71
+CHG 48926 Thor 102 -> 70 | at 71 | player at 71 | recent lines [1380, 15, 1380, 15, 1390, 1370, 1372, 1374, 3380, 3385, 3360, 1374]
+STR 8170 Thor 102 -> 70 |  | at 71
+CHG 48937 Loki 111 -> 47 | at 71 | player at 71 | recent lines [1390, 1370, 1372, 1374, 3380, 3385, 3360, 1374, 3380, 3385, 3360, 1374]
+STR 8180 Loki 111 -> 47 |  | at 71
+TXT 8200 Thor defeats Loki.
+TXT 8760 Loki leaves.
+CHG 51356 Skadi 138 -> 133 | at 71 | player at 71 | recent lines [4050, 4055, 4057, 4070, 4205, 4223, 4225, 5450, 5455, 3380, 3385, 3360]
+STR 10600 Skadi 138 -> 133 |  | at 71
+CHG 53980 Skadi 133 -> 128 | at 71 | player at 71 | recent lines [5055, 5007, 5010, 5020, 5021, 4520, 4530, 5450, 5455, 3380, 3385, 3360]
+STR 13230 Skadi 133 -> 128 |  | at 71
+CHG 54582 Skadi 128 -> 123 | at 71 | player at 71 | recent lines [7101, 7102, 5675, 5690, 5692, 1770, 1786, 5450, 5455, 3380, 3385, 3360]
+STR 13830 Skadi 128 -> 123 |  | at 71
+CHG 54666 Thor 70 -> 65 | at 71 | player at 71 | recent lines [1418, 7320, 15, 1418, 3210, 3220, 1790, 5450, 5455, 3380, 3385, 3360]
+STR 13910 Thor 70 -> 65 |  | at 71
+CHG 56600 Thor 65 -> 60 | at 71 | player at 71 | recent lines [4050, 4055, 4057, 4060, 4070, 4310, 4320, 5450, 5455, 3380, 3385, 3360]
+STR 15850 Thor 65 -> 60 |  | at 71
+TXT 15970 Loki leaves. Loki arrives. Skadi asks Loki to eat the food. Loki refuses to eat the food. Idun eats the food. Loki eats the food. Skadi eats the food. Thor attacks Loki. The fight is drawn. Idun attac
+CHG 56994 Skadi 123 -> 118 | at 71 | player at 71 | recent lines [5020, 5021, 5016, 5010, 5020, 5021, 4530, 5450, 5455, 3380, 3385, 3360]
+STR 16240 Skadi 123 -> 118 |  | at 71
+CHG 57635 Skadi 118 -> 113 | at 71 | player at 71 | recent lines [15, 7050, 7820, 5692, 5694, 1770, 1786, 5450, 5455, 3380, 3385, 3360]
+STR 16880 Skadi 118 -> 113 |  | at 71
+CHG 57739 Thor 60 -> 55 | at 71 | player at 71 | recent lines [1418, 7320, 15, 1418, 3210, 3220, 1790, 5450, 5455, 3380, 3385, 3360]
+STR 16990 Thor 60 -> 55 |  | at 71
+CHG 60229 Thor 55 -> 50 | at 71 | player at 71 | recent lines [4057, 4060, 4070, 4205, 4220, 4223, 4225, 5450, 5455, 3380, 3385, 3360]
+STR 19480 Thor 55 -> 50 |  | at 71
+CHG 62678 Thor 50 -> 45 | at 71 | player at 71 | recent lines [5020, 5021, 5016, 5010, 5020, 5021, 4530, 5450, 5455, 3380, 3385, 3360]
+STR 21930 Thor 50 -> 45 |  | at 71
+CHG 63061 Thor 45 -> 40 | at 71 | player at 71 | recent lines [7050, 15, 7050, 7820, 5692, 1770, 1786, 5450, 5455, 3380, 3385, 3360]
+STR 22310 Thor 45 -> 40 |  | at 71
+CHG 63164 Skadi 113 -> 108 | at 71 | player at 71 | recent lines [1418, 7320, 15, 1418, 3210, 3220, 1790, 5450, 5455, 3380, 3385, 3360]
+STR 22410 Skadi 113 -> 108 |  | at 71
+CHG 64021 Thor 40 -> 35 | at 71 | player at 71 | recent lines [4057, 4060, 4070, 4205, 4220, 4223, 4225, 5450, 5455, 3380, 3385, 3360]
+STR 23270 Thor 40 -> 35 |  | at 71
+CHG 64608 Thor 35 -> 67 | at 71 | player at 71 | recent lines [15, 7220, 7210, 3355, 3360]
+STR 23860 Thor 35 -> 67 |  | at 71
+CHG 65119 Skadi 108 -> 103 | at 71 | player at 71 | recent lines [4050, 4055, 4057, 4070, 4310, 4320, 5450, 5455, 3380, 3385, 3360]
+STR 24370 Skadi 108 -> 103 |  | at 71
+CHG 67838 Thor 67 -> 62 | at 71 | player at 71 | recent lines [4050, 4055, 4057, 4060, 4070, 4310, 4320, 5450, 5455, 3380, 3385, 3360]
+STR 27090 Thor 67 -> 62 |  | at 71
+TXT 27650 Skadi attacks Loki. The fight is drawn. Thor eats the food. Thor attacks Loki. Thor defeats Loki. Loki leaves. Skadi gets the jewel. Skadi gives the jewel to Thor. Thor drops the jewel. Skadi gives th
+CHG 68416 Loki 47 -> 207 | at 68 | player at 71 | recent lines [4010, 5750, 5755, 5760, 5010, 5020, 5021, 5760]
+STR 27660 Loki 47 -> 207 |  | at 68
+TXT 28280 Loki attacks you.
+CHG 69055 Loki 207 -> 202 | at 71 | player at 71 | recent lines [5065, 5055, 5007, 5010, 5020, 5021, 4420, 5450, 5455, 3380, 3385, 3360]
+STR 28300 Loki 207 -> 202 |  | at 71
+CHG 69876 Loki 202 -> 170 | at 71 | player at 71 | recent lines [15, 1380, 15, 1390, 1370, 1372, 1374, 1376, 3380, 3385, 3360, 1376]
+STR 29120 Loki 202 -> 170 |  | at 71
+TXT 29140 Loki kills you.
+TXT 30640 Skadi gets the jewel. Skadi gives the jewel to Thor. Thor drops the jewel. Skadi gives the fireball to Thor. Thor gets the jewel. Thor gives the lightning to Skadi. Thor drinks the wine. Thor asks Ska
+TXT 30820 Thor drops the jewel. Skadi gives the fireball to Thor. Thor gets the jewel. Thor gives the lightning to Skadi. Thor drinks the wine. Thor asks Skadi to drop the lightning. Skadi drops the lightning. 
+CHG 71882 Skadi 103 -> 175 | at 71 | player at 30 | recent lines [5510, 5512, 5515, 5525, 5526, 5750, 5755, 5760, 5010, 5020, 5021, 5760]
+STR 31130 Skadi 103 -> 175 |  | at 71
+TXT 34150 Thor. Thor gets the jewel. Thor gives the lightning to Skadi. Thor drinks the Thor drinks the wine. Thor asks Skadi to drop the lightning. Skadi drops the lightning. Thor drops the jewel. Loki arrives
+TXT 34160 Thor. Thor gets the jewel. Thor gives the lightning to Skadi. Thor drinks the wine. Thor asks Skadi to drop the lightning. Skadi drops the lightning. Thor drops the jewel. Loki arrives. Loki attacks y
+TXT 35780 Skadi. Thor drinks the wine. Thor asks Skadi to drop the lightning. Skadi drops the lightning. Thor drops the jewel. Loki arrives. Loki attacks you. Loki kills you. You are in Hel's hall, which is in 
+CHG 77923 Skadi 175 -> 170 | at 30 | player at 30 | recent lines [4055, 4057, 4070, 4205, 4222, 4223, 4225, 5450, 5455, 3380, 3385, 3360]
+STR 37170 Skadi 175 -> 170 |  | at 30
+TXT 39090 lightning. Skadi drops the lightning. Thor drops the jewel. Loki arrives. Loki attacks you. Loki kills you. You are in Hel's hall, which is in Hell. ^you Skadi arrives. Heimdal arrives. Skadi asks Hei
+TXT 39110 Skadi drops the lightning. Thor drops the jewel. Loki arrives. Loki attacks you. Loki kills you. You are in Hel's hall, which is in Hell. ^you Skadi arrives. Heimdal arrives. Skadi asks Heimdal to eat
+(1, 'go east', 71, 150, 'Idun asks Loki to attack Skadi. Loki refuses to attack Skadi. Thor drinks the wine. Loki eats the food. Thor eats the food. Thor eats the food. Thor attacks Loki. Thor kills Loki. Loki arrives. Idun eats the food. Thor attacks Loki. Thor defeats Loki. Loki leaves. Loki arrives. Skadi asks Loki to eat the food. Loki refuses to eat the food. Idun eats the food. Loki eats the food. Skadi eats the food. Thor attacks Loki.')

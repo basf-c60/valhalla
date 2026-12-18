@@ -1,0 +1,17 @@
+TRADE2 28 Snor sell | try 1 | f 6.0 value 50 expected 40 | player [] 1 crowns | char ['jewel'] -40 crowns | weights 0 0 1 1 | jewels in game 33 | You ask Snor to buy the jewel from you. Snor accepts. You take 40 crowns.
+TRADE2 28 Snor give | try 1 | f 6.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 33 | Snor takes the jewel.
+TRADE2 28 Snor buy | try 1 | f 6.0 value 50 expected 59.375 | player ['jewel'] -2000 crowns | char [] 28 crowns | weights 1 1 0 0 | jewels in game 33 | Snor accepts. You take the jewel.
+TRADE2 29 Glut sell | try 2 | f 7.0 value 50 expected 39 | player [] 1 crowns | char ['jewel'] -39 crowns | weights 0 0 1 1 | jewels in game 31 | You ask Glut to buy the jewel from you. Glut accepts. You take 39 crowns.
+TRADE2 29 Glut give | try 1 | f 7.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 31 | Glut takes the jewel.
+TRADE2 29 Glut buy | try 1 | f 7.0 value 50 expected 60.9375 | player ['jewel'] -2000 crowns | char [] 29 crowns | weights 1 1 0 0 | jewels in game 31 | Glut accepts. You take the jewel.
+TRADE2 30 Grunt sell | try 8 | f 10.0 value 50 expected 34 | player ['jewel'] 0 crowns | char [] 0 crowns | weights 1 1 0 0 | jewels in game 31 | You ask Grunt to buy the jewel from you. Grunt refuses to buy the jewel from you.
+TRADE2 30 Grunt give | try 1 | f 10.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 31 | Grunt takes the jewel.
+TRADE2 30 Grunt buy | try 1 | f 10.0 value 50 expected 65.625 | player ['jewel'] -2000 crowns | char [] 30 crowns | weights 1 1 0 0 | jewels in game 31 | Grunt accepts. You take the jewel.
+TRADE2 31 Krank sell | try 8 | f 13.0 value 50 expected 29 | player ['jewel'] 0 crowns | char [] 0 crowns | weights 1 1 0 0 | jewels in game 31 | You ask Krank to buy the jewel from you. Krank refuses to buy the jewel from you.
+TRADE2 31 Krank give | try 1 | f 13.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 31 | Krank takes the jewel.
+TRADE2 31 Krank buy | try 1 | f 13.0 value 50 expected 70.3125 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 31 | Krank refuses to sell.
+TRADE2 32 Klout sell | try 1 | f 2.0 value 50 expected 46 | player [] 1 crowns | char ['jewel'] -46 crowns | weights 0 0 1 1 | jewels in game 32 | You ask Klout to buy the jewel from you. Klout accepts. You take 46 crowns.
+TRADE2 32 Klout give | try 1 | f 2.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 32 | Klout takes the jewel.
+TRADE2 32 Klout buy | try 1 | f 2.0 value 50 expected 53.125 | player ['jewel'] -2000 crowns | char [] 32 crowns | weights 1 1 0 0 | jewels in game 32 | Klout accepts. You take the jewel.
+TRADE2 33 Leer sell | try 8 | f 11.0 value 50 expected 32 | player ['jewel'] 0 crowns | char [] 0 crowns | weights 1 1 0 0 | jewels in game 31 | You ask Leer to buy the jewel from you. Leer refuses to buy the jewel from you.
+TRADE2 33 Leer give | try 1 | f 11.0 value 50 expected 0 | player [] 0 crowns | char ['jewel'] 0 crowns | weights 0 0 1 1 | jewels in game 31 | Leer takes the jewel.

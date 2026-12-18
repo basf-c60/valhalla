@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64965</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64965</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64919.html">64919</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64965">Map</a></td>
+<td class="next">
+Next: <a href="65031.html">65031</a>
+</td>
+</tr>
+</table>
+<div class="description">64965: Feature 6: a shut cupboard</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A hall with a cupboard draws it shut (feature 6) when the player arrives. When the cupboard is opened or closed, line <a href="../reference/basic_listing.html#l1980">1980</a> sends the old state and then the new one. The cupboard pictures clear their area before drawing, so the second picture simply replaces the first.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64965"></span>64965</td>
+<td class="instruction">LD A,3</td>
+<td class="comment-1" rowspan="1">A=3: the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64967"></span>64967</td>
+<td class="instruction">CALL <a href="61708.html">61708</a></td>
+<td class="comment-1" rowspan="1">Work out the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64970"></span>64970</td>
+<td class="instruction">CALL <a href="56962.html">56962</a></td>
+<td class="comment-1" rowspan="1">Convert it to a cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64973"></span>64973</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="1">H=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64974"></span>64974</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="1">L=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64975"></span>64975</td>
+<td class="instruction">LD A,(<a href="57141.html#57148">57148</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery colour 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64978"></span>64978</td>
+<td class="instruction">LD DE,258</td>
+<td class="comment-1" rowspan="1">D=2 rows, E=2 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64981"></span>64981</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64982"></span>64982</td>
+<td class="instruction">CALL <a href="57131.html">57131</a></td>
+<td class="comment-1" rowspan="1">Colour the cells and clear them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64985"></span>64985</td>
+<td class="instruction">CALL <a href="56689.html">56689</a></td>
+<td class="comment-1" rowspan="1">Select OR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64988"></span>64988</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64989"></span>64989</td>
+<td class="instruction">LD DE,257</td>
+<td class="comment-1" rowspan="1">D=2 rows, E=1 column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64992"></span>64992</td>
+<td class="instruction">LD A,(<a href="57141.html#57149">57149</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery colour 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64995"></span>64995</td>
+<td class="instruction">CALL <a href="57131.html">57131</a></td>
+<td class="comment-1" rowspan="1">Colour the door</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64998"></span>64998</td>
+<td class="instruction">LD HL,<a href="64317.html#64323">64323</a></td>
+<td class="comment-1" rowspan="1">HL=64323</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65001"></span>65001</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Return to <a href="64317.html#64323">64323</a> to draw the sprite list</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65002"></span>65002</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65005"></span>65005</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Bits 0 and 1: the style</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65007"></span>65007</td>
+<td class="instruction">JR Z,65019</td>
+<td class="comment-1" rowspan="1">Style 0?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65009"></span>65009</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Style 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65010"></span>65010</td>
+<td class="instruction">JR Z,65023</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65012"></span>65012</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Style 2?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65013"></span>65013</td>
+<td class="instruction">JR Z,65027</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65015"></span>65015</td>
+<td class="instruction">LD HL,60788</td>
+<td class="comment-1" rowspan="1">Style 3: the list at 60788</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65018"></span>65018</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65019"></span>65019</td>
+<td class="instruction">LD HL,<a href="60635.html#60731">60731</a></td>
+<td class="comment-1" rowspan="1">Style 0: the list at <a href="60635.html#60731">60731</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="65022"></span>65022</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65023"></span>65023</td>
+<td class="instruction">LD HL,60750</td>
+<td class="comment-1" rowspan="1">Style 1: the list at 60750</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65026"></span>65026</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="65027"></span>65027</td>
+<td class="instruction">LD HL,60769</td>
+<td class="comment-1" rowspan="1">Style 2: the list at 60769</td>
+</tr>
+<tr>
+<td class="address-1"><span id="65030"></span>65030</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64919.html">64919</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64965">Map</a></td>
+<td class="next">
+Next: <a href="65031.html">65031</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

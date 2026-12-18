@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62747</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62747</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62670.html">62670</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62747">Map</a></td>
+<td class="next">
+Next: <a href="62754.html">62754</a>
+</td>
+</tr>
+</table>
+<div class="description">62747: Clear the ink of a cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reached only through the JP instruction that graphics command 12 (<a href="62670.html">62670</a>) writes into <a href="62837.html#62847">62847</a> for the last fading step. Keeps the paper and brightness bits of the attribute and sets the ink to black.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62747"></span>62747</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62748"></span>62748</td>
+<td class="instruction">AND 56</td>
+<td class="comment-1" rowspan="1">Keep the paper (bits 3-5)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62750"></span>62750</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it with black ink</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62751"></span>62751</td>
+<td class="instruction">JP <a href="62837.html#62863">62863</a></td>
+<td class="comment-1" rowspan="1">Return via <a href="62837.html">62837</a></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62670.html">62670</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62747">Map</a></td>
+<td class="next">
+Next: <a href="62754.html">62754</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

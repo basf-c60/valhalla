@@ -1,0 +1,11 @@
+AT 39 present [3, 4]
+EV 1200 39 Thor gets the jewel.
+EV 1900 39 Thor drops the jewel.
+EV 3500 39 Odin drinks the wine.
+EV 4600 39 Thor gives the ring to you.
+EV 11600 39 Thor gets the jewel.
+EV 12900 39 Thor drops the key.
+EV 14000 39 Odin eats the food.
+EV 16700 39 Thor drinks the wine.
+SOLO group [4, 3] frames 20000 polls with new text 8
+(1, 'go west', 39, 160, 'Thor eats the food. Thor gives the wine to Odin. Odin gives the wine to Thor. Thor drops the food. Odin gives the ring to Thor. Thor eats the food. Thor asks Odin to give the key to Thor. Thor gives the key to you. Odin gives the food to Thor. Thor asks Odin to eat the food. Odin eats the food. Thor drops the wine. Thor gives the ring to Odin. Odin drops the jewel. Thor gives the food to you. Odin gives the lightning to Thor. Thor drinks the wine. Odin gives the ring to Thor.')

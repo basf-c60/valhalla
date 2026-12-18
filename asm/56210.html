@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56210</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56210</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56208.html">56208</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56210">Map</a></td>
+<td class="next">
+Next: <a href="56234.html">56234</a>
+</td>
+</tr>
+</table>
+<div class="description">56210: Draw a vertical line down to row 127</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="59234.html">59234</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56210"></span>56210</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56211"></span>56211</td>
+<td class="instruction">LD (56225),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD C,255 instruction at <a href="56210.html#56224">56224</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56214"></span>56214</td>
+<td class="instruction">DEC D</td>
+<td class="comment-1" rowspan="1">D=D-1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56215"></span>56215</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56216"></span>56216</td>
+<td class="instruction">LD (56229),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 127 instruction at <a href="56210.html#56228">56228</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56219"></span>56219</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="1">Save the row in H</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56220"></span>56220</td>
+<td class="instruction">CALL <a href="56234.html">56234</a></td>
+<td class="comment-1" rowspan="1">Plot a pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56223"></span>56223</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="1">Restore the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56224"></span>56224</td>
+<td class="instruction">LD C,255</td>
+<td class="comment-1" rowspan="1">C=column (the operand is written by the instruction at <a href="56210.html#56211">56211</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56226"></span>56226</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1">Down one pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56227"></span>56227</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56228"></span>56228</td>
+<td class="instruction">CP 127</td>
+<td class="comment-1" rowspan="1">Has the bottom been reached? (the operand is written by the instruction at <a href="56210.html#56216">56216</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56230"></span>56230</td>
+<td class="instruction">JP NZ,56219</td>
+<td class="comment-1" rowspan="1">Plot the next pixel if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56233"></span>56233</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56208.html">56208</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56210">Map</a></td>
+<td class="next">
+Next: <a href="56234.html">56234</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

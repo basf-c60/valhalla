@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Commands in the BASIC program</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="BasicCommands">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Commands in the BASIC program</h1>
+<ul class="contents">
+<li><a href="#verbs">Verbs</a></li>
+<li><a href="#special">Commands</a></li>
+</ul>
+<div><span id="verbs"></span></div>
+<div class="box box-1">
+<div class="box-title">Verbs</div>
+<div class="paragraph">
+After the parser (<a href="../asm/53363.html">53363</a>) has filled in the sentence, line <a href="basic_listing.html#l8420">8420</a> calls the routine at line <a href="basic_listing.html#l5450">5450</a> (dov). This routine ends with GO TO VAL "50*v-4000", where v is the code of the verb. The other characters use the same routine for their own
+actions. A GO TO to a line that does not exist continues at the next line, so several verbs share code. "get" and "take" both reach line <a href="basic_listing.html#l1201">1201</a>; "hit", "attack" and "kill" reach line <a href="basic_listing.html#l1351">1351</a>; and "close" and "shut" reach line <a href="basic_listing.html#l2102">2102</a>.
+"unlock" and "lock" end up at "open" and "close".
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Word</th>
+<th colspan="1" rowspan="1">Code</th>
+<th colspan="1" rowspan="1">GO TO</th>
+<th colspan="1" rowspan="1">First line</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">go</td>
+<td class="" colspan="1" rowspan="1">101</td>
+<td class="centre" colspan="1" rowspan="1">1050</td>
+<td class="centre" colspan="1" rowspan="1">1055</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">offer</td>
+<td class="" colspan="1" rowspan="1">102</td>
+<td class="centre" colspan="1" rowspan="1">1100</td>
+<td class="centre" colspan="1" rowspan="1">1102</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">get</td>
+<td class="" colspan="1" rowspan="1">103</td>
+<td class="centre" colspan="1" rowspan="1">1150</td>
+<td class="centre" colspan="1" rowspan="1">1201</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">take</td>
+<td class="" colspan="1" rowspan="1">104</td>
+<td class="centre" colspan="1" rowspan="1">1200</td>
+<td class="centre" colspan="1" rowspan="1">1201</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">hit</td>
+<td class="" colspan="1" rowspan="1">105</td>
+<td class="centre" colspan="1" rowspan="1">1250</td>
+<td class="centre" colspan="1" rowspan="1">1351</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">attack</td>
+<td class="" colspan="1" rowspan="1">106</td>
+<td class="centre" colspan="1" rowspan="1">1300</td>
+<td class="centre" colspan="1" rowspan="1">1351</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">kill</td>
+<td class="" colspan="1" rowspan="1">107</td>
+<td class="centre" colspan="1" rowspan="1">1350</td>
+<td class="centre" colspan="1" rowspan="1">1351</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">drop</td>
+<td class="" colspan="1" rowspan="1">108</td>
+<td class="centre" colspan="1" rowspan="1">1400</td>
+<td class="centre" colspan="1" rowspan="1">1402</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">throw</td>
+<td class="" colspan="1" rowspan="1">109</td>
+<td class="centre" colspan="1" rowspan="1">1450</td>
+<td class="centre" colspan="1" rowspan="1">1452</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">jump</td>
+<td class="" colspan="1" rowspan="1">110</td>
+<td class="centre" colspan="1" rowspan="1">1500</td>
+<td class="centre" colspan="1" rowspan="1">1505</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">put</td>
+<td class="" colspan="1" rowspan="1">112</td>
+<td class="centre" colspan="1" rowspan="1">1600</td>
+<td class="centre" colspan="1" rowspan="1">1605</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">drink</td>
+<td class="" colspan="1" rowspan="1">114</td>
+<td class="centre" colspan="1" rowspan="1">1700</td>
+<td class="centre" colspan="1" rowspan="1">1705</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">give</td>
+<td class="" colspan="1" rowspan="1">115</td>
+<td class="centre" colspan="1" rowspan="1">1750</td>
+<td class="centre" colspan="1" rowspan="1">1752</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">buy</td>
+<td class="" colspan="1" rowspan="1">116</td>
+<td class="centre" colspan="1" rowspan="1">1800</td>
+<td class="centre" colspan="1" rowspan="1">1805</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">sell</td>
+<td class="" colspan="1" rowspan="1">117</td>
+<td class="centre" colspan="1" rowspan="1">1850</td>
+<td class="centre" colspan="1" rowspan="1">1856</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">eat</td>
+<td class="" colspan="1" rowspan="1">118</td>
+<td class="centre" colspan="1" rowspan="1">1900</td>
+<td class="centre" colspan="1" rowspan="1">1905</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">open</td>
+<td class="" colspan="1" rowspan="1">119</td>
+<td class="centre" colspan="1" rowspan="1">1950</td>
+<td class="centre" colspan="1" rowspan="1">1955</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">summon</td>
+<td class="" colspan="1" rowspan="1">120</td>
+<td class="centre" colspan="1" rowspan="1">2000</td>
+<td class="centre" colspan="1" rowspan="1">2002</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">close</td>
+<td class="" colspan="1" rowspan="1">121</td>
+<td class="centre" colspan="1" rowspan="1">2050</td>
+<td class="centre" colspan="1" rowspan="1">2102</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">shut</td>
+<td class="" colspan="1" rowspan="1">122</td>
+<td class="centre" colspan="1" rowspan="1">2100</td>
+<td class="centre" colspan="1" rowspan="1">2102</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">unlock</td>
+<td class="" colspan="1" rowspan="1">123</td>
+<td class="centre" colspan="1" rowspan="1">2150</td>
+<td class="centre" colspan="1" rowspan="1">2150</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">lock</td>
+<td class="" colspan="1" rowspan="1">124</td>
+<td class="centre" colspan="1" rowspan="1">2200</td>
+<td class="centre" colspan="1" rowspan="1">2200</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="special"></span></div>
+<div class="box box-2">
+<div class="box-title">Commands</div>
+<div class="paragraph">
+Words of class 7 are stored by the parser as the special command number sc,
+and line <a href="basic_listing.html#l100">100</a> does GO TO VAL "sc*50-700". So "l" and "r" (lines <a href="basic_listing.html#l5900">5900</a> and <a href="basic_listing.html#l5950">5950</a>)
+move the player left or right across the picture (lines <a href="basic_listing.html#l600">600</a> and <a href="basic_listing.html#l620">620</a>).
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Word</th>
+<th colspan="1" rowspan="1">Code</th>
+<th colspan="1" rowspan="1">GO TO</th>
+<th colspan="1" rowspan="1">First line</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">l</td>
+<td class="" colspan="1" rowspan="1">132</td>
+<td class="centre" colspan="1" rowspan="1">5900</td>
+<td class="centre" colspan="1" rowspan="1">5900</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">r</td>
+<td class="" colspan="1" rowspan="1">133</td>
+<td class="centre" colspan="1" rowspan="1">5950</td>
+<td class="centre" colspan="1" rowspan="1">5950</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">pause</td>
+<td class="" colspan="1" rowspan="1">134</td>
+<td class="centre" colspan="1" rowspan="1">6000</td>
+<td class="centre" colspan="1" rowspan="1">6020</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">save</td>
+<td class="" colspan="1" rowspan="1">135</td>
+<td class="centre" colspan="1" rowspan="1">6050</td>
+<td class="centre" colspan="1" rowspan="1">6050</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">list</td>
+<td class="" colspan="1" rowspan="1">136</td>
+<td class="centre" colspan="1" rowspan="1">6100</td>
+<td class="centre" colspan="1" rowspan="1">6100</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">who</td>
+<td class="" colspan="1" rowspan="1">138</td>
+<td class="centre" colspan="1" rowspan="1">6200</td>
+<td class="centre" colspan="1" rowspan="1">6200</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">load</td>
+<td class="" colspan="1" rowspan="1">139</td>
+<td class="centre" colspan="1" rowspan="1">6250</td>
+<td class="centre" colspan="1" rowspan="1">6255</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">print</td>
+<td class="" colspan="1" rowspan="1">140</td>
+<td class="centre" colspan="1" rowspan="1">6300</td>
+<td class="centre" colspan="1" rowspan="1">6300</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">noprint</td>
+<td class="" colspan="1" rowspan="1">141</td>
+<td class="centre" colspan="1" rowspan="1">6350</td>
+<td class="centre" colspan="1" rowspan="1">6350</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">copy</td>
+<td class="" colspan="1" rowspan="1">142</td>
+<td class="centre" colspan="1" rowspan="1">6400</td>
+<td class="centre" colspan="1" rowspan="1">6400</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">what</td>
+<td class="" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">6450</td>
+<td class="centre" colspan="1" rowspan="1">6450</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">where</td>
+<td class="" colspan="1" rowspan="1">144</td>
+<td class="centre" colspan="1" rowspan="1">6500</td>
+<td class="centre" colspan="1" rowspan="1">6500</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">help</td>
+<td class="" colspan="1" rowspan="1">145</td>
+<td class="centre" colspan="1" rowspan="1">6550</td>
+<td class="centre" colspan="1" rowspan="1">6550</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">how</td>
+<td class="" colspan="1" rowspan="1">146</td>
+<td class="centre" colspan="1" rowspan="1">6600</td>
+<td class="centre" colspan="1" rowspan="1">6610</td>
+</tr>
+</table>
+</div>
+</div>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

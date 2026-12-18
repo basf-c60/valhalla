@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54561</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54561</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54556.html">54556</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54561">Map</a></td>
+<td class="next">
+Next: <a href="54571.html">54571</a>
+</td>
+</tr>
+</table>
+<div class="description">54561: Print B characters from HL</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="54477.html">54477</a> and <a href="54513.html">54513</a>.
+</div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">B</td>
+<td class="register-desc">Number of characters</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Address of the characters</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54561"></span>54561</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=next character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54562"></span>54562</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move the pointer on</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54563"></span>54563</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54564"></span>54564</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54565"></span>54565</td>
+<td class="instruction">RST 16</td>
+<td class="comment-1" rowspan="1">Print the character</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54566"></span>54566</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54567"></span>54567</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54568"></span>54568</td>
+<td class="instruction">DJNZ 54561</td>
+<td class="comment-1" rowspan="1">Loop until all the characters have been printed</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54570"></span>54570</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54556.html">54556</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54561">Map</a></td>
+<td class="next">
+Next: <a href="54571.html">54571</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

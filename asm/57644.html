@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57644</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57644</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57642.html">57642</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57644">Map</a></td>
+<td class="next">
+Next: <a href="57670.html">57670</a>
+</td>
+</tr>
+</table>
+<div class="description">57644: Set up a building</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Chooses the colours of the building and whether it has stippled walls.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57644"></span>57644</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=building number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57645"></span>57645</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57648"></span>57648</td>
+<td class="instruction">AND 4</td>
+<td class="comment-1" rowspan="1">Keep the Hell colours flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57650"></span>57650</td>
+<td class="instruction">OR 128</td>
+<td class="comment-1" rowspan="1">Set bit 7: building colours chosen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57652"></span>57652</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the building number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57653"></span>57653</td>
+<td class="instruction">LD (<a href="57141.html#57151">57151</a>),A</td>
+<td class="comment-1" rowspan="1">Store the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57656"></span>57656</td>
+<td class="instruction">CALL <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">Next random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57659"></span>57659</td>
+<td class="instruction">LD A,(<a href="55984.html#55985">55985</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57662"></span>57662</td>
+<td class="instruction">AND 16</td>
+<td class="comment-1" rowspan="1">Bit 4: stippled walls or not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57664"></span>57664</td>
+<td class="instruction">LD (<a href="57458.html#57462">57462</a>),A</td>
+<td class="comment-1" rowspan="1">Store the stipple flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57667"></span>57667</td>
+<td class="instruction">JP <a href="57163.html#57179">57179</a></td>
+<td class="comment-1" rowspan="1">Choose the colours</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57642.html">57642</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57644">Map</a></td>
+<td class="next">
+Next: <a href="57670.html">57670</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

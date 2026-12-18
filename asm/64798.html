@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64798</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64798</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64782.html">64782</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64798">Map</a></td>
+<td class="next">
+Next: <a href="64859.html">64859</a>
+</td>
+</tr>
+</table>
+<div class="description">64798: Feature 11: a tall window</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sent by lines <a href="../reference/basic_listing.html#l7012">7012</a> and <a href="../reference/basic_listing.html#l7029">7029</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64798"></span>64798</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64801"></span>64801</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Bits 0 and 1: the style</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64803"></span>64803</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64804"></span>64804</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64805"></span>64805</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64806"></span>64806</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Fourth doubling: A=style*16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64807"></span>64807</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64808"></span>64808</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="1">D=0 so that DE=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64810"></span>64810</td>
+<td class="instruction">LD HL,<a href="60635.html#60667">60667</a></td>
+<td class="comment-1" rowspan="1">Point HL at the window sprites at <a href="60635.html#60667">60667</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="64813"></span>64813</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Choose one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64814"></span>64814</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64815"></span>64815</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="1">A=7: the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64817"></span>64817</td>
+<td class="instruction">CALL <a href="61708.html">61708</a></td>
+<td class="comment-1" rowspan="1">Work out the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64820"></span>64820</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64821"></span>64821</td>
+<td class="instruction">ADD A,16</td>
+<td class="comment-1" rowspan="1">Two cells higher</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64823"></span>64823</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64824"></span>64824</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64825"></span>64825</td>
+<td class="instruction">CALL <a href="56962.html">56962</a></td>
+<td class="comment-1" rowspan="1">Convert it to a cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64828"></span>64828</td>
+<td class="instruction">LD A,(<a href="57141.html#57148">57148</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery colour 1</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="64831"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="64734.html">64734</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64831"></span>64831</td>
+<td class="instruction">LD DE,513</td>
+<td class="comment-1" rowspan="1">D=2 rows, E=1 column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64834"></span>64834</td>
+<td class="instruction">LD H,B</td>
+<td class="comment-1" rowspan="1">H=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64835"></span>64835</td>
+<td class="instruction">LD L,C</td>
+<td class="comment-1" rowspan="1">L=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64836"></span>64836</td>
+<td class="instruction">CALL <a href="57131.html">57131</a></td>
+<td class="comment-1" rowspan="1">Colour the cells and clear them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64839"></span>64839</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64840"></span>64840</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the sprite address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64841"></span>64841</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64842"></span>64842</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64843"></span>64843</td>
+<td class="instruction">CALL <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw the top sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64846"></span>64846</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64847"></span>64847</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the sprite address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64848"></span>64848</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64849"></span>64849</td>
+<td class="instruction">SUB 8</td>
+<td class="comment-1" rowspan="1">One cell lower</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64851"></span>64851</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64852"></span>64852</td>
+<td class="instruction">LD DE,8</td>
+<td class="comment-1" rowspan="1">Eight bytes per sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64855"></span>64855</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the next sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64856"></span>64856</td>
+<td class="instruction">JP <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw the bottom sprite</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64782.html">64782</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64798">Map</a></td>
+<td class="next">
+Next: <a href="64859.html">64859</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+RINGLESS 1 to 1 | You have no ring.
+RING 1 expected 59 result 59 | You jump. You are in Midgard. ^you
+RING 2 expected 1 result 1 | You jump. You are in a cave in Hell. ^you
+RING 4 expected 59 result 59 | You jump. You are in Midgard. ^you
+RING 5 expected 24 result 24 | You jump. You are in a cave in Hell. ^you
+RING 6 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 8 expected 21 result 21 | You jump. You are in an icy waste in Hell. you^
+RING 9 expected 18 result 18 | You jump. You are in the mountains in Hell. ^you
+RING 10 expected 66 result 66 | You jump. You are in ElVinos, which is in Midgard. ^you
+RING 11 expected 22 result 22 | You jump. You are in a marsh in Hell. ^you
+RING 12 expected 19 result 19 | You jump. You are in Hell. ^you
+RING 14 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 16 expected 66 result 66 | You jump. You are in ElVinos, which is in Midgard. ^you
+RING 17 expected 66 result 66 | You jump. You are in ElVinos, which is in Midgard. ^you
+RING 19 expected 12 result 12 | You jump. You are in a cave in Hell. ^you
+RING 20 expected 46 result 46 | You jump. You are in a cave in Midgard. you^
+RING 23 expected 50 result 50 | You jump. You are in the mountains in Midgard. ^you
+RING 24 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 25 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 28 expected 10 result 10 | You jump. You are in a cave in Hell. ^you
+RING 29 expected 46 result 46 | You jump. You are in a cave in Midgard. you^
+RING 30 expected 48 result 48 | You jump. You are in Hellgate, which is in a marsh in Midgard. ^you
+RING 33 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 34 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 35 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 40 expected 6 result 6 | You jump. You are in a cave in Hell. ^you
+RING 41 expected 70 result 70 | You jump. You are in the mountains in Asgard. ^you
+RING 42 expected 43 result 43 | You jump. You are in an icy waste in Hell. ^you
+RING 43 expected 66 result 66 | You jump. You are in ElVinos, which is in Midgard. ^you
+RING 44 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 46 expected 31 result 31 | You jump. You are in an icy waste in Hell. ^you
+RING 49 expected 47 result 47 | You jump. You are in a marsh in Midgard. ^you
+RING 50 expected 21 result 21 | You jump. You are in an icy waste in Hell. ^you
+RING 51 expected 68 result 68 | You jump. You are in a marsh in Midgard. ^you
+RING 53 expected 56 result 56 | You jump. You are in a plain in Midgard. you^
+RING 55 expected 58 result 58 | You jump. You are in a plain in Midgard. ^you
+RING 56 expected 39 result 39 | You jump. You are in an icy waste in Hell. ^you
+RING 57 expected 21 result 21 | You jump. You are in an icy waste in Hell. ^you
+RING 58 expected 29 result 29 | You jump. You are in an icy waste in Hell. ^you
+RING 59 expected 1 result 1 | You jump. You are in a cave in Hell. ^you
+RING 60 expected 66 result 66 | You jump. You are in ElVinos, which is in Midgard. ^you
+RING 63 expected 9 result 9 | You jump. You are in a plain in Hell. ^you
+RING 64 expected 67 result 67 | You jump. You are in a forest in Midgard. ^you
+RING 65 expected 39 result 39 | You jump. You are in an icy waste in Hell. ^you
+RING 68 expected 48 result 48 | You jump. You are in Hellgate, which is in a marsh in Midgard. ^you
+RING 69 expected 51 result 51 | You jump. You are in an area of lakes in Asgard. ^you
+RING 70 expected 53 result 53 | You jump. You are in the mountains in Asgard. ^you
+RING 71 expected 14 result 14 | You jump. You are in Asnir, which is in the mountains in Hell. ^you
+RING 72 expected 27 result 27 | You jump. You are in an area of lakes in Hell. you^
+RING 73 expected 71 result 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING 74 expected 48 result 48 | You jump. You are in Hellgate, which is in a marsh in Midgard. ^you
+RING 75 expected 46 result 46 | You jump. You are in a cave in Midgard. ^you
+RING 76 expected 66 result 66 | You jump. You are in ElVinos, which is in Midgard. ^you
+RING 77 expected 21 result 21 | You jump. You are in an icy waste in Hell. ^you
+RING 78 expected 50 result 50 | You jump. You are in the mountains in Midgard. ^you
+RING 81 expected 21 result 21 | You jump. You are in an icy waste in Hell. ^you

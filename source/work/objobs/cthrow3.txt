@@ -1,0 +1,6 @@
+CTHROW3 rock | x 10 and 10 | Loki strength 255 -> 253 | objects in the game 3 -> 2 | You ask Thor to throw the rock at Loki. Thor is too close to throw the rock.
+CTHROW3 rock | x 10 and 11 | Loki strength 255 -> 253 | objects in the game 3 -> 2 | You ask Thor to throw the rock at Loki. Thor is too close to throw the rock.
+CTHROW3 sword | x 10 and 10 | Loki strength 255 -> 245 | objects in the game 33 -> 32 | You ask Thor to throw the sword at Loki. Thor is too close to throw the sword.
+CTHROW3 sword | x 10 and 11 | Loki strength 255 -> 245 | objects in the game 33 -> 32 | You ask Thor to throw the sword at Loki. Thor is too close to throw the sword.
+CTHROW3 axe | x 10 and 10 | Loki strength 255 -> 235 | objects in the game 29 -> 28 | You ask Thor to throw the axe at Loki. Thor is too close to throw the axe.
+CTHROW3 axe | x 10 and 11 | Loki strength 255 -> 235 | objects in the game 29 -> 28 | You ask Thor to throw the axe at Loki. Thor is too close to throw the axe.

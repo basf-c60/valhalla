@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61071</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61071</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60635.html">60635</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61071">Map</a></td>
+<td class="next">
+Next: <a href="61247.html">61247</a>
+</td>
+</tr>
+</table>
+<div class="description">61071: Walk a character</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reached from graphics command 3 (<a href="62878.html">62878</a>) when the character number is below 63. Moves the character one pixel at a time from x1 to x2 (eight pixels per position). For each step it copies the sprite definition to the printer buffer, draws it in XOR mode, advances the animation frames of the legs, waits, and draws it again to remove it. The delay is 20 times one more than bits 6 and 7 of the fifth byte of the character record, so some characters walk faster than others. The 20 is the operand of the ADD A,20 instruction at <a href="61071.html#61145">61145</a>, which graphics command 21 (<a href="63497.html">63497</a>) can change.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61071"></span>61071</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=character number (g)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61072"></span>61072</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61073"></span>61073</td>
+<td class="instruction">CALL <a href="61354.html">61354</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if the number is 64 or more</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61076"></span>61076</td>
+<td class="instruction">CALL <a href="61369.html">61369</a></td>
+<td class="comment-1" rowspan="1">Find the character record and sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61079"></span>61079</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x1 again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61080"></span>61080</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=x1 (start position)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61081"></span>61081</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61082"></span>61082</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">A=x1-x2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61083"></span>61083</td>
+<td class="instruction">JP Z,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if the character does not move</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61086"></span>61086</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Bit 0: 1 if moving left, 0 if moving right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61087"></span>61087</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">A=1 if moving left, else 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61089"></span>61089</td>
+<td class="instruction">LD (61169),A</td>
+<td class="comment-1" rowspan="1">Write the facing into the LD A,1 instruction at <a href="61071.html#61168">61168</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="61092"></span>61092</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61093"></span>61093</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=x1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61094"></span>61094</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61095"></span>61095</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61096"></span>61096</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=x1*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61097"></span>61097</td>
+<td class="instruction">LD (<a href="57141.html#57144">57144</a>),A</td>
+<td class="comment-1" rowspan="1">...gives the starting x coordinate in pixels</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61100"></span>61100</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=x1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61101"></span>61101</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at x2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61102"></span>61102</td>
+<td class="instruction">SUB (HL)</td>
+<td class="comment-1" rowspan="1">A=x1-x2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61103"></span>61103</td>
+<td class="instruction">JR NC,61111</td>
+<td class="comment-1" rowspan="1">Jump if moving left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61105"></span>61105</td>
+<td class="instruction">LD B,1</td>
+<td class="comment-1" rowspan="1">B=1: move right one pixel per step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61107"></span>61107</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">A=x2-x1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61109"></span>61109</td>
+<td class="instruction">JR 61113</td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61111"></span>61111</td>
+<td class="instruction">LD B,255</td>
+<td class="comment-1" rowspan="1">B=255: move left one pixel per step</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61113"></span>61113</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61114"></span>61114</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">A=distance in pixels (8 per position)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61115"></span>61115</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61116"></span>61116</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=distance*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61117"></span>61117</td>
+<td class="instruction">LD (<a href="61247.html">61247</a>),A</td>
+<td class="comment-1" rowspan="1">Store the number of steps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61120"></span>61120</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=step (1 or 255)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61121"></span>61121</td>
+<td class="instruction">LD (61303),A</td>
+<td class="comment-1" rowspan="1">Write it into the ADD A,1 instruction at <a href="61249.html#61302">61302</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="61124"></span>61124</td>
+<td class="instruction">CALL <a href="61613.html">61613</a></td>
+<td class="comment-1" rowspan="1">Choose which body parts are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61127"></span>61127</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61130"></span>61130</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61133"></span>61133</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61134"></span>61134</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the third byte, then on to the fourth</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61135"></span>61135</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the fifth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61136"></span>61136</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the fifth byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61137"></span>61137</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=fifth byte of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61138"></span>61138</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Bits 6 and 7...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61139"></span>61139</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second rotation: bits 6-7 are now in bits 0-1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61140"></span>61140</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">...give the walking speed (0-3)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61142"></span>61142</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">B=speed+1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61143"></span>61143</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=the number of pixels moved per step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61144"></span>61144</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61145"></span>61145</td>
+<td class="instruction">ADD A,20</td>
+<td class="comment-1" rowspan="1">Add 20 for each speed step (the operand is changed by graphics command 21)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61147"></span>61147</td>
+<td class="instruction">DJNZ 61145</td>
+<td class="comment-1" rowspan="1">Loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61149"></span>61149</td>
+<td class="instruction">LD (61273),A</td>
+<td class="comment-1" rowspan="1">Write the delay into the LD B,40 instruction at <a href="61249.html#61272">61272</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="61152"></span>61152</td>
+<td class="instruction">CALL <a href="61644.html">61644</a></td>
+<td class="comment-1" rowspan="1">Choose which limb positions are shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61155"></span>61155</td>
+<td class="instruction">LD HL,(<a href="61416.html#61418">61418</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the character record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61158"></span>61158</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61159"></span>61159</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61160"></span>61160</td>
+<td class="instruction">AND 1</td>
+<td class="comment-1" rowspan="1">Bit 0: the facing of the character now</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61162"></span>61162</td>
+<td class="instruction">CALL <a href="61465.html">61465</a></td>
+<td class="comment-1" rowspan="1">Make the sprites face that way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61165"></span>61165</td>
+<td class="instruction">CALL <a href="61906.html">61906</a></td>
+<td class="comment-1" rowspan="1">Erase the character at its old position (XOR)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61168"></span>61168</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=facing for the walk (the operand is written by the instruction at <a href="61071.html#61089">61089</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61170"></span>61170</td>
+<td class="instruction">CALL <a href="61465.html">61465</a></td>
+<td class="comment-1" rowspan="1">Turn the sprites to face the way the character walks</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61173"></span>61173</td>
+<td class="instruction">LD A,(61303)</td>
+<td class="comment-1" rowspan="1">A=step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61176"></span>61176</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61177"></span>61177</td>
+<td class="instruction">LD A,(<a href="57141.html#57144">57144</a>)</td>
+<td class="comment-1" rowspan="1">A=x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61180"></span>61180</td>
+<td class="instruction">ADD A,B</td>
+<td class="comment-1" rowspan="1">Move one pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61181"></span>61181</td>
+<td class="instruction">LD (<a href="57141.html#57144">57144</a>),A</td>
+<td class="comment-1" rowspan="1">Store the new x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61184"></span>61184</td>
+<td class="instruction">LD HL,(<a href="61416.html">61416</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the sprite definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61187"></span>61187</td>
+<td class="instruction">LD DE,23296</td>
+<td class="comment-1" rowspan="1">Copy it (55 bytes) into the printer buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61190"></span>61190</td>
+<td class="instruction">LD BC,55</td>
+<td class="comment-1" rowspan="1">The definition is 55 bytes long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61193"></span>61193</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the definition into the buffer</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61195"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="61249.html">61249</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61195"></span>61195</td>
+<td class="instruction">LD HL,23296</td>
+<td class="comment-1" rowspan="1">Point HL at the copy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61198"></span>61198</td>
+<td class="instruction">CALL <a href="61784.html">61784</a></td>
+<td class="comment-1" rowspan="1">Draw the character (XOR)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61201"></span>61201</td>
+<td class="instruction">LD HL,23296</td>
+<td class="comment-1" rowspan="1">Copy the definition to a second buffer at 23356</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61204"></span>61204</td>
+<td class="instruction">LD DE,23356</td>
+<td class="comment-1" rowspan="1">The second buffer is at 23356</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61207"></span>61207</td>
+<td class="instruction">LD BC,55</td>
+<td class="comment-1" rowspan="1">The definition is 55 bytes long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61210"></span>61210</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the definition into the second buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61212"></span>61212</td>
+<td class="instruction">LD HL,23356</td>
+<td class="comment-1" rowspan="1">Point HL at the second copy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61215"></span>61215</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite count</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61216"></span>61216</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=number of body parts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61217"></span>61217</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Two bytes per part</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61218"></span>61218</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=the size of the body part entries in bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61219"></span>61219</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0 so that BC=the size of the entries</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61221"></span>61221</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Skip the body part entries</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61222"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="61249.html">61249</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61222"></span>61222</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next entry of the list after the body parts</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61223"></span>61223</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=entry type (bits 0 and 1)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61224"></span>61224</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Is it 0 (the end of the list)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61226"></span>61226</td>
+<td class="instruction">JR Z,<a href="61249.html#61272">61272</a></td>
+<td class="comment-1" rowspan="1">Finish the step if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61228"></span>61228</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Is it type 1?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61229"></span>61229</td>
+<td class="instruction">JR Z,61243</td>
+<td class="comment-1" rowspan="1">Leave type 1 entries alone</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61231"></span>61231</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the byte holding two frame numbers (one per nibble)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61232"></span>61232</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move on to the second frame byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61233"></span>61233</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61234"></span>61234</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1">Rotate the frame nibbles (RLD): A=the high nibble</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61236"></span>61236</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61237"></span>61237</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Compare A with C (always equal)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61238"></span>61238</td>
+<td class="instruction">JR Z,<a href="61249.html">61249</a></td>
+<td class="comment-1" rowspan="1">So this always jumps</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61240"></span>61240</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Not reached</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61241"></span>61241</td>
+<td class="instruction">RLD</td>
+<td class="comment-1" rowspan="1">Not reached</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61243"></span>61243</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the rest of this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61244"></span>61244</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Skip the last byte of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61245"></span>61245</td>
+<td class="instruction">JR 61222</td>
+<td class="comment-1" rowspan="1">Next entry</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="60635.html">60635</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61071">Map</a></td>
+<td class="next">
+Next: <a href="61247.html">61247</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

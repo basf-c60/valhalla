@@ -1,0 +1,12 @@
+DEATH 0 died at 71 came back at 21 | You die of hunger. You are in an icy waste in Hell. ^you
+DEATH 1 died at 30 came back at 21 | You die of hunger. You are in an icy waste in Hell. ^you
+DEATH 2 died at 39 came back at 30 | You die of hunger. You are in Hel's hall, which is in Hell. ^you
+DEATH 3 died at 21 came back at 30 | You die of hunger. You are in Hel's hall, which is in Hell. ^you
+DEATH 4 died at 5 came back at 30 | You die of hunger. You are in Hel's hall, which is in Hell. ^you
+DEATH 5 died at 50 came back at 39 | You die of hunger. You are in an icy waste in Hell. ^you
+DEATH 6 died at 71 came back at 39 | You die of hunger. You are in an icy waste in Hell. ^you
+DEATH 7 died at 30 came back at 39 | You die of hunger. You are in an icy waste in Hell. ^you
+DEATH 8 died at 39 came back at 21 | You die of hunger. You are in an icy waste in Hell. ^you
+DEATH 9 died at 21 came back at 30 | You die of hunger. You are in Hel's hall, which is in Hell. ^you
+DEATH 10 died at 60 came back at 30 | You die of hunger. You are in Hel's hall, which is in Hell. ^you
+DEATH 11 died at 12 came back at 30 | You die of hunger. You are in Hel's hall, which is in Hell. ^you

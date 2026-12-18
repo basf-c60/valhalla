@@ -1,0 +1,34 @@
+NORING at 40 -> 40 | You have no ring.
+RING at 40 -> 6 ring kept: True | You jump. You are in a cave in Hell. ^you
+RING again from 6 -> 71 ring kept: True | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you
+RING at 40, repeat 1 slot 7 -> 6 ring kept: True | You jump. You are in a cave in Hell. ^you
+RING at 40, repeat 2 slot 8 -> 6 ring kept: True | You jump. You are in a cave in Hell. ^you
+THOR try 1 thor at 6 player at 40 thor has ring: True | You ask Thor to jump. Thor jumps. Thor leaves.
+THOR NORING try 1 thor at 40 | Thor has no ring.
+THOR NORING try 2 thor at 40 | Thor has no ring.
+THOR NORING try 3 thor at 40 | Thor has no ring.
+THOR NORING try 4 thor at 40 | Thor has no ring.
+THOR NORING try 5 thor at 40 | Thor has no ring.
+THOR NORING try 6 thor at 40 | Thor has no ring.
+(1, 'go north', 40, 170, "You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in Rankle's hall, which is in Hell. ^you")
+(2, 'jump', 40, 165, 'You have no ring.')
+(3, 'jump', 6, 170, 'You jump. You are in a cave in Hell. ^you')
+(4, 'jump', 71, 170, 'You jump. You are in Valheim, which is in an area of lakes in Asgard. ^you')
+(5, 'go north', 40, 170, "You go to the north. You are in Rankle's hall, which is in Hell. ^you")
+(6, 'jump', 6, 170, 'You jump. You are in a cave in Hell. ^you')
+(7, 'go north', 40, 170, "You go to the north. You are in Rankle's hall, which is in Hell. ^you")
+(8, 'jump', 6, 170, 'You jump. You are in a cave in Hell. ^you')
+(9, 'go north', 40, 170, "You go to the north. You are in Rankle's hall, which is in Hell. ^Thor             ^you")
+(10, 'thor jump', 40, 170, 'You ask Thor to jump. Thor jumps. Thor leaves.')
+(11, 'thor jump', 40, 170, 'Thor has no ring.')
+(12, 'odin go east', 40, 170, 'Odin is not here.')
+(13, 'thor jump', 40, 170, 'Thor has no ring.')
+(14, 'odin go east', 40, 170, 'Odin is not here.')
+(15, 'thor jump', 40, 170, 'Thor has no ring.')
+(16, 'odin go east', 40, 170, 'Odin is not here.')
+(17, 'thor jump', 40, 170, 'Thor has no ring.')
+(18, 'odin go east', 40, 170, 'Odin is not here.')
+(19, 'thor jump', 40, 170, 'Thor has no ring.')
+(20, 'odin go east', 40, 170, 'Odin is not here.')
+(21, 'thor jump', 40, 170, 'Thor has no ring.')
+(22, 'odin go east', 40, 170, 'Odin is not here.')

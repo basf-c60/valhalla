@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64459</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64459</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64450.html">64450</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64459">Map</a></td>
+<td class="next">
+Next: <a href="64514.html">64514</a>
+</td>
+</tr>
+</table>
+<div class="description">64459: Graphics command 20: wave the flag</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Sent at random by line <a href="../reference/basic_listing.html#l8110">8110</a> in the main loop. If the picture has a flag (bit 6 of the scenery flags), redraws it with the other of the two flag sprites at <a href="64434.html">64434</a>, so that it appears to flutter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64459"></span>64459</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64462"></span>64462</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">Copy them to D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64463"></span>64463</td>
+<td class="instruction">AND 64</td>
+<td class="comment-1" rowspan="1">Does the picture have a flag (bit 6)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64465"></span>64465</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64466"></span>64466</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64467"></span>64467</td>
+<td class="instruction">AND 8</td>
+<td class="comment-1" rowspan="1">Bit 3: which flag sprite is showing (0 or 8)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64469"></span>64469</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=offset of the sprite now showing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64470"></span>64470</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="1">D=0 so that DE=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64472"></span>64472</td>
+<td class="instruction">CALL <a href="56682.html">56682</a></td>
+<td class="comment-1" rowspan="1">Select XOR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64475"></span>64475</td>
+<td class="instruction">LD HL,<a href="64434.html">64434</a></td>
+<td class="comment-1" rowspan="1">Point HL at the flag sprites</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64478"></span>64478</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64479"></span>64479</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite now showing</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64480"></span>64480</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64481"></span>64481</td>
+<td class="instruction">LD BC,(<a href="57141.html#57146">57146</a>)</td>
+<td class="comment-1" rowspan="1">BC=flag position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64485"></span>64485</td>
+<td class="instruction">CALL <a href="56981.html">56981</a></td>
+<td class="comment-1" rowspan="1">Convert it to pixel coordinates</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64488"></span>64488</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64489"></span>64489</td>
+<td class="instruction">CALL <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Remove the flag (XOR)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64492"></span>64492</td>
+<td class="instruction">CALL <a href="56689.html">56689</a></td>
+<td class="comment-1" rowspan="1">Select OR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64495"></span>64495</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64496"></span>64496</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64497"></span>64497</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the address of the flag sprites</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64498"></span>64498</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64501"></span>64501</td>
+<td class="instruction">XOR 8</td>
+<td class="comment-1" rowspan="1">Flip bit 3: the other flag sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64503"></span>64503</td>
+<td class="instruction">LD (<a href="57141.html#57151">57151</a>),A</td>
+<td class="comment-1" rowspan="1">Store the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64506"></span>64506</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64507"></span>64507</td>
+<td class="instruction">XOR 8</td>
+<td class="comment-1" rowspan="1">Switch between 0 and 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64509"></span>64509</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">E=the offset of the other sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64510"></span>64510</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the other flag sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64511"></span>64511</td>
+<td class="instruction">JP <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64450.html">64450</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64459">Map</a></td>
+<td class="next">
+Next: <a href="64514.html">64514</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

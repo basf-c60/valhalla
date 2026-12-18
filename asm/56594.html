@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56594</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56594</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56525.html">56525</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56594">Map</a></td>
+<td class="next">
+Next: <a href="56634.html">56634</a>
+</td>
+</tr>
+</table>
+<div class="description">56594: Draw a sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws the eight-byte sprite at HL with its bottom left corner at the pixel position in BC (C=x, B=y counted up from the bottom of the screen). The last byte of the sprite is the bottom row. Each set bit is plotted with <a href="56234.html">56234</a>, so the drawing mode (<a href="56682.html">56682</a>, <a href="56689.html">56689</a> or <a href="56694.html">56694</a>) decides whether pixels are set, flipped or cleared.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56594"></span>56594</td>
+<td class="instruction">LD DE,7</td>
+<td class="comment-1" rowspan="1">DE=7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56597"></span>56597</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the last byte of the sprite (the bottom row)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56598"></span>56598</td>
+<td class="instruction">INC E</td>
+<td class="comment-1" rowspan="1">E=8 rows</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56599"></span>56599</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56600"></span>56600</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=the pixels of this row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56601"></span>56601</td>
+<td class="instruction">LD E,128</td>
+<td class="comment-1" rowspan="1">E=128: start with the leftmost pixel</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56603"></span>56603</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=the pixels of this row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56604"></span>56604</td>
+<td class="instruction">AND E</td>
+<td class="comment-1" rowspan="1">Is this pixel set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56605"></span>56605</td>
+<td class="instruction">JR Z,56614</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56607"></span>56607</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Save the row and the mask</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56608"></span>56608</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56609"></span>56609</td>
+<td class="instruction">CALL <a href="56234.html">56234</a></td>
+<td class="comment-1" rowspan="1">Plot the pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56612"></span>56612</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56613"></span>56613</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the row and the mask</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56614"></span>56614</td>
+<td class="instruction">SRL E</td>
+<td class="comment-1" rowspan="1">Move the mask to the next pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56616"></span>56616</td>
+<td class="instruction">JR C,56622</td>
+<td class="comment-1" rowspan="1">Jump when all eight pixels have been done</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56618"></span>56618</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Next x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56619"></span>56619</td>
+<td class="instruction">JP 56603</td>
+<td class="comment-1" rowspan="1">Do the next pixel</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56622"></span>56622</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=x coordinate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56623"></span>56623</td>
+<td class="instruction">SUB 7</td>
+<td class="comment-1" rowspan="1">Back to the left edge</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56625"></span>56625</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=x coordinate of the left edge</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56626"></span>56626</td>
+<td class="instruction">INC B</td>
+<td class="comment-1" rowspan="1">Up one pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56627"></span>56627</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the row above</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56628"></span>56628</td>
+<td class="instruction">POP DE</td>
+<td class="comment-1" rowspan="1">Restore the row counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56629"></span>56629</td>
+<td class="instruction">DEC E</td>
+<td class="comment-1" rowspan="1">Count the row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56630"></span>56630</td>
+<td class="instruction">JP NZ,56599</td>
+<td class="comment-1" rowspan="1">Loop until all eight rows have been drawn</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56633"></span>56633</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56525.html">56525</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56594">Map</a></td>
+<td class="next">
+Next: <a href="56634.html">56634</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

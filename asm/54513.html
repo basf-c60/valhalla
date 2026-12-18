@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54513</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54513</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54477.html">54477</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54513">Map</a></td>
+<td class="next">
+Next: <a href="54556.html">54556</a>
+</td>
+</tr>
+</table>
+<div class="description">54513: Toggle the cursor</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Prints the five bytes at <a href="54556.html">54556</a> (OVER 1, an underscore and OVER 0, as control codes) at the cursor position, so that printing them twice removes the cursor. The interrupt routine calls this every 16 frames after flipping bit 6 of the line editor flags, which makes the cursor flash.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54513"></span>54513</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54514"></span>54514</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54515"></span>54515</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0: channel K</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54516"></span>54516</td>
+<td class="instruction">CALL 5633</td>
+<td class="comment-1" rowspan="1">Open channel K</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54519"></span>54519</td>
+<td class="instruction">LD HL,4897</td>
+<td class="comment-1" rowspan="1">HL=4897 (screen row 19, column 33 in CL-SET terms)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54522"></span>54522</td>
+<td class="instruction">LD BC,(<a href="53715.html#53941">53941</a>)</td>
+<td class="comment-1" rowspan="1">C=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54526"></span>54526</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54528"></span>54528</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54529"></span>54529</td>
+<td class="instruction">SBC HL,BC</td>
+<td class="comment-1" rowspan="1">Count back from the start of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54531"></span>54531</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=the line part</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54532"></span>54532</td>
+<td class="instruction">CP 18</td>
+<td class="comment-1" rowspan="1">Has the column part gone past the start of a line?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54534"></span>54534</td>
+<td class="instruction">JR NZ,54540</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54536"></span>54536</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=column part</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54537"></span>54537</td>
+<td class="instruction">ADD A,32</td>
+<td class="comment-1" rowspan="1">Correct it for the line above</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54539"></span>54539</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">L=the corrected column</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54540"></span>54540</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="1">BC=the print position for the cursor</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54541"></span>54541</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1">C=the column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54542"></span>54542</td>
+<td class="instruction">CALL 3545</td>
+<td class="comment-1" rowspan="1">Set the print position with the ROM CL-SET routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54545"></span>54545</td>
+<td class="instruction">LD B,5</td>
+<td class="comment-1" rowspan="1">B=5 characters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54547"></span>54547</td>
+<td class="instruction">LD HL,<a href="54556.html">54556</a></td>
+<td class="comment-1" rowspan="1">Point HL at the cursor codes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54550"></span>54550</td>
+<td class="instruction">CALL <a href="54561.html">54561</a></td>
+<td class="comment-1" rowspan="1">Print the cursor (OVER 1, "_", OVER 0)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54553"></span>54553</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54554"></span>54554</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54555"></span>54555</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54477.html">54477</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54513">Map</a></td>
+<td class="next">
+Next: <a href="54556.html">54556</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

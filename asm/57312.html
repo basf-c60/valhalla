@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57312</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57312</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57232.html">57232</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57312">Map</a></td>
+<td class="next">
+Next: <a href="57385.html">57385</a>
+</td>
+</tr>
+</table>
+<div class="description">57312: Draw a building block character</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Copies eight bytes of the building graphics at <a href="57232.html">57232</a> (indexed by A) to the printer buffer at 23416. It can mirror them (bit 6 of A) or invert them (bit 7 of A). It then copies them to the character cell at row B, column C.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57312"></span>57312</td>
+<td class="instruction">LD (57336),A</td>
+<td class="comment-1" rowspan="1">Write the block number and flags into the LD A,5 instruction at <a href="57312.html#57335">57335</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="57315"></span>57315</td>
+<td class="instruction">AND 31</td>
+<td class="comment-1" rowspan="1">Bits 0-4: block number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57317"></span>57317</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Times 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57318"></span>57318</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Second doubling</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57319"></span>57319</td>
+<td class="instruction">RLCA</td>
+<td class="comment-1" rowspan="1">Third doubling: A=block number*8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57320"></span>57320</td>
+<td class="instruction">LD HL,<a href="57232.html">57232</a></td>
+<td class="comment-1" rowspan="1">Point HL at the building blocks</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57323"></span>57323</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57324"></span>57324</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57326"></span>57326</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">BC=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57327"></span>57327</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the block</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57328"></span>57328</td>
+<td class="instruction">LD C,8</td>
+<td class="comment-1" rowspan="1">C=8 bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57330"></span>57330</td>
+<td class="instruction">LD DE,23416</td>
+<td class="comment-1" rowspan="1">DE=a workspace in the printer buffer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57333"></span>57333</td>
+<td class="instruction">LDIR</td>
+<td class="comment-1" rowspan="1">Copy the block there</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57335"></span>57335</td>
+<td class="instruction">LD A,5</td>
+<td class="comment-1" rowspan="1">A=block number and flags (the operand is written by the instruction at <a href="57312.html">57312</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57337"></span>57337</td>
+<td class="instruction">PUSH AF</td>
+<td class="comment-1" rowspan="1">Save them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57338"></span>57338</td>
+<td class="instruction">AND 64</td>
+<td class="comment-1" rowspan="1">Bit 6 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57340"></span>57340</td>
+<td class="instruction">JR Z,57350</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57342"></span>57342</td>
+<td class="instruction">LD HL,23416</td>
+<td class="comment-1" rowspan="1">Point HL at the copy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57345"></span>57345</td>
+<td class="instruction">LD B,1</td>
+<td class="comment-1" rowspan="1">B=1 sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57347"></span>57347</td>
+<td class="instruction">CALL <a href="56793.html">56793</a></td>
+<td class="comment-1" rowspan="1">Mirror it</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57350"></span>57350</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Restore the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57351"></span>57351</td>
+<td class="instruction">AND 128</td>
+<td class="comment-1" rowspan="1">Bit 7 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57353"></span>57353</td>
+<td class="instruction">JR Z,57366</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57355"></span>57355</td>
+<td class="instruction">LD HL,23416</td>
+<td class="comment-1" rowspan="1">Point HL at the copy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57358"></span>57358</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">B=8 bytes</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57360"></span>57360</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57361"></span>57361</td>
+<td class="instruction">CPL</td>
+<td class="comment-1" rowspan="1">Invert it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57362"></span>57362</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57363"></span>57363</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57364"></span>57364</td>
+<td class="instruction">DJNZ 57360</td>
+<td class="comment-1" rowspan="1">Do all eight</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57366"></span>57366</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57367"></span>57367</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save it again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57368"></span>57368</td>
+<td class="instruction">CALL <a href="55966.html">55966</a></td>
+<td class="comment-1" rowspan="1">DE=display file address of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57371"></span>57371</td>
+<td class="instruction">LD HL,23416</td>
+<td class="comment-1" rowspan="1">Point HL at the copy</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57374"></span>57374</td>
+<td class="instruction">LD A,8</td>
+<td class="comment-1" rowspan="1">A=8 rows</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57376"></span>57376</td>
+<td class="instruction">LDI</td>
+<td class="comment-1" rowspan="1">Copy a byte to the screen</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57378"></span>57378</td>
+<td class="instruction">DEC DE</td>
+<td class="comment-1" rowspan="1">Back to the same column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57379"></span>57379</td>
+<td class="instruction">INC D</td>
+<td class="comment-1" rowspan="1">Next pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57380"></span>57380</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">Count the rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57381"></span>57381</td>
+<td class="instruction">JR NZ,57376</td>
+<td class="comment-1" rowspan="1">Do all eight</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57383"></span>57383</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57384"></span>57384</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57232.html">57232</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57312">Map</a></td>
+<td class="next">
+Next: <a href="57385.html">57385</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

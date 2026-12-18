@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56815</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56815</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56793.html">56793</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56815">Map</a></td>
+<td class="next">
+Next: <a href="56832.html">56832</a>
+</td>
+</tr>
+</table>
+<div class="description">56815: Switch the scatter routine between strokes and dots</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Changes the CALL at <a href="56027.html#56152">56152</a> used by <a href="56027.html">56027</a> between <a href="56208.html">56208</a> and <a href="56234.html">56234</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56815"></span>56815</td>
+<td class="instruction">LD A,(<a href="56832.html">56832</a>)</td>
+<td class="comment-1" rowspan="1">A=low byte of <a href="56208.html">56208</a> (from <a href="56832.html">56832</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56818"></span>56818</td>
+<td class="instruction">LD H,A</td>
+<td class="comment-1" rowspan="1">H=A</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56819"></span>56819</td>
+<td class="instruction">LD A,(56153)</td>
+<td class="comment-1" rowspan="1">A=low byte of the address in the CALL at <a href="56027.html#56152">56152</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56822"></span>56822</td>
+<td class="instruction">CP H</td>
+<td class="comment-1" rowspan="1">Is it <a href="56208.html">56208</a> (strokes)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56823"></span>56823</td>
+<td class="instruction">JR Z,<a href="56834.html">56834</a></td>
+<td class="comment-1" rowspan="1">Switch to dots if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56825"></span>56825</td>
+<td class="instruction">LD HL,<a href="56208.html">56208</a></td>
+<td class="comment-1" rowspan="1">HL=<a href="56208.html">56208</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56828"></span>56828</td>
+<td class="instruction">LD (56153),HL</td>
+<td class="comment-1" rowspan="1">Make the CALL draw strokes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56831"></span>56831</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56793.html">56793</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56815">Map</a></td>
+<td class="next">
+Next: <a href="56832.html">56832</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

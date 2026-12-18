@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 54806</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 54806</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54780.html">54780</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54806">Map</a></td>
+<td class="next">
+Next: <a href="54846.html">54846</a>
+</td>
+</tr>
+</table>
+<div class="description">54806: Key CAPS SHIFT+1 (EDIT): clear the input line</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Saves the cursor position and line length so that the line can be recalled with CAPS SHIFT+2 (<a href="54993.html">54993</a>), then empties the line. Also used after the words of a line have been stored.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="54806"></span>54806</td>
+<td class="instruction">LD A,(<a href="53715.html#53941">53941</a>)</td>
+<td class="comment-1" rowspan="1">A=cursor position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54809"></span>54809</td>
+<td class="instruction">LD (<a href="53715.html#53946">53946</a>),A</td>
+<td class="comment-1" rowspan="1">Save it for recall</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54812"></span>54812</td>
+<td class="instruction">LD A,(<a href="53715.html#53942">53942</a>)</td>
+<td class="comment-1" rowspan="1">A=length of the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54815"></span>54815</td>
+<td class="instruction">LD (<a href="53715.html#53947">53947</a>),A</td>
+<td class="comment-1" rowspan="1">Save it for recall</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54818"></span>54818</td>
+<td class="instruction">SET 0,(IX+0)</td>
+<td class="comment-1" rowspan="1">Bit 0: there is a line to recall</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54822"></span>54822</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54824"></span>54824</td>
+<td class="instruction">LD (<a href="53715.html#53942">53942</a>),A</td>
+<td class="comment-1" rowspan="1">Empty the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54827"></span>54827</td>
+<td class="instruction">LD (<a href="53715.html#53941">53941</a>),A</td>
+<td class="comment-1" rowspan="1">Cursor at the start</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54830"></span>54830</td>
+<td class="instruction">SET 5,(IY+1)</td>
+<td class="comment-1" rowspan="1">Bit 5 of FLAGS: redraw the input line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54834"></span>54834</td>
+<td class="instruction">SET 0,(IX+23)</td>
+<td class="comment-1" rowspan="1">Bit 0 of <a href="53715.html#53963">53963</a>: clear it first</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54838"></span>54838</td>
+<td class="instruction">BIT 5,(IX+0)</td>
+<td class="comment-1" rowspan="1">Was a number being read?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54842"></span>54842</td>
+<td class="instruction">CALL NZ,<a href="55123.html">55123</a></td>
+<td class="comment-1" rowspan="1">Store it in the token buffer if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="54845"></span>54845</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="54780.html">54780</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#54806">Map</a></td>
+<td class="next">
+Next: <a href="54846.html">54846</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55607</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55607</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55496.html">55496</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55607">Map</a></td>
+<td class="next">
+Next: <a href="55808.html">55808</a>
+</td>
+</tr>
+</table>
+<div class="description">55607: Search the vocabulary for a word</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Compares the word in <a href="53715.html#54049">54049</a> with every entry of d$ (11 bytes each, starting at VARS+654), and keeps the entry that matches the most letters. As it goes, it allows for a letter that is missing, extra or different; bits 3-5 of <a href="53715.html#53963">53963</a> record which allowance has been used. When two entries match the same number of letters, the earlier one is kept. The entry number is the word code. It is returned in A if the number of letters matched differs from the length of the typed word by less than 3; otherwise A is 0. In the simulator, "look" (not a word the game knows) was read as "lock" (124), and "lok" as "Loki" (2), which comes before "lock".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55607"></span>55607</td>
+<td class="instruction">LD A,0</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55609"></span>55609</td>
+<td class="instruction">LD (53960),A</td>
+<td class="comment-1" rowspan="1">Matched letters=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55612"></span>55612</td>
+<td class="instruction">LD (53965),A</td>
+<td class="comment-1" rowspan="1">Letter position=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55615"></span>55615</td>
+<td class="instruction">LD A,(<a href="53715.html#53963">53963</a>)</td>
+<td class="comment-1" rowspan="1">A=search flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55618"></span>55618</td>
+<td class="instruction">AND 199</td>
+<td class="comment-1" rowspan="1">Clear the mismatch allowances (bits 3-5)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55620"></span>55620</td>
+<td class="instruction">LD (<a href="53715.html#53963">53963</a>),A</td>
+<td class="comment-1" rowspan="1">Store the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55623"></span>55623</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1">A=length of this vocabulary entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55624"></span>55624</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Point DE at its first letter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55625"></span>55625</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55626"></span>55626</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55628"></span>55628</td>
+<td class="instruction">LD HL,<a href="53715.html#54049">54049</a></td>
+<td class="comment-1" rowspan="1">Point HL at the typed word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55631"></span>55631</td>
+<td class="instruction">INC (IX+17)</td>
+<td class="comment-1" rowspan="1">Count the entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55634"></span>55634</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="1">A=next letter of the entry, in lower case</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55635"></span>55635</td>
+<td class="instruction">OR 32</td>
+<td class="comment-1" rowspan="1">Convert it to lower case</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55637"></span>55637</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">Keep it in A'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55638"></span>55638</td>
+<td class="instruction">LD A,(53960)</td>
+<td class="comment-1" rowspan="1">A=number of letters matched</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55641"></span>55641</td>
+<td class="instruction">CP (IX+3)</td>
+<td class="comment-1" rowspan="1">Have all the letters of the typed word been matched?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55644"></span>55644</td>
+<td class="instruction">JR Z,55747</td>
+<td class="comment-1" rowspan="1">Check the match if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55646"></span>55646</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">A=the letter of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55647"></span>55647</td>
+<td class="instruction">CP 27</td>
+<td class="comment-1" rowspan="1">Is it 27?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55649"></span>55649</td>
+<td class="instruction">JR Z,55753</td>
+<td class="comment-1" rowspan="1">Treat it as the end of the entry if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55651"></span>55651</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">A=number of letters matched</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55652"></span>55652</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Have as many letters matched as the entry has?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55653"></span>55653</td>
+<td class="instruction">JR NC,55753</td>
+<td class="comment-1" rowspan="1">Check the match if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55655"></span>55655</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=letters matched</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55656"></span>55656</td>
+<td class="instruction">LD A,(53965)</td>
+<td class="comment-1" rowspan="1">A=position in the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55659"></span>55659</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Has the end of the entry been reached?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55660"></span>55660</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=letters matched</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55661"></span>55661</td>
+<td class="instruction">JR NC,55753</td>
+<td class="comment-1" rowspan="1">Check the match if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55663"></span>55663</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">A=the letter of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55664"></span>55664</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does it match the typed letter?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55665"></span>55665</td>
+<td class="instruction">JR Z,55737</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55667"></span>55667</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=the letter of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55668"></span>55668</td>
+<td class="instruction">LD A,(53965)</td>
+<td class="comment-1" rowspan="1">A=position in the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55671"></span>55671</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is this the first letter?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55673"></span>55673</td>
+<td class="instruction">JP Z,<a href="55808.html#55825">55825</a></td>
+<td class="comment-1" rowspan="1">Try the next entry if so (the first letter must match)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55676"></span>55676</td>
+<td class="instruction">BIT 3,(IX+0)</td>
+<td class="comment-1" rowspan="1">Has a mismatch been seen already in this entry?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55680"></span>55680</td>
+<td class="instruction">SET 3,(IX+0)</td>
+<td class="comment-1" rowspan="1">Mark that one has</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55684"></span>55684</td>
+<td class="instruction">JR Z,55741</td>
+<td class="comment-1" rowspan="1">If not, skip this letter of the entry (an extra letter)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55686"></span>55686</td>
+<td class="instruction">EX AF,AF'</td>
+<td class="comment-1" rowspan="1">A=letters matched</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55687"></span>55687</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Have none been matched?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55689"></span>55689</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=the letter of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55690"></span>55690</td>
+<td class="instruction">JR Z,55707</td>
+<td class="comment-1" rowspan="1">Skip the next test if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55692"></span>55692</td>
+<td class="instruction">BIT 3,(IX+23)</td>
+<td class="comment-1" rowspan="1">Has a doubled typed letter been allowed already (bit 3)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55696"></span>55696</td>
+<td class="instruction">JR NZ,55707</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55698"></span>55698</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Back to the previous typed letter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55699"></span>55699</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does the entry letter match it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55700"></span>55700</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Forward again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55701"></span>55701</td>
+<td class="instruction">SET 3,(IX+23)</td>
+<td class="comment-1" rowspan="1">Mark the allowance as used</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55705"></span>55705</td>
+<td class="instruction">JR Z,55741</td>
+<td class="comment-1" rowspan="1">Carry on if it matched</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55707"></span>55707</td>
+<td class="instruction">BIT 4,(IX+23)</td>
+<td class="comment-1" rowspan="1">Has a missing letter been allowed already (bit 4)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55711"></span>55711</td>
+<td class="instruction">JR NZ,55721</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55713"></span>55713</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next typed letter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55714"></span>55714</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does the entry letter match it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55715"></span>55715</td>
+<td class="instruction">SET 4,(IX+23)</td>
+<td class="comment-1" rowspan="1">Mark the allowance as used</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55719"></span>55719</td>
+<td class="instruction">JR Z,55738</td>
+<td class="comment-1" rowspan="1">Count it as matched if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55721"></span>55721</td>
+<td class="instruction">BIT 5,(IX+23)</td>
+<td class="comment-1" rowspan="1">Has a second missing letter been allowed already (bit 5)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55725"></span>55725</td>
+<td class="instruction">JR NZ,<a href="55808.html#55825">55825</a></td>
+<td class="comment-1" rowspan="1">Try the next entry if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55727"></span>55727</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next typed letter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55728"></span>55728</td>
+<td class="instruction">CP (HL)</td>
+<td class="comment-1" rowspan="1">Does the entry letter match it?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55729"></span>55729</td>
+<td class="instruction">SET 5,(IX+23)</td>
+<td class="comment-1" rowspan="1">Mark the allowance as used</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55733"></span>55733</td>
+<td class="instruction">JR Z,55738</td>
+<td class="comment-1" rowspan="1">Count it as matched if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55735"></span>55735</td>
+<td class="instruction">JR <a href="55808.html#55825">55825</a></td>
+<td class="comment-1" rowspan="1">Otherwise try the next entry</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55737"></span>55737</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next typed letter</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55738"></span>55738</td>
+<td class="instruction">INC (IX+20)</td>
+<td class="comment-1" rowspan="1">Count a matched letter</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55741"></span>55741</td>
+<td class="instruction">INC DE</td>
+<td class="comment-1" rowspan="1">Next letter of the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55742"></span>55742</td>
+<td class="instruction">INC (IX+25)</td>
+<td class="comment-1" rowspan="1">Next position in the entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55745"></span>55745</td>
+<td class="instruction">JR 55634</td>
+<td class="comment-1" rowspan="1">Next letter</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55747"></span>55747</td>
+<td class="instruction">LD A,(53960)</td>
+<td class="comment-1" rowspan="1">A=letters matched</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55750"></span>55750</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Is it the whole entry?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55751"></span>55751</td>
+<td class="instruction">JR Z,55775</td>
+<td class="comment-1" rowspan="1">Jump if so (an exact match)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55753"></span>55753</td>
+<td class="instruction">SET 3,(IX+0)</td>
+<td class="comment-1" rowspan="1">Mark the match as not exact</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55757"></span>55757</td>
+<td class="instruction">LD A,(<a href="53715.html#53959">53959</a>)</td>
+<td class="comment-1" rowspan="1">A=letters matched by the best entry so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55760"></span>55760</td>
+<td class="instruction">CP (IX+20)</td>
+<td class="comment-1" rowspan="1">Has this entry matched more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55763"></span>55763</td>
+<td class="instruction">JP NC,<a href="55808.html#55825">55825</a></td>
+<td class="comment-1" rowspan="1">Try the next entry if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55766"></span>55766</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=next typed letter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55767"></span>55767</td>
+<td class="instruction">CP 115</td>
+<td class="comment-1" rowspan="1">Is it "s"?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55769"></span>55769</td>
+<td class="instruction">SET 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Bit 1: the word ends in "s"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55773"></span>55773</td>
+<td class="instruction">JR Z,55779</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55775"></span>55775</td>
+<td class="instruction">RES 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Bit 1 reset: no "s"</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55779"></span>55779</td>
+<td class="instruction">LD A,(53960)</td>
+<td class="comment-1" rowspan="1">A=letters matched</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55782"></span>55782</td>
+<td class="instruction">LD (<a href="53715.html#53959">53959</a>),A</td>
+<td class="comment-1" rowspan="1">This is the best match so far</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55785"></span>55785</td>
+<td class="instruction">LD A,(53957)</td>
+<td class="comment-1" rowspan="1">A=entry counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55788"></span>55788</td>
+<td class="instruction">LD (53956),A</td>
+<td class="comment-1" rowspan="1">Store it as the code of the best entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55791"></span>55791</td>
+<td class="instruction">LD HL,(<a href="53715.html#53954">53954</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of this entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55794"></span>55794</td>
+<td class="instruction">LD (53937),HL</td>
+<td class="comment-1" rowspan="1">Store it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55797"></span>55797</td>
+<td class="instruction">BIT 3,(IX+0)</td>
+<td class="comment-1" rowspan="1">Was the match exact?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55801"></span>55801</td>
+<td class="instruction">JP NZ,<a href="55808.html#55825">55825</a></td>
+<td class="comment-1" rowspan="1">Keep searching if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55804"></span>55804</td>
+<td class="instruction">LD A,(53956)</td>
+<td class="comment-1" rowspan="1">A=code of the best entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55807"></span>55807</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55496.html">55496</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55607">Map</a></td>
+<td class="next">
+Next: <a href="55808.html">55808</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

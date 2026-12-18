@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57060</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57060</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57040.html">57040</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57060">Map</a></td>
+<td class="next">
+Next: <a href="57128.html">57128</a>
+</td>
+</tr>
+</table>
+<div class="description">57060: Draw a line from BC to HL</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The second entry point of <a href="57040.html">57040</a>, for coordinates in registers.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57060"></span>57060</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the start point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57061"></span>57061</td>
+<td class="instruction">CALL <a href="56962.html">56962</a></td>
+<td class="comment-1" rowspan="1">Convert it to a character cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57064"></span>57064</td>
+<td class="instruction">CALL <a href="56944.html">56944</a></td>
+<td class="comment-1" rowspan="1">A=attribute of that cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57067"></span>57067</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=the attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57068"></span>57068</td>
+<td class="instruction">LD A,(23695)</td>
+<td class="comment-1" rowspan="1">Save ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57071"></span>57071</td>
+<td class="instruction">LD (<a href="57038.html">57038</a>),A</td>
+<td class="comment-1" rowspan="1">Save ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57074"></span>57074</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Draw in the colour already in that cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57075"></span>57075</td>
+<td class="instruction">LD (23695),A</td>
+<td class="comment-1" rowspan="1">Set ATTR-T to the colour of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57078"></span>57078</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the start point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57079"></span>57079</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Save HL' (the ROM DRAW-LINE routine changes it)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57080"></span>57080</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save HL'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57081"></span>57081</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the main registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57082"></span>57082</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the start and end points</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57083"></span>57083</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the end point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57084"></span>57084</td>
+<td class="instruction">CALL 8933</td>
+<td class="comment-1" rowspan="1">Plot the start point with the ROM PLOT-SUB routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57087"></span>57087</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the end point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57088"></span>57088</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the start point</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57089"></span>57089</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=end y-start y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57090"></span>57090</td>
+<td class="instruction">SUB B</td>
+<td class="comment-1" rowspan="1">A=end y-start y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57091"></span>57091</td>
+<td class="instruction">JR NC,57099</td>
+<td class="comment-1" rowspan="1">Jump if it is positive</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57093"></span>57093</td>
+<td class="instruction">LD D,255</td>
+<td class="comment-1" rowspan="1">D=255: draw downwards</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57095"></span>57095</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">Make the difference positive</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57097"></span>57097</td>
+<td class="instruction">JR 57101</td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57099"></span>57099</td>
+<td class="instruction">LD D,1</td>
+<td class="comment-1" rowspan="1">D=1: draw upwards</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57101"></span>57101</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=vertical distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57102"></span>57102</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=end x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57103"></span>57103</td>
+<td class="instruction">SUB C</td>
+<td class="comment-1" rowspan="1">A=end x-start x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57104"></span>57104</td>
+<td class="instruction">JR NC,57112</td>
+<td class="comment-1" rowspan="1">Jump if it is positive</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57106"></span>57106</td>
+<td class="instruction">LD E,255</td>
+<td class="comment-1" rowspan="1">E=255: draw to the left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57108"></span>57108</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">Make the difference positive</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57110"></span>57110</td>
+<td class="instruction">JR 57114</td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57112"></span>57112</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">E=1: draw to the right</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57114"></span>57114</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=horizontal distance</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57115"></span>57115</td>
+<td class="instruction">CALL 9402</td>
+<td class="comment-1" rowspan="1">Draw the line with the ROM DRAW-LINE routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57118"></span>57118</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Restore HL'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57119"></span>57119</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore HL'</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57120"></span>57120</td>
+<td class="instruction">EXX</td>
+<td class="comment-1" rowspan="1">Switch back to the main registers</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57121"></span>57121</td>
+<td class="instruction">LD A,(<a href="57038.html">57038</a>)</td>
+<td class="comment-1" rowspan="1">Restore ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57124"></span>57124</td>
+<td class="instruction">LD (23695),A</td>
+<td class="comment-1" rowspan="1">Restore ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57127"></span>57127</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57040.html">57040</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57060">Map</a></td>
+<td class="next">
+Next: <a href="57128.html">57128</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+USE 'eat food' count of food 81 -> 80 | all objects 433 -> 432 | fo 230 -> 228 | floor of 52 ['chest'] -> ['chest'] | carried ['wine', 'fireball', 'lightning', 'axe', 'rock'] | You eat the food.
+USE 'drink wine' count of wine 80 -> 79 | all objects 432 -> 431 | fo 228 -> 227 | floor of 52 ['chest'] -> ['chest'] | carried ['fireball', 'lightning', 'axe', 'rock'] | You drink the wine.
+USE 'throw fireball at chest' count of fireball 31 -> 30 | all objects 431 -> 430 | fo 227 -> 227 | floor of 52 ['chest'] -> ['chest'] | carried ['lightning', 'axe', 'rock'] | You throw the fireball at the chest.
+USE 'throw lightning at chest' count of lightning 7 -> 6 | all objects 430 -> 429 | fo 227 -> 227 | floor of 52 ['chest'] -> ['chest'] | carried ['axe', 'rock'] | You throw the lightning at the chest.
+USE 'throw axe at chest' count of axe 31 -> 31 | all objects 429 -> 429 | fo 227 -> 227 | floor of 52 ['chest'] -> ['chest'] | carried ['axe', 'rock'] | You have no axe.
+USE 'throw rock at chest' count of rock 3 -> 2 | all objects 429 -> 428 | fo 227 -> 227 | floor of 52 ['chest'] -> ['chest'] | carried ['axe'] | You are too close to throw the rock.
+USE throw fireball at thor | fireballs 31 -> 30 | floor of 53 [] | Thor attacks you with the axe. Thor attacks you with the axe. Thor kills you. You are in Hel's hall, which is in Hell. ^you
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you')
+(2, 'eat food', 52, 175, 'You eat the food.')
+(3, 'l', 52, 175, '')
+(4, 'drink wine', 52, 175, 'You drink the wine.')
+(5, 'l', 52, 175, '')
+(6, 'throw fireball at chest', 52, 145, 'You throw the fireball at the chest.')
+(7, 'l', 52, 145, '')
+(8, 'throw lightning at chest', 52, 145, 'You throw the lightning at the chest.')
+(9, 'l', 52, 145, '')
+(10, 'throw axe at chest', 52, 145, 'You have no axe.')
+(11, 'l', 52, 145, '')
+(12, 'throw rock at chest', 52, 145, 'You are too close to throw the rock.')
+(13, 'l', 52, 145, '')
+(14, 'go north', 53, 170, 'You go to the north. You are in the mountains in Asgard. ^Thor                   you^')
+(15, 'throw fireball at thor', 30, 175, "Thor attacks you with the axe. Thor attacks you with the axe. Thor kills you. You are in Hel's hall, which is in Hell. ^you")

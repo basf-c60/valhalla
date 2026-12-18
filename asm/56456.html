@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56456</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56456</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56453.html">56453</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56456">Map</a></td>
+<td class="next">
+Next: <a href="56525.html">56525</a>
+</td>
+</tr>
+</table>
+<div class="description">56456: Draw a ripple</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Written into the CALL at <a href="56307.html#56364">56364</a> by <a href="56377.html">56377</a>, so that <a href="56307.html">56307</a> draws a short line with the ROM DRAW-LINE routine at each random position instead of plotting a dot.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56456"></span>56456</td>
+<td class="instruction">LD (23677),BC</td>
+<td class="comment-1" rowspan="1">Set the start of the line (COORDS)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56460"></span>56460</td>
+<td class="instruction">LD A,(<a href="55984.html#55987">55987</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56463"></span>56463</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">Mask it (the operand is written by the instruction at <a href="56377.html#56401">56401</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56465"></span>56465</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Within range? (the operand is written by the instruction at <a href="56377.html#56389">56389</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56467"></span>56467</td>
+<td class="instruction">JR NC,56521</td>
+<td class="comment-1" rowspan="1">Give up on this ripple if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56469"></span>56469</td>
+<td class="instruction">SUB 1</td>
+<td class="comment-1" rowspan="1">Centre it on 0 (the operand is written by the instruction at <a href="56377.html#56394">56394</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56471"></span>56471</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=vertical step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56472"></span>56472</td>
+<td class="instruction">JP M,56480</td>
+<td class="comment-1" rowspan="1">Jump if it is negative</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56475"></span>56475</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">E=1: to the right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56477"></span>56477</td>
+<td class="instruction">JP 56484</td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56480"></span>56480</td>
+<td class="instruction">LD E,255</td>
+<td class="comment-1" rowspan="1">E=255: to the left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56482"></span>56482</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">Make the step positive</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56484"></span>56484</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=length</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56485"></span>56485</td>
+<td class="instruction">LD A,(23677)</td>
+<td class="comment-1" rowspan="1">A=start y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56488"></span>56488</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the step</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56489"></span>56489</td>
+<td class="instruction">CP 254</td>
+<td class="comment-1" rowspan="1">Above the limit? (the operand is written by the instruction at <a href="56377.html#56422">56422</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56491"></span>56491</td>
+<td class="instruction">JR NC,56521</td>
+<td class="comment-1" rowspan="1">Give up if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56493"></span>56493</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Below the limit? (the operand is written by the instruction at <a href="56377.html#56418">56418</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56495"></span>56495</td>
+<td class="instruction">JR C,56521</td>
+<td class="comment-1" rowspan="1">Give up if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56497"></span>56497</td>
+<td class="instruction">LD A,(<a href="55984.html#55987">55987</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56500"></span>56500</td>
+<td class="instruction">AND 7</td>
+<td class="comment-1" rowspan="1">Mask it (the operand is written by the instruction at <a href="56377.html#56412">56412</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56502"></span>56502</td>
+<td class="instruction">CP 6</td>
+<td class="comment-1" rowspan="1">Within range? (the operand is written by the instruction at <a href="56377.html#56406">56406</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56504"></span>56504</td>
+<td class="instruction">JR NC,56521</td>
+<td class="comment-1" rowspan="1">Give up if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56506"></span>56506</td>
+<td class="instruction">INC A</td>
+<td class="comment-1" rowspan="1">Plus one</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56507"></span>56507</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56508"></span>56508</td>
+<td class="instruction">LD D,1</td>
+<td class="comment-1" rowspan="1">D=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56510"></span>56510</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56511"></span>56511</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="1">A=32: green paper, black ink</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56513"></span>56513</td>
+<td class="instruction">LD (23695),A</td>
+<td class="comment-1" rowspan="1">Set ATTR-T</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56516"></span>56516</td>
+<td class="instruction">CALL 9402</td>
+<td class="comment-1" rowspan="1">Draw the line with the ROM DRAW-LINE routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56519"></span>56519</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56520"></span>56520</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56521"></span>56521</td>
+<td class="instruction">POP AF</td>
+<td class="comment-1" rowspan="1">Discard the return address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56522"></span>56522</td>
+<td class="instruction">JP <a href="56307.html#56335">56335</a></td>
+<td class="comment-1" rowspan="1">Try another position (in <a href="56307.html">56307</a>)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56453.html">56453</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56456">Map</a></td>
+<td class="next">
+Next: <a href="56525.html">56525</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

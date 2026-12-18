@@ -1,0 +1,3 @@
+CARRIED {'Thor': 35, 'Odin': 32} STR 20
+CARRY STR 20 frames 40000 sentences 73 gets 0
+(1, 'go west', 39, 160, 'Thor eats the food. Thor gives the wine to Odin. Odin gives the wine to Thor. Thor drops the food. Odin gives the ring to Thor. Thor eats the food. Thor asks Odin to give the key to Thor. Thor gives the key to you. Odin gives the food to Thor. Thor asks Odin to eat the food. Odin eats the food. Thor drops the wine. Thor gives the ring to Odin. Odin drops the jewel. Thor gives the food to you. Odin gives the lightning to Thor. Thor drinks the wine. Odin gives the ring to Thor.')

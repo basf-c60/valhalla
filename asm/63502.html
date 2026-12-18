@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63502</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63502</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63497.html">63497</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63502">Map</a></td>
+<td class="next">
+Next: <a href="63511.html">63511</a>
+</td>
+</tr>
+</table>
+<div class="description">63502: Graphics command 22: return a random number</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Not used by the BASIC program. Generates a random number (<a href="55988.html">55988</a>), discards its own return address and returns straight to BASIC with the value in BC, so USR gi returns it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63502"></span>63502</td>
+<td class="instruction">CALL <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">Generate a random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63505"></span>63505</td>
+<td class="instruction">LD BC,(<a href="55984.html">55984</a>)</td>
+<td class="comment-1" rowspan="1">BC=the first two bytes of the generator state</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63509"></span>63509</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Discard the return address to <a href="63407.html">63407</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="63510"></span>63510</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return straight to BASIC, so USR gi gives BC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63497.html">63497</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63502">Map</a></td>
+<td class="next">
+Next: <a href="63511.html">63511</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

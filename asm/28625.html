@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Data at 28625</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-b">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Data at 28625</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="28542.html">28542</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#28625">Map</a></td>
+<td class="next">
+Next: <a href="28687.html">28687</a>
+</td>
+</tr>
+</table>
+<div class="description">28625: BASIC line 1360</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+<code>1360 LET a$=&quot;&quot;: GO SUB gap: IF NOT CODE c$(s) OR NOT CODE c$(b) OR p$(s)&gt;&quot;9&quot; OR p$(b)&gt;&quot;9&quot; THEN GO SUB VAL &quot;4600&quot;</code>
+</div>
+<div class="paragraph">
+Prepares the fight with gap, which puts the two fighters two places apart, facing each other. The attacker then steps next to the defender (line <a href="../reference/basic_listing.html#l4610">4600</a>) if either fighter has an empty weapon slot (a zero first byte in its c$ record) or a p$ record above "9" (Gore, Raven, Nidhog and Nasher). The step changes only the picture.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28625"></span>28625</td>
+<td class="instruction">DEFB 5,80,58,0</td>
+<td class="comment-1" rowspan="1">Line number 1360 and length 58</td>
+</tr>
+<tr>
+<td class="address-1"><span id="28629"></span>28629</td>
+<td class="instruction">DEFB 241,97,36,61,34,34,58,237,103,97,112,58,250,195,175,99</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28645"></span>28645</td>
+<td class="instruction">DEFB 36,40,115,41,197,195,175,99,36,40,98,41,197,112,36,40</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28661"></span>28661</td>
+<td class="instruction">DEFB 115,41,62,34,57,34,197,112,36,40,98,41,62,34,57,34</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="28677"></span>28677</td>
+<td class="instruction">DEFB 203,237,176,34,52,54,48,48,34,13</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="28542.html">28542</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#28625">Map</a></td>
+<td class="next">
+Next: <a href="28687.html">28687</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

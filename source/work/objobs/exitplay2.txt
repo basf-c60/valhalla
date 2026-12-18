@@ -1,0 +1,64 @@
+EXITPLAY2 14 west | jump | now at 71 | You jump. You are in Valheim, which is in an area of lakes in Asgard. ^Loki ^you Skadi^
+EXITPLAY2 14 west | jump | now at 14 | You jump. You are in Asnir, which is in the mountains in Hell. ^you Thor arrives. Mary arrives.
+EXITPLAY2 14 west | go west | now at 13 | You go to the west. You are in the mountains in Hell. ^you Gastro arrives. Gripe arrives.
+EXITPLAY2 RESULT 14 west | from checkpoint 4 | expected 13 | at 13 | OK
+EXITPLAY2 17 west | go west | now at 16 | You go to the west. You are in an icy waste in Hell. ^you Saga arrives. Thudd arrives.
+EXITPLAY2 RESULT 17 west | from checkpoint 6 | expected 16 | at 16 | OK
+EXITPLAY2 19 east | go southeast | now at 65 | You go to the southeast. You are in Krank's hall, which is in Midgard. ^Odin ^you Skadi arrives.
+EXITPLAY2 19 east | jump | now at 39 | You jump. You are in an icy waste in Hell. ^Nidhog ^Glut ^you
+EXITPLAY2 19 east | go southeast | now at 31 | You go to the southeast. You are in an icy waste in Hell. ^Gore you^ Frantic arrives.
+EXITPLAY2 19 east | go southwest | now at 21 | You go to the southwest. You are in an icy waste in Hell. ^Hel ^you Tyr^
+EXITPLAY2 19 east | go southwest | now at 11 |  to the southwest. You are in thePits, which is in a cave in Hell. ^you Kir arrives. Boogi arrives.
+EXITPLAY2 19 east | drop ofnir | now at 11 | You drop Ofnir.
+EXITPLAY2 19 east | go east | now at 12 | You go to the east. You are in a cave in Hell. ^you Gastro arrives. Tyr arrives.
+EXITPLAY2 19 east | jump | now at 19 | You jump. You are in Hell. ^you Frantic arrives. Mistra arrives.
+EXITPLAY2 19 east | summon hel | now at 19 | You summon Hel. Hel arrives.
+EXITPLAY2 19 east | go east | now at 20 | You go to the east. You are in an icy waste in Hell. ^you Saga arrives. Raven arrives.
+EXITPLAY2 RESULT 19 east | from checkpoint 1 | expected 20 | at 20 | OK
+EXITPLAY2 19 south | go southeast | now at 65 | You go to the southeast. You are in Krank's hall, which is in Midgard. ^Odin ^you Skadi arrives.
+EXITPLAY2 19 south | jump | now at 39 | You jump. You are in an icy waste in Hell. ^Nidhog ^Glut ^you
+EXITPLAY2 19 south | go southeast | now at 31 | You go to the southeast. You are in an icy waste in Hell. ^Gore you^ Frantic arrives.
+EXITPLAY2 19 south | go southwest | now at 21 | You go to the southwest. You are in an icy waste in Hell. ^Hel ^you Tyr^
+EXITPLAY2 19 south | go southwest | now at 11 |  to the southwest. You are in thePits, which is in a cave in Hell. ^you Kir arrives. Boogi arrives.
+EXITPLAY2 19 south | drop ofnir | now at 11 | You drop Ofnir.
+EXITPLAY2 19 south | go east | now at 12 | You go to the east. You are in a cave in Hell. ^you Gastro arrives. Tyr arrives.
+EXITPLAY2 19 south | jump | now at 19 | You jump. You are in Hell. ^you Frantic arrives. Mistra arrives.
+EXITPLAY2 19 south | summon hel | now at 19 | You summon Hel. Hel arrives.
+EXITPLAY2 19 south | go south | now at 10 | You go to the south. You are in a cave in Hell. you^ Gripe arrives. Bragi arrives.
+EXITPLAY2 RESULT 19 south | from checkpoint 1 | expected 10 | at 10 | OK
+EXITPLAY2 21 north | go southeast | now at 65 | You go to the southeast. You are in Krank's hall, which is in Midgard. ^Odin ^you Skadi arrives.
+EXITPLAY2 21 north | jump | now at 39 | You jump. You are in an icy waste in Hell. ^Nidhog ^Glut ^you
+EXITPLAY2 21 north | go southeast | now at 31 | You go to the southeast. You are in an icy waste in Hell. ^Gore you^ Frantic arrives.
+EXITPLAY2 21 north | go southwest | now at 21 | You go to the southwest. You are in an icy waste in Hell. ^Hel ^you Tyr^
+EXITPLAY2 21 north | go north | now at 30 | You go to the north. You are in Hel's hall, which is in Hell. ^you Klepto arrives. Alvin arrives.
+EXITPLAY2 RESULT 21 north | from checkpoint 1 | expected 30 | at 30 | OK
+EXITPLAY2 21 west | go southeast | now at 65 | You go to the southeast. You are in Krank's hall, which is in Midgard. ^Odin ^you Skadi arrives.
+EXITPLAY2 21 west | jump | now at 39 | You jump. You are in an icy waste in Hell. ^Nidhog ^Glut ^you
+EXITPLAY2 21 west | go southeast | now at 31 | You go to the southeast. You are in an icy waste in Hell. ^Gore you^ Frantic arrives.
+EXITPLAY2 21 west | go southwest | now at 21 | You go to the southwest. You are in an icy waste in Hell. ^Hel ^you Tyr^
+EXITPLAY2 21 west | go west | now at 20 | You go to the west. You are in an icy waste in Hell. ^you Gastro arrives. Bragi arrives.
+EXITPLAY2 RESULT 21 west | from checkpoint 1 | expected 20 | at 20 | OK
+EXITPLAY2 RESULT 25 east | no route from any checkpoint
+EXITPLAY2 40 north | go east | now at 81 | You go to the east. You are in Ecstasy, which is in Asgard. ^Talis ^you Glut arrives.
+EXITPLAY2 40 north | jump | now at 21 | You jump. You are in an icy waste in Hell. ^you Boldir arrives. Skadi arrives.
+EXITPLAY2 40 north | go northeast | now at 31 | You go to the northeast. You are in an icy waste in Hell. ^you Gripe arrives. Saga arrives.
+EXITPLAY2 40 north | go north | now at 40 | You go to the north. You are in Rankle's hall, which is in Hell. ^you Krank arrives. Drudge arrives.
+EXITPLAY2 40 north | go north | now at 49 | You go to the north. You are in a marsh in Midgard. ^you Krank arrives. Tyr arrives.
+EXITPLAY2 RESULT 40 north | from checkpoint 7 | expected 49 | at 49 | OK
+EXITPLAY2 48 north | go southeast | now at 65 | You go to the southeast. You are in Krank's hall, which is in Midgard. ^Odin ^you Skadi arrives.
+EXITPLAY2 48 north | go north | now at 74 | You go to the north. You are in a marsh in Midgard. ^you Idun arrives. Glut arrives.
+EXITPLAY2 48 north | jump | now at 48 | You jump. You are in Hellgate, which is in a marsh in Midgard. ^you ^Kon Glut arrives.
+EXITPLAY2 48 north | go north | now at 57 | You go to the north. You are in Midgard. ^you Nidhog arrives. Bragi arrives.
+EXITPLAY2 RESULT 48 north | from checkpoint 1 | expected 57 | at 57 | OK
+EXITPLAY2 65 north | go southeast | now at 65 | You go to the southeast. You are in Krank's hall, which is in Midgard. ^Odin ^you Skadi arrives.
+EXITPLAY2 65 north | go north | now at 74 | You go to the north. You are in a marsh in Midgard. ^you Idun arrives. Glut arrives.
+EXITPLAY2 RESULT 65 north | from checkpoint 1 | expected 74 | at 74 | OK
+EXITPLAY2 65 northeast | go southeast | now at 65 | You go to the southeast. You are in Krank's hall, which is in Midgard. ^Odin ^you Skadi arrives.
+EXITPLAY2 65 northeast | go northeast | now at 75 | You go to the northeast. You are in the mountains in Midgard. ^Alvin ^you Klepto arrives.
+EXITPLAY2 RESULT 65 northeast | from checkpoint 1 | expected 75 | at 75 | OK
+EXITPLAY2 79 east | go west | now at 79 | You go to the west. You are in Thor's hall, which is in Asgard. ^you Nidhog arrives. Boogi arrives.
+EXITPLAY2 79 east | go east | now at 80 | atulates you. Frantic leaves. Gastro arrives. Gastro congratulates you. Gastro leaves. Snor arrives.
+EXITPLAY2 RESULT 79 east | from checkpoint 7 | expected 80 | at 80 | OK
+EXITPLAY2 81 south | go east | now at 81 | You go to the east. You are in Ecstasy, which is in Asgard. ^Talis ^you Glut arrives.
+EXITPLAY2 81 south | go south | now at 72 | You go to the south. You are in Loki's hall, which is in Asgard. ^you Hel arrives. Klout arrives.
+EXITPLAY2 RESULT 81 south | from checkpoint 7 | expected 72 | at 72 | OK

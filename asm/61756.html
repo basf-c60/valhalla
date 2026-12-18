@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61756</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61756</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61708.html">61708</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61756">Map</a></td>
+<td class="next">
+Next: <a href="61784.html">61784</a>
+</td>
+</tr>
+</table>
+<div class="description">61756: Draw a sprite from the sprite pool</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws sprite A of the pool at <a href="60348.html">60348</a> (eight bytes each) at BC, keeping HL.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61756"></span>61756</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61759"></span>61759</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61760"></span>61760</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="1">D=0 so that DE=the sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61762"></span>61762</td>
+<td class="instruction">LD HL,<a href="60348.html">60348</a></td>
+<td class="comment-1" rowspan="1">Point HL at the sprite pool</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61765"></span>61765</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="1">DE=sprite number*4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61767"></span>61767</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Shift the top bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61769"></span>61769</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="1">Shift the sprite number left again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61771"></span>61771</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Shift the top bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61773"></span>61773</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite (8 bytes each)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61774"></span>61774</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the sprite number again, so that HL points at the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61775"></span>61775</td>
+<td class="instruction">CALL <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61778"></span>61778</td>
+<td class="instruction">LD HL,(<a href="61366.html#61367">61367</a>)</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61781"></span>61781</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="61782"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="61784.html">61784</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61782"></span>61782</td>
+<td class="instruction">EI</td>
+<td class="comment-1" rowspan="1">Enable interrupts (the exit of <a href="61784.html">61784</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61783"></span>61783</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61708.html">61708</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61756">Map</a></td>
+<td class="next">
+Next: <a href="61784.html">61784</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

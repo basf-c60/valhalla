@@ -1,0 +1,7 @@
+SAVELOAD chest opened: op = 1 | You open the chest.
+SAVELOAD before save | at 51 | strength 111 | crowns 777 | pocket ['ring', 'key'] | Thor at 71 | Thor strength 222 | op 1 | You open the chest.
+SAVELOAD tape recorded | port writes 105403 | edges 105307 | bytes in the block 6378.125 (edges less 3223 leader and 2 sync, 16 per byte, less flag and parity) | about 32.3 seconds of tape | Game position saved.
+SAVELOAD after save | at 51 | strength 111 | crowns 777 | pocket ['ring', 'key'] | Thor at 71 | Thor strength 222 | op 1 | Game position saved.
+SAVELOAD changed | at 50 | strength 39 | crowns 5 | pocket ['key'] | Thor at 20 | Thor strength 33 | op 0 | weak - you need to eat or drink. You go to the west. You are in the mountains in Midgard. ^you^Od Kir arrives.
+SAVELOAD after load | at 51 | strength 111 | crowns 777 | pocket ['ring', 'key'] | Thor at 71 | Thor strength 222 | op 0 | E TAPE. Please wait for characters to be re-created... You are in an area of lakes in Asgard. ^Talis ^you Kir^
+SAVELOAD 600 frames later | at 51 | strength 111 | crowns 777 | pocket ['ring', 'key'] | Thor at 71 | Thor strength 222 | op 0 | 

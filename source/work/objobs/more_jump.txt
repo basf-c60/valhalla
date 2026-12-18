@@ -1,0 +1,15 @@
+MORE jump from 1 to 59 (ringway 59 ) new ['wine'] fo 50 -> 52 | You jump. You are in Midgard. ^you
+MORE jump from 2 to 1 (ringway 1 ) new ['food'] fo 50 -> 51 | You jump. You are in a cave in Hell. ^you
+MORE jump from 4 to 59 (ringway 59 ) new ['food', 'food'] fo 50 -> 52 | You jump. You are in Midgard. ^you
+MORE jump from 5 to 24 (ringway 24 ) new ['food', 'wine', 'wine'] fo 50 -> 55 | You jump. You are in a cave in Hell. ^you
+MORE jump from 6 to 71 (ringway 71 ) new ['wine', 'wine', 'wine'] fo 50 -> 56 | are in Valheim, which is in an area of lakes in Asgard. ^you
+MORE jump from 8 to 21 (ringway 21 ) new [] fo 50 -> 50 | You jump. You are in an icy waste in Hell. ^you
+MORE jump from 9 to 18 (ringway 18 ) new ['food', 'wine'] fo 50 -> 53 | You jump. You are in the mountains in Hell. ^you
+MORE jump from 10 to 66 (ringway 66 ) new ['wine', 'food'] fo 50 -> 53 | You jump. You are in ElVinos, which is in Midgard. ^you
+MORE jump from 11 to 22 (ringway 22 ) new ['wine', 'wine', 'food'] fo 50 -> 55 | You jump. You are in a marsh in Hell. ^you
+MORE jump from 12 to 19 (ringway 19 ) new ['wine'] fo 50 -> 52 | You jump. You are in Hell. ^you
+MORE death at 52 -> player at 52 new ['key', 'sword'] fo 50 -> 50 | 
+MORE death at 53 -> player at 53 new ['food', 'wine', 'key', 'wine', 'wine'] fo 50 -> 50 | 
+MORE death at 54 -> player at 54 new ['key', 'food', 'food', 'food', 'food'] fo 50 -> 50 | 
+MORE death at 61 -> player at 61 new ['food', 'wine'] fo 50 -> 50 | 
+MORE death at 62 -> player at 62 new ['key', 'sword', 'food', 'food', 'wine'] fo 50 -> 50 | 

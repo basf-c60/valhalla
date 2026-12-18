@@ -1,0 +1,44 @@
+EV 3200 71 Thor eats the food.
+EV 4300 71 Leer arrives.
+EV 6100 71 Leer attacks Thor.
+EV 6800 71 Thor defeats Leer.
+EV 7100 71 Leer leaves.
+EV 7200 71 Leer arrives.
+EV 8000 71 Skadi gives the lightning to Thor.
+EV 9700 71 Thor drinks the wine.
+EV 10700 71 Skadi attacks Leer.
+EV 11400 71 Leer defeats Skadi.
+EV 11900 71 Skadi leaves.
+EV 13100 71 Leer eats the food.
+EV 14500 71 Leer attacks Thor.
+EV 15500 71 The fight is drawn.
+EV 16400 71 Thor attacks Leer.
+EV 17100 71 Leer defeats Thor.
+EV 17700 71 Thor leaves.
+EV 17800 71 Skadi arrives.
+EV 18300 71 Loki arrives.
+EV 19500 71 Loki gives the fireball to Leer.
+EV 20400 71 Skadi attacks Leer.
+EV 21900 71 Skadi defeats Leer.
+EV 22400 71 Leer leaves.
+EV 22500 71 Thor arrives.
+EV 24600 71 Skadi gives the food to you.
+EV 26400 71 Thor drops the lightning.
+EV 29300 71 Loki throws the jewel at Thor.
+EV 29600 71 Thor attacks Loki with the axe.
+EV 30500 71 Loki kills Thor.
+EV 31300 71 Loki attacks Skadi.
+EV 32000 71 Loki defeats Skadi.
+EV 32400 71 Skadi leaves.
+EV 32500 71 Thor arrives.
+EV 34700 71 Loki gets the lightning.
+EV 35300 71 Leer arrives.
+EV 36100 71 Leer asks Thor to attack Loki.
+EV 36200 71 Thor refuses to attack Loki.
+EV 36600 71 Skadi arrives.
+EV 37200 71 Thor asks Loki to attack Skadi.
+EV 37300 71 Loki refuses to attack Skadi.
+EV 38000 71 Loki attacks Thor.
+EV 38900 71 Thor defeats Loki.
+EV 39400 71 Loki leaves.
+(1, 'go east', 71, 170, 'Skadi. Thor gives the lightning to Skadi. Leer arrives. Skadi asks Leer to attack Thor. Leer refuses to attack Thor. Thor attacks Leer. Thor kills Leer. Leer arrives. Thor attacks Leer. Thor defeats Leer. Leer leaves. Skadi gives the key to Thor. Leer arrives. Thor throws the wine at Leer. Leer attacks Thor with the sword. Thor defeats Leer. Leer leaves. Skadi drinks the wine.')

@@ -1,0 +1,43 @@
+TRIAL 0 tries 9 arrived True frames 600
+TRIAL 1 tries 43 arrived True frames 2293
+TRIAL 2 tries 47 arrived True frames 2408
+TRIAL 3 tries 29 arrived True frames 1518
+TRIAL 4 tries 56 arrived True frames 2402
+TRIAL 5 tries 7 arrived True frames 732
+TRIAL 6 tries 21 arrived True frames 1017
+TRIAL 7 tries 66 arrived False frames 3000
+TRIAL 8 tries 30 arrived True frames 1746
+TRIAL 9 tries 25 arrived True frames 1542
+TRIAL 10 tries 18 arrived True frames 922
+TRIAL 11 tries 35 arrived True frames 1903
+TRIAL 12 tries 36 arrived True frames 1592
+TRIAL 13 tries 2 arrived True frames 635
+TRIAL 14 tries 43 arrived True frames 1938
+TRIAL 15 tries 32 arrived True frames 1452
+TRIAL 16 tries 31 arrived True frames 1627
+TRIAL 17 tries 30 arrived True frames 1715
+TRIAL 18 tries 53 arrived True frames 2273
+TRIAL 19 tries 24 arrived True frames 1414
+TRIAL 20 tries 19 arrived True frames 1221
+TRIAL 21 tries 1 arrived True frames 342
+TRIAL 22 tries 75 arrived False frames 3000
+TRIAL 23 tries 53 arrived True frames 2269
+TRIAL 24 tries 39 arrived True frames 1942
+TRIAL 25 tries 75 arrived False frames 3000
+TRIAL 26 tries 2 arrived True frames 603
+TRIAL 27 tries 74 arrived False frames 3000
+TRIAL 28 tries 34 arrived True frames 1833
+TRIAL 29 tries 27 arrived True frames 1595
+TRIAL 30 tries 50 arrived True frames 2233
+TRIAL 31 tries 1 arrived True frames 215
+TRIAL 32 tries 42 arrived True frames 2255
+TRIAL 33 tries 2 arrived True frames 507
+TRIAL 34 tries 22 arrived True frames 1141
+TRIAL 35 tries 72 arrived False frames 3000
+TRIAL 36 tries 4 arrived True frames 489
+TRIAL 37 tries 51 arrived True frames 2481
+TRIAL 38 tries 54 arrived True frames 2656
+TRIAL 39 tries 67 arrived False frames 3000
+TRIES 4 Thor arrivals 34 of 40 tries in total 1401 arrivals per try 0.02426837972876517
+NDIST [(2, 30), (3, 40), (5, 37), (6, 48), (7, 42), (8, 37), (9, 28), (10, 31), (11, 36), (12, 35), (13, 41), (14, 35), (15, 39), (16, 52), (17, 34), (18, 39), (19, 42), (20, 33), (21, 31), (22, 29), (23, 42), (24, 37), (25, 38), (26, 40), (27, 34), (28, 38), (29, 22), (30, 42), (31, 34), (32, 44), (33, 39), (34, 43), (35, 34), (36, 35), (37, 29), (38, 44), (39, 33)] n==4 0 of 1367
+(1, 'go east', 5, 160, 'Skadi eats the food. Skadi eats the food. Skadi eats the food. Skadi gives the fireball to you. Thor gives the key to Skadi. Idun drinks the wine. Skadi drinks the wine. Idun gives the jewel to Thor. Idun drops the food. Thor drops the jewel. Skadi eats the food. Thor eats the food. Skadi eats the food. Thor asks Idun to eat the food. Idun eats the food. Skadi eats the food. Idun gives the ring to you. Idun gets the axe. Skadi drops the fireball. Idun gives the food to Skadi.')

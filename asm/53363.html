@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 53363</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 53363</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53350.html">53350</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53363">Map</a></td>
+<td class="next">
+Next: <a href="53652.html">53652</a>
+</td>
+</tr>
+</table>
+<div class="description">53363: Parse the tokenised command</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by LET e=USR syntad at line <a href="../reference/basic_listing.html#l100">100</a>. Reads the word codes stored in the token buffer at <a href="53715.html#54113">54113</a> by the ENTER handler (<a href="55172.html">55172</a>) and sorts them into the sentence slots at <a href="53350.html">53350</a> (subject, verb, object, instrument, source, recipient, item exchanged, number). The BASIC program then copies these into s, v, b, im, so, c, ex and ca.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53363"></span>53363</td>
+<td class="instruction">LD HL,<a href="53350.html">53350</a></td>
+<td class="comment-1" rowspan="1">Point HL at the parser results</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53366"></span>53366</td>
+<td class="instruction">LD B,13</td>
+<td class="comment-1" rowspan="1">There are 13 bytes to clear</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53368"></span>53368</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53369"></span>53369</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Clear the parser results</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53370"></span>53370</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53371"></span>53371</td>
+<td class="instruction">DJNZ 53369</td>
+<td class="comment-1" rowspan="1">Clear all 13</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53373"></span>53373</td>
+<td class="instruction">LD HL,<a href="53715.html#54113">54113</a></td>
+<td class="comment-1" rowspan="1">Point HL at the token buffer</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53376"></span>53376</td>
+<td class="instruction">CALL <a href="53652.html">53652</a></td>
+<td class="comment-1" rowspan="1">Fetch the next word: B=word code, C=word class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53379"></span>53379</td>
+<td class="instruction">LD A,(<a href="53350.html#53362">53362</a>)</td>
+<td class="comment-1" rowspan="1">Has the end of the sentence been reached?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53382"></span>53382</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is it set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53384"></span>53384</td>
+<td class="instruction">JP NZ,<a href="53684.html#53699">53699</a></td>
+<td class="comment-1" rowspan="1">Finish (at <a href="53684.html#53699">53699</a>) if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53387"></span>53387</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Is the word "crown" (97)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53388"></span>53388</td>
+<td class="instruction">CP 97</td>
+<td class="comment-1" rowspan="1">Is it 97?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53390"></span>53390</td>
+<td class="instruction">JR NZ,53404</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53392"></span>53392</td>
+<td class="instruction">LD A,(<a href="53350.html#53361">53361</a>)</td>
+<td class="comment-1" rowspan="1">Was the previous word "crown" too?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53395"></span>53395</td>
+<td class="instruction">CP 97</td>
+<td class="comment-1" rowspan="1">Is it 97?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53397"></span>53397</td>
+<td class="instruction">JR Z,53376</td>
+<td class="comment-1" rowspan="1">Ignore a repeated "crown"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53399"></span>53399</td>
+<td class="instruction">LD E,3</td>
+<td class="comment-1" rowspan="1">E=3 (error: "crown" in the wrong place)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53401"></span>53401</td>
+<td class="instruction">JP 53648</td>
+<td class="comment-1" rowspan="1">Finish with error 3</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53404"></span>53404</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">Is this entry a number (class 255)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53405"></span>53405</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is the class 255?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53407"></span>53407</td>
+<td class="instruction">JR NZ,53427</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53409"></span>53409</td>
+<td class="instruction">LD A,(<a href="53350.html#53358">53358</a>)</td>
+<td class="comment-1" rowspan="1">A=low byte of any number already stored</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53412"></span>53412</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53413"></span>53413</td>
+<td class="instruction">LD A,(53359)</td>
+<td class="comment-1" rowspan="1">A=high byte of any number already stored</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53416"></span>53416</td>
+<td class="instruction">AND D</td>
+<td class="comment-1" rowspan="1">Combine them (this tests 255 as "no number")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53417"></span>53417</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is the result 0 (no number yet)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53419"></span>53419</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">E=1 (error: too many numbers)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53421"></span>53421</td>
+<td class="instruction">JP NZ,53648</td>
+<td class="comment-1" rowspan="1">Finish with error 1 if there is already a number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53424"></span>53424</td>
+<td class="instruction">CALL <a href="53684.html">53684</a></td>
+<td class="comment-1" rowspan="1">Store the number and treat it as "crown"</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53427"></span>53427</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=word class</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53428"></span>53428</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="1">Class 1: a name or object?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53430"></span>53430</td>
+<td class="instruction">JR Z,53459</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53432"></span>53432</td>
+<td class="instruction">CP 2</td>
+<td class="comment-1" rowspan="1">Class 2: a verb?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53434"></span>53434</td>
+<td class="instruction">JR Z,53513</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53436"></span>53436</td>
+<td class="instruction">CP 3</td>
+<td class="comment-1" rowspan="1">Class 3: a preposition?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53438"></span>53438</td>
+<td class="instruction">JR Z,53530</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53440"></span>53440</td>
+<td class="instruction">CP 4</td>
+<td class="comment-1" rowspan="1">Class 4? (no word in the vocabulary has this class)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53442"></span>53442</td>
+<td class="instruction">JP Z,53626</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53445"></span>53445</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="1">Class 7: a command such as "save" or "list"?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53447"></span>53447</td>
+<td class="instruction">JP Z,53642</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53450"></span>53450</td>
+<td class="instruction">CP 6</td>
+<td class="comment-1" rowspan="1">Class 6: a rude word?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53452"></span>53452</td>
+<td class="instruction">JR NZ,53376</td>
+<td class="comment-1" rowspan="1">Ignore other words (class 5: "the", "please" and so on)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53454"></span>53454</td>
+<td class="instruction">LD E,4</td>
+<td class="comment-1" rowspan="1">E=4: a rude word (line <a href="../reference/basic_listing.html#l115">115</a> sends this to line <a href="../reference/basic_listing.html#l120">120</a>, where Mary appears)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53456"></span>53456</td>
+<td class="instruction">JP 53648</td>
+<td class="comment-1" rowspan="1">Finish with error 4</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53459"></span>53459</td>
+<td class="instruction">LD A,(<a href="53350.html#53351">53351</a>)</td>
+<td class="comment-1" rowspan="1">A name or object: has a verb been seen yet?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53462"></span>53462</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53464"></span>53464</td>
+<td class="instruction">JR NZ,53482</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53466"></span>53466</td>
+<td class="instruction">LD A,(<a href="53350.html">53350</a>)</td>
+<td class="comment-1" rowspan="1">No verb yet: is there already a subject?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53469"></span>53469</td>
+<td class="instruction">LD E,5</td>
+<td class="comment-1" rowspan="1">E=5 (error: two subjects)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53471"></span>53471</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53473"></span>53473</td>
+<td class="instruction">JP NZ,53648</td>
+<td class="comment-1" rowspan="1">Finish with error 5 if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53476"></span>53476</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Otherwise the word is the subject ("Odin, go north")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53477"></span>53477</td>
+<td class="instruction">LD (<a href="53350.html">53350</a>),A</td>
+<td class="comment-1" rowspan="1">Store the subject</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53480"></span>53480</td>
+<td class="instruction">JR 53376</td>
+<td class="comment-1" rowspan="1">Next word</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53482"></span>53482</td>
+<td class="instruction">LD A,(<a href="53350.html#53352">53352</a>)</td>
+<td class="comment-1" rowspan="1">After the verb: is there an object yet?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53485"></span>53485</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53487"></span>53487</td>
+<td class="instruction">JR NZ,53496</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53489"></span>53489</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Otherwise the word is the object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53490"></span>53490</td>
+<td class="instruction">LD (<a href="53350.html#53352">53352</a>),A</td>
+<td class="comment-1" rowspan="1">Store the object</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53493"></span>53493</td>
+<td class="instruction">JP 53376</td>
+<td class="comment-1" rowspan="1">Next word</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53496"></span>53496</td>
+<td class="instruction">LD A,(<a href="53350.html#53355">53355</a>)</td>
+<td class="comment-1" rowspan="1">Is there a recipient yet?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53499"></span>53499</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53501"></span>53501</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">E=1 (error: too many nouns)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53503"></span>53503</td>
+<td class="instruction">JP NZ,53648</td>
+<td class="comment-1" rowspan="1">Finish with error 1 if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53506"></span>53506</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Otherwise a second noun is the recipient ("give Odin wine")</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53507"></span>53507</td>
+<td class="instruction">LD (<a href="53350.html#53355">53355</a>),A</td>
+<td class="comment-1" rowspan="1">Store the recipient</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53510"></span>53510</td>
+<td class="instruction">JP 53376</td>
+<td class="comment-1" rowspan="1">Next word</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53513"></span>53513</td>
+<td class="instruction">LD A,(<a href="53350.html#53351">53351</a>)</td>
+<td class="comment-1" rowspan="1">A verb: is there one already?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53516"></span>53516</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53518"></span>53518</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">E=1 (error: two verbs)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53520"></span>53520</td>
+<td class="instruction">JP NZ,53648</td>
+<td class="comment-1" rowspan="1">Finish with error 1 if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53523"></span>53523</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Store the verb</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53524"></span>53524</td>
+<td class="instruction">LD (<a href="53350.html#53351">53351</a>),A</td>
+<td class="comment-1" rowspan="1">Store the verb</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53527"></span>53527</td>
+<td class="instruction">JP 53376</td>
+<td class="comment-1" rowspan="1">Next word</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53530"></span>53530</td>
+<td class="instruction">CALL <a href="53652.html">53652</a></td>
+<td class="comment-1" rowspan="1">A preposition: fetch the word after it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53533"></span>53533</td>
+<td class="instruction">LD A,(<a href="53350.html#53362">53362</a>)</td>
+<td class="comment-1" rowspan="1">Was there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53536"></span>53536</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is it set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53538"></span>53538</td>
+<td class="instruction">LD E,2</td>
+<td class="comment-1" rowspan="1">E=2 (error: preposition at the end)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53540"></span>53540</td>
+<td class="instruction">JR NZ,53648</td>
+<td class="comment-1" rowspan="1">Finish with error 2 if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53542"></span>53542</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the token buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53543"></span>53543</td>
+<td class="instruction">LD A,(<a href="53350.html#53361">53361</a>)</td>
+<td class="comment-1" rowspan="1">A=the preposition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53546"></span>53546</td>
+<td class="instruction">LD HL,<a href="53350.html#53353">53353</a></td>
+<td class="comment-1" rowspan="1">Point HL at the instrument slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53549"></span>53549</td>
+<td class="instruction">CP 153</td>
+<td class="comment-1" rowspan="1">Is the preposition "with" (153)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53551"></span>53551</td>
+<td class="instruction">JR Z,53567</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53553"></span>53553</td>
+<td class="instruction">LD HL,<a href="53350.html#53354">53354</a></td>
+<td class="comment-1" rowspan="1">Point HL at the source slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53556"></span>53556</td>
+<td class="instruction">CP 155</td>
+<td class="comment-1" rowspan="1">Is the preposition "from" (155)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53558"></span>53558</td>
+<td class="instruction">JR Z,53567</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53560"></span>53560</td>
+<td class="instruction">LD HL,<a href="53350.html#53355">53355</a></td>
+<td class="comment-1" rowspan="1">Point HL at the recipient slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53563"></span>53563</td>
+<td class="instruction">CP 154</td>
+<td class="comment-1" rowspan="1">Is the preposition "to" (154)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53565"></span>53565</td>
+<td class="instruction">JR NZ,53594</td>
+<td class="comment-1" rowspan="1">Jump if not (treat it as "for")</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53567"></span>53567</td>
+<td class="instruction">CP 153</td>
+<td class="comment-1" rowspan="1">Is the preposition "with"?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53569"></span>53569</td>
+<td class="instruction">JR NZ,53582</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53571"></span>53571</td>
+<td class="instruction">LD A,(<a href="53350.html#53351">53351</a>)</td>
+<td class="comment-1" rowspan="1">A=verb</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53574"></span>53574</td>
+<td class="instruction">CP 116</td>
+<td class="comment-1" rowspan="1">Is it "buy" (116)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53576"></span>53576</td>
+<td class="instruction">JR Z,53594</td>
+<td class="comment-1" rowspan="1">"buy ... with" means "for", so jump</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53578"></span>53578</td>
+<td class="instruction">CP 117</td>
+<td class="comment-1" rowspan="1">Is it "sell" (117)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53580"></span>53580</td>
+<td class="instruction">JR Z,53594</td>
+<td class="comment-1" rowspan="1">"sell ... with" means "for", so jump</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53582"></span>53582</td>
+<td class="instruction">LD (HL),B</td>
+<td class="comment-1" rowspan="1">Store the word in the slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53583"></span>53583</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the token buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53584"></span>53584</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=class of the word after the preposition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53585"></span>53585</td>
+<td class="instruction">LD E,6</td>
+<td class="comment-1" rowspan="1">E=6 (error: preposition not followed by a noun)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53587"></span>53587</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="1">Was it a noun (class 1)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53589"></span>53589</td>
+<td class="instruction">JR NZ,53648</td>
+<td class="comment-1" rowspan="1">Finish with error 6 if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53591"></span>53591</td>
+<td class="instruction">JP 53376</td>
+<td class="comment-1" rowspan="1">Next word</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53594"></span>53594</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">The "for" slot: is the word a number?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53595"></span>53595</td>
+<td class="instruction">CP 255</td>
+<td class="comment-1" rowspan="1">Is the class 255?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53597"></span>53597</td>
+<td class="instruction">LD HL,<a href="53350.html#53356">53356</a></td>
+<td class="comment-1" rowspan="1">Point HL at the exchanged item slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53600"></span>53600</td>
+<td class="instruction">JR NZ,53582</td>
+<td class="comment-1" rowspan="1">Store the word there if it is not a number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53602"></span>53602</td>
+<td class="instruction">LD A,(<a href="53350.html#53358">53358</a>)</td>
+<td class="comment-1" rowspan="1">A=low byte of any number already stored</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53605"></span>53605</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53606"></span>53606</td>
+<td class="instruction">LD A,(53359)</td>
+<td class="comment-1" rowspan="1">A=high byte of any number already stored</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53609"></span>53609</td>
+<td class="instruction">AND D</td>
+<td class="comment-1" rowspan="1">Combine them</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53610"></span>53610</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is the result 0 (no number yet)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53612"></span>53612</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">E=1 (error: too many numbers)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53614"></span>53614</td>
+<td class="instruction">JR NZ,53648</td>
+<td class="comment-1" rowspan="1">Finish with error 1 if there is already a number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53616"></span>53616</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the token buffer pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53617"></span>53617</td>
+<td class="instruction">CALL <a href="53684.html">53684</a></td>
+<td class="comment-1" rowspan="1">Store the number and treat it as "crown"</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53620"></span>53620</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the token buffer pointer again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53621"></span>53621</td>
+<td class="instruction">LD HL,<a href="53350.html#53356">53356</a></td>
+<td class="comment-1" rowspan="1">Point HL at the exchanged item slot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53624"></span>53624</td>
+<td class="instruction">JR 53582</td>
+<td class="comment-1" rowspan="1">Store "crown" there</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53626"></span>53626</td>
+<td class="instruction">LD A,(<a href="53350.html#53357">53357</a>)</td>
+<td class="comment-1" rowspan="1">A special word: is there one already?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53629"></span>53629</td>
+<td class="instruction">CP 0</td>
+<td class="comment-1" rowspan="1">Is there one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53631"></span>53631</td>
+<td class="instruction">LD E,1</td>
+<td class="comment-1" rowspan="1">E=1 (error: two special words)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53633"></span>53633</td>
+<td class="instruction">JR NZ,53648</td>
+<td class="comment-1" rowspan="1">Finish with error 1 if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53635"></span>53635</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">Store the special word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53636"></span>53636</td>
+<td class="instruction">LD (<a href="53350.html#53357">53357</a>),A</td>
+<td class="comment-1" rowspan="1">Store the special word</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53639"></span>53639</td>
+<td class="instruction">JP 53376</td>
+<td class="comment-1" rowspan="1">Next word</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53642"></span>53642</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A command word: store its code as the special command number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53643"></span>53643</td>
+<td class="instruction">LD (<a href="53350.html#53360">53360</a>),A</td>
+<td class="comment-1" rowspan="1">Store it as the special command number (sc)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53646"></span>53646</td>
+<td class="instruction">JR <a href="53684.html#53711">53711</a></td>
+<td class="comment-1" rowspan="1">Finish without an error</td>
+</tr>
+<tr>
+<td class="address-2"><span id="53648"></span>53648</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53650"></span>53650</td>
+<td class="instruction">LD C,E</td>
+<td class="comment-1" rowspan="1">C=error number (0 if none); USR syntad returns BC</td>
+</tr>
+<tr>
+<td class="address-1"><span id="53651"></span>53651</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="53350.html">53350</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#53363">Map</a></td>
+<td class="next">
+Next: <a href="53652.html">53652</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

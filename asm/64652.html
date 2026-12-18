@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 64652</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 64652</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64608.html">64608</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64652">Map</a></td>
+<td class="next">
+Next: <a href="64690.html">64690</a>
+</td>
+</tr>
+</table>
+<div class="description">64652: Feature 2: a tower on a battlemented wall</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+See <a href="64582.html">64582</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="64652"></span>64652</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">A=2: building 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64654"></span>64654</td>
+<td class="instruction">CALL <a href="57644.html">57644</a></td>
+<td class="comment-1" rowspan="1">Set up the building</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64657"></span>64657</td>
+<td class="instruction">CALL <a href="57463.html">57463</a></td>
+<td class="comment-1" rowspan="1">Draw a wall section</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64660"></span>64660</td>
+<td class="instruction">DEFB 5,8,68</td>
+<td class="comment-1" rowspan="1">Wall section: E=5, D=8, B=68</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64663"></span>64663</td>
+<td class="instruction">CALL <a href="57463.html">57463</a></td>
+<td class="comment-1" rowspan="1">Draw a wall section</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64666"></span>64666</td>
+<td class="instruction">DEFB 13,5,128</td>
+<td class="comment-1" rowspan="1">Wall section: E=13, D=5, B=128</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64669"></span>64669</td>
+<td class="instruction">CALL <a href="57670.html">57670</a></td>
+<td class="comment-1" rowspan="1">Draw a row of battlements</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64672"></span>64672</td>
+<td class="instruction">DEFB 160,6</td>
+<td class="comment-1" rowspan="1">Tower: C=160, B=6</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64674"></span>64674</td>
+<td class="instruction">CALL <a href="57670.html">57670</a></td>
+<td class="comment-1" rowspan="1">Draw a row of battlements</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64677"></span>64677</td>
+<td class="instruction">DEFB 67,130</td>
+<td class="comment-1" rowspan="1">Tower: C=67, B=130</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64679"></span>64679</td>
+<td class="instruction">LD BC,518</td>
+<td class="comment-1" rowspan="1">B=2, C=6: the tower for the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64682"></span>64682</td>
+<td class="instruction">CALL <a href="64383.html">64383</a></td>
+<td class="comment-1" rowspan="1">Put a flag on it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64685"></span>64685</td>
+<td class="instruction">LD A,6</td>
+<td class="comment-1" rowspan="1">A=6: the column of the gate</td>
+</tr>
+<tr>
+<td class="address-1"><span id="64687"></span>64687</td>
+<td class="instruction">JP <a href="64859.html#64908">64908</a></td>
+<td class="comment-1" rowspan="1">Draw the gate</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="64608.html">64608</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#64652">Map</a></td>
+<td class="next">
+Next: <a href="64690.html">64690</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

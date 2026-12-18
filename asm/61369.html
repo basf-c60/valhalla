@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61369</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61369</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61366.html">61366</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61369">Map</a></td>
+<td class="next">
+Next: <a href="61416.html">61416</a>
+</td>
+</tr>
+</table>
+<div class="description">61369: Find the record of a character</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Searches the five-byte records at <a href="59562.html">59562</a> for the number in A. Stores the address of the record in <a href="61416.html#61418">61418</a>, and the address of its sprite definition (from the table at <a href="59348.html">59348</a>) in <a href="61416.html">61416</a>. Returns to BASIC if the number is not found.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61369"></span>61369</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61372"></span>61372</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=character number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61373"></span>61373</td>
+<td class="instruction">LD DE,5</td>
+<td class="comment-1" rowspan="1">Each record is 5 bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61376"></span>61376</td>
+<td class="instruction">LD HL,<a href="59562.html">59562</a></td>
+<td class="comment-1" rowspan="1">Point HL at the first character graphics record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61379"></span>61379</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Do nothing</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61380"></span>61380</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=character number in this record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61381"></span>61381</td>
+<td class="instruction">CP C</td>
+<td class="comment-1" rowspan="1">Is it the one?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61382"></span>61382</td>
+<td class="instruction">JR Z,61391</td>
+<td class="comment-1" rowspan="1">Jump if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61384"></span>61384</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Next record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61385"></span>61385</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Was this the zero byte at the end?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61386"></span>61386</td>
+<td class="instruction">JR NZ,61380</td>
+<td class="comment-1" rowspan="1">Keep looking if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61388"></span>61388</td>
+<td class="instruction">JP <a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if the character has no record</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61391"></span>61391</td>
+<td class="instruction">LD (<a href="61416.html#61418">61418</a>),HL</td>
+<td class="comment-1" rowspan="1">Store the address of the record</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61394"></span>61394</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at its second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61395"></span>61395</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=second byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61396"></span>61396</td>
+<td class="instruction">AND 254</td>
+<td class="comment-1" rowspan="1">Bits 1-7: body type times 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61398"></span>61398</td>
+<td class="instruction">LD HL,<a href="59348.html">59348</a></td>
+<td class="comment-1" rowspan="1">Point HL at the body definition addresses</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61401"></span>61401</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">BC=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61402"></span>61402</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0 so that BC=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61404"></span>61404</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the entry for this body type</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61405"></span>61405</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=low byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61406"></span>61406</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61407"></span>61407</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61408"></span>61408</td>
+<td class="instruction">LD (<a href="61416.html">61416</a>),BC</td>
+<td class="comment-1" rowspan="1">Store the address of the body definition</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61412"></span>61412</td>
+<td class="instruction">LD HL,(<a href="61366.html#61367">61367</a>)</td>
+<td class="comment-1" rowspan="1">Restore the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61415"></span>61415</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61366.html">61366</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61369">Map</a></td>
+<td class="next">
+Next: <a href="61416.html">61416</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

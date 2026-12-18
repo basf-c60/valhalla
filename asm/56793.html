@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56793</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56793</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56791.html">56791</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56793">Map</a></td>
+<td class="next">
+Next: <a href="56815.html">56815</a>
+</td>
+</tr>
+</table>
+<div class="description">56793: Mirror a sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reverses the bits of each byte so that a character can face the other way.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56793"></span>56793</td>
+<td class="instruction">SLA B</td>
+<td class="comment-1" rowspan="1">B=number of sprites...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56795"></span>56795</td>
+<td class="instruction">SLA B</td>
+<td class="comment-1" rowspan="1">...times 8...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56797"></span>56797</td>
+<td class="instruction">SLA B</td>
+<td class="comment-1" rowspan="1">...is the number of bytes</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56799"></span>56799</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56800"></span>56800</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56801"></span>56801</td>
+<td class="instruction">LD BC,2048</td>
+<td class="comment-1" rowspan="1">B=8 bits, C=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56804"></span>56804</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Move the top bit of A...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56805"></span>56805</td>
+<td class="instruction">RR C</td>
+<td class="comment-1" rowspan="1">...into the top of C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56807"></span>56807</td>
+<td class="instruction">DJNZ 56804</td>
+<td class="comment-1" rowspan="1">Do all eight bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56809"></span>56809</td>
+<td class="instruction">LD (HL),C</td>
+<td class="comment-1" rowspan="1">Store the reversed byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56810"></span>56810</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Next byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56811"></span>56811</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56812"></span>56812</td>
+<td class="instruction">DJNZ 56799</td>
+<td class="comment-1" rowspan="1">Do all the bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56814"></span>56814</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56791.html">56791</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56793">Map</a></td>
+<td class="next">
+Next: <a href="56815.html">56815</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

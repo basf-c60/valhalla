@@ -1,0 +1,27 @@
+#quiet 14
+#poke c$:1:17 250
+#poke c$:1:1 63
+#poke 47864 5
+sell axe to idun
+#wait 1500
+#dump
+#poke c$:1:1 63
+#poke 47864 5
+sell axe to idun
+#wait 1500
+#dump
+#poke c$:1:1 63
+#poke 47864 5
+sell axe to idun
+#wait 1500
+#dump
+#poke c$:1:1 63
+#poke 47864 5
+sell axe to idun
+#wait 1500
+#dump
+#poke c$:1:1 63
+#poke 47864 5
+sell axe to idun
+#wait 1500
+#dump

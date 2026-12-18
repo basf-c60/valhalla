@@ -1,0 +1,143 @@
+[VocabTable]
+#TABLE(default,centre,,centre,,centre,)
+{ =h Code | =h Word | =h Code | =h Word | =h Code | =h Word }
+{ 1 | you | 2 | Loki | 3 | Odin }
+{ 4 | Thor | 5 | Boldir | 6 | Saga }
+{ 7 | Kon | 8 | Kir | 9 | Thudd }
+{ 10 | Hel | 11 | Talis | 12 | Gore }
+{ 13 | Nidhog | 14 | Idun | 15 | Heimdal }
+{ 16 | Bragi | 17 | Drudge | 18 | Gripe }
+{ 19 | Alvin | 20 | Nasher | 21 | Rankle }
+{ 22 | Boogi | 23 | Mary | 24 | Klepto }
+{ 25 | Od | 26 | Tyr | 27 | Mistra }
+{ 28 | Snor | 29 | Glut | 30 | Grunt }
+{ 31 | Krank | 32 | Klout | 33 | Leer }
+{ 34 | Bug | 35 | Skadi | 36 | Frantic }
+{ 37 | Gastro | 38 | Snake | 39 | Raven }
+{ 40 | n | 41 | ne | 42 | e }
+{ 43 | se | 44 | s | 45 | sw }
+{ 46 | w | 47 | nw | 63 | axe }
+{ 64 | Felstrong | 65 | shield | 66 | lightning }
+{ 67 | sword | 68 | chest | 69 | Skalir }
+{ 70 | wine | 71 | jewel | 72 | Skornir }
+{ 73 | cupboard | 76 | stone | 77 | rock }
+{ 78 | Drapnir | 79 | Ofnir | 80 | key }
+{ 82 | Grimnir | 83 | helmet | 85 | ring }
+{ 87 | fireball | 88 | north | 89 | northeast }
+{ 90 | east | 91 | southeast | 92 | south }
+{ 93 | southwest | 94 | west | 95 | northwest }
+{ 96 | food | 97 | crown | 99 | me }
+{ 101 | go | 102 | offer | 103 | get }
+{ 104 | take | 105 | hit | 106 | attack }
+{ 107 | kill | 108 | drop | 109 | throw }
+{ 110 | jump | 112 | put | 114 | drink }
+{ 115 | give | 116 | buy | 117 | sell }
+{ 118 | eat | 119 | open | 120 | summon }
+{ 121 | close | 122 | shut | 123 | unlock }
+{ 124 | lock | 132 | l | 133 | r }
+{ 134 | pause | 135 | save | 136 | list }
+{ 138 | who | 139 | load | 140 | print }
+{ 141 | noprint | 142 | copy | 143 | what }
+{ 144 | where | 145 | help | 146 | how }
+{ 153 | with | 154 | to | 155 | from }
+{ 160 | for | 161 | and | 162 | the }
+{ 163 | a | 164 | an | 165 | now }
+{ 166 | got | 167 | here | 168 | at }
+{ 169 | off | 170 | your | 171 | my }
+{ 172 | in | 173 | into | 174 | please }
+{ 175 | hallo | 176 | thankyou | 177 | goodbye }
+{ 178 | Ecstasy | 183 | Krank's | 184 | VALHALLA }
+{ 185 | Loki's | 186 | Thor's | 190 | Asnir }
+{ 196 | Trouble | 199 | Klepto's | 200 | Despair }
+{ 201 | Hellgate | 202 | Krank's | 205 | Valheim }
+{ 208 | Hel's | 212 | Rankle's | 241 | wank }
+{ 242 | bugger | 243 | fuck | 244 | fucker }
+{ 245 | fucking | 246 | cunt | 247 | shit }
+{ 248 | wanker | 249 | crap | 250 | rape }
+{ 251 | screw | 252 | damn | 253 | bloody }
+{ 254 | piss |  |  |  |  }
+TABLE#
+
+[CommandsTable]
+#TABLE(default,centre,,centre,centre)
+{ =h Word | =h Code | =h GO TO | =h First line }
+{ go | 101 | 1050 | 1055 }
+{ offer | 102 | 1100 | 1102 }
+{ get | 103 | 1150 | 1201 }
+{ take | 104 | 1200 | 1201 }
+{ hit | 105 | 1250 | 1351 }
+{ attack | 106 | 1300 | 1351 }
+{ kill | 107 | 1350 | 1351 }
+{ drop | 108 | 1400 | 1402 }
+{ throw | 109 | 1450 | 1452 }
+{ jump | 110 | 1500 | 1505 }
+{ put | 112 | 1600 | 1605 }
+{ drink | 114 | 1700 | 1705 }
+{ give | 115 | 1750 | 1752 }
+{ buy | 116 | 1800 | 1805 }
+{ sell | 117 | 1850 | 1856 }
+{ eat | 118 | 1900 | 1905 }
+{ open | 119 | 1950 | 1955 }
+{ summon | 120 | 2000 | 2002 }
+{ close | 121 | 2050 | 2102 }
+{ shut | 122 | 2100 | 2102 }
+{ unlock | 123 | 2150 | 2150 }
+{ lock | 124 | 2200 | 2200 }
+TABLE#
+
+[SpecialTable]
+#TABLE(default,centre,,centre,centre)
+{ =h Word | =h Code | =h GO TO | =h First line }
+{ l | 132 | 5900 | 5900 }
+{ r | 133 | 5950 | 5950 }
+{ pause | 134 | 6000 | 6020 }
+{ save | 135 | 6050 | 6050 }
+{ list | 136 | 6100 | 6100 }
+{ who | 138 | 6200 | 6200 }
+{ load | 139 | 6250 | 6255 }
+{ print | 140 | 6300 | 6300 }
+{ noprint | 141 | 6350 | 6350 }
+{ copy | 142 | 6400 | 6400 }
+{ what | 143 | 6450 | 6450 }
+{ where | 144 | 6500 | 6500 }
+{ help | 145 | 6550 | 6550 }
+{ how | 146 | 6600 | 6610 }
+TABLE#
+
+[NInstr]
+4,418
+
+[NExec]
+3,651
+
+[Template:home]
+<div class="hero">
+<h1 class="page-title">Valhalla, taken apart</h1>
+<p class="lede">An annotated disassembly of <em>Valhalla</em> (Legend, 1983) for the ZX Spectrum: an adventure in Norse myth in which 38 other characters act on their own while the player types. Most of the game is a BASIC program; machine code runs the line editor, the parser and the animated pictures. Every routine is titled and explained, and every instruction and every BASIC line is commented.</p>
+<ul class="stats">
+<li><b>917</b><span>blocks titled and described</span></li>
+<li><b>4,418</b><span>instruction comments</span></li>
+<li><b>33</b><span>trivia entries</span></li>
+<li><b>8</b><span>bugs in the original</span></li>
+<li><b>537</b><span>BASIC lines explained</span></li>
+</ul>
+</div>
+<div class="cards">
+<a class="card" href="reference/overview.html"><strong>Overview</strong><span>What the game is, how the BASIC program and the machine code share the work, and the memory map.</span></a>
+<a class="card" href="reference/characters.html"><strong>Characters and how they behave</strong><span>The 38 other characters: who follows the player, who fights and who gives, with the odds behind each rule.</span></a>
+<a class="card" href="reference/map.html"><strong>The map</strong><span>The 81 locations: how the region and the picture are decided, who owns a place, and which exits need an object or a character.</span></a>
+<a class="card" href="reference/objects.html"><strong>Objects</strong><span>What each object is good for, where it starts, what uses objects up, and how rings and ringways work.</span></a>
+<a class="card" href="maps/routines.html"><strong>Browse the code</strong><span>Every routine, with its purpose, inputs and outputs, and a comment on each instruction.</span></a>
+<a class="card" href="reference/basic_listing.html"><strong>The BASIC program</strong><span>All 537 lines of the BASIC program, each with a note on what it does.</span></a>
+<a class="card" href="reference/bugs.html"><strong>Bugs</strong><span>The 8 faults in the original, each confirmed in the simulator or traced in the code.</span></a>
+<a class="card" href="reference/facts.html"><strong>Trivia</strong><span>The 33 odd facts about the program, checked against the code or in the simulator.</span></a>
+<a class="card" href="graphics/pictures.html"><strong>Pictures</strong><span>The characters, objects, terrains and buildings, drawn by the game's own graphics code, with three recorded animations and the map.</span></a>
+</div>
+<# foreach($section,sections) #>
+<div class="section-header">{$section[header]}</div>
+<ul class="index-list">
+<# foreach($item,$section[items]) #>
+<li><a href="{$item[href]}">{$item[link_text]}</a>{$item[other_text]}</li>
+<# endfor #>
+</ul>
+<# endfor #>

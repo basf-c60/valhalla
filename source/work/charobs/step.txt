@@ -1,0 +1,10 @@
+STEP target Thor p$ byte 1 51 weapon 63 after gap (player, target) (2, 4) at line 1362 (2, 4) distance 2 -> 2
+STEP target Thor p$ byte 1 62 weapon 63 after gap (player, target) (2, 4) at line 1362 (3, 4) distance 2 -> 1
+STEP target Thor p$ byte 1 57 weapon 63 after gap (player, target) (2, 4) at line 1362 (3, 4) distance 2 -> 1
+STEP target Thor p$ byte 1 56 weapon 63 after gap (player, target) (2, 4) at line 1362 (2, 4) distance 2 -> 2
+STEP target Thor p$ byte 1 51 weapon 0 after gap (player, target) (2, 4) at line 1362 (3, 4) distance 2 -> 1
+STEP target Gore p$ byte 1 59 weapon 63 after gap (player, target) (5, 7) at line 1362 (6, 7) distance 2 -> 1
+STEP target Gore p$ byte 1 51 weapon 63 after gap (player, target) (5, 7) at line 1362 (5, 7) distance 2 -> 2
+STEP target Gore p$ byte 1 51 weapon 0 after gap (player, target) (5, 7) at line 1362 (6, 7) distance 2 -> 1
+STEP target Nidhog p$ byte 1 62 weapon 63 after gap (player, target) (10, 12) at line 1362 (11, 12) distance 2 -> 1
+STEP target Raven p$ byte 1 59 weapon 63 after gap (player, target) (14, 12) at line 1362 (13, 12) distance 2 -> 1

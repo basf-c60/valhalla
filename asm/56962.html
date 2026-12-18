@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56962</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56962</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56944.html">56944</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56962">Map</a></td>
+<td class="next">
+Next: <a href="56981.html">56981</a>
+</td>
+</tr>
+</table>
+<div class="description">56962: Convert pixel coordinates to a character cell</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Converts the pixel position in BC to a row and column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56962"></span>56962</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56963"></span>56963</td>
+<td class="instruction">AND 248</td>
+<td class="comment-1" rowspan="1">Ignore the pixel within the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56965"></span>56965</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Divide by 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56966"></span>56966</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Second division by 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56967"></span>56967</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Third division by 2: A=x/8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56968"></span>56968</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56969"></span>56969</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=y (0 at the bottom)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56970"></span>56970</td>
+<td class="instruction">NEG</td>
+<td class="comment-1" rowspan="1">A=-y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56972"></span>56972</td>
+<td class="instruction">ADD A,168</td>
+<td class="comment-1" rowspan="1">A=168-y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56974"></span>56974</td>
+<td class="instruction">AND 248</td>
+<td class="comment-1" rowspan="1">Ignore the pixel within the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56976"></span>56976</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Divide by 8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56977"></span>56977</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Second division by 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56978"></span>56978</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Third division by 2: A=(168-y)/8</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56979"></span>56979</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56980"></span>56980</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56944.html">56944</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56962">Map</a></td>
+<td class="next">
+Next: <a href="56981.html">56981</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

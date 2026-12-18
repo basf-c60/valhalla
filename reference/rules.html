@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Fights and trading</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Rules">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Fights and trading</h1>
+<ul class="contents">
+<li><a href="#intro">About these rules</a></li>
+<li><a href="#strength">Strength</a></li>
+<li><a href="#fight">Fights</a></li>
+<li><a href="#ask">Asking another character</a></li>
+<li><a href="#trade">Trading</a></li>
+<li><a href="#containers">Opening chests and cupboards</a></li>
+<li><a href="#food">Eating, drinking and the food reserve</a></li>
+<li><a href="#help">Help and summoning</a></li>
+</ul>
+<div><span id="intro"></span></div>
+<div class="box box-1">
+<div class="box-title">About these rules</div>
+<div class="paragraph">
+The BASIC program decides fights and trades with a few short formulas. This page sets them out, with tables worked out from the game's data. Each rule was read from the listing and then checked by running the game in the simulator with chosen strengths. The notes under each heading say how. Numbers in the BASIC program
+are written with variables: ww is 32, z is 2, z0 is 20 and co is 1.
+</div>
+</div>
+<div><span id="strength"></span></div>
+<div class="box box-2">
+<div class="box-title">Strength</div>
+<div class="paragraph">
+The strength of a character is byte 20 of its record in c$ (read by FN k, line
+62). The maximum is 16 times the high nibble of byte 18, plus 15. Line <a href="basic_listing.html#l63">63</a> works it out, and csa at line <a href="basic_listing.html#l3355">3355</a> stops the strength at that value. The player starts
+with 175, which is also its maximum. Before every action, line <a href="basic_listing.html#l5455">5455</a> takes 5
+strength from the character that acts (css with m=k5). If a strength is poked above the maximum, the game cuts it back. Idun, whose maximum is 79, went from a poked 175 to 79 before a fight.
+</div>
+</div>
+<div><span id="fight"></span></div>
+<div class="box box-1">
+<div class="box-title">Fights</div>
+<div class="paragraph">
+The verbs "hit", "attack" and "kill" share line <a href="basic_listing.html#l1351">1351</a>. Line <a href="basic_listing.html#l1362">1362</a> works out a total
+for each side: the strength (after the 5 has been taken off) plus a weapon bonus.
+For the attacker, the weapon is the object named in the command ("hit Idun with the axe"). For the defender, it is the first byte of its record, the weapon slot. The bonus is 0 for no weapon, 40 for an object code up to 66, and 80 for a code of 67 or more. Any object counts as a weapon, so wine (code 70) gives 80,
+the same as a sword.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Object code</th>
+<th colspan="1" rowspan="1">Bonus to the total</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0 (bare hands)</td>
+<td class="" colspan="1" rowspan="1">0</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1 to 66</td>
+<td class="" colspan="1" rowspan="1">40</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">67 or more</td>
+<td class="" colspan="1" rowspan="1">80</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The side with the lower total may then get an armour bonus (lines <a href="basic_listing.html#l1363">1363</a> to <a href="basic_listing.html#l1367">1367</a>).
+The bonus applies only when that side has something in its weapon slot. It is 32 if the shield slot is not empty, plus 64 if the helmet slot is not empty. This can
+turn a defeat into a win.
+</div>
+<div class="paragraph">
+The gap between the two totals then gives the result (lines <a href="basic_listing.html#l1372">1372</a> to <a href="basic_listing.html#l1376">1376</a>).
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Gap between the totals</th>
+<th colspan="1" rowspan="1">Result</th>
+<th colspan="1" rowspan="1">Effect on strength</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">below 20</td>
+<td class="" colspan="1" rowspan="1">The fight is drawn</td>
+<td class="" colspan="1" rowspan="1">Both lose 32</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">20 to 63, loser is not the player</td>
+<td class="" colspan="1" rowspan="1">The winner "defeats" the loser</td>
+<td class="" colspan="1" rowspan="1">The winner loses 32 and the loser 64; the loser is sent away</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">20 to 63, loser is the player</td>
+<td class="" colspan="1" rowspan="1">The winner "kills" the player</td>
+<td class="" colspan="1" rowspan="1">The winner loses 32; the player dies (see <a href="facts.html#death">Death is not final</a>)</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">64 or more</td>
+<td class="" colspan="1" rowspan="1">The winner "kills" the loser</td>
+<td class="" colspan="1" rowspan="1">The winner loses 32; the loser dies</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The rules are not even-handed. A fight that the player loses by 20 or more always kills the player, because the "defeat" result needs a loser who is not the player. The player does come back, though (see <a href="facts.html#death">Death is not final</a>).
+</div>
+<div class="paragraph">
+This was checked in the simulator, with all other characters removed from the location and with the player and Idun both unarmed. Idun had 79 strength, and the player's total was 5 less than its strength. A player strength of 100 gave a draw (both lost 32). 105 gave "You defeat Idun" (Idun lost 64 and left). 150 gave "You kill Idun". 60 gave "Idun kills you", and the player then arrived at location 39 with 175 strength. With a poked strength of 60, "hit Idun with wine" gave "You defeat Idun". With Idun holding a sword, and the player holding an axe with 100 strength, the player lost. With a shield and a helmet as well, the player won ("You kill Idun"). Fights that the other characters start themselves were not tested.
+</div>
+<div class="paragraph">
+Line <a href="basic_listing.html#l1356">1356</a> also changes the alignment. When the player typed the attack, there is a chance of 1 in 2 that the alignment nibble of byte 17 of the attacker moves by one step. It moves up (towards good) if the victim is bad (alignment below 8), and down if the victim is good. This was measured in the simulator with the random actions of the other characters switched off. With Loki set to alignment 3, 50 attacks by the player on Loki changed the player's alignment 32 times, all upward. With Loki set to alignment 12, 50 attacks changed it 26 times, all downward. That is 58 changes in 100 attacks, against an expected 50. Each attack started from the same state (the player at alignment 8, both fighters at 255 strength, Loki unarmed), so the fights were all drawn. When the player orders another character to attack ("thor attack loki"), that character is the attacker, and it is its alignment that moves, not the player's. This was measured with the same set-up and Thor as the attacker, with a request to Odin between attacks so that the repeat rule did not apply. Against a bad Loki, 22 orders were obeyed and Thor's alignment moved 9 times, all upward. Against a good Loki, 20 were obeyed and it moved 8 times, all downward. The player's own alignment never moved. That is 17 changes in 42 attacks, against an expected 21.
+</div>
+</div>
+<div><span id="ask"></span></div>
+<div class="box box-2">
+<div class="box-title">Asking another character</div>
+<div class="paragraph">
+Any command that makes another character act goes through the request at lines <a href="basic_listing.html#l200">200</a> to <a href="basic_listing.html#l215">215</a>. So does a sale by the player, which becomes "Idun, buy the axe". The game prints "You ask Idun to ..." and pauses for 32 frames. Then line <a href="basic_listing.html#l210">210</a> refuses the request, with the message "Idun refuses to ...", when any of these is true:
+<ul>
+<li>RND is below 1/3, which happens in one case out of three;</li>
+<li>the player is asking, the character is the same one as in the last request
+(the variable la) and RND is above 1/8;</li>
+<li>f, as above, minus half the low nibble of byte 17 of the player, is above 2.</li>
+</ul>
+The two RND tests use separate calls. So a request to the character asked last time is accepted only when both miss, which is (2/3) x (1/8) = 1/12 of the time; it is refused 11 times in 12. (Line <a href="basic_listing.html#l215">215</a> stores the character in la after an accepted request, and line <a href="basic_listing.html#l210">210</a> does the same after a refusal.) The programmer probably meant a single RND below 1/8. The player's low nibble is 10, so the third test means that a character whose f is 8 or more never takes orders from the player. The last column of the table below shows which
+characters those are.
+</div>
+<div class="paragraph">
+This was measured in the simulator, with the random actions of the other characters switched off (see <a href="bugs.html#askagain">Asking the same character twice almost always fails</a>). There were 33 refusals in 100 requests to alternating characters, and 38 in 40 repeats to the same character. Selling an axe to Idun three times in a row gave one sale (Idun paid 10 crowns) and then two refusals. With the player's byte 17 changed to 100 (f of 9), the first sale was refused at once.
+</div>
+<div class="paragraph">
+The third test was then checked for all 36 characters from Loki to Gastro (Raven and Snake were left out), with the player's real byte 17 (alignment 15, low nibble 10, and co equal to 1).
+Each character was asked up to six times, with requests to a second character in between so
+that the repeat rule did not apply. Sixteen characters have f of 8 or more; they are the characters with an alignment of 7 or less (Loki, Kon, Thudd, Hel, Gore, Nidhog, Gripe, Nasher, Rankle, Boogi, Klepto, Grunt, Krank, Leer, Frantic and Gastro). They refused all six requests every time. The other 20 characters took an order, 17 of them within six tries. The other three (Boldir, Bragi and Skadi) refused all six requests in the first run. When this was repeated with other starting seeds, Bragi and Skadi obeyed at the first request and Boldir at the ninth. So those refusals came from the draws of the fixed seed, not from the rule. The player starts with alignment 15, so at the start of the game the rule means that no bad character ever takes orders from the player.
+</div>
+</div>
+<div><span id="trade"></span></div>
+<div class="box box-1">
+<div class="box-title">Trading</div>
+<div class="paragraph">
+A purchase ("buy", or "offer" for an item) is worked out at lines <a href="basic_listing.html#l1126">1126</a> to <a href="basic_listing.html#l1140">1140</a>. The difference f between the player and the seller is the difference between the high nibbles of byte 17 of their records, divided by co (FN f, line <a href="basic_listing.html#l59">59</a>). The price is the value of the item (byte 3 of its record in p$) multiplied by 1 plus f/32 (line <a href="basic_listing.html#l1129">1129</a>). The offer is accepted when it is at least that price (line <a href="basic_listing.html#l1132">1132</a>). Before that, the seller may refuse to sell at all: line <a href="basic_listing.html#l1129">1129</a> makes it refuse when RND*f is above 9. When the player sells (line <a href="basic_listing.html#l1830">1830</a>), the buyer is first asked to buy (see
+"Asking another character" below). If it agrees, the price paid is the value
+multiplied by 1 minus f/32, rounded down.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">f</th>
+<th colspan="1" rowspan="1">Price when the player buys</th>
+<th colspan="1" rowspan="1">Price when the player sells</th>
+<th colspan="1" rowspan="1">Chance the seller refuses to sell</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">1.000 x value</td>
+<td class="centre" colspan="1" rowspan="1">1.000 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">1.031 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.969 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">1.062 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.938 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">1.094 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.906 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">1.125 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.875 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">1.156 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.844 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="centre" colspan="1" rowspan="1">1.188 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.812 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1">1.219 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.781 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">1.250 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.750 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="centre" colspan="1" rowspan="1">1.281 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.719 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="centre" colspan="1" rowspan="1">1.312 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.688 x value</td>
+<td class="centre" colspan="1" rowspan="1">10.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="centre" colspan="1" rowspan="1">1.344 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.656 x value</td>
+<td class="centre" colspan="1" rowspan="1">18.2%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1">1.375 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.625 x value</td>
+<td class="centre" colspan="1" rowspan="1">25.0%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="centre" colspan="1" rowspan="1">1.406 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.594 x value</td>
+<td class="centre" colspan="1" rowspan="1">30.8%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="centre" colspan="1" rowspan="1">1.438 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.562 x value</td>
+<td class="centre" colspan="1" rowspan="1">35.7%</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">15</td>
+<td class="centre" colspan="1" rowspan="1">1.469 x value</td>
+<td class="centre" colspan="1" rowspan="1">0.531 x value</td>
+<td class="centre" colspan="1" rowspan="1">40.0%</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The chance of a refusal can be worked out exactly. The ROM random number generator steps through all 65,536 seeds before it repeats, and RND is the seed divided by 65,536. So counting the seeds for which RND*f is above 9 gives the chance. It is
+0 for f up to 9, and 1 minus 9/f above that. The
+refusal chance is a calculation and has not been measured in play.
+</div>
+<div class="paragraph">
+Checked in the simulator by asking Idun to sell food (value 5) for crowns. With f at 0, 4 crowns gave "Idun says: 4 crowns is not enough." and 5 crowns gave "Idun accepts." With f at 9 (the high nibble of byte 17 of the player changed to 6), 6 crowns was refused as not enough and 7 was accepted. That fits a price of 6.41.
+Selling an axe (value 10) to Idun at f of 0 took 10 crowns from Idun's money. The player did not gain 10 crowns, though: payments go through the money pick-up, which adds the receiver's own character number (see <a href="bugs.html#money">Picking up money adds the wrong amount</a>). And if the object cannot be handed over, the payment is made anyway (see <a href="bugs.html#tradefail">A trade goes ahead when the object cannot be handed over</a>).
+</div>
+<div class="paragraph">
+The values of f for the characters, with their strength and weapons, are in this
+table. The last column says whether the character can be asked to do anything at all.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Character</th>
+<th colspan="1" rowspan="1">No.</th>
+<th colspan="1" rowspan="1">Start strength</th>
+<th colspan="1" rowspan="1">Maximum strength</th>
+<th colspan="1" rowspan="1">Weapon, shield, helmet</th>
+<th colspan="1" rowspan="1">f from the player</th>
+<th colspan="1" rowspan="1">Can be asked</th>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Loki</td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">axe, shield, helmet</td>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Odin</td>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">sword, shield, helmet</td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Thor</td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">223</td>
+<td class="centre" colspan="1" rowspan="1">223</td>
+<td class="centre" colspan="1" rowspan="1">axe, shield, helmet</td>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Boldir</td>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">sword, -, helmet</td>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Saga</td>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">sword, shield, -</td>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Kon</td>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">sword, -, -</td>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Kir</td>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">159</td>
+<td class="centre" colspan="1" rowspan="1">159</td>
+<td class="centre" colspan="1" rowspan="1">sword, shield, helmet</td>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Thudd</td>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="centre" colspan="1" rowspan="1">95</td>
+<td class="centre" colspan="1" rowspan="1">95</td>
+<td class="centre" colspan="1" rowspan="1">axe, -, -</td>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Hel</td>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">axe, shield, -</td>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Talis</td>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">sword, -, -</td>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Gore</td>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1">159</td>
+<td class="centre" colspan="1" rowspan="1">159</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Nidhog</td>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Idun</td>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="centre" colspan="1" rowspan="1">79</td>
+<td class="centre" colspan="1" rowspan="1">79</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Heimdal</td>
+<td class="centre" colspan="1" rowspan="1">15</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">sword, -, helmet</td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Bragi</td>
+<td class="centre" colspan="1" rowspan="1">16</td>
+<td class="centre" colspan="1" rowspan="1">111</td>
+<td class="centre" colspan="1" rowspan="1">111</td>
+<td class="centre" colspan="1" rowspan="1">sword, shield, -</td>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Drudge</td>
+<td class="centre" colspan="1" rowspan="1">17</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Gripe</td>
+<td class="centre" colspan="1" rowspan="1">18</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">axe, -, -</td>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Alvin</td>
+<td class="centre" colspan="1" rowspan="1">19</td>
+<td class="centre" colspan="1" rowspan="1">79</td>
+<td class="centre" colspan="1" rowspan="1">79</td>
+<td class="centre" colspan="1" rowspan="1">sword, -, -</td>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Nasher</td>
+<td class="centre" colspan="1" rowspan="1">20</td>
+<td class="centre" colspan="1" rowspan="1">111</td>
+<td class="centre" colspan="1" rowspan="1">111</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Rankle</td>
+<td class="centre" colspan="1" rowspan="1">21</td>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">axe, -, -</td>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Boogi</td>
+<td class="centre" colspan="1" rowspan="1">22</td>
+<td class="centre" colspan="1" rowspan="1">31</td>
+<td class="centre" colspan="1" rowspan="1">31</td>
+<td class="centre" colspan="1" rowspan="1">axe, -, -</td>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Mary</td>
+<td class="centre" colspan="1" rowspan="1">23</td>
+<td class="centre" colspan="1" rowspan="1">63</td>
+<td class="centre" colspan="1" rowspan="1">63</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Klepto</td>
+<td class="centre" colspan="1" rowspan="1">24</td>
+<td class="centre" colspan="1" rowspan="1">79</td>
+<td class="centre" colspan="1" rowspan="1">79</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">8</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Od</td>
+<td class="centre" colspan="1" rowspan="1">25</td>
+<td class="centre" colspan="1" rowspan="1">63</td>
+<td class="centre" colspan="1" rowspan="1">63</td>
+<td class="centre" colspan="1" rowspan="1">-, shield, helmet</td>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Tyr</td>
+<td class="centre" colspan="1" rowspan="1">26</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">axe, shield, helmet</td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Mistra</td>
+<td class="centre" colspan="1" rowspan="1">27</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Snor</td>
+<td class="centre" colspan="1" rowspan="1">28</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">sword, -, -</td>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Glut</td>
+<td class="centre" colspan="1" rowspan="1">29</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">axe, -, -</td>
+<td class="centre" colspan="1" rowspan="1">7</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Grunt</td>
+<td class="centre" colspan="1" rowspan="1">30</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">sword, -, -</td>
+<td class="centre" colspan="1" rowspan="1">10</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Krank</td>
+<td class="centre" colspan="1" rowspan="1">31</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">207</td>
+<td class="centre" colspan="1" rowspan="1">axe, -, -</td>
+<td class="centre" colspan="1" rowspan="1">13</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Klout</td>
+<td class="centre" colspan="1" rowspan="1">32</td>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">191</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Leer</td>
+<td class="centre" colspan="1" rowspan="1">33</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">sword, -, -</td>
+<td class="centre" colspan="1" rowspan="1">11</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Bug</td>
+<td class="centre" colspan="1" rowspan="1">34</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">143</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">5</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Skadi</td>
+<td class="centre" colspan="1" rowspan="1">35</td>
+<td class="centre" colspan="1" rowspan="1">175</td>
+<td class="centre" colspan="1" rowspan="1">175</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Frantic</td>
+<td class="centre" colspan="1" rowspan="1">36</td>
+<td class="centre" colspan="1" rowspan="1">175</td>
+<td class="centre" colspan="1" rowspan="1">175</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">12</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Gastro</td>
+<td class="centre" colspan="1" rowspan="1">37</td>
+<td class="centre" colspan="1" rowspan="1">159</td>
+<td class="centre" colspan="1" rowspan="1">159</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">14</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Snake</td>
+<td class="centre" colspan="1" rowspan="1">38</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">127</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">9</td>
+<td class="centre" colspan="1" rowspan="1">never</td>
+</tr>
+<tr>
+<td class="" colspan="1" rowspan="1">Raven</td>
+<td class="centre" colspan="1" rowspan="1">39</td>
+<td class="centre" colspan="1" rowspan="1">63</td>
+<td class="centre" colspan="1" rowspan="1">63</td>
+<td class="centre" colspan="1" rowspan="1">-, -, -</td>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">yes</td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="containers"></span></div>
+<div class="box box-2">
+<div class="box-title">Opening chests and cupboards</div>
+<div class="paragraph">
+To open a chest or cupboard (lines <a href="basic_listing.html#l1955">1955</a> to <a href="basic_listing.html#l1980">1980</a>), the character who opens it needs a key (code 80) in the pocket; Ofnir and Drapnir are not keys. Line <a href="basic_listing.html#l1969">1969</a> then works out (35 minus sp) times 6, where sp is the number of the special location. (In an ordinary location sp is 0, which gives 210.) If this is more than the character's strength, the action is refused with the message "... not strong enough to open ...". The 5 strength taken by the action itself (line <a href="basic_listing.html#l5455">5455</a>) is deducted first, so the test uses the strength that is left. The player cannot have more than 175 strength, which is 170 after that cost. So the player can never open a container in special locations 1 to 6. Those are the six quest containers:
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Location</th>
+<th colspan="1" rowspan="1">Contents</th>
+<th colspan="1" rowspan="1">Strength needed</th>
+<th colspan="1" rowspan="1">Characters whose starting strength is enough</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">73</td>
+<td class="" colspan="1" rowspan="1">chest with Ofnir</td>
+<td class="" colspan="1" rowspan="1">174</td>
+<td class="" colspan="1" rowspan="1">Loki, Odin, Thor, Boldir, Hel, Nidhog, Gripe, Rankle, Tyr, Grunt, Krank, Klout</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">37</td>
+<td class="" colspan="1" rowspan="1">chest with Drapnir</td>
+<td class="" colspan="1" rowspan="1">180</td>
+<td class="" colspan="1" rowspan="1">the same twelve</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="" colspan="1" rowspan="1">cupboard with Skornir</td>
+<td class="" colspan="1" rowspan="1">186</td>
+<td class="" colspan="1" rowspan="1">the same twelve</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">44</td>
+<td class="" colspan="1" rowspan="1">chest with Skalir</td>
+<td class="" colspan="1" rowspan="1">192</td>
+<td class="" colspan="1" rowspan="1">Loki, Thor, Hel, Nidhog, Gripe, Tyr, Grunt, Krank</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">6</td>
+<td class="" colspan="1" rowspan="1">cupboard with Felstrong</td>
+<td class="" colspan="1" rowspan="1">198</td>
+<td class="" colspan="1" rowspan="1">the same eight</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">81</td>
+<td class="" colspan="1" rowspan="1">chest with Grimnir</td>
+<td class="" colspan="1" rowspan="1">204</td>
+<td class="" colspan="1" rowspan="1">Thor only</td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+A helper must also be asked, and may refuse (see "Asking another character" above). A character that has lost strength since the start of the game may no longer be strong enough; the table uses the strengths at the start. It agrees with the
+printed hints, which name Thor or Odin for the chest with Ofnir and Thor for the one
+with Grimnir.
+</div>
+<div class="paragraph">
+This was checked in the simulator for the player at location 73, where 174 is needed. With a poked strength of 170, 172, 174, 175, 176, 177 or 178 before the command, the chest stayed shut. With 179, 180 or 181 (174, 175 or 176 left after the cost), it opened. (A run with 173 was spoiled by another character.) At locations 37, 4, 44 and 6 no
+strength up to 181 opened the container. The same test for other characters was run (tools/strategies/s_chestask.py, logs chestask_A.txt and chestask_B*.txt in work/objobs). At each of the six locations with a quest container, Thor, holding a key, was asked to open it with a strength of 4 above the need and with 5 above it (the action costs 5 first). In all 12 cases the container stayed shut with the first strength and opened with the second. At location 73 each of the 38 other characters was then asked, holding a key and with the strength it has at the start of the game. A request is repeated up to 10 times when it is refused by chance. 21 characters gave a clear answer: 5 opened the chest (Odin, Thor, Boldir, Tyr and Klout) and 16 said they were not strong enough, and in every one of the 21 the result was what the rule gives. The other 17 refused all 10 requests, because the rule of line <a href="basic_listing.html#l210">210</a> refuses a request when the alignment difference is large; they include Loki, Hel, Nidhog and Gripe, who are strong enough but evil, so that they would never open a chest for the player at the start of the game.
+</div>
+</div>
+<div><span id="food"></span></div>
+<div class="box box-1">
+<div class="box-title">Eating, drinking and the food reserve</div>
+<div class="paragraph">
+Eating takes the food from the pocket and adds 64 strength (line <a href="basic_listing.html#l7160">7160</a>). Drinking adds 32 (line <a href="basic_listing.html#l7210">7210</a>). The strength cannot go above the maximum for the character (line <a href="basic_listing.html#l3355">3355</a>). Both also change the variable fo, a reserve of food that starts at 230: eating takes 2 off it, and drinking takes 1. Line <a href="basic_listing.html#l5112">5112</a> is part of the arrival routine at line <a href="basic_listing.html#l5105">5100</a>, which only the player's moves call. When the player enters a location and fo is below 100, it gives each empty floor slot a chance of about 1 in 3 of receiving a new object. The object is food or wine, with equal chances, and fo goes up by 1 for food and 2 for wine. So the amount of food in the game is not fixed, as the inlay card says. Once enough has been eaten and drunk for fo to fall below 100, new food and wine appear as the player walks around.
+</div>
+<div class="paragraph">
+This was measured in the simulator with the random actions of the other characters switched off. The player started at 10, 50, 100, 140, 150 and 175 strength. Eating gave 69, 109, 159, 175, 175 and 175, and drinking gave 37, 77, 127, 167, 175 and 175. So the result is the strength, minus the usual action cost of 5, plus 64 (food) or 32 (wine), limited to the maximum. The maximum for the player is 175 (the high nibble of byte 18 is 10, and 16 x 10 + 15 = 175). A blocked move from the same strengths cost exactly 5. The rule for the reserve fo is read from the listing. In an earlier run, fo stayed at 230 across twelve arrivals, apart from what the characters ate. With fo set to 10, it rose on arrival in the cases where nobody ate.
+</div>
+</div>
+<div><span id="help"></span></div>
+<div class="box box-2">
+<div class="box-title">Help and summoning</div>
+<div class="paragraph">
+"help" (line <a href="basic_listing.html#l6550">6550</a>) prints "Sorry.." when RND is above 1/2, or when the variable he is set and RND is above 1/10. The first successful help sets he, and it is cleared whenever the player arrives. So the first help in a location works about half the time, and a repeat in the same location only about one time in twenty. (The inlay card says that repeating may get results.) The two tests are separate RND calls, so a repeat needs RND below 1/10 and a second RND below 1/2. The two calls use consecutive seeds, so they are linked. Counting all 65,536 seeds of the ROM generator gives 3,495 successes, or 5.33%, a little above (1/10) x (1/2) = 5%. In the simulator, with he cleared before each request, 28 of 60 helps worked (47%); with he set, 4 of 100 worked (4%).
+</div>
+<div class="paragraph">
+"summon" (line <a href="basic_listing.html#l2005">2005</a>) works in two steps. If nobody else is on screen, or more than six others are, it prints "Sorry.." at once. (The string a$ lists the characters drawn on the screen; it is empty when nobody else is there.) Otherwise it prints "You summon Idun." (line <a href="basic_listing.html#l2010">2010</a> calls the routine rep, which is line <a href="basic_listing.html#l5050">5050</a> and only builds that sentence), and the character arrives unless it is already in the room (line <a href="basic_listing.html#l2010">2010</a>). There is no request test: summon never goes through lines <a href="basic_listing.html#l200">200</a> to <a href="basic_listing.html#l215">215</a>, so it is never refused and the alignment of the character makes no difference. The other characters are asked in a different way ("Idun, buy the axe"), and only that way is tested for refusal. Summoning costs the usual 5 strength and nothing else (see <a href="facts.html#summoncost">Summoning costs five strength</a>).
+</div>
+<div class="paragraph">
+Checked in the simulator (tools/strategies/s_summon.py, 20 seeds for each case, logs in work/objobs/summon.txt and summon_crowd.txt). With one bystander on screen and Idun parked at 81, Idun arrived in 20 of 20 runs ("You summon Idun. Idun arrives."). Loki, whose alignment gap from the player is far above the refusal limit for requests, arrived in 20 of 20 runs too. With nobody else on screen the reply was "Sorry..." in 20 of 20 runs, and nobody arrived. With Idun already in the room the reply was "You summon Idun." and nothing else happened. With 5 or 6 other characters present the summon worked in all 3 runs of each; with 7 or 8 it printed "Sorry..." in all 3 runs of each. So the limit is 6 others, as the listing says, and the first summon of a game fails only because nobody else is there yet. The character came from location 81 in every run; summons from other distances were not tried.
+</div>
+</div>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

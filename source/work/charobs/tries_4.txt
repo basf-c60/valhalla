@@ -1,0 +1,1 @@
+TRIES 4 Thor arrivals 85 of 100 tries in total 4210 arrivals per try 0.020190023752969122

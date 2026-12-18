@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57040</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57040</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57038.html">57038</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57040">Map</a></td>
+<td class="next">
+Next: <a href="57060.html">57060</a>
+</td>
+</tr>
+</table>
+<div class="description">57040: Draw a line (four inline parameter bytes)</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called with four bytes after the CALL instruction: the start and end coordinates. Plots the start point with the ROM PLOT-SUB routine and draws the line with the ROM DRAW-LINE routine, using a temporary ATTR-T. The hall interiors (<a href="58993.html">58993</a>) use it 24 times.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57040"></span>57040</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=address of the parameters (the return address)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57041"></span>57041</td>
+<td class="instruction">LD D,H</td>
+<td class="comment-1" rowspan="1">Copy it to DE</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57042"></span>57042</td>
+<td class="instruction">LD E,L</td>
+<td class="comment-1" rowspan="1">DE=the address of the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57043"></span>57043</td>
+<td class="instruction">LD BC,4</td>
+<td class="comment-1" rowspan="1">The parameters are 4 bytes long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57046"></span>57046</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">HL=the real return address, after the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57047"></span>57047</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Put it on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57048"></span>57048</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57049"></span>57049</td>
+<td class="instruction">LD (<a href="56940.html#56942">56942</a>),SP</td>
+<td class="comment-1" rowspan="1">Save the stack pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57053"></span>57053</td>
+<td class="instruction">LD SP,HL</td>
+<td class="comment-1" rowspan="1">Point the stack pointer at the parameters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57054"></span>57054</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">BC=start point (C=x, B=y)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57055"></span>57055</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=end point (L=x, H=y)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57056"></span>57056</td>
+<td class="instruction">LD SP,(<a href="56940.html#56942">56942</a>)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57038.html">57038</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57040">Map</a></td>
+<td class="next">
+Next: <a href="57060.html">57060</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

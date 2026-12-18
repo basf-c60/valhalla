@@ -1,0 +1,7 @@
+REFILL A player walks into 52 where Thor (strength 5) is | Thor now 223 at 52 | maximum FN s$ = 223
+REFILL A player walks into 52 where Thor (strength 5) is | Thor now 223 at 52 | maximum FN s$ = 223
+REFILL A player walks into 52 where Thor (strength 5) is | Thor now 223 at 52 | maximum FN s$ = 223
+REFILL B Thor (strength 5) summoned to the player | tries 1 | Thor at 52 strength 223 | You summon Thor. Thor arrives.
+REFILL B Thor (strength 5) summoned to the player | tries 1 | Thor at 52 strength 223 | You summon Thor. Thor arrives.
+REFILL B Thor (strength 5) summoned to the player | tries 1 | Thor at 52 strength 223 | You summon Thor. Thor arrives.
+REFILL C Thor (strength 5) at 81 while the player walked 20 times elsewhere | Thor at 81 strength 5

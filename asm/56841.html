@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56841</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56841</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56834.html">56834</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56841">Map</a></td>
+<td class="next">
+Next: <a href="56885.html">56885</a>
+</td>
+</tr>
+</table>
+<div class="description">56841: Clear the pixels of a rectangle</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="57131.html">57131</a>. H and L give the row and column of the corner, D and E the height and width (in character cells).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56841"></span>56841</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=left column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56842"></span>56842</td>
+<td class="instruction">LD (56876),A</td>
+<td class="comment-1" rowspan="1">Write it into the LD L,26 instruction at <a href="56841.html#56875">56875</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56845"></span>56845</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the width</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56846"></span>56846</td>
+<td class="instruction">LD (56871),A</td>
+<td class="comment-1" rowspan="1">Write the right edge into the CP 27 instruction at <a href="56841.html#56870">56870</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56849"></span>56849</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=top row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56850"></span>56850</td>
+<td class="instruction">ADD A,D</td>
+<td class="comment-1" rowspan="1">Add the height</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56851"></span>56851</td>
+<td class="instruction">LD (56880),A</td>
+<td class="comment-1" rowspan="1">Write the bottom edge into the CP 7 instruction at <a href="56841.html#56879">56879</a></td>
+</tr>
+<tr>
+<td class="address-2"><span id="56854"></span>56854</td>
+<td class="instruction">LD B,H</td>
+<td class="comment-1" rowspan="1">B=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56855"></span>56855</td>
+<td class="instruction">LD C,L</td>
+<td class="comment-1" rowspan="1">C=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56856"></span>56856</td>
+<td class="instruction">CALL <a href="55966.html">55966</a></td>
+<td class="comment-1" rowspan="1">DE=display file address of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56859"></span>56859</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=that address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56860"></span>56860</td>
+<td class="instruction">LD B,8</td>
+<td class="comment-1" rowspan="1">B=8 pixel rows</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56862"></span>56862</td>
+<td class="instruction">XOR A</td>
+<td class="comment-1" rowspan="1">A=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56863"></span>56863</td>
+<td class="instruction">LD (HL),A</td>
+<td class="comment-1" rowspan="1">Clear the byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56864"></span>56864</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Next pixel row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56865"></span>56865</td>
+<td class="instruction">DJNZ 56863</td>
+<td class="comment-1" rowspan="1">Do all eight rows of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56867"></span>56867</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">Restore the row and column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56868"></span>56868</td>
+<td class="instruction">INC L</td>
+<td class="comment-1" rowspan="1">Next column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56869"></span>56869</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56870"></span>56870</td>
+<td class="instruction">CP 27</td>
+<td class="comment-1" rowspan="1">Past the right edge? (the operand is written by the instruction at <a href="56841.html#56846">56846</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56872"></span>56872</td>
+<td class="instruction">JP NZ,56854</td>
+<td class="comment-1" rowspan="1">Next cell if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56875"></span>56875</td>
+<td class="instruction">LD L,26</td>
+<td class="comment-1" rowspan="1">Back to the left column (the operand is written by the instruction at <a href="56841.html#56842">56842</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56877"></span>56877</td>
+<td class="instruction">INC H</td>
+<td class="comment-1" rowspan="1">Next row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56878"></span>56878</td>
+<td class="instruction">LD A,H</td>
+<td class="comment-1" rowspan="1">A=row</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56879"></span>56879</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="1">Past the bottom edge? (the operand is written by the instruction at <a href="56841.html#56851">56851</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56881"></span>56881</td>
+<td class="instruction">JP NZ,56854</td>
+<td class="comment-1" rowspan="1">Next row of cells if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56884"></span>56884</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56834.html">56834</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56841">Map</a></td>
+<td class="next">
+Next: <a href="56885.html">56885</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

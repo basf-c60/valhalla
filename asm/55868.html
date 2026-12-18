@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55868</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55868</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55808.html">55808</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55868">Map</a></td>
+<td class="next">
+Next: <a href="55903.html">55903</a>
+</td>
+</tr>
+</table>
+<div class="description">55868: Error handler</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The error return address on the stack points here (it is set by <a href="54413.html">54413</a>). If the error is "L BREAK into program" (code 20) and interrupt mode 2 is active, the error is ignored, and the BASIC program carries on (ROM STMT-RET). Any other error switches back to interrupt mode 1 and goes to the ROM error report.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55868"></span>55868</td>
+<td class="instruction">LD A,(IY+0)</td>
+<td class="comment-1" rowspan="1">A=error code (ERR-NR)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55871"></span>55871</td>
+<td class="instruction">CP 20</td>
+<td class="comment-1" rowspan="1">Is it 20 (L BREAK into program)?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55873"></span>55873</td>
+<td class="instruction">JR NZ,55887</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55875"></span>55875</td>
+<td class="instruction">PUSH IX</td>
+<td class="comment-1" rowspan="1">Save IX</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55877"></span>55877</td>
+<td class="instruction">LD IX,<a href="53715.html#53940">53940</a></td>
+<td class="comment-1" rowspan="1">Point IX at the line editor flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55881"></span>55881</td>
+<td class="instruction">BIT 7,(IX+0)</td>
+<td class="comment-1" rowspan="1">Is interrupt mode 2 active?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55885"></span>55885</td>
+<td class="instruction">JR Z,55894</td>
+<td class="comment-1" rowspan="1">If so, ignore the BREAK</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55887"></span>55887</td>
+<td class="instruction">IM 1</td>
+<td class="comment-1" rowspan="1">Back to interrupt mode 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55889"></span>55889</td>
+<td class="instruction">POP IX</td>
+<td class="comment-1" rowspan="1">Restore IX (on the way from <a href="55868.html#55873">55873</a> nothing was pushed, so this drops a word from the stack instead)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55891"></span>55891</td>
+<td class="instruction">JP 4867</td>
+<td class="comment-1" rowspan="1">Report the error in the usual way</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55894"></span>55894</td>
+<td class="instruction">LD IX,55868</td>
+<td class="comment-1" rowspan="1">Put the error return address back on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55898"></span>55898</td>
+<td class="instruction">EX (SP),IX</td>
+<td class="comment-1" rowspan="1">Restore IX (and keep the return address)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55900"></span>55900</td>
+<td class="instruction">JP 7037</td>
+<td class="comment-1" rowspan="1">Carry on with the next statement (ROM STMT-RET)</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55808.html">55808</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55868">Map</a></td>
+<td class="next">
+Next: <a href="55903.html">55903</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61354</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61354</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61249.html">61249</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61354">Map</a></td>
+<td class="next">
+Next: <a href="61366.html">61366</a>
+</td>
+</tr>
+</table>
+<div class="description">61354: Check a character or object number</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Returns to BASIC (<a href="56932.html">56932</a>) if B is 64 or more.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61354"></span>61354</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=character or object number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61355"></span>61355</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL back at it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61356"></span>61356</td>
+<td class="instruction">CP 64</td>
+<td class="comment-1" rowspan="1">Is it 64 or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61358"></span>61358</td>
+<td class="instruction">JP NC,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61361"></span>61361</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61362"></span>61362</td>
+<td class="instruction">LD (<a href="61366.html">61366</a>),A</td>
+<td class="comment-1" rowspan="1">Store the number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61365"></span>61365</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61249.html">61249</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61354">Map</a></td>
+<td class="next">
+Next: <a href="61366.html">61366</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

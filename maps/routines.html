@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routines</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="RoutinesMap">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routines</h1>
+<div class="map-intro"></div>
+<table class="map">
+<tr>
+<th>Address</th>
+<th>Description</th>
+</tr>
+<tr>
+<td class="map-c"><span id="23760"></span><a href="../asm/23760.html">23760</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/23760.html">Scroll the text window buffer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="23792"></span><a href="../asm/23792.html">23792</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/23792.html">Save the game position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="23819"></span><a href="../asm/23819.html">23819</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/23819.html">Load a saved game position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53363"></span><a href="../asm/53363.html">53363</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53363.html">Parse the tokenised command</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53652"></span><a href="../asm/53652.html">53652</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53652.html">Fetch the next word from the token buffer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="53684"></span><a href="../asm/53684.html">53684</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/53684.html">Handle a number in the command</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54413"></span><a href="../asm/54413.html">54413</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54413.html">Initialise the line editor and interrupts</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54454"></span><a href="../asm/54454.html">54454</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54454.html">Redraw the input line</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54477"></span><a href="../asm/54477.html">54477</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54477.html">Print text in the lower screen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54513"></span><a href="../asm/54513.html">54513</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54513.html">Toggle the cursor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54561"></span><a href="../asm/54561.html">54561</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54561.html">Print B characters from HL</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54571"></span><a href="../asm/54571.html">54571</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54571.html">Handle a keypress in the line editor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54727"></span><a href="../asm/54727.html">54727</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54727.html">Clear the current word buffer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54749"></span><a href="../asm/54749.html">54749</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54749.html">Key SYMBOL SHIFT+S (NOT): back to interrupt mode 1</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54757"></span><a href="../asm/54757.html">54757</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54757.html">Key CAPS SHIFT+5: cursor left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54780"></span><a href="../asm/54780.html">54780</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54780.html">Key CAPS SHIFT+8: cursor right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54806"></span><a href="../asm/54806.html">54806</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54806.html">Key CAPS SHIFT+1 (EDIT): clear the input line</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54846"></span><a href="../asm/54846.html">54846</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54846.html">Key CAPS SHIFT+0 (DELETE): delete the character before the cursor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54886"></span><a href="../asm/54886.html">54886</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54886.html">Insert a character at the cursor</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54937"></span><a href="../asm/54937.html">54937</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54937.html">Key CAPS SHIFT+7: cursor up one screen line</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54963"></span><a href="../asm/54963.html">54963</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54963.html">Key CAPS SHIFT+6: cursor down one screen line</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="54993"></span><a href="../asm/54993.html">54993</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/54993.html">Key CAPS SHIFT+2: recall the last line</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55019"></span><a href="../asm/55019.html">55019</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55019.html">Print the text window</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55078"></span><a href="../asm/55078.html">55078</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55078.html">Key SYMBOL SHIFT+Q: scroll the text window back</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55104"></span><a href="../asm/55104.html">55104</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55104.html">Key SYMBOL SHIFT+A: scroll the text window forward</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55123"></span><a href="../asm/55123.html">55123</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55123.html">Store a number in the token buffer</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55172"></span><a href="../asm/55172.html">55172</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55172.html">Key ENTER: look up the words of the input line</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55283"></span><a href="../asm/55283.html">55283</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55283.html">Add a digit to the number being read</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55414"></span><a href="../asm/55414.html">55414</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55414.html">Unreferenced routine</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55496"></span><a href="../asm/55496.html">55496</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55496.html">Show an unknown word</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55607"></span><a href="../asm/55607.html">55607</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55607.html">Search the vocabulary for a word</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55808"></span><a href="../asm/55808.html">55808</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55808.html">Multiply the number being read by 10</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55868"></span><a href="../asm/55868.html">55868</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55868.html">Error handler</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55914"></span><a href="../asm/55914.html">55914</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55914.html">Dither the top six rows of the picture</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55917"></span><a href="../asm/55917.html">55917</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55917.html">Fill part of the picture with a dither pattern</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55966"></span><a href="../asm/55966.html">55966</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55966.html">Convert row and column into a display file address</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="55988"></span><a href="../asm/55988.html">55988</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/55988.html">Generate a random number</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56027"></span><a href="../asm/56027.html">56027</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56027.html">Scatter random strokes (six inline parameter bytes)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56172"></span><a href="../asm/56172.html">56172</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56172.html">Make a left-filled pixel mask</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56208"></span><a href="../asm/56208.html">56208</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56208.html">Plot a pixel, with the horizontal pixel mask set</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56210"></span><a href="../asm/56210.html">56210</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56210.html">Draw a vertical line down to row 127</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56234"></span><a href="../asm/56234.html">56234</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56234.html">Plot a pixel</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56286"></span><a href="../asm/56286.html">56286</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56286.html">Fill an area with random dots (six inline parameter bytes)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56307"></span><a href="../asm/56307.html">56307</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56307.html">Plot random dots in an area</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56377"></span><a href="../asm/56377.html">56377</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56377.html">Draw a stretch of water</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56456"></span><a href="../asm/56456.html">56456</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56456.html">Draw a ripple</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56525"></span><a href="../asm/56525.html">56525</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56525.html">Draw a random texture</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56594"></span><a href="../asm/56594.html">56594</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56594.html">Draw a sprite</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56634"></span><a href="../asm/56634.html">56634</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56634.html">Fill the attributes of rows 6-16</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56637"></span><a href="../asm/56637.html">56637</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56637.html">Fill attributes from row 6</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56640"></span><a href="../asm/56640.html">56640</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56640.html">Fill a rectangle of attributes</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56682"></span><a href="../asm/56682.html">56682</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56682.html">Select drawing mode: XOR</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56689"></span><a href="../asm/56689.html">56689</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56689.html">Select drawing mode: OR</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56694"></span><a href="../asm/56694.html">56694</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56694.html">Select drawing mode: AND</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56699"></span><a href="../asm/56699.html">56699</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56699.html">Fill between outlines</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56793"></span><a href="../asm/56793.html">56793</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56793.html">Mirror a sprite</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56815"></span><a href="../asm/56815.html">56815</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56815.html">Switch the scatter routine between strokes and dots</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56834"></span><a href="../asm/56834.html">56834</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56834.html">Switch the scatter routine to dots</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56841"></span><a href="../asm/56841.html">56841</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56841.html">Clear the pixels of a rectangle</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56885"></span><a href="../asm/56885.html">56885</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56885.html">Seed the scenery random number generator</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56921"></span><a href="../asm/56921.html">56921</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56921.html">Clear the picture area</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56932"></span><a href="../asm/56932.html">56932</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56932.html">Return to BASIC from the graphics interpreter</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56944"></span><a href="../asm/56944.html">56944</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56944.html">Get the attribute address of a character cell</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56962"></span><a href="../asm/56962.html">56962</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56962.html">Convert pixel coordinates to a character cell</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56981"></span><a href="../asm/56981.html">56981</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56981.html">Convert a character cell to pixel coordinates</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="56997"></span><a href="../asm/56997.html">56997</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/56997.html">Mirror the left half of the picture</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57040"></span><a href="../asm/57040.html">57040</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57040.html">Draw a line (four inline parameter bytes)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57060"></span><a href="../asm/57060.html">57060</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57060.html">Draw a line from BC to HL</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57128"></span><a href="../asm/57128.html">57128</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57128.html">Unreferenced LD HL,0</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57131"></span><a href="../asm/57131.html">57131</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57131.html">Fill a rectangle of attributes and clear its pixels</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57152"></span><a href="../asm/57152.html">57152</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57152.html">Pick random scenery colours</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57163"></span><a href="../asm/57163.html">57163</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57163.html">Choose the scenery colours</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57312"></span><a href="../asm/57312.html">57312</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57312.html">Draw a building block character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57385"></span><a href="../asm/57385.html">57385</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57385.html">Work out the window area of a wall section</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57411"></span><a href="../asm/57411.html">57411</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57411.html">Get the pixel position of a cell for stippling</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57421"></span><a href="../asm/57421.html">57421</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57421.html">Stipple a character cell</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57436"></span><a href="../asm/57436.html">57436</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57436.html">Draw and colour a building block</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57463"></span><a href="../asm/57463.html">57463</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57463.html">Draw a building wall (three inline parameter bytes)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57471"></span><a href="../asm/57471.html">57471</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57471.html">Draw a building wall</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57644"></span><a href="../asm/57644.html">57644</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57644.html">Set up a building</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57670"></span><a href="../asm/57670.html">57670</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57670.html">Draw a row of battlements (two inline parameter bytes)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="57783"></span><a href="../asm/57783.html">57783</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/57783.html">Terrain 5: forest</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58051"></span><a href="../asm/58051.html">58051</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58051.html">Graphics command 1: draw the scenery for a location</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58226"></span><a href="../asm/58226.html">58226</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58226.html">Terrain 1: icy waste</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58285"></span><a href="../asm/58285.html">58285</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58285.html">Set the far-terrain colour</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58287"></span><a href="../asm/58287.html">58287</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58287.html">Fill the far-terrain attributes</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58290"></span><a href="../asm/58290.html">58290</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58290.html">Fill attributes from the top left</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58296"></span><a href="../asm/58296.html">58296</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58296.html">Far terrain 1</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58309"></span><a href="../asm/58309.html">58309</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58309.html">Terrain 2: marsh</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58461"></span><a href="../asm/58461.html">58461</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58461.html">Far terrain 2</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58471"></span><a href="../asm/58471.html">58471</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58471.html">Terrain 3: plain</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58527"></span><a href="../asm/58527.html">58527</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58527.html">Far terrain 3</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58538"></span><a href="../asm/58538.html">58538</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58538.html">Terrain 4: lakes</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58612"></span><a href="../asm/58612.html">58612</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58612.html">Far terrain 4</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58647"></span><a href="../asm/58647.html">58647</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58647.html">Terrain 6: mountains</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58704"></span><a href="../asm/58704.html">58704</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58704.html">Far terrain 6</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58739"></span><a href="../asm/58739.html">58739</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58739.html">Far terrain 5</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58754"></span><a href="../asm/58754.html">58754</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58754.html">Terrain 7: cave</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58867"></span><a href="../asm/58867.html">58867</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58867.html">Terrain 8: inside a hall</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="58993"></span><a href="../asm/58993.html">58993</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/58993.html">Hall style 0: a ceiling beam</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="59056"></span><a href="../asm/59056.html">59056</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/59056.html">Hall style 1: a vaulted ceiling</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="59121"></span><a href="../asm/59121.html">59121</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/59121.html">Hall style 2: rafters</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="59234"></span><a href="../asm/59234.html">59234</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/59234.html">Hall style 3: an arched ceiling</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61071"></span><a href="../asm/61071.html">61071</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61071.html">Walk a character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61249"></span><a href="../asm/61249.html">61249</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61249.html">Walk a character (continued)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61354"></span><a href="../asm/61354.html">61354</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61354.html">Check a character or object number</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61369"></span><a href="../asm/61369.html">61369</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61369.html">Find the record of a character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61420"></span><a href="../asm/61420.html">61420</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61420.html">Get the limb sprite set for a body type</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61465"></span><a href="../asm/61465.html">61465</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61465.html">Turn a character to face left or right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61613"></span><a href="../asm/61613.html">61613</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61613.html">Choose which first-list sprites are shown</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61644"></span><a href="../asm/61644.html">61644</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61644.html">Choose which limb positions are shown</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61708"></span><a href="../asm/61708.html">61708</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61708.html">Convert a sprite offset to screen coordinates</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61756"></span><a href="../asm/61756.html">61756</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61756.html">Draw a sprite from the sprite pool</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61784"></span><a href="../asm/61784.html">61784</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61784.html">Draw a character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61880"></span><a href="../asm/61880.html">61880</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61880.html">Draw a limb sprite</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61906"></span><a href="../asm/61906.html">61906</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61906.html">Draw a character (with interrupts enabled)</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="61977"></span><a href="../asm/61977.html">61977</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/61977.html">Graphics command 2: place a character or object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62013"></span><a href="../asm/62013.html">62013</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62013.html">Move an object to the hand</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62040"></span><a href="../asm/62040.html">62040</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62040.html">Find the sprite of an object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62138"></span><a href="../asm/62138.html">62138</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62138.html">Set the sprite position</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62167"></span><a href="../asm/62167.html">62167</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62167.html">Turn an object sprite to face left or right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62189"></span><a href="../asm/62189.html">62189</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62189.html">Graphics commands 7 and 8: pick up or put down an object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62469"></span><a href="../asm/62469.html">62469</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62469.html">Graphics command 4: lay a character down</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62641"></span><a href="../asm/62641.html">62641</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62641.html">Lying-down helpers</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62670"></span><a href="../asm/62670.html">62670</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62670.html">Graphics command 12: fade a character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62747"></span><a href="../asm/62747.html">62747</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62747.html">Clear the ink of a cell</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62754"></span><a href="../asm/62754.html">62754</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62754.html">Fade the colours of a character one step</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62837"></span><a href="../asm/62837.html">62837</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62837.html">Move the ink of a cell one step towards its paper</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62878"></span><a href="../asm/62878.html">62878</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62878.html">Graphics command 3: move a character or object</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="62900"></span><a href="../asm/62900.html">62900</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/62900.html">Slide an object across the screen</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63069"></span><a href="../asm/63069.html">63069</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63069.html">Graphics command 16: set a character's walking speed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63128"></span><a href="../asm/63128.html">63128</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63128.html">Graphics command 17: fire a fireball or lightning bolt</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63194"></span><a href="../asm/63194.html">63194</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63194.html">Graphics command 13: flash the colours of a character</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63227"></span><a href="../asm/63227.html">63227</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63227.html">Set the ink of three cells and pause</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63262"></span><a href="../asm/63262.html">63262</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63262.html">Find a character and prepare it for drawing</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63291"></span><a href="../asm/63291.html">63291</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63291.html">Graphics commands 9 and 10: arm down and arm out</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63407"></span><a href="../asm/63407.html">63407</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63407.html">Graphics interpreter</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63497"></span><a href="../asm/63497.html">63497</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63497.html">Graphics command 21: set the walking speed</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63502"></span><a href="../asm/63502.html">63502</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63502.html">Graphics command 22: return a random number</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63511"></span><a href="../asm/63511.html">63511</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63511.html">Graphics command 11: fighting pose</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63609"></span><a href="../asm/63609.html">63609</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63609.html">Fighting pose pattern 1</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63619"></span><a href="../asm/63619.html">63619</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63619.html">Fighting pose pattern 2</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63629"></span><a href="../asm/63629.html">63629</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63629.html">Fighting pose pattern 3</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63639"></span><a href="../asm/63639.html">63639</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63639.html">Fighting pose pattern 4</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63649"></span><a href="../asm/63649.html">63649</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63649.html">Apply a pose pattern</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63667"></span><a href="../asm/63667.html">63667</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63667.html">Graphics command 5: eating animation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63735"></span><a href="../asm/63735.html">63735</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63735.html">Graphics command 6: drinking animation</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63764"></span><a href="../asm/63764.html">63764</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63764.html">Prepare a character for eating or drinking</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63812"></span><a href="../asm/63812.html">63812</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63812.html">Animate the arm and head</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63848"></span><a href="../asm/63848.html">63848</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63848.html">Select the eating or drinking sequence</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63858"></span><a href="../asm/63858.html">63858</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63858.html">Turn an animation sequence to face left or right</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63895"></span><a href="../asm/63895.html">63895</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63895.html">Draw one frame of an animation sequence</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63938"></span><a href="../asm/63938.html">63938</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63938.html">Play an animation sequence</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="63993"></span><a href="../asm/63993.html">63993</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/63993.html">Step back to the previous frame</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64207"></span><a href="../asm/64207.html">64207</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64207.html">Graphics command 18: draw a building feature or door</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64309"></span><a href="../asm/64309.html">64309</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64309.html">Feature 8: an open chest</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64317"></span><a href="../asm/64317.html">64317</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64317.html">Feature 9: a shut chest</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64333"></span><a href="../asm/64333.html">64333</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64333.html">Unreferenced position-saving code</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64383"></span><a href="../asm/64383.html">64383</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64383.html">Put a flag on a tower</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64450"></span><a href="../asm/64450.html">64450</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64450.html">Graphics command 19: select the Hell colours</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64459"></span><a href="../asm/64459.html">64459</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64459.html">Graphics command 20: wave the flag</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64514"></span><a href="../asm/64514.html">64514</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64514.html">Feature 13: black sky</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64523"></span><a href="../asm/64523.html">64523</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64523.html">Feature 4: a low building</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64582"></span><a href="../asm/64582.html">64582</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64582.html">Feature 0: a tower</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64608"></span><a href="../asm/64608.html">64608</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64608.html">Feature 1: two towers joined by a wall</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64652"></span><a href="../asm/64652.html">64652</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64652.html">Feature 2: a tower on a battlemented wall</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64690"></span><a href="../asm/64690.html">64690</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64690.html">Feature 3: two towers and a gateway</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64734"></span><a href="../asm/64734.html">64734</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64734.html">Feature 7: a door</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64798"></span><a href="../asm/64798.html">64798</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64798.html">Feature 11: a tall window</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64859"></span><a href="../asm/64859.html">64859</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64859.html">Feature 10: a small window</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64919"></span><a href="../asm/64919.html">64919</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64919.html">Feature 12: a portcullis</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="64965"></span><a href="../asm/64965.html">64965</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/64965.html">Feature 6: a shut cupboard</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="65031"></span><a href="../asm/65031.html">65031</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/65031.html">Feature 5: an open cupboard</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="65086"></span><a href="../asm/65086.html">65086</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/65086.html">Graphics command 14: build a character sprite</a></div>
+</td>
+</tr>
+<tr>
+<td class="map-c"><span id="65129"></span><a href="../asm/65129.html">65129</a></td>
+<td class="map-c-desc">
+<div class="map-entry-title-10"><a class="map-entry-title" href="../asm/65129.html">Interrupt routine</a></div>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

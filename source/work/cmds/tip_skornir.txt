@@ -1,0 +1,32 @@
+#quiet 14
+#setvar h 67
+#poke c$:1:13 67
+#poke c$:1:4 79
+#poke c$:1:5 78
+#poke c$:1:6 65
+#poke c$:1:7 85
+#poke 47864 5
+go west
+#wait 1200
+go southeast
+#wait 1200
+go southeast
+#wait 1200
+go north
+#wait 1200
+#dump
+jump
+#wait 1200
+#dump
+go east
+#wait 1200
+#dump
+drop ofnir
+#wait 1200
+go east
+#wait 1200
+go east
+#wait 1200
+go east
+#wait 1200
+#dump

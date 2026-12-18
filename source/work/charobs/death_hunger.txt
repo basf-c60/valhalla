@@ -1,0 +1,7 @@
+BEFORE Loki (71, 0, ['axe', 'shield', 'helmet', 'food', 'wine', 'key', 'fireball', 'fireball']) floor objects on the map 219
+STR 540 Skadi 175 -> 143 | 
+STR 920 Leer 80 -> 127 | 
+TEXT Loki dies of hunger.
+AFTER 200 Loki (71, 0, ['axe', 'shield', 'helmet']) player at 71 floor objects on the map 225
+AFTER 400 Loki (61, 207, ['axe', 'shield', 'helmet']) player at 71 floor objects on the map 226
+AFTER 800 Loki (71, 207, ['axe', 'shield', 'helmet']) player at 71 floor objects on the map 226

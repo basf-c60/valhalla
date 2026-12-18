@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56307</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56307</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56286.html">56286</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56307">Map</a></td>
+<td class="next">
+Next: <a href="56377.html">56377</a>
+</td>
+</tr>
+</table>
+<div class="description">56307: Plot random dots in an area</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Plots HL dots at random positions inside the area given by D, E, B and C, using the random number generator (<a href="55988.html">55988</a>). Used for textures in the scenery and for stippled walls (<a href="57421.html">57421</a>).
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56307"></span>56307</td>
+<td class="instruction">LD A,D</td>
+<td class="comment-1" rowspan="1">A=D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56308"></span>56308</td>
+<td class="instruction">LD (56346),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 8 instruction at <a href="56307.html#56345">56345</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56311"></span>56311</td>
+<td class="instruction">CALL <a href="56172.html">56172</a></td>
+<td class="comment-1" rowspan="1">Make a mask from it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56314"></span>56314</td>
+<td class="instruction">LD (56344),A</td>
+<td class="comment-1" rowspan="1">Write it into the AND 15 instruction at <a href="56307.html#56343">56343</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56317"></span>56317</td>
+<td class="instruction">LD A,E</td>
+<td class="comment-1" rowspan="1">A=E</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56318"></span>56318</td>
+<td class="instruction">LD (56358),A</td>
+<td class="comment-1" rowspan="1">Write it into the CP 8 instruction at <a href="56307.html#56357">56357</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56321"></span>56321</td>
+<td class="instruction">CALL <a href="56172.html">56172</a></td>
+<td class="comment-1" rowspan="1">Make a mask from it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56324"></span>56324</td>
+<td class="instruction">LD (56356),A</td>
+<td class="comment-1" rowspan="1">Write it into the AND 15 instruction at <a href="56307.html#56355">56355</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56327"></span>56327</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=B</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56328"></span>56328</td>
+<td class="instruction">LD (56350),A</td>
+<td class="comment-1" rowspan="1">Write it into the ADD A,192 instruction at <a href="56307.html#56349">56349</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56331"></span>56331</td>
+<td class="instruction">LD A,C</td>
+<td class="comment-1" rowspan="1">A=C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56332"></span>56332</td>
+<td class="instruction">LD (56362),A</td>
+<td class="comment-1" rowspan="1">Write it into the ADD A,152 instruction at <a href="56307.html#56361">56361</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="56335"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routines at <a href="56456.html">56456</a> and <a href="56525.html">56525</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56335"></span>56335</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the dot counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56336"></span>56336</td>
+<td class="instruction">CALL <a href="55988.html">55988</a></td>
+<td class="comment-1" rowspan="1">Next random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56339"></span>56339</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56340"></span>56340</td>
+<td class="instruction">LD A,(<a href="55984.html">55984</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56343"></span>56343</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Mask it (the operand is written by the instruction at <a href="56307.html#56314">56314</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56345"></span>56345</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="1">Within the width? (the operand is written by the instruction at <a href="56307.html#56308">56308</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56347"></span>56347</td>
+<td class="instruction">JR NC,56335</td>
+<td class="comment-1" rowspan="1">Try again if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56349"></span>56349</td>
+<td class="instruction">ADD A,192</td>
+<td class="comment-1" rowspan="1">Add the left edge (the operand is written by the instruction at <a href="56307.html#56328">56328</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56351"></span>56351</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56352"></span>56352</td>
+<td class="instruction">LD A,(<a href="55984.html#55985">55985</a>)</td>
+<td class="comment-1" rowspan="1">A=random byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56355"></span>56355</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Mask it (the operand is written by the instruction at <a href="56307.html#56324">56324</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56357"></span>56357</td>
+<td class="instruction">CP 8</td>
+<td class="comment-1" rowspan="1">Within the height? (the operand is written by the instruction at <a href="56307.html#56318">56318</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56359"></span>56359</td>
+<td class="instruction">JR NC,56335</td>
+<td class="comment-1" rowspan="1">Try again if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56361"></span>56361</td>
+<td class="instruction">ADD A,152</td>
+<td class="comment-1" rowspan="1">Add the bottom edge (the operand is written by the instruction at <a href="56307.html#56332">56332</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56363"></span>56363</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56364"></span>56364</td>
+<td class="instruction">CALL <a href="56234.html">56234</a></td>
+<td class="comment-1" rowspan="1">Plot the dot (or call the routine written here by <a href="56377.html">56377</a> or <a href="56525.html">56525</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56367"></span>56367</td>
+<td class="instruction">LD DE,1</td>
+<td class="comment-1" rowspan="1">DE=1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56370"></span>56370</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56371"></span>56371</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Count the dot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56373"></span>56373</td>
+<td class="instruction">JP NZ,56335</td>
+<td class="comment-1" rowspan="1">Do them all</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56376"></span>56376</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56286.html">56286</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56307">Map</a></td>
+<td class="next">
+Next: <a href="56377.html">56377</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

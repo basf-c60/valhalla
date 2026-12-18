@@ -1,0 +1,12 @@
+go west
+#poke c$:1:20 1
+#dump
+go east
+#wait 400
+#dump
+#wait 1200
+#dump
+#wait 1500
+#dump
+#wait 1500
+#dump

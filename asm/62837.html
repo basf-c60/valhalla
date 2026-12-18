@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62837</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62837</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62754.html">62754</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62837">Map</a></td>
+<td class="next">
+Next: <a href="62875.html">62875</a>
+</td>
+</tr>
+</table>
+<div class="description">62837: Move the ink of a cell one step towards its paper</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Uses the cell at the pixel position in BC.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62837"></span>62837</td>
+<td class="instruction">CALL <a href="56962.html">56962</a></td>
+<td class="comment-1" rowspan="1">Convert the pixel position to a cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62840"></span>62840</td>
+<td class="instruction">CALL <a href="56944.html">56944</a></td>
+<td class="comment-1" rowspan="1">DE=attribute address, A=attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62843"></span>62843</td>
+<td class="instruction">LD (<a href="62875.html">62875</a>),HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62846"></span>62846</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=attribute address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62847"></span>62847</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Three NOPs, replaced by JP <a href="62747.html">62747</a> for the last step of command 12</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62848"></span>62848</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Second byte of the patch area (operand changed by <a href="62670.html#62731">62731</a>, <a href="62670.html#62743">62743</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62849"></span>62849</td>
+<td class="instruction">NOP</td>
+<td class="comment-1" rowspan="1">Third byte of the patch area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62850"></span>62850</td>
+<td class="instruction">LD A,7</td>
+<td class="comment-1" rowspan="1">A=7</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62852"></span>62852</td>
+<td class="instruction">AND (HL)</td>
+<td class="comment-1" rowspan="1">A=ink</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62853"></span>62853</td>
+<td class="instruction">LD D,A</td>
+<td class="comment-1" rowspan="1">D=ink</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62854"></span>62854</td>
+<td class="instruction">XOR (HL)</td>
+<td class="comment-1" rowspan="1">Clear the ink bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62855"></span>62855</td>
+<td class="instruction">AND 63</td>
+<td class="comment-1" rowspan="1">Keep the paper</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62857"></span>62857</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Move it to bits 0-2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62858"></span>62858</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Second rotation</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62859"></span>62859</td>
+<td class="instruction">RRCA</td>
+<td class="comment-1" rowspan="1">Third rotation: the paper colour is now in bits 0-2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62860"></span>62860</td>
+<td class="instruction">CP D</td>
+<td class="comment-1" rowspan="1">Is the ink the same as the paper?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62861"></span>62861</td>
+<td class="instruction">JR NZ,62867</td>
+<td class="comment-1" rowspan="1">Jump if not</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62863"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="62747.html">62747</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62863"></span>62863</td>
+<td class="instruction">LD HL,(<a href="62875.html">62875</a>)</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62866"></span>62866</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62867"></span>62867</td>
+<td class="instruction">JR C,62872</td>
+<td class="comment-1" rowspan="1">Jump if the paper is lower than the ink</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62869"></span>62869</td>
+<td class="instruction">INC (HL)</td>
+<td class="comment-1" rowspan="1">Increase the ink</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62870"></span>62870</td>
+<td class="instruction">JR 62863</td>
+<td class="comment-1" rowspan="1">Finish</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62872"></span>62872</td>
+<td class="instruction">DEC (HL)</td>
+<td class="comment-1" rowspan="1">Decrease the ink</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62873"></span>62873</td>
+<td class="instruction">JR 62863</td>
+<td class="comment-1" rowspan="1">Finish</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62754.html">62754</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62837">Map</a></td>
+<td class="next">
+Next: <a href="62875.html">62875</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

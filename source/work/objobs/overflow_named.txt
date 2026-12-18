@@ -1,0 +1,9 @@
+at 51 floor [(70, 255), (68, 17), (85, 255), (0, 0), (0, 0), (0, 0)]
+op 1 err 255
+put ofnir | floor [(70, 255), (68, 17), (85, 255), (79, 255), (0, 0), (0, 0)] | err 255 ppc 8100 | You put Ofnir in the chest. Odin arrives. Skadi arrives.
+put drapnir | floor [(70, 255), (68, 17), (85, 255), (79, 255), (78, 255), (0, 0)] | err 255 ppc 6999 | You put Drapnir in the chest. Rankle arrives. Gore arrives.
+put skornir | floor [(70, 255), (68, 17), (85, 255), (79, 255), (78, 255), (72, 255)] | err 255 ppc 6999 | You put Skornir in the chest. Alvin arrives. Odin arrives.
+put skalir | floor [(69, 255), (68, 17), (85, 255), (79, 255), (78, 255), (72, 255)] | err 255 ppc 8100 | Klepto steals the wine. Odin arrives. Leer arrives.
+put grimnir | floor [(69, 255), (68, 17), (82, 255), (79, 255), (78, 255), (72, 255)] | err 255 ppc 8110 | Klepto steals the ring. Loki arrives. Gore arrives.
+put wine | floor [(69, 255), (68, 17), (82, 255), (79, 255), (78, 255), (72, 255)] | err 2 ppc 5310 | Klepto steals the wine.
+put food | floor [(69, 255), (68, 17), (82, 255), (79, 255), (78, 255), (72, 255)] | err 77 ppc 5310 | 

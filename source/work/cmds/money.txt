@@ -1,0 +1,7 @@
+list
+drop 5 crowns
+list
+#wait 300
+get 5 crowns
+#wait 300
+list

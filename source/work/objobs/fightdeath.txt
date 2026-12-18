@@ -1,0 +1,24 @@
+FIGHTDEATH at 52 (try 1) -> player at 30 strength 175 holds [] | jewels in the game 33 -> 33 | new on floor [] fo 50 -> 50 | You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in Hel's hall, which is in Hell. ^you
+FIGHTDEATH at 53 (try 1) -> player at 21 strength 175 holds [] | jewels in the game 34 -> 34 | new on floor ['wine'] fo 50 -> 52 | You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you
+FIGHTDEATH at 54 (try 1) -> player at 30 strength 175 holds [] | jewels in the game 35 -> 35 | new on floor ['wine', 'wine', 'wine'] fo 50 -> 56 | You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in Hel's hall, which is in Hell. ^you
+FIGHTDEATH at 61 (try 1) -> player at 21 strength 175 holds [] | jewels in the game 36 -> 36 | new on floor ['wine', 'food'] fo 50 -> 53 | You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you
+FIGHTDEATH at 62 (try 1) -> player at 30 strength 175 holds [] | jewels in the game 37 -> 37 | new on floor ['wine', 'wine', 'wine', 'food'] fo 50 -> 57 | You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in Hel's hall, which is in Hell. ^you
+FIGHTDEATH at 63 (try 1) -> player at 39 strength 175 holds [] | jewels in the game 38 -> 38 | new on floor ['food'] fo 50 -> 51 | You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you
+FIGHTDEATH at 64 (try 1) -> player at 30 strength 175 holds [] | jewels in the game 39 -> 39 | new on floor ['food', 'food', 'food'] fo 50 -> 53 | You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in Hel's hall, which is in Hell. ^you
+FIGHTDEATH at 55 (try 1) -> player at 39 strength 175 holds [] | jewels in the game 40 -> 40 | new on floor ['food', 'food'] fo 50 -> 52 | You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you^Thor')
+(2, 'attack thor', 30, 175, "You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in Hel's hall, which is in Hell. ^you")
+(3, 'go north', 53, 170, 'You go to the north. You are in the mountains in Asgard. ^Thor   ^you')
+(4, 'attack thor', 21, 175, 'You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you')
+(5, 'go north', 54, 170, 'You go to the north. You are in a marsh in Asgard. ^Thor            ^you')
+(6, 'attack thor', 30, 175, "You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in Hel's hall, which is in Hell. ^you")
+(7, 'go north', 61, 170, 'You go to the north. You are in a forest in Asgard. ^Thor                 you^')
+(8, 'attack thor', 21, 175, 'You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you')
+(9, 'go north', 62, 170, 'You go to the north. You are in Asgard. ^you ^Thor')
+(10, 'attack thor', 30, 175, "You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in Hel's hall, which is in Hell. ^you")
+(11, 'go north', 63, 170, 'You go to the north. You are in an area of lakes in Asgard. ^Thor    ^you')
+(12, 'attack thor', 39, 175, 'You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you')
+(13, 'go north', 64, 170, 'You go to the north. You are in an area of lakes in Midgard. ^Thor             ^you')
+(14, 'attack thor', 30, 175, "You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in Hel's hall, which is in Hell. ^you")
+(15, 'go north', 55, 170, 'You go to the north. You are in a forest in Midgard. ^Thor                  you^')
+(16, 'attack thor', 39, 175, 'You are getting weak - you need to eat or drink. You attack Thor. Thor kills you. You are in an icy waste in Hell. ^you')

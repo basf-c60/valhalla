@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Objects: what they are, where they start and what uses them up</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Objects">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Objects: what they are, where they start and what uses them up</h1>
+<h2 id="short">Short answers</h2>
+<ul>
+<li><b>Stats.</b> An object has two numbers: a weight and a value (bytes 2 and 3 of its record in p$, <a href="../asm/47855.html">47855</a>). The first byte of every object record is 0, and nothing reads it. Everything else an object does comes from its code: which slot it goes in, how much it adds in a fight, how much it hurts when thrown, and what it can be used for. <a href="#table">More</a>.</li>
+<li><b>Starting places.</b> Yes, every object starts in the same place in every game. The places are part of the variables saved on the tape, and the start of the program (line <a href="basic_listing.html#l9800">9800</a>) places nothing. <a href="#start">More</a>.</li>
+<li><b>The number of objects.</b> It is not fixed, and eaten food does not come back somewhere else. Food and wine disappear when they are eaten or drunk, and a fireball or lightning disappears when it is thrown. Because of a bug, any object disappears when a throw is refused (<a href="bugs.html#throwlost">A refused throw loses the object</a>). New food and wine appear only in the location that the player walks into, and only once a food reserve has run down. Nothing else is ever created or destroyed. <a href="#food">More</a>.</li>
+<li><b>Rings and ringways.</b> A ring is never used up, and any ring will do: all rings are the same object. A ringway always leads to the same place, which is stored with the location. The ring only lets its holder jump. <a href="#rings">More</a>.</li>
+<li><b>An axe and Felstrong.</b> No. Both are weapons, and a character has only one weapon slot, so it cannot carry both. The same goes for a sword and Skalir, a shield and Skornir, and a helmet and Grimnir. <a href="#slots">More</a>.</li>
+</ul>
+<h2 id="table">The objects</h2>
+<p>There are 22 objects, word codes 63 to 96 in the vocabulary. Crowns (word 97) are not objects: money is kept as a number in the location and character records. The table gives the weight and value from p$, the slot the object goes in (line <a href="basic_listing.html#l3112">3112</a>), what it adds in a fight and when thrown, and how many there are at the start. In all there are 428 objects at the start: 163 on floors, 43 in a chest or cupboard, and 222 carried by characters.</p>
+<p>"Hit" is what the object adds when it is used to hit someone, and "Thrown" is the damage it does when thrown. "Floors", "Inside" and "Carried" count the objects at the start: on floors, inside a chest or cupboard, and carried by characters.</p>
+<div class="tablewrap"><table class="default objects"><tr><th>Code</th><th>Object</th><th>Weight</th><th>Value</th><th>Slot</th><th>Hit</th><th>Thrown</th><th>Floors</th><th>Inside</th><th>Carried</th><th>Total</th><th>What it does</th></tr>
+<tr><td>63</td><td>axe</td><td>5</td><td>10</td><td>1 (weapon)</td><td>+40</td><td>20</td><td>20</td><td>0</td><td>10</td><td>30</td><td>A weapon. Klepto never picks one up in his own actions (line <a href="basic_listing.html#l4205">4205</a>), though he can steal one from a full floor.</td></tr>
+<tr><td>64</td><td>Felstrong</td><td>12</td><td>180</td><td>1 (weapon)</td><td>+40</td><td>20</td><td>0</td><td>1</td><td>0</td><td>1</td><td>A weapon: the named axe. In a fight it adds no more than an ordinary axe.</td></tr>
+<tr><td>65</td><td>shield</td><td>12</td><td>10</td><td>2 (shield)</td><td>+40</td><td>2</td><td>14</td><td>1</td><td>9</td><td>24</td><td>A shield.</td></tr>
+<tr><td>66</td><td>lightning</td><td>1</td><td>5</td><td>4 to 12</td><td>+40</td><td>30, used up</td><td>0</td><td>0</td><td>6</td><td>6</td><td>Thrown as a bolt of fire (graphics command 17), and used up.</td></tr>
+<tr><td>67</td><td>sword</td><td>8</td><td>35</td><td>1 (weapon)</td><td>+80</td><td>10</td><td>18</td><td>2</td><td>12</td><td>32</td><td>A weapon. Klepto never picks one up in his own actions, though he can steal one from a full floor.</td></tr>
+<tr><td>68</td><td>chest</td><td>0</td><td>0</td><td>cannot be carried</td><td></td><td></td><td>22</td><td>0</td><td>0</td><td>22</td><td>A container, opened with a key.</td></tr>
+<tr><td>69</td><td>Skalir</td><td>14</td><td>242</td><td>1 (weapon)</td><td>+80</td><td>10</td><td>0</td><td>1</td><td>0</td><td>1</td><td>A weapon: the named sword. In a fight it adds no more than an ordinary sword.</td></tr>
+<tr><td>70</td><td>wine</td><td>1</td><td>1</td><td>4 to 12</td><td>+80</td><td>2</td><td>23</td><td>14</td><td>42</td><td>79</td><td>Drinking adds 32 strength (line <a href="basic_listing.html#l7210">7210</a>).</td></tr>
+<tr><td>71</td><td>jewel</td><td>1</td><td>50</td><td>4 to 12</td><td>+80</td><td>2</td><td>0</td><td>0</td><td>32</td><td>32</td><td>Nothing but its value: it can only be traded.</td></tr>
+<tr><td>72</td><td>Skornir</td><td>20</td><td>210</td><td>2 (shield)</td><td>+80</td><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>A shield: the named shield. It adds no more than an ordinary shield.</td></tr>
+<tr><td>73</td><td>cupboard</td><td>0</td><td>0</td><td>cannot be carried</td><td></td><td></td><td>9</td><td>0</td><td>0</td><td>9</td><td>A container, opened with a key.</td></tr>
+<tr><td>76</td><td>stone</td><td>1</td><td>0</td><td>4 to 12</td><td>+80</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Nothing. No stone is placed anywhere.</td></tr>
+<tr><td>77</td><td>rock</td><td>4</td><td>0</td><td>4 to 12</td><td>+80</td><td>2</td><td>0</td><td>0</td><td>2</td><td>2</td><td>Nothing.</td></tr>
+<tr><td>78</td><td>Drapnir</td><td>7</td><td>220</td><td>4 to 12</td><td>+80</td><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>Opens or blocks special exits (see below).</td></tr>
+<tr><td>79</td><td>Ofnir</td><td>2</td><td>200</td><td>4 to 12</td><td>+80</td><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>Opens or blocks special exits (see below).</td></tr>
+<tr><td>80</td><td>key</td><td>1</td><td>25</td><td>4 to 12</td><td>+80</td><td>2</td><td>18</td><td>1</td><td>12</td><td>31</td><td>Opens a chest or cupboard (line <a href="basic_listing.html#l1955">1955</a>). It is not used up.</td></tr>
+<tr><td>82</td><td>Grimnir</td><td>20</td><td>255</td><td>3 (helmet)</td><td>+80</td><td>2</td><td>0</td><td>1</td><td>0</td><td>1</td><td>A helmet: the named helmet, needed to get into Valhalla (80).</td></tr>
+<tr><td>83</td><td>helmet</td><td>10</td><td>20</td><td>3 (helmet)</td><td>+80</td><td>2</td><td>10</td><td>2</td><td>8</td><td>20</td><td>A helmet.</td></tr>
+<tr><td>84</td><td>(object 84)</td><td>1</td><td>1</td><td>4 to 12</td><td>+80</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0</td><td>Nothing. It has no name and is not placed anywhere.</td></tr>
+<tr><td>85</td><td>ring</td><td>5</td><td>40</td><td>4 to 12</td><td>+80</td><td>2</td><td>12</td><td>3</td><td>10</td><td>25</td><td>Lets its holder jump along a ringway (line <a href="basic_listing.html#l1510">1510</a>). It is not used up.</td></tr>
+<tr><td>87</td><td>fireball</td><td>1</td><td>10</td><td>4 to 12</td><td>+80</td><td>40, used up</td><td>0</td><td>0</td><td>30</td><td>30</td><td>Thrown as a fireball (graphics command 17), and used up.</td></tr>
+<tr><td>96</td><td>food</td><td>2</td><td>5</td><td>4 to 12</td><td>+80</td><td>2</td><td>17</td><td>14</td><td>49</td><td>80</td><td>Eating adds 64 strength (line <a href="basic_listing.html#l7160">7160</a>).</td></tr>
+</table></div>
+<p><b>Weight</b> decides what a character can carry: line <a href="basic_listing.html#l3110">3110</a> refuses an object if its weight plus the weight already carried is more than the strength left after the cost of the action (see the <a href="characters.html#hunger">Characters page</a>). An object of weight 0, such as a chest or a cupboard, can never be picked up. <b>Value</b> is used only in trading: it is the base of the price, and what an object is worth when it is offered (lines <a href="basic_listing.html#l1129">1129</a> and <a href="basic_listing.html#l1130">1130</a>; see <a href="rules.html#trade">Buying</a>). Neither number ever changes: the program writes to p$ only to keep track of the weight that each character carries.</p>
+<p><b>Fight bonus</b> is what the object adds to the attacker's strength when it is named in the command ("hit Idun with the axe"), or to the defender's strength when it is in the weapon slot (line <a href="basic_listing.html#l1362">1362</a>). It depends only on the code: 40 up to code 66 and 80 from code 67. So Felstrong (64) adds 40, like an axe, while an ordinary sword (67) adds 80. A shield adds 32 and a helmet 64, whichever shield or helmet it is. That bonus goes only to the side that is behind before it is counted, and only if that side's weapon slot is not empty (lines <a href="basic_listing.html#l1363">1363</a> to <a href="basic_listing.html#l1367">1367</a>; see <a href="rules.html#fight">Fights</a>). The named weapons, shield and helmet are therefore no better in a fight than the ordinary ones, and Felstrong is worse than a sword.</p>
+<h2 id="slots">What a character can carry</h2>
+<p>A character record in c$ has twelve slots for objects. Slot 1 holds a weapon, slot 2 a shield and slot 3 a helmet; slots 4 to 12 hold anything else. Line <a href="basic_listing.html#l3112">3112</a> sends an axe, Felstrong, a sword or Skalir to slot 1, a shield or Skornir to slot 2, and a helmet or Grimnir to slot 3. If that slot is already full, the object is refused with "You have a weapon already." (or a shield, or a helmet; message line <a href="basic_listing.html#l9907">9907</a>). It never goes into one of the other slots instead. Anything else goes into the first free slot from 4 to 12, and a tenth such object is refused with "You have no room to carry ..." (line <a href="basic_listing.html#l3120">3120</a>).</p>
+<p>Checked in the simulator (<code>tools/strategies/s_objects.py</code>, <code>EXP=slots</code>). The player held one object and typed "get" for the other, which lay on the floor:</p><ul>
+<li>Holding the axe, "get felstrong": "You have a weapon already."</li>
+<li>Holding Felstrong, "get axe": "You have a weapon already."</li>
+<li>Holding the sword, "get skalir": "You have a weapon already."</li>
+<li>Holding the shield, "get skornir": "You have a shield already."</li>
+<li>Holding the helmet, "get grimnir": "You have a helmet already."</li>
+<li>Holding the axe, "get sword": "You have a weapon already."</li>
+</ul>
+<p>Giving, buying and selling hand an object over with the same routine, through a drop and a pick-up (lines <a href="basic_listing.html#l1786">1786</a> and <a href="basic_listing.html#l1790">1790</a>), so they are refused in the same way. Checked in the simulator (<code>EXP=trade</code>), with the player holding an axe and 400 crowns, and Thor holding Felstrong and 150 crowns. Each command was tried from the same saved state, with a new random seed until the request was not refused by chance:</p><ul>
+<li>Buy Felstrong, holding an axe: "Thor accepts. You have a weapon already. Thor takes Felstrong." Afterwards the player held the axe and 100 crowns; Thor had 154 crowns.</li>
+<li>Give the axe to Thor, who holds Felstrong: "Thor has a weapon already. You take the axe." Afterwards the player held the axe and 400 crowns; Thor had 150 crowns.</li>
+<li>Sell the axe to Thor, who holds Felstrong: "You ask Thor to buy the axe from you. Thor accepts. Thor has a weapon already. You take 10 crowns." Afterwards the player held the axe and 401 crowns; Thor had 140 crowns.</li>
+<li>Control: give the axe to Thor, whose weapon slot is empty: "Thor takes the axe." Afterwards the player held no object and 400 crowns; Thor had 150 crowns.</li>
+<li>Control: sell the axe to Thor, whose weapon slot is empty: "You ask Thor to buy the axe from you. Thor accepts. You take 10 crowns." Afterwards the player held no object and 401 crowns; Thor had 140 crowns.</li>
+<li>Control: buy Felstrong with an empty weapon slot: "Thor accepts. You take Felstrong." Afterwards the player held Felstrong and 100 crowns; Thor had 154 crowns.</li>
+</ul>
+<p>So a second weapon is never handed over. But the two trades did not stop there: the payment still changed hands, and nothing gave it back (see <a href="bugs.html#tradefail">A trade goes ahead when the object cannot be handed over</a>). The amounts are odd for another reason too: every payment in crowns is picked up through the routine with the money bug, so whoever receives it gains only its own character number (Thor is character 4; see <a href="bugs.html#money">Picking up money adds the wrong amount</a>).</p>
+<p>The other refusals were tried as well (<code>EXP=refuse</code>), with a jewel (weight 1, value 50). The player held 400 crowns and Thor 150. The jewel was held by the player for "give" and "sell", and by Thor for "buy". The receiver was either given 9 full slots or had its strength set to exactly the weight it already carried:</p><ul>
+<li>Give, room and strength to spare: "Thor takes the jewel." Afterwards the player had 400 crowns and Thor had 150.</li>
+<li>Give, the receiver has no free slot (line <a href="basic_listing.html#l3120">3120</a>): "Thor has no room to carry a jewel. You take the jewel." Afterwards the player had 400 crowns and Thor had 150.</li>
+<li>Give, the receiver is too weak to carry it (line <a href="basic_listing.html#l3110">3110</a>): "Thor can&#x27;t carry the jewel. You take the jewel." Afterwards the player had 400 crowns and Thor had 150.</li>
+<li>Sell, room and strength to spare: "You ask Thor to buy the jewel from you. Thor accepts. You take 50 crowns." Afterwards the player had 401 crowns and Thor had 100.</li>
+<li>Sell, the receiver has no free slot (line <a href="basic_listing.html#l3120">3120</a>): "You ask Thor to buy the jewel from you. Thor accepts. Thor has no room to carry a jewel. You take 50 crowns." Afterwards the player had 401 crowns and Thor had 100.</li>
+<li>Sell, the receiver is too weak to carry it (line <a href="basic_listing.html#l3110">3110</a>): "You ask Thor to buy the jewel from you. Thor accepts. Thor can&#x27;t carry the jewel. You take 50 crowns." Afterwards the player had 401 crowns and Thor had 100.</li>
+<li>Buy, room and strength to spare: "Thor accepts. You take the jewel." Afterwards the player had 340 crowns and Thor had 154.</li>
+<li>Buy, the receiver has no free slot (line <a href="basic_listing.html#l3120">3120</a>): "Thor accepts. You have no room to carry a jewel. Thor takes the jewel." Afterwards the player had 340 crowns and Thor had 154.</li>
+<li>Buy, the receiver is too weak to carry it (line <a href="basic_listing.html#l3110">3110</a>): "Thor accepts. You can&#x27;t carry the jewel. Thor takes the jewel." Afterwards the player had 340 crowns and Thor had 154.</li>
+</ul>
+<p>A refused gift is harmless: the giver takes the object back. A refused sale or purchase is not. In a purchase the buyer pays (400 crowns became 340) and the object stays with the seller, so the payment is lost exactly as with the second weapon. In a sale by the player the buyer pays 50 and cannot take the jewel, so the player keeps both (Thor went from 150 to 100 crowns). In every case the receiver of the money gained only its character number: 1 for the player and 4 for Thor.</p>
+<p>The data agrees: at the start, every one of the 39 characters has nothing but a weapon in slot 1, a shield in slot 2 and a helmet in slot 3, and no weapon, shield or helmet anywhere else.
+Nothing in the program moves an object from one slot to another, so a character can never hold two weapons, two shields or two helmets.</p>
+<h2 id="start">Where the objects start</h2>
+<p>The location records in m$ (<a href="../asm/48951.html">48951</a>) hold six objects each, and the character records hold what each character carries. These are part of the variables saved on the tape. The start of the program (line <a href="basic_listing.html#l9800">9800</a>) sets up the screen, starts the line editor and describes the first location; it places no objects. The arrival routine that it calls (line <a href="basic_listing.html#l5105">5105</a>) may move an object to another place on the screen if two would overlap (line <a href="basic_listing.html#l5114">5114</a>), but never to another location. With the reserve fo at 230, it adds no food or wine (see <a href="#food">below</a>).</p>
+<p>Checked in the simulator: the game was started three times with different values in the frame counter (which seeds the random number generator), and at the first prompt every location and every character held exactly the objects stored on the tape (<code>EXP=start</code>; logs <code>work/objobs/start_*.txt</code>).</p>
+<p>The named objects all start inside a chest or cupboard:</p><table class="default"><tr><th>Object</th><th>Starts in</th><th>Needed to carry, for a special exit</th><th>Must not be carried, for a special exit</th></tr>
+<tr><td>Felstrong</td><td>6 (cave), in the cupboard</td><td>25</td><td>6</td></tr>
+<tr><td>Skalir</td><td>44 (mountains), in the chest</td><td>14, 17, 27</td><td>-</td></tr>
+<tr><td>Skornir</td><td>4 (hall), in the cupboard</td><td>15, 24, 32, 40, 72</td><td>63</td></tr>
+<tr><td>Drapnir</td><td>37 (hall), in the chest</td><td>1</td><td>32</td></tr>
+<tr><td>Ofnir</td><td>73 (Krank&#x27;s hall), in the chest</td><td>21, 48, 50</td><td>1, 11, 28</td></tr>
+<tr><td>Grimnir</td><td>81 (Ecstasy), in the chest</td><td>71, 79, 81</td><td>-</td></tr>
+</table>
+<p>Other objects also appear in the conditions of special exits: axe (not carried: 51), shield (carried: 3), sword (carried: 35), wine (carried: 41; not carried: 27), key (carried: 6; not carried: 35), helmet (not carried: 3, 66), ring (not carried: 15, 41) and food (carried: 28; not carried: 8). The conditions belong to the location being left; see the <a href="map.html#moves">Map page</a> for how they work.</p>
+<p>What each character carries at the start is listed on the <a href="characters.html#who">Characters page</a>. The objects in each location at the start:</p>
+<table class="default"><tr><th>Location</th><th>Objects</th></tr>
+<tr><td>1 (cave)</td><td>chest, helmet (in the chest), key (in the chest), food, wine</td></tr>
+<tr><td>2 (cave)</td><td>wine, sword</td></tr>
+<tr><td>3 (hall)</td><td>chest, shield (in the chest)</td></tr>
+<tr><td>4 (hall)</td><td>cupboard, Skornir (in the cupboard), food (in the cupboard), wine</td></tr>
+<tr><td>5 (icy waste)</td><td>food, axe</td></tr>
+<tr><td>6 (cave)</td><td>cupboard, Felstrong (in the cupboard), wine</td></tr>
+<tr><td>7 (icy waste)</td><td>helmet</td></tr>
+<tr><td>8 (marsh)</td><td>chest, food (in the chest), food (in the chest), food (in the chest)</td></tr>
+<tr><td>9 (plain)</td><td>shield</td></tr>
+<tr><td>10 (cave)</td><td>sword</td></tr>
+<tr><td>11 (the Pits)</td><td>chest, helmet</td></tr>
+<tr><td>12 (cave)</td><td>axe, sword, helmet, shield</td></tr>
+<tr><td>13 (mountains)</td><td>wine, shield</td></tr>
+<tr><td>14 (Asnir)</td><td>chest, food (in the chest), wine (in the chest)</td></tr>
+<tr><td>15 (mountains)</td><td>ring</td></tr>
+<tr><td>16 (icy waste)</td><td>axe, ring, sword, helmet, shield</td></tr>
+<tr><td>17 (plain)</td><td>chest, key</td></tr>
+<tr><td>18 (mountains)</td><td>wine</td></tr>
+<tr><td>19 (hall)</td><td>chest, axe</td></tr>
+<tr><td>20 (icy waste)</td><td>food, wine, shield</td></tr>
+<tr><td>21 (icy waste)</td><td>chest, ring</td></tr>
+<tr><td>22 (marsh)</td><td>key, helmet, sword</td></tr>
+<tr><td>23 (marsh)</td><td>food, ring</td></tr>
+<tr><td>24 (cave)</td><td>chest, axe, sword</td></tr>
+<tr><td>25 (cave)</td><td>cupboard, ring</td></tr>
+<tr><td>26 (cave)</td><td>food, food, sword</td></tr>
+<tr><td>27 (lakes)</td><td>chest, axe, shield</td></tr>
+<tr><td>28 (Despair)</td><td>cupboard, wine (in the cupboard), wine (in the cupboard), wine (in the cupboard)</td></tr>
+<tr><td>29 (icy waste)</td><td>key, axe</td></tr>
+<tr><td>30 (Hel&#x27;s hall)</td><td>food, wine, cupboard, ring (in the cupboard)</td></tr>
+<tr><td>32 (Klepto&#x27;s hall)</td><td>cupboard, sword, axe, shield</td></tr>
+<tr><td>33 (marsh)</td><td>wine, key</td></tr>
+<tr><td>34 (marsh)</td><td>key, axe</td></tr>
+<tr><td>35 (marsh)</td><td>shield, helmet</td></tr>
+<tr><td>36 (mountains)</td><td>sword</td></tr>
+<tr><td>37 (hall)</td><td>chest, Drapnir (in the chest), ring</td></tr>
+<tr><td>38 (hall)</td><td>ring</td></tr>
+<tr><td>39 (icy waste)</td><td>sword, axe</td></tr>
+<tr><td>40 (Rankle&#x27;s hall)</td><td>cupboard, sword (in the cupboard), helmet (in the cupboard)</td></tr>
+<tr><td>41 (Trouble)</td><td>wine, chest, food (in the chest), sword</td></tr>
+<tr><td>42 (cave)</td><td>key, key, axe</td></tr>
+<tr><td>43 (icy waste)</td><td>food, axe, helmet, shield</td></tr>
+<tr><td>44 (mountains)</td><td>chest, ring, Skalir (in the chest), food (in the chest), wine</td></tr>
+<tr><td>45 (forest)</td><td>sword, axe</td></tr>
+<tr><td>46 (cave)</td><td>wine, wine, ring</td></tr>
+<tr><td>47 (marsh)</td><td>ring, axe</td></tr>
+<tr><td>48 (Hellgate)</td><td>chest, sword (in the chest)</td></tr>
+<tr><td>49 (marsh)</td><td>food, wine, sword</td></tr>
+<tr><td>50 (mountains)</td><td>shield</td></tr>
+<tr><td>51 (lakes)</td><td>wine, chest, ring (in the chest)</td></tr>
+<tr><td>52 (lakes)</td><td>key, sword</td></tr>
+<tr><td>53 (mountains)</td><td>food, wine, key</td></tr>
+<tr><td>54 (marsh)</td><td>key</td></tr>
+<tr><td>55 (forest)</td><td>key, helmet</td></tr>
+<tr><td>56 (plain)</td><td>wine, wine</td></tr>
+<tr><td>57 (hall)</td><td>key, axe, sword, helmet</td></tr>
+<tr><td>58 (plain)</td><td>shield</td></tr>
+<tr><td>59 (hall)</td><td>key, shield</td></tr>
+<tr><td>60 (hall)</td><td>axe, axe, axe</td></tr>
+<tr><td>61 (forest)</td><td>food, wine</td></tr>
+<tr><td>62 (hall)</td><td>key, sword</td></tr>
+<tr><td>63 (lakes)</td><td>chest, food (in the chest), wine (in the chest)</td></tr>
+<tr><td>64 (lakes)</td><td>key</td></tr>
+<tr><td>65 (Krank&#x27;s hall)</td><td>cupboard, food (in the cupboard), wine (in the cupboard), ring</td></tr>
+<tr><td>66 (El Vinos)</td><td>chest, wine (in the chest), wine (in the chest), wine (in the chest), wine (in the chest)</td></tr>
+<tr><td>67 (forest)</td><td>key, axe</td></tr>
+<tr><td>68 (marsh)</td><td>food, shield</td></tr>
+<tr><td>69 (forest)</td><td>food, wine, chest, wine (in the chest), ring (in the chest)</td></tr>
+<tr><td>70 (mountains)</td><td>sword, wine</td></tr>
+<tr><td>71 (Valheim)</td><td>food, wine</td></tr>
+<tr><td>72 (Loki&#x27;s hall)</td><td>cupboard, food (in the cupboard), food (in the cupboard)</td></tr>
+<tr><td>73 (Krank&#x27;s hall)</td><td>chest, Ofnir (in the chest)</td></tr>
+<tr><td>74 (marsh)</td><td>food</td></tr>
+<tr><td>75 (mountains)</td><td>ring, shield</td></tr>
+<tr><td>76 (lakes)</td><td>sword, key</td></tr>
+<tr><td>77 (hall)</td><td>food, wine, key, helmet</td></tr>
+<tr><td>78 (hall)</td><td>food, axe</td></tr>
+<tr><td>79 (Thor&#x27;s hall)</td><td>wine, chest, food (in the chest)</td></tr>
+<tr><td>80 (VALHALLA)</td><td>chest, food (in the chest), food (in the chest), wine (in the chest)</td></tr>
+<tr><td>81 (Ecstasy)</td><td>chest, Grimnir (in the chest), wine (in the chest)</td></tr>
+</table>
+<p>Only location 31 starts with no objects at all.</p>
+<h2 id="moves">What moves objects</h2>
+<p>Objects move only in these ways:</p><ul>
+<li>The player's own commands: get, drop, put, give, buy and sell, throw, eat and drink.</li>
+<li>The other characters, but only at the player's location, because that is the only place where they act (see the <a href="characters.html#act">Characters page</a>). They pick up, drop, give and throw objects, and eat and drink. They never pick up a named object (line <a href="basic_listing.html#l4035">4035</a>), and they drop and give only what is in slots 4 to 12 (line <a href="basic_listing.html#l4030">4030</a>), never their weapon, shield or helmet.</li>
+<li>Characters carry their objects with them when they follow the player, walk in or leave.</li>
+<li>Klepto, when an object is put down where there is no room. He takes an object to a random neighbouring location that has room (lines <a href="basic_listing.html#l5300">5300</a> to <a href="basic_listing.html#l5320">5320</a>; see <a href="facts.html#klepto">Klepto steals when the floor is full</a>).</li>
+<li>Death. A character that dies keeps its weapon, shield and helmet. Everything in slots 4 to 12 goes to random locations, other than the place of death, that have a free floor slot (lines <a href="basic_listing.html#l5615">5615</a> to <a href="basic_listing.html#l5619">5619</a>). This is why the inlay card says that Ofnir and Drapnir are lost on death and the other quest objects are kept: Ofnir and Drapnir go in slots 4 to 12, and the other named objects go in slots 1 to 3. A ring and a key are lost in the same way.</li>
+</ul><p>So an object lying away from the player stays where it is, unless a dying character drops something there or Klepto carries something there.</p>
+<p><b>Where the objects land.</b> Checked in the simulator (<code>tools/strategies/s_scatter.py</code>). The player carried a jewel in each of the nine slots 4 to 12 and was killed in a fight with Thor, 16 times, starting from 8 different locations. All 144 jewels left the player (16 of 16 deaths scattered all nine), and none was lost: each one was found in a floor slot of some other location. None landed at the place of death, and none landed in a slot that was already taken. Each went into the first free slot of its location (the next one when an earlier jewel from the same death had already landed there: 7 locations received two or more jewels). The jewels reached 71 different locations out of the 80 possible. Counted by rows of nine locations on the map, the numbers were 16, 20, 19, 13, 14, 19, 13, 13, 17; a chi-square test against an even spread gives 4.1 (the 5% limit for 8 degrees of freedom is 15.5), so nothing in the data shows a preferred part of the map. The second byte stored beside each object ranged from 0 to 31, which fits a random number below ww (32, line <a href="basic_listing.html#l5618">5618</a>); it was never 255, so a scattered object lies on the floor and never inside a chest. The player came back at 21, 30 or 39, holding nothing. The retry that happens when the random location has no free slot (line <a href="basic_listing.html#l5617">5617</a>) was forced as well (<code>tools/strategies/s_scatter2.py</code>). Every floor slot of every location was filled with a rock except the 24 slots of 4 locations (20, 33, 47 and 70), and the player was killed 6 times with a jewel in each of nine slots. The death finished every time, all 54 jewels landed, and all of them lay in the four open locations in 6 of 6 deaths. A random location has room in only 4 chances in 80, so the retry must have run many times for each jewel, and it works.</p>
+<h2 id="food">Food, wine and the food reserve</h2>
+<p>The variable fo is a food reserve, 230 at the start. Eating takes the food away and subtracts 2 from fo (line <a href="basic_listing.html#l7160">7160</a>); drinking takes the wine away and subtracts 1 (line <a href="basic_listing.html#l7210">7210</a>). This happens whoever eats or drinks, the player or another character. The food and wine are simply gone: nothing puts them back anywhere.</p>
+<p>New food and wine appear in one place only: line <a href="basic_listing.html#l5112">5112</a>, in the routine that runs when the player arrives in a location. While fo is below 100, each empty floor slot of the new location has a chance of 1 in 3 of receiving a new object. It is food or wine, with equal chances, and fo goes up by 1 for food and by 2 for wine. When fo reaches 100 no more is made. Starting from 230, fo has to fall by 131 before anything appears, for example by eating 66 pieces of food. After that, the new food and wine keep fo just below 100. So the amount of food and wine in the game falls at first, and later new food and wine turn up where the player walks, roughly as fast as they are eaten and drunk.</p>
+<p>Counting all seeds of the random number generator gives exactly 1 in 3 for a new object and an even split between food and wine. The chances are not tied to the location: the description printed just before (line <a href="basic_listing.html#l5021">5021</a>) seeds the generator again from the frame counter.</p>
+<p>Checked in the simulator (<code>EXP=use</code>). The total number of objects in the game was counted before and after each command:</p><ul>
+<li>"eat food": food 81 to 80, all objects 433 to 432, fo 230 to 228.</li>
+<li>"drink wine": wine 80 to 79, all objects 432 to 431, fo 228 to 227.</li>
+<li>"throw fireball at chest": fireball 31 to 30, all objects 431 to 430, fo 227 to 227.</li>
+<li>"throw lightning at chest": lightning 7 to 6, all objects 430 to 429, fo 227 to 227.</li>
+</ul>
+<p>With fo set to 50, the player walked into 60 locations in turn (<code>EXP=grow</code>). In the 23 arrivals while fo was below 100, 29 of the 81 empty slots received something (36%; 8 food and 21 wine in all), and fo rose from 50 to 100. In the 37 arrivals after fo had reached 100, nothing appeared.</p>
+<p>The same location, entered again with an empty floor and fo at 50, does not fill in the same way: of the 8 locations entered three times each, 8 received different food and wine on different visits (<code>EXP=regrow</code>).</p>
+<p>The other ways in were checked as well (<code>EXP=more</code> and <code>EXP=death</code>), with fo set to 50 and the floor of the place of arrival emptied first. Jumping goes through the same arrival routine (line <a href="basic_listing.html#l1077">1077</a>): in 9 of 10 jumps new food or wine appeared where the player landed. Coming back after dying does too (line <a href="basic_listing.html#l5630">5630</a>): in 8 of 8 deaths by hunger new food or wine appeared where the player came back (21 and 30). With 6 empty slots and a chance of 1 in 3 each, an arrival with nothing new happens about one time in eleven.</p>
+<p>Being killed in a fight works in the same way (<code>EXP=fightdeath</code>). The player, with a jewel in a pocket and strength 60, attacked Thor, who has 255. In all 8 runs the game printed "Thor kills you.", and the player came back at 21, 30 and 39 with strength 175, holding nothing. The jewel was moved to another location, not destroyed: the number of jewels in the game was the same before and after in all 8 runs. New food or wine appeared where the player came back in 7 of 8 runs.</p>
+<p>The two walking runs (<code>EXP=grow</code> and <code>EXP=regrow</code>) together made 31 food and 45 wine. A split at least that uneven comes up with a chance of 0.14 when the true split is even, so the runs agree with the code.</p>
+<h2 id="thrown">Thrown objects</h2>
+<p>"throw" (lines <a href="basic_listing.html#l1455">1455</a> to <a href="basic_listing.html#l1495">1495</a>) takes the object out of the thrower's pocket. Line <a href="basic_listing.html#l1472">1472</a> sets the damage: 10 for a sword or Skalir, 20 for an axe or Felstrong, 30 for lightning, 40 for a fireball and 2 for anything else. A character that is hit loses that much strength, and then fights back (line <a href="basic_listing.html#l1452">1452</a>). Lightning and a fireball are drawn as fire (graphics command 17, line <a href="basic_listing.html#l1475">1475</a>) and are then gone: nothing puts them anywhere. Any other object lands on the floor next to the target (line <a href="basic_listing.html#l1484">1484</a>).</p>
+<p>The object is taken out of the pocket before the throw has been checked, and two of the checks give up without putting it back: a target object that is not there (line <a href="basic_listing.html#l1465">1465</a>), and a target less than two places away (line <a href="basic_listing.html#l1482">1482</a>). The object is then lost (see <a href="bugs.html#throwlost">A refused throw loses the object</a>). The same lines run when another character throws something at a character next to it (line <a href="basic_listing.html#l4430">4430</a>), so the other characters lose objects in this way too, and this was watched (see "A throw that a character chooses itself" below).</p>
+<p>Checked in the simulator (<code>EXP=use</code> and <code>EXP=throw</code>), counting every object in the game before and after each command:</p><ul>
+<li>"throw fireball" at a chest: fireball 31 to 30.</li>
+<li>"throw lightning" at a chest: lightning 7 to 6.</li>
+<li>"throw axe at chest": "You throw the axe at the chest." The number of axes went from 31 to 31; the floor then held chest at 16 and axe at 15.</li>
+<li>"drop rock": "You drop the rock." There were then 6 rocks in the game; the floor then held chest at 16, axe at 15 and rock at 27.</li>
+<li>"throw rock at rock": "You are too close to throw the rock." The number of rocks went from 6 to 5; the floor then held chest at 16, axe at 15 and rock at 27.</li>
+<li>"throw rock at sword" (no sword here): "There is no sword here." The number of rocks went from 5 to 4; the floor then held chest at 16, axe at 15 and rock at 27.</li>
+<li>"throw rock at odin" (Odin is elsewhere): "Odin is not here." The number of rocks went from 4 to 4; the floor then held chest at 16, axe at 15 and rock at 27.</li>
+</ul>
+<p><b>Thrown by another character.</b> Checked in the simulator (<code>tools/strategies/s_cthrow.py</code>). The player asked Thor to throw a rock ("thor throw rock at loki"), so Thor is the thrower in lines <a href="basic_listing.html#l1455">1455</a> to <a href="basic_listing.html#l1495">1495</a>, as when a character picks the throw itself (line <a href="basic_listing.html#l4430">4430</a>). Thor held one rock and no other object. The number of rocks in the whole game was counted before and after.</p><ul>
+<li>Far (x 10 and 20): "You ask Thor to throw the rock at Loki. Loki attacks Thor with the axe. Loki attacks Thor with the axe. Loki defeats Thor. Thor leaves." Loki's strength fell by 34, from the throw and the fight that followed. Thor no longer held the rock, and the number of rocks went from 3 to 3 (unchanged, so the rock lay on a floor).</li>
+<li>Near (x 10 and 11): "You ask Thor to throw the rock at Loki. Thor is too close to throw the rock." Loki lost 2 strength, because line <a href="basic_listing.html#l1473">1473</a> takes it before the distance is tested. Thor no longer held the rock, and the number of rocks went from 4 to 3 (the rock was lost).</li>
+<li>Same place (x 10 and 10): "You ask Thor to throw the rock at Loki. Thor is too close to throw the rock." Loki lost 2 strength, because line <a href="basic_listing.html#l1473">1473</a> takes it before the distance is tested. Thor no longer held the rock, and the number of rocks went from 4 to 3 (the rock was lost).</li>
+<li>An object that is not here (Skalir): "You ask Thor to throw the rock at Skalir. There is no Skalir here." Loki lost 0 strength, because line <a href="basic_listing.html#l1473">1473</a> takes it before the distance is tested. Thor no longer held the rock, and the number of rocks went from 4 to 3 (the rock was lost).</li>
+</ul><p>So a character that throws from less than two places away, or at an object that is not there, loses the object in the same way as the player does. The throw can also start a fight: after the hit, the target attacked back.</p>
+<p><b>A throw that a character chooses itself.</b> (<code>tools/strategies/s_cthrow2.py</code>; line <a href="basic_listing.html#l4430">4430</a>) Loki, who is bad, held a rock in each of the slots 3 to 11, and Thor, who is good, stood in the same location as the player. Each time the player walked into the location again, the characters acted ten times on their own (nobody was asked). In 100 such passes the characters chose 45 throws ("Loki throws the rock at Thor."), and 6 of the throws that are shown were followed by "too close to throw the rock". The screen text of 51 of the passes was complete (the others scrolled off the screen), and in 51 of those 51 the number of rocks in the game fell by exactly the number of "too close" messages. So a throw that a character chooses behaves like one that the player asks for: one that is made from far enough away loses nothing, and one from too close loses the object.</p>
+<p><b>A throw from too close still hurts.</b> (<code>tools/strategies/s_cthrow3.py</code>) Line <a href="basic_listing.html#l1473">1473</a> takes strength from the target before line <a href="basic_listing.html#l1482">1482</a> tests the distance. Thor threw from the same place and from one place away at Loki, who had 255 strength:</p><ul>
+<li>A rock from the same place: Loki lost 2 strength, and the number of rocks in the game went from 3 to 2.</li>
+<li>A rock from one place away: Loki lost 2 strength, and the number of rocks in the game went from 3 to 2.</li>
+<li>A sword from the same place: Loki lost 10 strength, and the number of swords in the game went from 33 to 32.</li>
+<li>A sword from one place away: Loki lost 10 strength, and the number of swords in the game went from 33 to 32.</li>
+<li>An axe from the same place: Loki lost 20 strength, and the number of axes in the game went from 29 to 28.</li>
+<li>An axe from one place away: Loki lost 20 strength, and the number of axes in the game went from 29 to 28.</li>
+</ul><p>The amounts are 2 for a rock, 10 for a sword and 20 for an axe, the same as when the throw hits.</p>
+<h2 id="rings">Rings and ringways</h2>
+<p>A ringway is byte 3 of a location record: the number of the location it leads to, or 0 for none. 55 locations have one (marked "R" on the <a href="map.html#grid">Map page</a>). Line <a href="basic_listing.html#l3760">3760</a> reads it into wh when the player arrives, and nothing in the program ever changes it. So a ringway always leads to the same place, whoever jumps and whichever ring they hold.</p>
+<p>"jump" (lines <a href="basic_listing.html#l1505">1505</a> to <a href="basic_listing.html#l1520">1520</a>) needs two things: a ring (object 85) anywhere in the jumper's twelve slots (line <a href="basic_listing.html#l1510">1510</a>; "You have no ring." otherwise), and a ringway at the location (line <a href="basic_listing.html#l1515">1515</a>; "There is no ringway here."). The ring is only looked at. It is not taken away, so it can be used again and again. All rings are the same object, so it does not matter which ring is used. Another character can also be asked to jump ("thor jump"): it needs a ring of its own, and it leaves along the same ringway (line <a href="basic_listing.html#l1078">1078</a>).</p>
+<p>There are 25 rings at the start: 12 on floors, 3 in a chest or cupboard and 10 carried by characters (Alvin, Boldir, Bug, Frantic, Idun, Klepto, Kon, Odin, Saga and Talis). The rings on floors and in containers are in locations 15, 16, 21, 23, 25, 30, 37, 38, 44, 46, 47, 51, 65, 69, 75. A ring can be lost in the same ways as any object in slots 4 to 12: it can be given away, sold, stolen by Klepto from the floor, or scattered when its holder dies.</p>
+<p>Checked in the simulator (<code>EXP=rings</code>), starting in Rankle's hall (40), whose ringway leads to 6:</p><ul>
+<li>Without a ring: "You have no ring." The player stayed at 40.</li>
+<li>With a ring: the player went to 6, and still had the ring.</li>
+<li>Jumping again from 6: the player went to 71 (the ringway of 6), and still had the ring.</li>
+<li>Back in 40 with a ring in slot 7: the player went to 6 again and kept the ring.</li>
+<li>Back in 40 with a ring in slot 8: the player went to 6 again and kept the ring.</li>
+<li>"thor jump", with a ring in Thor's slot 12: "You ask Thor to jump. Thor jumps. Thor leaves." Thor went to 6 and still had the ring.</li>
+</ul>
+<p>A ring works from any slot. A run with five rocks in slots 4 to 8 and the ring in slot 9 also jumped, and a key in slot 10 opened a chest (<code>EXP=slot9</code>).</p>
+<h2 id="freerun">With the characters moving about</h2>
+<p>The other tests on this page held the other characters still (lines <a href="basic_listing.html#l4020">4020</a> and <a href="basic_listing.html#l5512">5512</a> were set to return at once). To see what the objects do while everybody moves, trades, throws, eats and fights on their own, the game was left to run (<code>tools/strategies/s_invariant.py</code> and <code>s_invariant2.py</code>) with the player typing a move now and then and eleven characters placed at the start. Every 100 frames the program counted every object in the game (floors, pockets and containers) and compared the weight stored for each character (field 2 of <code>p$</code>) with the sum of the weights of the objects that the character carries.</p><table class="default"><tr><th>Run</th><th>Frames</th><th>Weight mismatches</th><th>Objects at the start and the end</th><th>Changes that lasted</th></tr>
+<tr><td>Seed 21</td><td>60,000</td><td>0</td><td>421 to 395</td><td>fireball -1, food -14, jewel -1, wine -10</td></tr>
+<tr><td>Seed 22</td><td>60,000</td><td>0</td><td>421 to 384</td><td>fireball -2, food -21, wine -13</td></tr>
+<tr><td>Armed crowd 1</td><td>20,000</td><td>0</td><td>421 to 419</td><td>food -2</td></tr>
+<tr><td>Armed crowd 2</td><td>20,000</td><td>0</td><td>421 to 415</td><td>fireball -1, food -4, wine -1</td></tr>
+</table><p>The weights were right at every reading. The only changes that lasted were food and wine that were eaten or drunk, fireballs that were thrown (they are used up), and one jewel. The jewel was followed frame by frame (a callback that watches the program without changing it): it left the pocket of Klepto in slot 11 while line <a href="basic_listing.html#l3170">3170</a> was running inside a throw (the GO SUB stack held lines <a href="basic_listing.html#l1460">1460</a>, <a href="basic_listing.html#l1452">1452</a> and <a href="basic_listing.html#l8100">8100</a>), and it did not arrive anywhere. That is the loss of <a href="bugs.html#throwlost">A refused throw loses the object</a>, made by a character. Changes of one object that came back within about a hundred frames were objects in flight (a throw or a gift that was not finished when the count was taken).</p>
+<p><b>Every kind of object.</b> (<code>tools/strategies/s_allgive.py</code>) Each of the 18 kinds of object that can be carried was given to Thor, sold to Thor and dropped, from a pocket slot that suits it, with nobody else there. The number of objects of that kind in the game was counted before and after each of the 54 commands. It changed in 0 of them.</p>
+<p><b>Every character.</b> (<code>tools/strategies/s_trade2.py</code>) A jewel was sold to, given to and bought from each of the 38 other characters in turn, with nobody else present. A sale that the character accepted was paid at the value of the jewel times 1 - f/32, rounded down, where f is the alignment difference divided by the number of the game (co): 21 of 21 sales paid what the formula gives (to within 1 crown). In 17 of the 38 sales the character was still refusing the request after 8 tries (a request is refused by the test of line <a href="basic_listing.html#l210">210</a>, see the Characters page). In every trade the weight that the game stores for each of the two agreed with the objects they carried, in 113 of the 113 readings.</p>
+<h2 id="limits">Limits of these tests</h2><ul>
+<li>The tests ran in the SkoolKit simulator, with the values written into the game where a state was needed. There was no real Spectrum to compare with. The chances of regrowth were counted exactly over all the random seeds; the runs only show that the game does what the count says.</li>
+</ul>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

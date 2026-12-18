@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58051</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58051</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57783.html">57783</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58051">Map</a></td>
+<td class="next">
+Next: <a href="58192.html">58192</a>
+</td>
+</tr>
+</table>
+<div class="description">58051: Graphics command 1: draw the scenery for a location</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by line <a href="../reference/basic_listing.html#l7011">7011</a> with x$=CHR$ 1+CHR$ INT (h/16)+CHR$ (h-16*INT (h/16))+CHR$ te+CHR$ tb, where te is the terrain type of the location and tb the terrain of the location to the north (line <a href="../reference/basic_listing.html#l3770">3770</a>). Seeds the random number generator from the two nibbles of h (<a href="56885.html">56885</a>), clears the picture, and jumps to the routine for terrain te in the table at <a href="58192.html">58192</a>. On return (at <a href="58051.html#58124">58124</a>) it may add a band of colour. It then draws the far terrain for tb from the second half of the table. This is a skyline in the top six rows of the picture, which shows the terrain of the location to the north. It is drawn only when te is below 6 and tb is not below te.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58051"></span>58051</td>
+<td class="instruction">CP 5</td>
+<td class="comment-1" rowspan="1">Is the command string x$ exactly 5 characters long?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58053"></span>58053</td>
+<td class="instruction">JP NZ,<a href="56932.html">56932</a></td>
+<td class="comment-1" rowspan="1">Return to BASIC if x$ is not 5 characters long</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58056"></span>58056</td>
+<td class="instruction">LD B,(HL)</td>
+<td class="comment-1" rowspan="1">B=high nibble of the location number h</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58057"></span>58057</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the map column byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58058"></span>58058</td>
+<td class="instruction">LD C,(HL)</td>
+<td class="comment-1" rowspan="1">C=low nibble of h</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58059"></span>58059</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58060"></span>58060</td>
+<td class="instruction">CALL <a href="56885.html">56885</a></td>
+<td class="comment-1" rowspan="1">Seed the random number generator from the row and column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58063"></span>58063</td>
+<td class="instruction">CALL <a href="56921.html">56921</a></td>
+<td class="comment-1" rowspan="1">Clear the picture area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58066"></span>58066</td>
+<td class="instruction">CALL <a href="56689.html">56689</a></td>
+<td class="comment-1" rowspan="1">Select OR mode</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58069"></span>58069</td>
+<td class="instruction">LD B,40</td>
+<td class="comment-1" rowspan="1">B=40: pixel row 40, the bottom edge of the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58071"></span>58071</td>
+<td class="instruction">LD C,0</td>
+<td class="comment-1" rowspan="1">C=0: start at the left (256 pixels)</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58073"></span>58073</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58074"></span>58074</td>
+<td class="instruction">CALL <a href="56234.html">56234</a></td>
+<td class="comment-1" rowspan="1">Plot a pixel</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58077"></span>58077</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58078"></span>58078</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Next pixel to the left (C wraps round from 0 to 255)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58079"></span>58079</td>
+<td class="instruction">JR NZ,58073</td>
+<td class="comment-1" rowspan="1">Draw the whole bottom edge</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58081"></span>58081</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the parameter pointer</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58082"></span>58082</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at te</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58083"></span>58083</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=terrain type (te)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58084"></span>58084</td>
+<td class="instruction">AND 15</td>
+<td class="comment-1" rowspan="1">Keep the low four bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58086"></span>58086</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if it is 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58087"></span>58087</td>
+<td class="instruction">LD (<a href="58192.html">58192</a>),A</td>
+<td class="comment-1" rowspan="1">Store te</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58090"></span>58090</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=te</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58091"></span>58091</td>
+<td class="instruction">LD A,(<a href="57141.html#57151">57151</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58094"></span>58094</td>
+<td class="instruction">AND 7</td>
+<td class="comment-1" rowspan="1">Keep bits 0-2 (the Hell colours flag survives)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58096"></span>58096</td>
+<td class="instruction">LD (<a href="57141.html#57151">57151</a>),A</td>
+<td class="comment-1" rowspan="1">Store the flags</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58099"></span>58099</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at tb</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58100"></span>58100</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="1">A=far terrain tb (from the location to the north)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58101"></span>58101</td>
+<td class="instruction">AND 7</td>
+<td class="comment-1" rowspan="1">Keep bits 0-2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58103"></span>58103</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if it is 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58104"></span>58104</td>
+<td class="instruction">LD (58193),A</td>
+<td class="comment-1" rowspan="1">Store tb</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58107"></span>58107</td>
+<td class="instruction">RL C</td>
+<td class="comment-1" rowspan="1">C=te*2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58109"></span>58109</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58111"></span>58111</td>
+<td class="instruction">LD HL,<a href="58192.html">58192</a></td>
+<td class="comment-1" rowspan="1">Point HL at the terrain table (entry 0 is te and tb)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58114"></span>58114</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the entry for te</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58115"></span>58115</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=low byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58116"></span>58116</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58117"></span>58117</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58118"></span>58118</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the terrain routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58119"></span>58119</td>
+<td class="instruction">LD DE,58124</td>
+<td class="comment-1" rowspan="1">Return to <a href="58051.html#58124">58124</a> when it has finished</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58122"></span>58122</td>
+<td class="instruction">PUSH DE</td>
+<td class="comment-1" rowspan="1">Push the return address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58123"></span>58123</td>
+<td class="instruction">JP (HL)</td>
+<td class="comment-1" rowspan="1">Draw the terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58124"></span>58124</td>
+<td class="instruction">LD A,(<a href="55984.html#55986">55986</a>)</td>
+<td class="comment-1" rowspan="1">A=random number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58127"></span>58127</td>
+<td class="instruction">AND 3</td>
+<td class="comment-1" rowspan="1">One time in four (by these bits)...</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58129"></span>58129</td>
+<td class="instruction">JR NZ,58153</td>
+<td class="comment-1" rowspan="1">...add a yellow band: jump if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58131"></span>58131</td>
+<td class="instruction">LD A,(<a href="58192.html">58192</a>)</td>
+<td class="comment-1" rowspan="1">A=te</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58134"></span>58134</td>
+<td class="instruction">CP 1</td>
+<td class="comment-1" rowspan="1">Is it an icy waste?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58136"></span>58136</td>
+<td class="instruction">JR Z,58153</td>
+<td class="comment-1" rowspan="1">No band if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58138"></span>58138</td>
+<td class="instruction">CP 7</td>
+<td class="comment-1" rowspan="1">Is it a cave?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58140"></span>58140</td>
+<td class="instruction">JR Z,58153</td>
+<td class="comment-1" rowspan="1">No band if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58142"></span>58142</td>
+<td class="instruction">LD A,48</td>
+<td class="comment-1" rowspan="1">A=48: yellow paper, black ink</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58144"></span>58144</td>
+<td class="instruction">LD HL,3328</td>
+<td class="comment-1" rowspan="1">H=13, L=0: row 13, column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58147"></span>58147</td>
+<td class="instruction">LD DE,800</td>
+<td class="comment-1" rowspan="1">D=3 rows, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58150"></span>58150</td>
+<td class="instruction">CALL <a href="56640.html">56640</a></td>
+<td class="comment-1" rowspan="1">Fill the band</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58153"></span>58153</td>
+<td class="instruction">LD A,(<a href="58192.html">58192</a>)</td>
+<td class="comment-1" rowspan="1">A=te</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58156"></span>58156</td>
+<td class="instruction">CP 6</td>
+<td class="comment-1" rowspan="1">Is it 6 (mountains) or more?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58158"></span>58158</td>
+<td class="instruction">RET NC</td>
+<td class="comment-1" rowspan="1">No far terrain if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58159"></span>58159</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag for the later subtraction</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58160"></span>58160</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=te</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58161"></span>58161</td>
+<td class="instruction">LD A,(58193)</td>
+<td class="comment-1" rowspan="1">A=tb</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58164"></span>58164</td>
+<td class="instruction">CP B</td>
+<td class="comment-1" rowspan="1">Is tb less than te?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58165"></span>58165</td>
+<td class="instruction">RET C</td>
+<td class="comment-1" rowspan="1">No far terrain if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58166"></span>58166</td>
+<td class="instruction">DEC A</td>
+<td class="comment-1" rowspan="1">A=tb-1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58167"></span>58167</td>
+<td class="instruction">RLA</td>
+<td class="comment-1" rowspan="1">Two bytes per entry</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58168"></span>58168</td>
+<td class="instruction">LD C,A</td>
+<td class="comment-1" rowspan="1">C=offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58169"></span>58169</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0 so that BC=the offset</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58171"></span>58171</td>
+<td class="instruction">LD HL,<a href="58192.html#58210">58210</a></td>
+<td class="comment-1" rowspan="1">Point HL at the far terrain table (entries 9-16 of <a href="58192.html">58192</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58174"></span>58174</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Point HL at the entry for tb</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58175"></span>58175</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">E=low byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58176"></span>58176</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Move to the high byte of the address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58177"></span>58177</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58178"></span>58178</td>
+<td class="instruction">EX DE,HL</td>
+<td class="comment-1" rowspan="1">HL=address of the far terrain routine</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58179"></span>58179</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58180"></span>58180</td>
+<td class="instruction">LD A,60</td>
+<td class="comment-1" rowspan="1">A=60: the colour of the far terrain</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58182"></span>58182</td>
+<td class="instruction">CALL <a href="58287.html">58287</a></td>
+<td class="comment-1" rowspan="1">Colour the top six rows of the picture</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58185"></span>58185</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the routine address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58186"></span>58186</td>
+<td class="instruction">LD A,128</td>
+<td class="comment-1" rowspan="1">A=128</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58188"></span>58188</td>
+<td class="instruction">LD (56209),A</td>
+<td class="comment-1" rowspan="1">Set the stroke height used by <a href="56027.html">56027</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58191"></span>58191</td>
+<td class="instruction">JP (HL)</td>
+<td class="comment-1" rowspan="1">Draw the far terrain</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57783.html">57783</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58051">Map</a></td>
+<td class="next">
+Next: <a href="58192.html">58192</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

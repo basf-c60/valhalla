@@ -1,0 +1,168 @@
+SUMMON good target (Idun), a bystander on screen | run 1 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 2 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 3 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 4 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 5 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 6 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 7 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 8 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 9 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 10 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 11 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 12 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 13 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 14 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 15 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 16 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 17 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 18 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 19 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON good target (Idun), a bystander on screen | run 20 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Idun. Idun arrives.
+SUMMON-TOTAL good target (Idun), a bystander on screen | 20 runs | {'arrived': 20, 'refused': 0, 'sorry': 0, 'arrived_after_refusal': 0}
+SUMMON bad target (Loki), a bystander on screen | run 1 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 2 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 3 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 4 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 5 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 6 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 7 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 8 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 9 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 10 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 11 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 12 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 13 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 14 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 15 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 16 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 17 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 18 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 19 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON bad target (Loki), a bystander on screen | run 20 | target at 81 -> 52 (room 52) | strength 170 -> 165 | You summon Loki. Loki arrives.
+SUMMON-TOTAL bad target (Loki), a bystander on screen | 20 runs | {'arrived': 20, 'refused': 0, 'sorry': 0, 'arrived_after_refusal': 0}
+SUMMON good target (Idun), nobody else on screen | run 1 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 2 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 3 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 4 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 5 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 6 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 7 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 8 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 9 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 10 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 11 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 12 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 13 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 14 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 15 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 16 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 17 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 18 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 19 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON good target (Idun), nobody else on screen | run 20 | target at 81 -> 81 (room 52) | strength 170 -> 165 | Sorry...
+SUMMON-TOTAL good target (Idun), nobody else on screen | 20 runs | {'arrived': 0, 'refused': 0, 'sorry': 20, 'arrived_after_refusal': 0}
+SUMMON good target (Idun), already in the room | run 1 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 2 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 3 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 4 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 5 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 6 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 7 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 8 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 9 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 10 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 11 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 12 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 13 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 14 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 15 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 16 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 17 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 18 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 19 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON good target (Idun), already in the room | run 20 | target at 52 -> 52 (room 52) | strength 170 -> 165 | You summon Idun.
+SUMMON-TOTAL good target (Idun), already in the room | 20 runs | {'arrived': 0, 'refused': 0, 'sorry': 0, 'arrived_after_refusal': 0}
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^you              ^Odin')
+(2, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(3, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(4, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(5, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(6, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(7, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(8, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(9, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(10, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(11, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(12, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(13, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(14, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(15, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(16, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(17, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(18, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(19, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(20, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(21, 'summon idun', 52, 165, 'You summon Idun. Idun arrives.')
+(22, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you              ^Odin')
+(23, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(24, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(25, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(26, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(27, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(28, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(29, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(30, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(31, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(32, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(33, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(34, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(35, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(36, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(37, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(38, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(39, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(40, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(41, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(42, 'summon loki', 52, 165, 'You summon Loki. Loki arrives.')
+(43, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. you^')
+(44, 'summon idun', 52, 165, 'Sorry...')
+(45, 'summon idun', 52, 165, 'Sorry...')
+(46, 'summon idun', 52, 165, 'Sorry...')
+(47, 'summon idun', 52, 165, 'Sorry...')
+(48, 'summon idun', 52, 165, 'Sorry...')
+(49, 'summon idun', 52, 165, 'Sorry...')
+(50, 'summon idun', 52, 165, 'Sorry...')
+(51, 'summon idun', 52, 165, 'Sorry...')
+(52, 'summon idun', 52, 165, 'Sorry...')
+(53, 'summon idun', 52, 165, 'Sorry...')
+(54, 'summon idun', 52, 165, 'Sorry...')
+(55, 'summon idun', 52, 165, 'Sorry...')
+(56, 'summon idun', 52, 165, 'Sorry...')
+(57, 'summon idun', 52, 165, 'Sorry...')
+(58, 'summon idun', 52, 165, 'Sorry...')
+(59, 'summon idun', 52, 165, 'Sorry...')
+(60, 'summon idun', 52, 165, 'Sorry...')
+(61, 'summon idun', 52, 165, 'Sorry...')
+(62, 'summon idun', 52, 165, 'Sorry...')
+(63, 'summon idun', 52, 165, 'Sorry...')
+(64, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you             ^Odin ^Idun')
+(65, 'summon idun', 52, 165, 'You summon Idun.')
+(66, 'summon idun', 52, 165, 'You summon Idun.')
+(67, 'summon idun', 52, 165, 'You summon Idun.')
+(68, 'summon idun', 52, 165, 'You summon Idun.')
+(69, 'summon idun', 52, 165, 'You summon Idun.')
+(70, 'summon idun', 52, 165, 'You summon Idun.')
+(71, 'summon idun', 52, 165, 'You summon Idun.')
+(72, 'summon idun', 52, 165, 'You summon Idun.')
+(73, 'summon idun', 52, 165, 'You summon Idun.')
+(74, 'summon idun', 52, 165, 'You summon Idun.')
+(75, 'summon idun', 52, 165, 'You summon Idun.')
+(76, 'summon idun', 52, 165, 'You summon Idun.')
+(77, 'summon idun', 52, 165, 'You summon Idun.')
+(78, 'summon idun', 52, 165, 'You summon Idun.')
+(79, 'summon idun', 52, 165, 'You summon Idun.')
+(80, 'summon idun', 52, 165, 'You summon Idun.')
+(81, 'summon idun', 52, 165, 'You summon Idun.')
+(82, 'summon idun', 52, 165, 'You summon Idun.')
+(83, 'summon idun', 52, 165, 'You summon Idun.')
+(84, 'summon idun', 52, 165, 'You summon Idun.')

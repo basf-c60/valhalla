@@ -1,0 +1,81 @@
+ARRIVE 1 from 2 at 1 | You are in Valheim, which is in an area of lakes in Hell. You go to the west. You are in a cave in Hell. ^you
+ARRIVE 2 from 3 at 2 | You go to the west. You are in a cave in Hell. ^you
+ARRIVE 3 from 4 at 3 | You go to the west. You are in Hell. ^you
+ARRIVE 4 from 5 at 4 | You go to the west. You are in Hell. ^you
+ARRIVE 5 from 6 at 5 | You go to the west. You are in an icy waste in Hell. ^you
+ARRIVE 6 from 7 at 6 | You go to the west. You are in a cave in Hell. ^you
+ARRIVE 7 from 8 at 7 | You go to the west. You are in an icy waste in Hell. ^you
+ARRIVE 8 from 9 at 8 | You go to the west. You are in a marsh in Hell. you^
+ARRIVE 9 from 1 at 9 | You go to the northwest. You are in a plain in Hell. ^you
+ARRIVE 10 from 2 at 10 | You go to the northwest. You are in a cave in Hell. ^you
+ARRIVE 11 from 3 at 11 | You go to the northwest. You are in thePits, which is in a cave in Hell. you^
+ARRIVE 12 from 4 at 12 | You go to the northwest. You are in a cave in Hell. ^you
+ARRIVE 13 from 5 at 13 | You go to the northwest. You are in the mountains in Hell. ^you
+ARRIVE 14 from 6 at 14 | You go to the northwest. You are in Asnir, which is in the mountains in Hell. ^you
+ARRIVE 15 from 7 at 15 | You go to the northwest. You are in the mountains in Hell. ^you
+ARRIVE 16 from 8 at 16 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 17 from 9 at 17 | You go to the northwest. You are in a plain in Hell. ^you
+ARRIVE 18 from 10 at 18 | You go to the northwest. You are in the mountains in Hell. ^you
+ARRIVE 19 from 11 at 19 | You go to the northwest. You are in Hell. ^you
+ARRIVE 20 from 12 at 20 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 21 from 13 at 21 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 22 from 14 at 22 | You go to the northwest. You are in a marsh in Hell. ^you
+ARRIVE 23 from 15 at 23 | You go to the northwest. You are in a marsh in Hell. ^you
+ARRIVE 24 from 16 at 24 | You go to the northwest. You are in a cave in Hell. ^you
+ARRIVE 25 from 17 at 25 | You go to the northwest. You are in a cave in Hell. ^you
+ARRIVE 26 from 18 at 26 | You go to the northwest. You are in a cave in Hell. ^you
+ARRIVE 27 from 19 at 27 | You go to the northwest. You are in an area of lakes in Hell. ^you
+ARRIVE 28 from 20 at 28 | You go to the northwest. You are in Despair, which is in Hell. ^you
+ARRIVE 29 from 21 at 29 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 30 from 22 at 30 | You go to the northwest. You are in Hel's hall, which is in Hell. ^you
+ARRIVE 31 from 23 at 31 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 32 from 24 at 32 | You go to the northwest. You are in Klepto's hall, which is in Hell. ^you
+ARRIVE 33 from 25 at 33 | You go to the northwest. You are in a marsh in Hell. ^you
+ARRIVE 34 from 26 at 34 | You go to the northwest. You are in a marsh in Hell. ^you
+ARRIVE 35 from 27 at 35 | You go to the northwest. You are in a marsh in Hell. ^you
+ARRIVE 36 from 28 at 36 | You go to the northwest. You are in the mountains in Hell. ^you
+ARRIVE 37 from 29 at 37 | You go to the northwest. You are in Hell. ^you
+ARRIVE 38 from 30 at 38 | You go to the northwest. You are in Hell. ^you
+ARRIVE 39 from 31 at 39 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 40 from 32 at 40 | You go to the northwest. You are in Rankle's hall, which is in Hell. ^you
+ARRIVE 41 from 33 at 41 | You go to the northwest. You are in Trouble, which is in Hell. ^you
+ARRIVE 42 from 34 at 42 | You go to the northwest. You are in a cave in Hell. ^you
+ARRIVE 43 from 35 at 43 | You go to the northwest. You are in an icy waste in Hell. ^you
+ARRIVE 44 from 36 at 44 | You go to the northwest. You are in the mountains in Hell. ^you
+ARRIVE 45 from 37 at 45 | You go to the northwest. You are in a forest in Hell. you^
+ARRIVE 46 from 38 at 46 | You go to the northwest. You are in a cave in Midgard. ^you
+ARRIVE 47 from 39 at 47 | You go to the northwest. You are in a marsh in Midgard. ^you
+ARRIVE 48 from 40 at 48 | You go to the northwest. You are in Hellgate, which is in a marsh in Midgard. ^you
+ARRIVE 49 from 41 at 49 | You go to the northwest. You are in a marsh in Midgard. ^you
+ARRIVE 50 from 42 at 50 | You go to the northwest. You are in the mountains in Midgard. ^you
+ARRIVE 51 from 43 at 51 | You go to the northwest. You are in an area of lakes in Asgard. you^
+ARRIVE 52 from 44 at 52 | You go to the northwest. You are in an area of lakes in Asgard. ^you
+ARRIVE 53 from 45 at 53 | You go to the northwest. You are in the mountains in Asgard. ^you
+ARRIVE 54 from 46 at 54 | You go to the northwest. You are in a marsh in Asgard. you^
+ARRIVE 55 from 47 at 55 | You go to the northwest. You are in a forest in Midgard. ^you
+ARRIVE 56 from 48 at 56 | You go to the northwest. You are in a plain in Midgard. ^you
+ARRIVE 57 from 49 at 57 | You go to the northwest. You are in Midgard. you^
+ARRIVE 58 from 50 at 58 | You go to the northwest. You are in a plain in Midgard. ^you
+ARRIVE 59 from 51 at 59 | You go to the northwest. You are in Midgard. ^you
+ARRIVE 60 from 52 at 60 | You go to the northwest. You are in Asgard. ^you
+ARRIVE 61 from 53 at 61 | You go to the northwest. You are in a forest in Asgard. ^you
+ARRIVE 62 from 54 at 62 | You go to the northwest. You are in Asgard. ^you
+ARRIVE 63 from 55 at 63 | You go to the northwest. You are in an area of lakes in Asgard. ^you
+ARRIVE 64 from 56 at 64 | You go to the northwest. You are in an area of lakes in Midgard. ^you
+ARRIVE 65 from 57 at 65 | You go to the northwest. You are in Krank's hall, which is in Midgard. ^you
+ARRIVE 66 from 58 at 66 | You go to the northwest. You are in ElVinos, which is in Midgard. ^you
+ARRIVE 67 from 59 at 67 | You go to the northwest. You are in a forest in Midgard. ^you
+ARRIVE 68 from 60 at 68 | You go to the northwest. You are in a marsh in Midgard. ^you
+ARRIVE 69 from 61 at 69 | You go to the northwest. You are in a forest in Asgard. ^you
+ARRIVE 70 from 62 at 70 | You go to the northwest. You are in the mountains in Asgard. ^you
+ARRIVE 71 from 63 at 71 | You go to the northwest. You are in Valheim, which is in an area of lakes in Asgard. ^you
+ARRIVE 72 from 64 at 72 | You go to the northwest. You are in Loki's hall, which is in Asgard. ^you
+ARRIVE 73 from 65 at 73 | You go to the northwest. You are in Krank's hall, which is in Midgard. ^you
+ARRIVE 74 from 66 at 74 | You go to the northwest. You are in a marsh in Midgard. ^you
+ARRIVE 75 from 67 at 75 | You go to the northwest. You are in the mountains in Midgard. ^you
+ARRIVE 76 from 68 at 76 | You go to the northwest. You are in an area of lakes in Midgard. ^you
+ARRIVE 77 from 69 at 77 | You go to the northwest. You are in Midgard. ^you
+ARRIVE 78 from 70 at 78 | You go to the northwest. You are in Asgard. ^you
+ARRIVE 79 from 71 at 79 | You go to the northwest. You are in Thor's hall, which is in Asgard. ^you
+ARRIVE 80 from 72 at 80 | Klout congratulates you. Klout leaves. Leer arrives. Leer congratulates you. Leer leaves. Bug arrives. Bug congratulates you. Bug leaves. Skadi arrives. Skadi congratulates you. Skadi leaves. Frantic arrives. Frantic congratulates you. Frantic leaves. Gastro arrives. Gastro congratulates you. Gastro leaves. Krank arrives. Skadi arrives.
+ARRIVE 81 from 73 at 81 | You go to the northwest. You are in Ecstasy, which is in Asgard. ^you

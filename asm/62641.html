@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 62641</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 62641</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62469.html">62469</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62641">Map</a></td>
+<td class="next">
+Next: <a href="62664.html">62664</a>
+</td>
+</tr>
+</table>
+<div class="description">62641: Lying-down helpers</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Small pieces of <a href="62469.html">62469</a> that set the off-picture flag (bit 1 of <a href="62664.html">62664</a>), clear it again, and step the x coordinate.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62641"></span>62641</td>
+<td class="instruction">SET 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Set the off-picture flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62645"></span>62645</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62646"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="62469.html">62469</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62646"></span>62646</td>
+<td class="instruction">BIT 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Was the sprite off the picture?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62650"></span>62650</td>
+<td class="instruction">RET Z</td>
+<td class="comment-1" rowspan="1">Return if not (the rest are off the right edge)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62651"></span>62651</td>
+<td class="instruction">RES 1,(IX+0)</td>
+<td class="comment-1" rowspan="1">Back on the picture: clear the flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62655"></span>62655</td>
+<td class="instruction">JR <a href="62469.html#62622">62622</a></td>
+<td class="comment-1" rowspan="1">Carry on</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62657"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="62469.html">62469</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62657"></span>62657</td>
+<td class="instruction">ADD A,E</td>
+<td class="comment-1" rowspan="1">Add the offset (facing the other way)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62658"></span>62658</td>
+<td class="instruction">JR <a href="62469.html#62574">62574</a></td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="62660"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="62469.html">62469</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="62660"></span>62660</td>
+<td class="instruction">SUB 8</td>
+<td class="comment-1" rowspan="1">Eight pixels to the left</td>
+</tr>
+<tr>
+<td class="address-1"><span id="62662"></span>62662</td>
+<td class="instruction">JR <a href="62469.html#62620">62620</a></td>
+<td class="comment-1" rowspan="1">Join the common code</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="62469.html">62469</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#62641">Map</a></td>
+<td class="next">
+Next: <a href="62664.html">62664</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

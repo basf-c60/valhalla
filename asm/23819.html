@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 23819</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 23819</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23792.html">23792</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#23819">Map</a></td>
+<td class="next">
+Next: <a href="23856.html">23856</a>
+</td>
+</tr>
+</table>
+<div class="description">23819: Load a saved game position</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by RANDOMIZE USR 23819 at line <a href="../reference/basic_listing.html#l6255">6255</a> ("load"). Loads 6378 bytes into the variables area, the reverse of <a href="23792.html">23792</a>, with the same change to the error return address.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="23819"></span>23819</td>
+<td class="instruction">LD HL,(23613)</td>
+<td class="comment-1" rowspan="1">HL=address of the error return address on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23822"></span>23822</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="1">DE=the error return address (normally <a href="55868.html">55868</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23823"></span>23823</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23824"></span>23824</td>
+<td class="instruction">LD D,(HL)</td>
+<td class="comment-1" rowspan="1">D=high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23825"></span>23825</td>
+<td class="instruction">DEC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the low byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23826"></span>23826</td>
+<td class="instruction">LD (HL),37</td>
+<td class="comment-1" rowspan="1">Change its low byte to 37, as in <a href="23792.html">23792</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="23828"></span>23828</td>
+<td class="instruction">LD (65530),DE</td>
+<td class="comment-1" rowspan="1">Keep the original address at 65530</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23832"></span>23832</td>
+<td class="instruction">SCF</td>
+<td class="comment-1" rowspan="1">Set the carry flag: LOAD rather than VERIFY</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23833"></span>23833</td>
+<td class="instruction">LD A,255</td>
+<td class="comment-1" rowspan="1">A=255: a data block (no header)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23835"></span>23835</td>
+<td class="instruction">LD IX,(23627)</td>
+<td class="comment-1" rowspan="1">IX=VARS: load over the variables</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23839"></span>23839</td>
+<td class="instruction">LD DE,6378</td>
+<td class="comment-1" rowspan="1">DE=6378 bytes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23842"></span>23842</td>
+<td class="instruction">CALL 1366</td>
+<td class="comment-1" rowspan="1">Load the block with the ROM LD-BYTES routine</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="23845"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="23792.html">23792</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="23845"></span>23845</td>
+<td class="instruction">LD DE,(65530)</td>
+<td class="comment-1" rowspan="1">Pick up the original error return address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23849"></span>23849</td>
+<td class="instruction">LD HL,(23613)</td>
+<td class="comment-1" rowspan="1">HL=address of the error return address on the stack</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23852"></span>23852</td>
+<td class="instruction">LD (HL),E</td>
+<td class="comment-1" rowspan="1">Put the original address back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23853"></span>23853</td>
+<td class="instruction">INC HL</td>
+<td class="comment-1" rowspan="1">Point HL at the high byte</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23854"></span>23854</td>
+<td class="instruction">LD (HL),D</td>
+<td class="comment-1" rowspan="1">Put the high byte back</td>
+</tr>
+<tr>
+<td class="address-1"><span id="23855"></span>23855</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="23792.html">23792</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#23819">Map</a></td>
+<td class="next">
+Next: <a href="23856.html">23856</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+TRADE start | player ['axe'] 400 crowns | thor ['Felstrong', 'shield', 'helmet', 'food', 'wine', 'wine', 'food', 'wine', 'food', 'key', 'lightning'] 150 crowns | 
+TRADE buy Felstrong, holding an axe (try 1): "buy felstrong from thor for 300 crowns" | player ['axe'] 100 crowns | thor ['Felstrong', 'shield', 'helmet', 'food', 'wine', 'wine', 'food', 'wine', 'food', 'key', 'lightning'] 154 crowns | Thor accepts. You have a weapon already. Thor takes Felstrong.
+TRADE give the axe to Thor, who holds Felstrong (try 1): "give axe to thor" | player ['axe'] 400 crowns | thor ['Felstrong', 'shield', 'helmet', 'food', 'wine', 'wine', 'food', 'wine', 'food', 'key', 'lightning'] 150 crowns | Thor has a weapon already. You take the axe.
+TRADE sell the axe to Thor, who holds Felstrong (try 2): "sell axe to thor" | player ['axe'] 401 crowns | thor ['Felstrong', 'shield', 'helmet', 'food', 'wine', 'wine', 'food', 'wine', 'food', 'key', 'lightning'] 140 crowns | You ask Thor to buy the axe from you. Thor accepts. Thor has a weapon already. You take 10 crowns.
+TRADE control: give the axe to Thor, whose weapon slot is empty (try 1): "give axe to thor" | player [] 400 crowns | thor ['axe', 'shield', 'helmet', 'food', 'wine', 'wine', 'food', 'wine', 'food', 'key', 'lightning'] 150 crowns | Thor takes the axe.
+TRADE control: sell the axe to Thor, whose weapon slot is empty (try 1): "sell axe to thor" | player [] 401 crowns | thor ['axe', 'shield', 'helmet', 'food', 'wine', 'wine', 'food', 'wine', 'food', 'key', 'lightning'] 140 crowns | You ask Thor to buy the axe from you. Thor accepts. You take 10 crowns.
+TRADE control: buy Felstrong with an empty weapon slot (try 1) | player ['Felstrong'] 100 crowns | thor ['shield', 'helmet', 'food', 'wine', 'wine', 'food', 'wine', 'food', 'key', 'lightning'] 154 crowns | Thor accepts. You take Felstrong.
+(1, 'go north', 52, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the north. You are in an area of lakes in Asgard. ^Thor                   ^you')
+(2, 'buy felstrong from thor for 300 crowns', 52, 155, 'Thor accepts. You have a weapon already. Thor takes Felstrong.')
+(3, 'give axe to thor', 52, 160, 'Thor has a weapon already. You take the axe.')
+(4, 'sell axe to thor', 52, 174, 'You ask Thor to buy the axe from you. Thor refuses to buy the axe from you.')
+(5, 'sell axe to thor', 52, 150, 'You ask Thor to buy the axe from you. Thor accepts. Thor has a weapon already. You take 10 crowns.')
+(6, 'give axe to thor', 52, 165, 'Thor takes the axe.')
+(7, 'sell axe to thor', 52, 155, 'You ask Thor to buy the axe from you. Thor accepts. You take 10 crowns.')
+(8, 'buy felstrong from thor for 300 crowns', 52, 155, 'Thor accepts. You take Felstrong.')

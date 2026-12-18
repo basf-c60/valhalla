@@ -1,0 +1,54 @@
+ALLGIVE 63 axe | give axe to thor | try 1 | player [] Thor ['axe'] floor [] | count 30 -> 30 | crowns 500 3000 | Thor takes the axe.
+ALLGIVE 63 axe | sell axe to thor | try 2 | player [] Thor ['axe'] floor [] | count 30 -> 30 | crowns 501 2990 | You ask Thor to buy the axe from you. Thor accepts. You take 10 crowns.
+ALLGIVE 63 axe | drop axe | try 1 | player [] Thor [] floor ['axe'] | count 30 -> 30 | crowns 500 3000 | You drop the axe.
+ALLGIVE 64 Felstrong | give felstrong to thor | try 1 | player [] Thor ['Felstrong'] floor [] | count 2 -> 2 | crowns 500 3000 | Thor takes Felstrong.
+ALLGIVE 64 Felstrong | sell felstrong to thor | try 3 | player [] Thor ['Felstrong'] floor [] | count 2 -> 2 | crowns 501 2820 | You ask Thor to buy Felstrong from you. Thor accepts. You take 180 crowns.
+ALLGIVE 64 Felstrong | drop felstrong | try 1 | player [] Thor [] floor ['Felstrong'] | count 2 -> 2 | crowns 500 3000 | You drop Felstrong.
+ALLGIVE 65 shield | give shield to thor | try 1 | player [] Thor ['shield'] floor [] | count 24 -> 24 | crowns 500 3000 | Thor takes the shield.
+ALLGIVE 65 shield | sell shield to thor | try 3 | player [] Thor ['shield'] floor [] | count 24 -> 24 | crowns 501 2990 | You ask Thor to buy the shield from you. Thor accepts. You take 10 crowns.
+ALLGIVE 65 shield | drop shield | try 1 | player [] Thor [] floor ['shield'] | count 24 -> 24 | crowns 500 3000 | You drop the shield.
+ALLGIVE 66 lightning | give lightning to thor | try 1 | player [] Thor ['lightning'] floor [] | count 6 -> 6 | crowns 500 3000 | Thor takes the lightning.
+ALLGIVE 66 lightning | sell lightning to thor | try 1 | player [] Thor ['lightning'] floor [] | count 6 -> 6 | crowns 501 2995 | You ask Thor to buy the lightning from you. Thor accepts. You take 5 crowns.
+ALLGIVE 66 lightning | drop lightning | try 1 | player [] Thor [] floor ['lightning'] | count 6 -> 6 | crowns 500 3000 | You drop the lightning.
+ALLGIVE 67 sword | give sword to thor | try 1 | player [] Thor ['sword'] floor [] | count 32 -> 32 | crowns 500 3000 | Thor takes the sword.
+ALLGIVE 67 sword | sell sword to thor | try 1 | player [] Thor ['sword'] floor [] | count 32 -> 32 | crowns 501 2965 | You ask Thor to buy the sword from you. Thor accepts. You take 35 crowns.
+ALLGIVE 67 sword | drop sword | try 1 | player [] Thor [] floor ['sword'] | count 32 -> 32 | crowns 500 3000 | You drop the sword.
+ALLGIVE 69 Skalir | give skalir to thor | try 1 | player [] Thor ['Skalir'] floor [] | count 2 -> 2 | crowns 500 3000 | Thor takes Skalir.
+ALLGIVE 69 Skalir | sell skalir to thor | try 1 | player [] Thor ['Skalir'] floor [] | count 2 -> 2 | crowns 501 2758 | You ask Thor to buy Skalir from you. Thor accepts. You take 242 crowns.
+ALLGIVE 69 Skalir | drop skalir | try 1 | player [] Thor [] floor ['Skalir'] | count 2 -> 2 | crowns 500 3000 | You drop Skalir.
+ALLGIVE 70 wine | give wine to thor | try 1 | player [] Thor ['wine'] floor [] | count 77 -> 77 | crowns 500 3000 | Thor takes the wine.
+ALLGIVE 70 wine | sell wine to thor | try 1 | player [] Thor ['wine'] floor [] | count 77 -> 77 | crowns 501 2999 | You ask Thor to buy the wine from you. Thor accepts. You take 1 crowns.
+ALLGIVE 70 wine | drop wine | try 1 | player [] Thor [] floor ['wine'] | count 77 -> 77 | crowns 500 3000 | You drop the wine.
+ALLGIVE 71 jewel | give jewel to thor | try 1 | player [] Thor ['jewel'] floor [] | count 33 -> 33 | crowns 500 3000 | Thor takes the jewel.
+ALLGIVE 71 jewel | sell jewel to thor | try 1 | player [] Thor ['jewel'] floor [] | count 33 -> 33 | crowns 501 2950 | You ask Thor to buy the jewel from you. Thor accepts. You take 50 crowns.
+ALLGIVE 71 jewel | drop jewel | try 1 | player [] Thor [] floor ['jewel'] | count 33 -> 33 | crowns 500 3000 | You drop the jewel.
+ALLGIVE 72 Skornir | give skornir to thor | try 1 | player [] Thor ['Skornir'] floor [] | count 2 -> 2 | crowns 500 3000 | Thor takes Skornir.
+ALLGIVE 72 Skornir | sell skornir to thor | try 3 | player [] Thor ['Skornir'] floor [] | count 2 -> 2 | crowns 501 2790 | You ask Thor to buy Skornir from you. Thor accepts. You take 210 crowns.
+ALLGIVE 72 Skornir | drop skornir | try 1 | player [] Thor [] floor ['Skornir'] | count 2 -> 2 | crowns 500 3000 | You drop Skornir.
+ALLGIVE 77 rock | give rock to thor | try 1 | player [] Thor ['rock'] floor [] | count 3 -> 3 | crowns 500 3000 | Thor takes the rock.
+ALLGIVE 77 rock | sell rock to thor | try 1 | player ['rock'] Thor [] floor [] | count 3 -> 3 | crowns 500 3000 | You ask Thor to buy the rock from you. Thor accepts. There is no money here. You take the rock.
+ALLGIVE 77 rock | drop rock | try 1 | player [] Thor [] floor ['rock'] | count 3 -> 3 | crowns 500 3000 | You drop the rock.
+ALLGIVE 78 Drapnir | give drapnir to thor | try 1 | player [] Thor ['Drapnir'] floor [] | count 2 -> 2 | crowns 500 3000 | Thor takes Drapnir.
+ALLGIVE 78 Drapnir | sell drapnir to thor | try 3 | player [] Thor ['Drapnir'] floor [] | count 2 -> 2 | crowns 501 2780 | You ask Thor to buy Drapnir from you. Thor accepts. You take 220 crowns.
+ALLGIVE 78 Drapnir | drop drapnir | try 1 | player [] Thor [] floor ['Drapnir'] | count 2 -> 2 | crowns 500 3000 | You drop Drapnir.
+ALLGIVE 79 Ofnir | give ofnir to thor | try 1 | player [] Thor ['Ofnir'] floor [] | count 2 -> 2 | crowns 500 3000 | Thor takes Ofnir.
+ALLGIVE 79 Ofnir | sell ofnir to thor | try 2 | player [] Thor ['Ofnir'] floor [] | count 2 -> 2 | crowns 501 2800 | You ask Thor to buy Ofnir from you. Thor accepts. You take 200 crowns.
+ALLGIVE 79 Ofnir | drop ofnir | try 1 | player [] Thor [] floor ['Ofnir'] | count 2 -> 2 | crowns 500 3000 | You drop Ofnir.
+ALLGIVE 80 key | give key to thor | try 1 | player [] Thor ['key'] floor [] | count 30 -> 30 | crowns 500 3000 | Thor takes the key.
+ALLGIVE 80 key | sell key to thor | try 1 | player [] Thor ['key'] floor [] | count 30 -> 30 | crowns 501 2975 | You ask Thor to buy the key from you. Thor accepts. You take 25 crowns.
+ALLGIVE 80 key | drop key | try 1 | player [] Thor [] floor ['key'] | count 30 -> 30 | crowns 500 3000 | You drop the key.
+ALLGIVE 82 Grimnir | give grimnir to thor | try 1 | player [] Thor ['Grimnir'] floor [] | count 2 -> 2 | crowns 500 3000 | Thor takes Grimnir.
+ALLGIVE 82 Grimnir | sell grimnir to thor | try 1 | player [] Thor ['Grimnir'] floor [] | count 2 -> 2 | crowns 501 2745 | You ask Thor to buy Grimnir from you. Thor accepts. You take 255 crowns.
+ALLGIVE 82 Grimnir | drop grimnir | try 1 | player [] Thor [] floor ['Grimnir'] | count 2 -> 2 | crowns 500 3000 | You drop Grimnir.
+ALLGIVE 83 helmet | give helmet to thor | try 1 | player [] Thor ['helmet'] floor [] | count 20 -> 20 | crowns 500 3000 | Thor takes the helmet.
+ALLGIVE 83 helmet | sell helmet to thor | try 3 | player [] Thor ['helmet'] floor [] | count 20 -> 20 | crowns 501 2980 | You ask Thor to buy the helmet from you. Thor accepts. You take 20 crowns.
+ALLGIVE 83 helmet | drop helmet | try 1 | player [] Thor [] floor ['helmet'] | count 20 -> 20 | crowns 500 3000 | You drop the helmet.
+ALLGIVE 85 ring | give ring to thor | try 1 | player [] Thor ['ring'] floor [] | count 26 -> 26 | crowns 500 3000 | Thor takes the ring.
+ALLGIVE 85 ring | sell ring to thor | try 1 | player [] Thor ['ring'] floor [] | count 26 -> 26 | crowns 501 2960 | You ask Thor to buy the ring from you. Thor accepts. You take 40 crowns.
+ALLGIVE 85 ring | drop ring | try 1 | player [] Thor [] floor ['ring'] | count 26 -> 26 | crowns 500 3000 | You drop the ring.
+ALLGIVE 87 fireball | give fireball to thor | try 1 | player [] Thor ['fireball'] floor [] | count 31 -> 31 | crowns 500 3000 | Thor takes the fireball.
+ALLGIVE 87 fireball | sell fireball to thor | try 3 | player [] Thor ['fireball'] floor [] | count 31 -> 31 | crowns 501 2990 | You ask Thor to buy the fireball from you. Thor accepts. You take 10 crowns.
+ALLGIVE 87 fireball | drop fireball | try 1 | player [] Thor [] floor ['fireball'] | count 31 -> 31 | crowns 500 3000 | You drop the fireball.
+ALLGIVE 96 food | give food to thor | try 1 | player [] Thor ['food'] floor [] | count 78 -> 78 | crowns 500 3000 | Thor takes the food.
+ALLGIVE 96 food | sell food to thor | try 2 | player [] Thor ['food'] floor [] | count 78 -> 78 | crowns 501 2995 | You ask Thor to buy the food from you. Thor accepts. You take 5 crowns.
+ALLGIVE 96 food | drop food | try 1 | player [] Thor [] floor ['food'] | count 78 -> 78 | crowns 500 3000 | You drop the food.

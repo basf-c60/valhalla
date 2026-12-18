@@ -1,0 +1,244 @@
+PICPRESENT both 1 DIFFERENT 304 bytes
+PICPRESENT both 2 DIFFERENT 304 bytes
+PICPRESENT both 3 DIFFERENT 321 bytes
+PICPRESENT both 4 DIFFERENT 313 bytes
+PICPRESENT both 5 DIFFERENT 299 bytes
+PICPRESENT both 6 DIFFERENT 306 bytes
+PICPRESENT both 7 DIFFERENT 340 bytes
+PICPRESENT both 8 DIFFERENT 335 bytes
+PICPRESENT both 9 DIFFERENT 334 bytes
+PICPRESENT both 10 DIFFERENT 317 bytes
+PICPRESENT both 11 DIFFERENT 325 bytes
+PICPRESENT both 12 DIFFERENT 332 bytes
+PICPRESENT both 13 DIFFERENT 327 bytes
+PICPRESENT both 14 DIFFERENT 331 bytes
+PICPRESENT both 15 DIFFERENT 315 bytes
+PICPRESENT both 16 DIFFERENT 334 bytes
+PICPRESENT both 17 DIFFERENT 341 bytes
+PICPRESENT both 18 DIFFERENT 320 bytes
+PICPRESENT both 19 DIFFERENT 317 bytes
+PICPRESENT both 20 DIFFERENT 304 bytes
+PICPRESENT both 21 DIFFERENT 326 bytes
+PICPRESENT both 22 DIFFERENT 317 bytes
+PICPRESENT both 23 DIFFERENT 302 bytes
+PICPRESENT both 24 DIFFERENT 318 bytes
+PICPRESENT both 25 DIFFERENT 305 bytes
+PICPRESENT both 26 DIFFERENT 324 bytes
+PICPRESENT both 27 DIFFERENT 320 bytes
+PICPRESENT both 28 DIFFERENT 327 bytes
+PICPRESENT both 29 DIFFERENT 303 bytes
+PICPRESENT both 30 DIFFERENT 328 bytes
+PICPRESENT both 31 DIFFERENT 333 bytes
+PICPRESENT both 32 DIFFERENT 320 bytes
+PICPRESENT both 33 DIFFERENT 325 bytes
+PICPRESENT both 34 DIFFERENT 307 bytes
+PICPRESENT both 35 DIFFERENT 334 bytes
+PICPRESENT both 36 DIFFERENT 341 bytes
+PICPRESENT both 37 DIFFERENT 308 bytes
+PICPRESENT both 38 DIFFERENT 322 bytes
+PICPRESENT both 39 DIFFERENT 332 bytes
+PICPRESENT both 40 DIFFERENT 328 bytes
+PICPRESENT both 41 DIFFERENT 332 bytes
+PICPRESENT both 42 DIFFERENT 318 bytes
+PICPRESENT both 43 DIFFERENT 297 bytes
+PICPRESENT both 44 DIFFERENT 290 bytes
+PICPRESENT both 45 DIFFERENT 299 bytes
+PICPRESENT both 46 DIFFERENT 307 bytes
+PICPRESENT both 47 DIFFERENT 303 bytes
+PICPRESENT both 48 DIFFERENT 566 bytes
+PICPRESENT both 49 DIFFERENT 292 bytes
+PICPRESENT both 50 DIFFERENT 296 bytes
+PICPRESENT both 51 DIFFERENT 310 bytes
+PICPRESENT both 52 DIFFERENT 314 bytes
+PICPRESENT both 53 DIFFERENT 312 bytes
+PICPRESENT both 54 DIFFERENT 297 bytes
+PICPRESENT both 55 DIFFERENT 285 bytes
+PICPRESENT both 56 DIFFERENT 307 bytes
+PICPRESENT both 57 DIFFERENT 287 bytes
+PICPRESENT both 58 DIFFERENT 279 bytes
+PICPRESENT both 59 DIFFERENT 289 bytes
+PICPRESENT both 60 DIFFERENT 330 bytes
+PICPRESENT both 61 DIFFERENT 320 bytes
+PICPRESENT both 62 DIFFERENT 306 bytes
+PICPRESENT both 63 DIFFERENT 324 bytes
+PICPRESENT both 64 DIFFERENT 334 bytes
+PICPRESENT both 65 DIFFERENT 305 bytes
+PICPRESENT both 66 DIFFERENT 333 bytes
+PICPRESENT both 67 DIFFERENT 318 bytes
+PICPRESENT both 68 DIFFERENT 293 bytes
+PICPRESENT both 69 DIFFERENT 329 bytes
+PICPRESENT both 70 DIFFERENT 304 bytes
+PICPRESENT both 71 DIFFERENT 294 bytes
+PICPRESENT both 72 DIFFERENT 316 bytes
+PICPRESENT both 73 DIFFERENT 295 bytes
+PICPRESENT both 74 DIFFERENT 316 bytes
+PICPRESENT both 75 DIFFERENT 325 bytes
+PICPRESENT both 76 DIFFERENT 294 bytes
+PICPRESENT both 77 DIFFERENT 318 bytes
+PICPRESENT both 78 DIFFERENT 323 bytes
+PICPRESENT both 79 DIFFERENT 304 bytes
+PICPRESENT both 80 DIFFERENT 103 bytes
+PICPRESENT both 81 DIFFERENT 312 bytes
+PICPRESENT RESULT 0 same of 81 ; different: 81 ; rows that differ: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+(1, 'go southeast', 1, 170, 'You are in Valheim, which is in an area of lakes in Hell. You go to the southeast. You are in a cave in Hell. ^you')
+(2, 'go southeast', 1, 170, 'You go to the southeast. You are in a cave in Hell. ^Kir ^Thor ^Gore ^Boldir ^Loki ^Nidhog ^you ^Hel ^Talis ^Odin ^Saga ^Thudd ^Kon')
+(3, 'go east', 2, 170, 'You go to the east. You are in a cave in Hell. ^you')
+(4, 'go east', 2, 170, 'You go to the east. You are in a cave in Hell. ^Kir ^Thor ^Gore ^Boldir ^Loki ^Nidhog ^Hel ^Talis ^Odin ^Saga ^you^Thudd ^Kon')
+(5, 'go east', 3, 170, 'You go to the east. You are in Hell. ^you')
+(6, 'go east', 3, 170, 'You go to the east. You are in Hell. ^Kir ^Thor ^Gore ^Boldir ^Loki ^Nidhog ^Hel ^Talis ^Odin ^Saga ^Thudd ^Kon you^')
+(7, 'go east', 4, 170, 'You go to the east. You are in Hell. ^you')
+(8, 'go east', 4, 170, 'You go to the east. You are in Hell. ^Kir ^you ^Gore ^Boldir ^Loki ^Nidhog ^Thor ^Hel ^Talis ^Odin ^Saga ^Thudd ^Kon')
+(9, 'go east', 5, 170, 'You go to the east. You are in an icy waste in Hell. ^you')
+(10, 'go east', 5, 170, 'You go to the east. You are in an icy waste in Hell. ^Kir ^Nidhog ^Gore ^Boldir ^Loki ^you ^Thor ^Hel ^Talis ^Odin ^Saga ^Thudd ^Kon')
+(11, 'go east', 6, 170, 'You go to the east. You are in a cave in Hell. ^you')
+(12, 'go east', 6, 170, 'You go to the east. You are in a cave in Hell. ^Saga ^Nidhog ^Gore ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin ^you  ^Thudd ^Kon Kir^')
+(13, 'go east', 7, 170, 'You go to the east. You are in an icy waste in Hell. ^you')
+(14, 'go east', 7, 170, 'You go to the east. You are in an icy waste in Hell. ^Saga ^Nidhog ^Gore ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin  ^Thudd ^Kon ^you Kir^')
+(15, 'go east', 8, 170, 'You go to the east. You are in a marsh in Hell. ^you')
+(16, 'go east', 8, 170, 'You go to the east. You are in a marsh in Hell. ^you ^Nidhog ^Gore ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin ^Kir^Thudd ^Kon Saga^')
+(17, 'go east', 9, 170, 'You go to the east. You are in a plain in Hell. ^you')
+(18, 'go east', 9, 170, 'You go to the east. You are in a plain in Hell. ^Nidhog ^Gore ^Boldir ^Loki ^you ^Thor ^Hel ^Talis ^Odin ^Kir^Thudd ^Kon Saga^')
+(19, 'go north', 10, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(20, 'go north', 10, 170, 'You go to the north. You are in a cave in Hell. ^Nidhog ^Gore ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin ^you^Thudd ^Kon Saga^ Kir^')
+(21, 'go north', 11, 170, 'You go to the north. You are in the\x80Pits, which is in a cave in Hell. ^you')
+(22, 'go north', 11, 170, 'You go to the north. You are in the\x80Pits, which is in a cave in Hell. ^Kir ^Nidhog ^Gore ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin  ^Thudd ^Kon Saga^ you^')
+(23, 'go north', 12, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(24, 'go north', 12, 170, 'You go to the north. You are in a cave in Hell. ^Kir ^Nidhog ^Gore ^Boldir ^you ^Loki ^Thor ^Hel ^Talis ^Odin  ^Thudd ^Kon Saga^')
+(25, 'go north', 13, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(26, 'go north', 13, 170, 'You go to the north. You are in the mountains in Hell. ^Kir ^Nidhog ^Gore ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin ^you  ^Thudd ^Kon Saga^')
+(27, 'go north', 14, 170, 'You go to the north. You are in Asnir, which is in the mountains in Hell. ^you')
+(28, 'go north', 14, 170, 'You go to the north. You are in Asnir, which is in the mountains in Hell. ^Saga ^Nidhog ^Gore ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin ^Kir  ^Thudd ^Kon you^')
+(29, 'go north', 15, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(30, 'go north', 15, 170, 'You go to the north. You are in the mountains in Hell. ^Saga ^Nidhog ^you ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin ^Kir  ^Thudd ^Kon Gore^')
+(31, 'go north', 16, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(32, 'go north', 16, 170, 'You go to the north. You are in an icy waste in Hell. ^Saga ^Nidhog ^Boldir ^Loki ^Thor ^Hel ^Talis ^you ^Odin ^Kir  ^Thudd ^Kon Gore^')
+(33, 'go north', 17, 170, 'You go to the north. You are in a plain in Hell. ^you')
+(34, 'go north', 17, 170, 'You go to the north. You are in a plain in Hell. ^Saga ^Nidhog ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin ^Kir  ^Thudd ^Kon ^you Gore^')
+(35, 'go north', 18, 170, 'You go to the north. You are in the mountains in Hell. you^')
+(36, 'go north', 18, 170, 'You go to the north. You are in the mountains in Hell. ^Saga ^Nidhog ^you ^Boldir ^Loki ^Thor ^Hel ^Talis ^Odin ^Kir  ^Thudd ^Kon Gore^')
+(37, 'go north', 19, 170, 'You go to the north. You are in Hell. ^you')
+(38, 'go north', 19, 170, 'You go to the north. You are in Hell. ^Saga ^Nidhog ^Boldir ^Hel ^Loki ^Thor ^you ^Talis ^Odin ^Kir  ^Thudd ^Kon Gore^')
+(39, 'go north', 20, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(40, 'go north', 20, 170, 'You go to the north. You are in an icy waste in Hell. ^Saga ^Nidhog ^Boldir ^Hel ^Loki ^Thudd ^Thor ^Talis ^Odin ^Kir  ^you ^Kon Gore^')
+(41, 'go north', 21, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(42, 'go north', 21, 170, 'You go to the north. You are in an icy waste in Hell. ^you ^Nidhog ^Boldir ^Hel ^Loki ^Thudd ^Saga ^Thor ^Talis ^Odin ^Kir   ^Kon Gore^')
+(43, 'go north', 22, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(44, 'go north', 22, 170, 'You go to the north. You are in a marsh in Hell. ^Nidhog ^Boldir ^Hel ^Loki ^Thudd ^you ^Saga ^Thor ^Talis ^Odin ^Kir   ^Kon Gore^')
+(45, 'go north', 23, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(46, 'go north', 23, 170, 'You go to the north. You are in a marsh in Hell. ^Nidhog ^Boldir ^Hel ^Loki ^Thudd ^Saga ^Thor ^Talis ^Odin ^Kir ^you^Kon Gore^')
+(47, 'go north', 24, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(48, 'go north', 24, 170, 'You go to the north. You are in a cave in Hell. ^you^Nidhog ^Boldir ^Hel ^Loki ^Thudd ^Saga ^Thor ^Talis ^Odin ^Kir   ^Kon Gore^')
+(49, 'go north', 25, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(50, 'go north', 25, 170, 'You go to the north. You are in a cave in Hell. ^Nidhog ^Boldir ^Hel ^Loki ^you ^Saga ^Thor ^Talis ^Odin ^Kir   ^Kon Gore^ Thudd^')
+(51, 'go north', 26, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(52, 'go north', 26, 170, 'You go to the north. You are in a cave in Hell. ^Nidhog ^Boldir ^Hel ^Loki ^Saga ^Thor ^Talis ^Odin ^Kir ^you ^Kon Gore^ Thudd^')
+(53, 'go north', 27, 170, 'You go to the north. You are in an area of lakes in Hell. ^you')
+(54, 'go north', 27, 170, 'You go to the north. You are in an area of lakes in Hell. ^Thudd ^Nidhog ^Boldir ^Hel ^Loki ^Saga ^Thor ^Talis ^Odin ^Kir   ^Kon Gore^ you^')
+(55, 'go north', 28, 170, 'You go to the north. You are in Despair, which is in Hell. ^you')
+(56, 'go north', 28, 170, 'You go to the north. You are in Despair, which is in Hell. ^Thudd ^Nidhog ^you ^Hel ^Loki ^Saga ^Thor ^Talis ^Odin ^Kir   ^Kon Boldir^ Gore^')
+(57, 'go north', 29, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(58, 'go north', 29, 170, 'You go to the north. You are in an icy waste in Hell. ^Thudd ^Odin ^Nidhog ^Hel ^Loki ^Saga ^Thor ^Talis ^you ^Kir   ^Kon Boldir^ Gore^')
+(59, 'go north', 30, 170, "You go to the north. You are in Hel's hall, which is in Hell. ^you")
+(60, 'go north', 30, 170, "You go to the north. You are in Hel's hall, which is in Hell. ^Thudd ^Odin ^Nidhog ^Hel ^Loki ^Saga ^Thor ^Talis ^Kir   ^Kon Boldir^ you^ Gore^")
+(61, 'go north', 31, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(62, 'go north', 31, 170, 'You go to the north. You are in an icy waste in Hell. ^Thudd ^Odin ^Nidhog ^you ^Hel ^Loki ^Saga ^Thor ^Talis ^Kir   ^Kon Boldir^ Gore^')
+(63, 'go north', 32, 170, "You go to the north. You are in Klepto's hall, which is in Hell. ^you")
+(64, 'go north', 32, 170, "You go to the north. You are in Klepto's hall, which is in Hell. ^Thudd ^Odin ^Nidhog ^Hel ^Loki ^Saga ^Thor ^Talis ^you ^Kir   ^Kon Boldir^ Gore^")
+(65, 'go north', 33, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(66, 'go north', 33, 170, 'You go to the north. You are in a marsh in Hell. ^Thudd ^Odin ^Nidhog ^Hel ^Loki ^Kon ^Saga ^Thor ^Talis ^Kir   ^you Boldir^ Gore^')
+(67, 'go north', 34, 170, 'You go to the north. You are in a marsh in Hell. you^')
+(68, 'go north', 34, 170, 'You go to the north. You are in a marsh in Hell. ^Thudd ^Odin ^Nidhog ^you^Hel ^Loki ^Kon ^Saga ^Thor ^Talis ^Kir Boldir^ Gore^')
+(69, 'go north', 35, 170, 'You go to the north. You are in a marsh in Hell. ^you')
+(70, 'go north', 35, 170, 'You go to the north. You are in a marsh in Hell. ^Thudd ^Odin ^Nidhog ^Hel ^Loki ^Kon ^you ^Thor ^Talis ^Kir Boldir^ Saga^ Gore^')
+(71, 'go north', 36, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(72, 'go north', 36, 170, 'You go to the north. You are in the mountains in Hell. ^Thudd ^Odin ^Nidhog ^Hel ^Loki ^Kon ^Thor ^Talis ^Kir  ^you Boldir^ Saga^ Gore^')
+(73, 'go north', 37, 170, 'You go to the north. You are in Hell. ^you')
+(74, 'go north', 37, 170, 'You go to the north. You are in Hell. ^Thudd ^you ^Nidhog ^Hel ^Loki ^Kon ^Thor ^Talis ^Kir ^Odin Boldir^ Saga^ Gore^')
+(75, 'go north', 38, 170, 'You go to the north. You are in Hell. ^you')
+(76, 'go north', 38, 170, 'You go to the north. You are in Hell. ^Thudd ^Nidhog ^Hel ^Loki ^Kon ^you ^Thor ^Talis ^Kir ^Odin Boldir^ Saga^ Gore^')
+(77, 'go north', 39, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(78, 'go north', 39, 170, 'You go to the north. You are in an icy waste in Hell. ^Thudd ^Nidhog ^Hel ^Loki ^Kon ^Thor ^Talis ^Kir ^Odin ^you Boldir^ Saga^ Gore^')
+(79, 'go north', 40, 170, "You go to the north. You are in Rankle's hall, which is in Hell. ^you")
+(80, 'go north', 40, 170, "You go to the north. You are in Rankle's hall, which is in Hell. ^Thudd ^Nidhog ^Hel ^Loki ^Kon ^Thor ^Talis ^Kir ^Odin Boldir^ Saga^ Gore^ you^")
+(81, 'go north', 41, 170, 'You go to the north. You are in Trouble, which is in Hell. ^you')
+(82, 'go north', 41, 170, 'You go to the north. You are in Trouble, which is in Hell. ^Thudd ^Nidhog ^Hel ^you ^Loki ^Kon ^Thor ^Talis ^Kir ^Odin Boldir^ Saga^ Gore^')
+(83, 'go north', 42, 170, 'You go to the north. You are in a cave in Hell. ^you')
+(84, 'go north', 42, 170, 'You go to the north. You are in a cave in Hell. ^Thudd ^Nidhog ^Hel ^Loki ^Kon ^Thor ^Talis ^you ^Kir ^Odin Boldir^ Saga^ Gore^')
+(85, 'go north', 43, 170, 'You go to the north. You are in an icy waste in Hell. ^you')
+(86, 'go north', 43, 170, 'You go to the north. You are in an icy waste in Hell. ^Thudd ^Gore^Hel ^Loki ^Kon ^Thor ^Talis ^Kir ^Odin Boldir^ Nidhog^ Saga^ you^')
+(87, 'go north', 44, 170, 'You go to the north. You are in the mountains in Hell. ^you')
+(88, 'go north', 44, 170, 'You go to the north. You are in the mountains in Hell. ^Thudd ^Gore ^you ^Hel ^Loki ^Kon ^Thor ^Talis ^Kir ^Odin Boldir^ Nidhog^ Saga^')
+(89, 'go north', 45, 170, 'You go to the north. You are in a forest in Hell. ^you')
+(90, 'go north', 45, 170, 'You go to the north. You are in a forest in Hell. ^Thudd ^Gore^Hel ^Loki ^Kon ^Thor ^you ^Talis ^Kir ^Odin Boldir^ Nidhog^ Saga^')
+(91, 'go north', 46, 170, 'You go to the north. You are in a cave in Midgard. ^you')
+(92, 'go north', 46, 170, 'You go to the north. You are in a cave in Midgard. ^Thudd ^Gore^Hel ^Loki ^Kon ^Thor ^Talis ^Kir ^Odin^Boldir ^you Nidhog^ Saga^')
+(93, 'go north', 47, 170, 'You go to the north. You are in a marsh in Midgard. you^')
+(94, 'go north', 47, 170, 'You go to the north. You are in a marsh in Midgard. ^Thudd ^Gore ^you^Hel ^Loki ^Kon ^Thor ^Talis ^Kir ^Odin^Boldir Nidhog^ Saga^')
+(95, 'go north', 48, 170, 'You go to the north. You are in Hellgate, which is in a marsh in Midgard. ^you')
+(96, 'go north', 48, 170, 'You go to the north. You are in Hellgate, which is in a marsh in Midgard. ^Thudd ^Gore ^Thor^Hel ^Loki ^Kon ^you ^Talis ^Kir ^Odin^Boldir Nidhog^ Saga^')
+(97, 'go north', 49, 170, 'You go to the north. You are in a marsh in Midgard. ^you')
+(98, 'go north', 49, 170, 'You go to the north. You are in a marsh in Midgard. ^Thudd ^Gore ^Thor^Hel ^Loki ^Kon ^Talis ^Kir ^Odin ^Boldir ^you Nidhog^ Saga^')
+(99, 'go north', 50, 170, 'You go to the north. You are in the mountains in Midgard. you^')
+(100, 'go north', 50, 170, 'You go to the north. You are in the mountains in Midgard. ^Thudd ^you ^Thor^Hel ^Gore ^Loki ^Kon ^Talis ^Kir ^Odin ^Boldir Nidhog^ Saga^')
+(101, 'go north', 51, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you')
+(102, 'go north', 51, 170, 'You go to the north. You are in an area of lakes in Asgard. ^Thudd ^Thor^Hel ^Gore ^Loki ^Kon ^you^Talis ^Kir ^Odin ^Boldir Nidhog^ Saga^')
+(103, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^you')
+(104, 'go north', 52, 170, 'You go to the north. You are in an area of lakes in Asgard. ^Thudd ^Thor^Hel ^Gore ^Loki ^Kon ^Talis ^Kir ^Odin ^you ^Boldir Nidhog^ Saga^')
+(105, 'go north', 53, 170, 'You go to the north. You are in the mountains in Asgard. ^you')
+(106, 'go north', 53, 170, 'You go to the north. You are in the mountains in Asgard. ^you^Thor ^Thudd ^Hel ^Gore ^Loki ^Kon ^Talis ^Kir ^Odin ^Boldir Nidhog^ Saga^')
+(107, 'go north', 54, 170, 'You go to the north. You are in a marsh in Asgard. ^you')
+(108, 'go north', 54, 170, 'You go to the north. You are in a marsh in Asgard. ^Thor ^Thudd ^Hel ^Gore ^you ^Kon ^Loki ^Talis ^Kir ^Odin ^Boldir Nidhog^ Saga^')
+(109, 'go north', 55, 170, 'You go to the north. You are in a forest in Midgard. ^you')
+(110, 'go north', 55, 170, 'You go to the north. You are in a forest in Midgard. ^Odin ^Thor ^Thudd ^Hel ^Gore ^Kon ^Loki ^Talis ^Kir ^you ^Boldir Nidhog^ Saga^')
+(111, 'go north', 56, 170, 'You go to the north. You are in a plain in Midgard. ^you')
+(112, 'go north', 56, 170, 'You go to the north. You are in a plain in Midgard. ^Odin ^Thor ^Thudd ^Hel ^Gore ^Kon ^Loki ^Talis ^Kir^Boldir Nidhog^ Saga^ you^')
+(113, 'go north', 57, 170, 'You go to the north. You are in Midgard. ^you')
+(114, 'go north', 57, 170, 'You go to the north. You are in Midgard. ^Odin ^Thor ^Thudd ^you ^Hel ^Kon ^Loki ^Talis ^Kir ^Gore ^Boldir Nidhog^ Saga^')
+(115, 'go north', 58, 170, 'You go to the north. You are in a plain in Midgard. ^you')
+(116, 'go north', 58, 170, 'You go to the north. You are in a plain in Midgard. ^Odin ^Thor ^Thudd ^Hel ^Kon ^Kir ^Loki ^Talis ^you ^Gore ^Boldir Nidhog^ Saga^')
+(117, 'go north', 59, 170, 'You go to the north. You are in Midgard. ^you')
+(118, 'go north', 59, 170, 'You go to the north. You are in Midgard. ^Odin ^Thor ^Thudd ^Hel ^Kon ^Kir ^Loki ^Talis ^Saga ^Gore ^Boldir Nidhog^ you^')
+(119, 'go north', 60, 170, 'You go to the north. You are in Asgard. ^you')
+(120, 'go north', 60, 170, 'You go to the north. You are in Asgard. ^Odin ^Thor ^Thudd ^you ^Hel ^Kon ^Kir ^Loki ^Talis ^Saga ^Gore ^Boldir Nidhog^')
+(121, 'go north', 61, 170, 'You go to the north. You are in a forest in Asgard. ^you')
+(122, 'go north', 61, 170, 'You go to the north. You are in a forest in Asgard. ^Odin ^Thor ^Thudd ^Hel ^Kon ^Kir ^Loki ^you ^Talis ^Saga ^Gore ^Boldir Nidhog^')
+(123, 'go north', 62, 170, 'You go to the north. You are in Asgard. ^you')
+(124, 'go north', 62, 170, 'You go to the north. You are in Asgard. ^Odin ^Thor ^Thudd ^Hel ^Kon ^Kir ^Loki ^Talis ^Saga ^Gore ^Boldir ^you Nidhog^')
+(125, 'go north', 63, 170, 'You go to the north. You are in an area of lakes in Asgard. you^')
+(126, 'go north', 63, 170, 'You go to the north. You are in an area of lakes in Asgard. ^Odin ^you ^Thudd ^Thor ^Hel ^Kon ^Kir ^Loki ^Talis ^Saga ^Gore ^Boldir Nidhog^')
+(127, 'go north', 64, 170, 'You go to the north. You are in an area of lakes in Midgard. ^you')
+(128, 'go north', 64, 170, 'You go to the north. You are in an area of lakes in Midgard. ^Odin ^Thudd ^Thor ^Hel ^Kon ^you ^Loki ^Talis ^Kir ^Saga ^Gore ^Boldir Nidhog^')
+(129, 'go north', 65, 170, "You go to the north. You are in Krank's hall, which is in Midgard. ^you")
+(130, 'go north', 65, 170, "You go to the north. You are in Krank's hall, which is in Midgard. ^Odin ^Thudd ^Thor ^Hel ^Kon ^Boldir ^Loki ^Talis ^Kir ^Saga ^Gore ^you Nidhog^")
+(131, 'go north', 66, 170, 'You go to the north. You are in El\x80Vinos, which is in Midgard. ^you')
+(132, 'go north', 66, 170, 'You go to the north. You are in El\x80Vinos, which is in Midgard. ^you ^Odin ^Thudd ^Thor ^Hel ^Kon ^Boldir ^Loki ^Talis ^Kir ^Saga ^Gore Nidhog^')
+(133, 'go north', 67, 170, 'You go to the north. You are in a forest in Midgard. ^you')
+(134, 'go north', 67, 170, 'You go to the north. You are in a forest in Midgard. ^Odin ^Thudd ^Thor ^you ^Kon ^Boldir ^Loki ^Talis ^Kir ^Saga ^Gore ^Hel Nidhog^')
+(135, 'go north', 68, 170, 'You go to the north. You are in a marsh in Midgard. ^you')
+(136, 'go north', 68, 170, 'You go to the north. You are in a marsh in Midgard. ^Odin ^Thudd ^Thor ^Kon ^Boldir ^Loki ^Talis ^Kir ^you ^Gore ^Hel Saga^ Nidhog^')
+(137, 'go north', 69, 170, 'You go to the north. You are in a forest in Asgard. ^you')
+(138, 'go north', 69, 170, 'You go to the north. You are in a forest in Asgard. ^Nidhog ^Odin ^Thudd ^Thor ^Kon ^Boldir ^Loki ^Talis ^Kir^Gore ^Hel Saga^ you^')
+(139, 'go north', 70, 170, 'You go to the north. You are in the mountains in Asgard. ^you')
+(140, 'go north', 70, 170, 'You go to the north. You are in the mountains in Asgard. ^Nidhog ^Odin ^Thudd ^Thor ^you^Kon ^Boldir ^Loki ^Talis ^Kir^Gore ^Hel Saga^')
+(141, 'go north', 71, 170, 'You go to the north. You are in Valheim, which is in an area of lakes in Asgard. ^you')
+(142, 'go north', 71, 170, 'You go to the north. You are in Valheim, which is in an area of lakes in Asgard. ^Nidhog ^Odin ^Thudd ^Thor ^Kir ^Kon ^Boldir ^Loki ^Talis ^you^Gore ^Hel Saga^')
+(143, 'go north', 72, 170, "You go to the north. You are in Loki's hall, which is in Asgard. ^you")
+(144, 'go north', 72, 170, "You go to the north. You are in Loki's hall, which is in Asgard. ^Nidhog ^Odin ^Thudd ^Thor ^Kir ^Kon ^Boldir ^Loki ^Talis ^Gore ^Hel ^you Saga^")
+(145, 'go north', 73, 170, "You go to the north. You are in Krank's hall, which is in Midgard. you^")
+(146, 'go north', 73, 170, "You go to the north. You are in Krank's hall, which is in Midgard. ^Nidhog ^Odin ^Thudd ^you ^Talis ^Kir ^Kon ^Boldir ^Loki ^Thor^Gore ^HelSaga^")
+(147, 'go north', 74, 170, 'You go to the north. You are in a marsh in Midgard. ^you')
+(148, 'go north', 74, 170, 'You go to the north. You are in a marsh in Midgard. ^Nidhog ^Odin ^Thudd ^Talis ^Kir ^Loki ^Kon ^Boldir ^you ^Thor^Gore ^HelSaga^')
+(149, 'go north', 75, 170, 'You go to the north. You are in the mountains in Midgard. ^you')
+(150, 'go north', 75, 170, 'You go to the north. You are in the mountains in Midgard. ^Nidhog ^Odin ^Thudd ^Talis ^Kir ^Loki ^Kon ^Boldir ^Thor^Gore ^Hel ^you Saga^')
+(151, 'go north', 76, 170, 'You go to the north. You are in an area of lakes in Midgard. you^')
+(152, 'go north', 76, 170, 'You go to the north. You are in an area of lakes in Midgard. ^Nidhog ^Odin ^you ^Thudd ^Talis ^Kir ^Loki ^Kon ^Boldir ^Thor^Gore ^HelSaga^')
+(153, 'go north', 77, 170, 'You go to the north. You are in Midgard. ^you')
+(154, 'go north', 77, 170, 'You go to the north. You are in Midgard. ^Nidhog ^Odin ^Thudd ^Talis ^Kir ^Loki ^Kon ^Boldir ^you ^Thor^Gore ^HelSaga^')
+(155, 'go north', 78, 170, 'You go to the north. You are in Asgard. ^you')
+(156, 'go north', 78, 170, 'You go to the north. You are in Asgard. ^Nidhog ^Odin ^Thudd ^Talis ^Kir ^Loki ^Kon ^Boldir ^Thor^Gore ^Hel ^you Saga^')
+(157, 'go north', 79, 170, "You go to the north. You are in Thor's hall, which is in Asgard. ^you")
+(158, 'go north', 79, 170, "You go to the north. You are in Thor's hall, which is in Asgard. ^Nidhog ^you ^Odin ^Thudd ^Talis ^Kir ^Loki ^Kon ^Boldir ^Thor^Gore ^HelSaga^")
+(159, 'go north', 80, 170, 'Klout arrives. Klout congratulates you. Klout leaves. Leer arrives. Leer congratulates you. Leer leaves. Bug arrives. Bug congratulates you. Bug leaves. Skadi arrives. Skadi congratulates you. Skadi leaves. Frantic arrives. Frantic congratulates you. Frantic leaves. Gastro arrives. Gastro congratulates you. Gastro leaves. Nasher arrives.')
+(160, 'go north', 80, 170, 'Krank leaves. Klout arrives. Klout congratulates you. Klout leaves. Leer arrives. Leer congratulates you. Leer leaves. Bug arrives. Bug congratulates you. Bug leaves. Skadi arrives. Skadi congratulates you. Skadi leaves. Frantic arrives. Frantic congratulates you. Frantic leaves. Gastro arrives. Gastro congratulates you. Gastro leaves.')
+(161, 'go north', 81, 170, 'You go to the north. You are in Ecstasy, which is in Asgard. ^you')
+(162, 'go north', 81, 170, 'You go to the north. You are in Ecstasy, which is in Asgard. ^Saga ^Kon  ^Talis ^Kir  ^Gore ^Odin ^Thor ^Boldir ^you Thudd^^Hel Nidhog^ Loki^')

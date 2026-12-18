@@ -1,0 +1,344 @@
+EV 500 71 Nidhog arrives.
+EV 2400 71 Thor eats the food.
+EV 3000 71 Nidhog attacks Thor.
+EV 4200 71 Thor defeats Nidhog.
+EV 4500 71 Nidhog leaves.
+EV 4800 71 Rankle arrives.
+EV 6100 71 Thor asks Rankle to drop the fireball.
+EV 6200 71 Rankle refuses to drop the fireball.
+EV 7500 71 Rankle gets the jewel.
+EV 8000 71 Thor attacks Rankle.
+EV 8500 71 Rankle defeats Thor.
+EV 8700 71 Thor leaves.
+EV 9200 71 Skadi arrives.
+EV 10200 71 Rankle attacks Skadi.
+EV 11300 71 Skadi defeats Rankle.
+EV 12000 71 Rankle leaves.
+EV 12400 71 Idun arrives.
+EV 13500 71 Skadi eats the food.
+EV 14100 71 Idun drops the wine.
+EV 15000 71 Idun drops the food.
+EV 15200 71 Loki arrives.
+EV 15700 71 Leer arrives.
+EV 16100 71 Leer asks Loki to attack Idun.
+EV 17000 71 Loki kills Idun.
+EV 18000 71 Skadi attacks Leer.
+EV 19900 71 Leer defeats Skadi.
+EV 20300 71 Skadi leaves.
+EV 21000 71 Thor arrives.
+EV 21700 71 Skadi arrives.
+EV 23000 71 Thor asks Leer to eat the food.
+EV 23200 71 Leer refuses to eat the food.
+EV 23400 71 Leer attacks Thor.
+EV 24200 71 Thor kills Leer.
+EV 26900 71 Leer arrives.
+EV 29800 71 Leer attacks Thor.
+EV 30500 71 Thor kills Leer.
+EV 31700 71 Thor attacks Loki.
+EV 32600 71 Thor defeats Loki.
+EV 32800 71 Loki leaves.
+EV 32900 71 Leer arrives.
+EV 33800 71 Leer attacks Thor.
+EV 34800 71 Thor defeats Leer.
+EV 34900 71 Thor defeats Leer.
+EV 35000 71 Loki kills Idun. Skadi attacks Leer. Leer defeats Skadi. Skadi leaves. Thor arrives. Skadi arrives. Thor asks Leer to eat the food. Leer refuses to eat the food. Leer attacks Thor. Thor kills Leer. Leer arrives. Leer attacks Thor. Thor kills Leer. Thor attacks Loki. Thor defeats Loki. Loki leaves. Leer arrives. Leer attacks Thor. Thor defeats Leer. Leer leaves.
+EV 36700 71 Thor gives the key to Skadi.
+EV 38300 71 Thor drinks the wine.
+EV 39300 71 Leer arrives.
+EV 41000 71 Leer drinks the wine.
+EV 41200 71 Skadi attacks Leer.
+EV 42600 71 Leer defeats Skadi.
+EV 42900 71 Skadi leaves.
+EV 43300 71 Thor attacks Leer.
+EV 44400 71 Thor defeats Leer.
+EV 44500 71 Leer leaves.
+EV 45000 71 Leer arrives.
+EV 46500 71 Leer eats the food.
+EV 47400 71 Skadi arrives.
+EV 50100 71 Thor attacks Leer.
+EV 50600 71 Thor attacks Leer.
+EV 50700 71 Loki leaves. Leer arrives. Leer attacks Thor. Thor defeats Leer. Leer leaves. Thor gives the key to Skadi. Thor drinks the wine. Leer arrives. Leer drinks the wine. Skadi attacks Leer. Leer defeats Skadi. Skadi leaves. Thor attacks Leer. Thor defeats Leer. Leer leaves. Leer arrives. Leer eats the food. Skadi arrives. Thor attacks Leer. Leer defeats Thor.
+EV 50800 71 Thor leaves.
+EV 50900 71 Thor arrives.
+EV 52000 71 Skadi attacks Leer.
+EV 53500 71 The fight is drawn.
+EV 53900 71 Loki arrives.
+EV 57000 71 Skadi throws the key at Loki.
+EV 57300 71 Loki attacks Skadi with the axe.
+EV 58300 71 Loki kills Skadi.
+EV 59000 71 Thor attacks Leer.
+EV 60000 71 Thor kills Leer.
+EV 60700 71 Leer arrives.
+EV 62200 71 Loki gets the key.
+EV 62900 71 Leer asks Loki to drop the key.
+EV 63000 71 Loki drops the key.
+EV 63800 71 Thor attacks Leer.
+EV 64900 71 Thor kills Leer.
+EV 65300 71 Skadi arrives.
+EV 66200 71 Leer arrives.
+EV 66900 71 Leer attacks Thor.
+EV 67700 71 Thor kills Leer.
+EV 68800 71 Loki attacks you.
+EV 69800 71 Loki kills you.
+EV 70600 21 You are in an icy waste in Hell.
+EV 71500 21 ^you Tyr^
+EV 71900 21 Hel arrives.
+EV 72600 21 Hel attacks Tyr.
+EV 74000 21 The fight is drawn.
+EV 75500 21 Tyr attacks Hel.
+EV 76200 21 Tyr defeats Hel.
+EV 76500 21 Hel leaves.
+EV 77800 21 Boogi arrives.
+EV 78200 21 Boogi attacks you.
+EV 78900 21 You kill Boogi.
+EV 79800 21 Saga arrives.
+EV 83100 21 Hel arrives.
+EV 84000 21 Tyr gets the ring.
+EV 84800 21 Saga drops the food.
+EV 86600 21 Saga eats the food.
+EV 87600 21 Hel eats the food.
+EV 87800 21 Tyr asks Saga to give the key to Tyr.
+EV 89500 21 Tyr drops the ring.
+EV 89700 21 Tyr gives the key to Saga.
+EV 92200 21 Saga asks Hel to drop the jewel.
+EV 92400 21 Hel refuses to drop the jewel.
+EV 93200 21 Saga attacks Hel.
+EV 94000 21 Hel kills Saga.
+EV 95100 21 Tyr throws the food at Hel.
+EV 95400 21 Hel attacks Tyr with the axe.
+EV 96000 21 Tyr defeats Hel.
+EV 96500 21 Hel leaves.
+EV 97900 21 Glut arrives.
+EV 98900 21 Glut attacks you.
+EV 100100 21 You defeat Glut.
+EV 100400 21 Glut leaves.
+EV 101700 21 Hel arrives.
+EV 102600 21 Tyr gets the ring.
+EV 104700 21 Tyr eats the food.
+EV 106000 21 Hel eats the food.
+EV 106500 21 Tyr attacks Hel.
+EV 107400 21 Hel defeats Tyr.
+EV 107600 21 Tyr leaves.
+EV 107900 21 Od arrives.
+EV 108400 21 Od attacks Hel.
+EV 109800 21 Hel kills Od.
+EV 110300 21 Tyr arrives.
+EV 111400 21 Tyr attacks Hel.
+EV 112600 21 The fight is drawn.
+EV 113500 21 Hel attacks Tyr.
+EV 114300 21 Tyr kills Hel.
+EV 117400 21 Thor arrives.
+EV 122200 21 Hel arrives.
+EV 123700 21 Hel attacks Thor.
+EV 124600 21 Thor defeats Hel.
+EV 124900 21 Hel leaves.
+EV 126500 21 Thor drops the lightning.
+EV 129200 21 Thor gets the lightning.
+EV 129300 21 Hel arrives.
+EV 130200 21 Thor attacks Hel.
+EV 131200 21 Thor defeats Hel.
+EV 131500 21 Hel leaves.
+EV 131900 21 Hel arrives.
+EV 134000 21 Hel attacks Thor.
+EV 134800 21 Thor kills Hel.
+EV 136700 21 Hel arrives.
+EV 137900 21 Thor attacks Hel.
+EV 138600 21 Hel defeats Thor.
+EV 139100 21 Thor leaves.
+EV 139800 21 Tyr attacks Hel.
+EV 140700 21 The fight is drawn.
+EV 142600 21 Tyr attacks Hel.
+EV 143400 21 The fight is drawn.
+EV 145300 21 Tyr asks Hel to attack you.
+EV 145400 21 Hel refuses to attack you.
+EV 146100 21 Hel attacks Tyr.
+EV 146700 21 Tyr kills Hel.
+EV 147700 21 Hel arrives.
+EV 148900 21 Tyr attacks Hel.
+EV 149800 21 Hel kills Tyr.
+EV 150200 21 Tyr arrives.
+EV 152600 21 Hel attacks Tyr.
+EV 153500 21 Tyr defeats Hel.
+EV 153900 21 Hel leaves.
+EV 154400 21 Hel arrives.
+EV 158300 21 Tyr attacks Hel.
+EV 159100 21 The fight is drawn.
+EV 162900 21 Hel attacks Tyr.
+EV 164000 21 The fight is drawn.
+EV 166600 21 Hel attacks Tyr.
+EV 167400 21 The fight is drawn.
+EV 168400 21 Tyr attacks Hel.
+EV 169000 21 Tyr defeats Hel.
+EV 169300 21 Hel leaves.
+EV 170800 21 Nidhog arrives.
+EV 173200 21 Nidhog attacks Tyr.
+EV 174100 21 Nidhog defeats Tyr.
+EV 174400 21 Tyr leaves.
+EV 174900 21 Rankle arrives.
+EV 175600 21 Rankle arrives.
+EV 175700 21 Tyr arrives. Hel attacks Tyr. Tyr defeats Hel. Hel leaves. Hel arrives. Tyr attacks Hel. The fight is drawn. Hel attacks Tyr. The fight is drawn. Hel attacks Tyr. The fight is drawn. Tyr attacks Hel. Tyr defeats Hel. Hel leaves. Nidhog arrives. Nidhog attacks Tyr. Nidhog defeats Tyr. Tyr leaves. Rankle arrives. Tyr arrives.
+EV 176100 21 Nidhog attacks you.
+EV 177700 21 The fight is drawn.
+EV 178400 21 Rankle attacks you.
+EV 179800 21 The fight is drawn.
+EV 182400 21 Rankle gives the fireball to Nidhog.
+EV 184000 21 Tyr attacks Rankle.
+EV 185200 21 The fight is drawn.
+EV 185900 21 The fight is drawn.
+EV 186000 21 Hel attacks Tyr. The fight is drawn. Tyr attacks Hel. Tyr defeats Hel. Hel leaves. Nidhog arrives. Nidhog attacks Tyr. Nidhog defeats Tyr. Tyr leaves. Rankle arrives. Tyr arrives. Nidhog attacks you. The fight is drawn. Rankle attacks you. The fight is drawn. Rankle gives the fireball to Nidhog. Tyr attacks Rankle. The fight is drawn. Nidhog drops the fireball.
+EV 187800 21 Nidhog drops the jewel.
+EV 188900 21 Rankle gives the wine to Nidhog.
+EV 190700 21 Rankle throws the fireball at you.
+EV 190900 21 You attack Rankle.
+EV 191900 21 You defeat Rankle.
+EV 192600 21 Rankle leaves.
+EV 193500 21 Nidhog attacks Tyr.
+EV 194600 21 Tyr kills Nidhog.
+EV 195500 21 Snake arrives.
+EV 197400 21 Snake gets the jewel.
+EV 198000 21 Tyr asks Snake to get the chest.
+EV 198200 21 Snake can't carry the chest.
+EV 200000 21 Tyr asks Snake to drop the jewel.
+EV 200200 21 Snake drops the jewel.
+EV 201400 21 Hel arrives.
+EV 201900 21 Hel attacks Tyr.
+EV 203200 21 Tyr kills Hel.
+EV 207500 21 Snake gets the jewel.
+EV 208400 21 Snake gets the fireball.
+EV 212000 21 Snake attacks you.
+EV 212700 21 You kill Snake.
+EV 213700 21 Hel arrives.
+EV 216600 21 Tyr attacks Hel.
+EV 217600 21 Hel defeats Tyr.
+EV 218000 21 Tyr leaves.
+EV 218200 21 Gore arrives.
+EV 220300 21 Gore drops the jewel.
+EV 220500 21 Gore gives the food to Hel.
+EV 224100 21 Hel gives the food to Gore.
+EV 225900 21 Gore gives the fireball to Hel.
+EV 228400 21 Gore drops the food.
+EV 232100 21 Tyr arrives.
+EV 233900 21 Hel attacks Tyr.
+EV 234800 21 Tyr kills Hel.
+EV 235300 21 Hel arrives.
+EV 236500 21 Tyr asks Hel to get the chest.
+EV 236600 21 Hel refuses to get the chest.
+EV 236900 21 Gore asks Tyr to attack Hel.
+EV 237000 21 Tyr refuses to attack Hel.
+EV 237600 21 Hel attacks you.
+EV 238600 21 Hel kills you.
+EV 239100 39 You are in an icy waste in Hell.
+EV 240000 39 ^you
+EV 241400 39 Klepto arrives.
+EV 242000 39 Nidhog arrives.
+EV 243400 39 Klepto attacks you.
+EV 244000 39 You kill Klepto.
+EV 246000 39 Nasher arrives.
+EV 247400 39 Nidhog gets the sword.
+EV 248200 39 Nasher drops the jewel.
+EV 248500 39 Nasher gives the jewel to Nidhog.
+EV 252100 39 Nasher gets the jewel.
+EV 253300 39 Nasher drinks the wine.
+EV 253800 39 Nasher drops the fireball.
+EV 254800 39 Nasher gets the axe.
+EV 258600 39 Nasher gives the jewel to
+EV 258700 39 Nidhog.
+EV 260500 39 Nidhog drops the jewel.
+EV 263600 39 Nidhog gets the fireball.
+EV 264800 39 Nasher attacks you.
+EV 266100 39 You kill Nasher.
+EV 266800 39 Thor arrives.
+EV 269500 39 Glut arrives.
+EV 270700 39 Nidhog attacks Thor.
+EV 271900 39 Thor kills Nidhog.
+EV 272800 39 Glut attacks Thor.
+EV 273700 39 Thor kills Glut.
+EV 275600 39 Grunt arrives.
+EV 279300 39 Grunt attacks Thor.
+EV 280100 39 Thor kills Grunt.
+EV 280600 39 Glut arrives.
+EV 281400 39 Thor attacks Glut.
+EV 282100 39 Thor defeats Glut.
+EV 282300 39 Glut leaves.
+EV 282600 39 Nidhog arrives.
+EV 283100 39 Thor attacks Nidhog.
+EV 284600 39 Nidhog kills Thor.
+EV 286500 39 Frantic arrives.
+EV 288500 39 Nidhog gets the jewel.
+EV 288800 39 Nidhog attacks you.
+EV 290000 39 The fight is drawn.
+EV 292700 39 Glut arrives.
+EV 298100 39 Frantic drops the jewel.
+EV 300200 39 Nidhog asks Frantic to attack you.
+EV 300900 39 The fight is drawn.
+EV 302600 39 Glut gets the jewel.
+EV 305300 39 Glut asks Frantic to drop the
+EV 305400 39 ring.
+EV 305500 39 Frantic refuses to drop the ring.
+EV 307400 39 Glut attacks you.
+EV 308100 39 You defeat Glut.
+EV 308800 39 Glut leaves.
+EV 308900 39 Glut arrives.
+EV 325700 39 Nidhog asks Frantic to drop the
+EV 325800 39 ring.
+EV 325900 39 Frantic drops the ring.
+EV 327700 39 Frantic attacks you.
+EV 328600 39 You defeat Frantic.
+EV 329100 39 Frantic leaves.
+EV 331300 39 Nidhog drops the jewel.
+EV 333100 39 Nidhog attacks you.
+EV 334400 39 You defeat Nidhog.
+EV 335300 39 Nidhog leaves.
+EV 336300 39 Nidhog leaves.
+EV 336400 39 Glut gets the jewel. Glut asks Frantic to drop the ring. Frantic refuses to drop the ring. Glut attacks you. You defeat Glut. Glut leaves. Glut arrives. Nidhog asks Frantic to drop the ring. Frantic drops the ring. Frantic attacks you. You defeat Frantic. Frantic leaves. Nidhog drops the jewel. Nidhog attacks you. You defeat Nidhog. Nidhog leaves. Nidhog arrives.
+EV 338100 39 Glut drops the jewel.
+EV 339200 39 Nidhog gets the jewel.
+EV 340900 39 Glut attacks you.
+EV 342000 39 You defeat Glut.
+EV 342700 39 Glut leaves.
+EV 344100 39 Odin arrives.
+EV 345900 39 Odin attacks Nidhog.
+EV 346600 39 The fight is drawn.
+EV 347800 39 Odin gives the ring to you.
+EV 348600 39 Odin throws the lightning at Nidhog.
+EV 348900 39 Nidhog attacks Odin with the sword.
+EV 349800 39 Odin kills Nidhog.
+EV 350500 39 Drudge arrives.
+EV 350700 39 Glut arrives.
+EV 353400 39 Glut attacks you.
+EV 354500 39 You defeat Glut.
+EV 355200 39 Glut leaves.
+EV 355500 39 Glut arrives.
+EV 359300 39 Drudge gives the food to Odin.
+EV 361500 39 Drudge gets the ring.
+EV 362500 39 Glut gets the jewel.
+EV 362900 39 Odin drops the food.
+EV 364700 39 Glut eats the food.
+EV 365900 39 Glut drops the jewel.
+EV 366100 39 Odin gives the wine to Drudge.
+EV 369700 39 Drudge drops the jewel.
+EV 371700 39 Drudge gives the jewel to Odin.
+EV 373200 39 Drudge asks Odin to get the jewel.
+EV 373600 39 Odin gets the jewel.
+EV 374900 39 Nidhog arrives.
+EV 376200 39 Drudge attacks Nidhog.
+EV 376900 39 Nidhog kills Drudge.
+EV 378100 39 Odin attacks Nidhog.
+EV 378800 39 Nidhog kills Odin.
+EV 379900 39 Glut attacks you.
+EV 380900 39 Glut attacks you.
+EV 381000 39 Glut arrives. Drudge gives the food to Odin. Drudge gets the ring. Glut gets the jewel. Odin drops the food. Glut eats the food. Glut drops the jewel. Odin gives the wine to Drudge. Drudge drops the jewel. Drudge gives the jewel to Odin. Drudge asks Odin to get the jewel. Odin gets the jewel. Nidhog arrives. Drudge attacks Nidhog. Nidhog kills Drudge. Odin attacks Nidhog. Nidhog kills Odin. Glut attacks you. You defeat Glut.
+EV 381700 39 Glut leaves.
+EV 383200 39 Hel arrives.
+EV 385700 39 Nidhog gets the jewel.
+EV 387900 39 Glut arrives.
+EV 389900 39 Glut attacks Hel.
+EV 390900 39 Hel kills Glut.
+EV 392600 39 Glut arrives.
+EV 393600 39 Nidhog attacks you.
+EV 395000 39 You defeat Nidhog.
+EV 395900 39 Nidhog leaves.
+EV 398700 39 Hel attacks Glut.
+EV 399300 39 The fight is drawn.
+EV 399600 39 Nidhog arrives.
+(1, 'go east', 71, 133, 'You defeat Leer. Leer leaves. Thor drops the food. Leer arrives. Thor drops the food. Skadi attacks Loki. Loki defeats Skadi. Skadi leaves. Leer asks Loki to give the wine to Leer. Leer eats the food. Thor asks Leer to eat the food. Leer refuses to eat the food. Loki throws the jewel at Thor. Thor attacks Loki with the axe. Thor defeats Loki. Loki leaves. Thor eats the food. Leer attacks Thor. Thor kills Leer.')

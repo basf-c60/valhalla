@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 61880</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 61880</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61784.html">61784</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61880">Map</a></td>
+<td class="next">
+Next: <a href="61906.html">61906</a>
+</td>
+</tr>
+</table>
+<div class="description">61880: Draw a limb sprite</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws sprite A of the current limb set (whose address is at <a href="57141.html">57141</a>) at BC, keeping HL.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="61880"></span>61880</td>
+<td class="instruction">LD (<a href="61366.html#61367">61367</a>),HL</td>
+<td class="comment-1" rowspan="1">Save HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61883"></span>61883</td>
+<td class="instruction">LD E,A</td>
+<td class="comment-1" rowspan="1">DE=sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61884"></span>61884</td>
+<td class="instruction">LD D,0</td>
+<td class="comment-1" rowspan="1">D=0 so that DE=the sprite number</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61886"></span>61886</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="1">DE=sprite number*4</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61888"></span>61888</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Shift the top bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61890"></span>61890</td>
+<td class="instruction">SLA E</td>
+<td class="comment-1" rowspan="1">Shift the sprite number left again</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61892"></span>61892</td>
+<td class="instruction">RL D</td>
+<td class="comment-1" rowspan="1">Shift the top bit into D</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61894"></span>61894</td>
+<td class="instruction">LD HL,(<a href="57141.html">57141</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the limb sprite set</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61897"></span>61897</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Point HL at the sprite (8 bytes each)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61898"></span>61898</td>
+<td class="instruction">ADD HL,DE</td>
+<td class="comment-1" rowspan="1">Add the sprite number again, so that HL points at the sprite</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61899"></span>61899</td>
+<td class="instruction">CALL <a href="56594.html">56594</a></td>
+<td class="comment-1" rowspan="1">Draw it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61902"></span>61902</td>
+<td class="instruction">LD HL,(<a href="61366.html#61367">61367</a>)</td>
+<td class="comment-1" rowspan="1">Restore HL</td>
+</tr>
+<tr>
+<td class="address-1"><span id="61905"></span>61905</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="61784.html">61784</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#61880">Map</a></td>
+<td class="next">
+Next: <a href="61906.html">61906</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

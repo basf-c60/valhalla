@@ -1,0 +1,43 @@
+l
+list
+who
+where
+help
+what
+how
+get food
+eat food
+drink wine
+go north
+l
+n
+e
+s
+w
+ne
+sw
+se
+nw
+get axe
+take shield
+drop axe
+offer food to Idun
+give wine to Odin
+buy shield from Odin for crown
+sell food to Thor
+hit Loki
+kill Idun with axe
+throw axe at Loki
+pause
+xyzzy
+summon Drapnir
+open door
+close door
+unlock door
+lock door
+put food in chest
+jump
+hallo Odin
+thankyou
+r
+goodbye

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63227</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63227</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63194.html">63194</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63227">Map</a></td>
+<td class="next">
+Next: <a href="63260.html">63260</a>
+</td>
+</tr>
+</table>
+<div class="description">63227: Set the ink of three cells and pause</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Used by <a href="63194.html">63194</a>. Writes A into the ADD A,0 instruction at 63242, sets the ink of three cells, one above the other, and then waits.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63227"></span>63227</td>
+<td class="instruction">LD (63242),A</td>
+<td class="comment-1" rowspan="1">Write the ink colour into the ADD A,0 instruction below</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63230"></span>63230</td>
+<td class="instruction">LD BC,(<a href="63260.html">63260</a>)</td>
+<td class="comment-1" rowspan="1">BC=position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63234"></span>63234</td>
+<td class="instruction">LD H,3</td>
+<td class="comment-1" rowspan="1">H=3 cells</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63236"></span>63236</td>
+<td class="instruction">CALL <a href="56944.html">56944</a></td>
+<td class="comment-1" rowspan="1">DE=attribute address, A=attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63239"></span>63239</td>
+<td class="instruction">AND 248</td>
+<td class="comment-1" rowspan="1">Clear the ink bits</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63241"></span>63241</td>
+<td class="instruction">ADD A,0</td>
+<td class="comment-1" rowspan="1">Add the ink colour (the operand is written by the instruction at <a href="63227.html">63227</a>)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63243"></span>63243</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Store the attribute</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63244"></span>63244</td>
+<td class="instruction">DEC B</td>
+<td class="comment-1" rowspan="1">Next cell up</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63245"></span>63245</td>
+<td class="instruction">DEC H</td>
+<td class="comment-1" rowspan="1">Count the cells</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63246"></span>63246</td>
+<td class="instruction">JR NZ,63236</td>
+<td class="comment-1" rowspan="1">Do all three</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63248"></span>63248</td>
+<td class="instruction">LD C,250</td>
+<td class="comment-1" rowspan="1">C=250</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63250"></span>63250</td>
+<td class="instruction">LD B,0</td>
+<td class="comment-1" rowspan="1">B=0</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63252"></span>63252</td>
+<td class="instruction">BIT 1,(HL)</td>
+<td class="comment-1" rowspan="1">Waste time</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63254"></span>63254</td>
+<td class="instruction">DJNZ 63252</td>
+<td class="comment-1" rowspan="1">Inner delay loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63256"></span>63256</td>
+<td class="instruction">DEC C</td>
+<td class="comment-1" rowspan="1">Count down C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63257"></span>63257</td>
+<td class="instruction">JR NZ,63250</td>
+<td class="comment-1" rowspan="1">Outer delay loop</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63259"></span>63259</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63194.html">63194</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63227">Map</a></td>
+<td class="next">
+Next: <a href="63260.html">63260</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

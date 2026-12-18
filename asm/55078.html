@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 55078</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 55078</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55019.html">55019</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55078">Map</a></td>
+<td class="next">
+Next: <a href="55104.html">55104</a>
+</td>
+</tr>
+</table>
+<div class="description">55078: Key SYMBOL SHIFT+Q: scroll the text window back</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Moves the view of the text window buffer back one line (32 characters), unless it is already at the first line, and prints it. This lets the player read up to 15 lines that have scrolled away.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55078"></span>55078</td>
+<td class="instruction">LD HL,(<a href="53715.html#53948">53948</a>)</td>
+<td class="comment-1" rowspan="1">HL=address of the first line shown</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55081"></span>55081</td>
+<td class="instruction">LD DE,32</td>
+<td class="comment-1" rowspan="1">One line is 32 characters</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55084"></span>55084</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55085"></span>55085</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">HL=address of the line before</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55087"></span>55087</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save it</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55088"></span>55088</td>
+<td class="instruction">LD DE,(<a href="53715.html#53961">53961</a>)</td>
+<td class="comment-1" rowspan="1">DE=address of the first line in the buffer</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="55092"></span>
+<div class="comments">
+<div class="paragraph">
+This entry point is used by the routine at <a href="55104.html">55104</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="55092"></span>55092</td>
+<td class="instruction">AND A</td>
+<td class="comment-1" rowspan="1">Clear the carry flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55093"></span>55093</td>
+<td class="instruction">SBC HL,DE</td>
+<td class="comment-1" rowspan="1">Would the new address be outside the buffer?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55095"></span>55095</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">HL=new address</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55096"></span>55096</td>
+<td class="instruction">JP C,<a href="55019.html#55037">55037</a></td>
+<td class="comment-1" rowspan="1">Reprint without moving if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55099"></span>55099</td>
+<td class="instruction">LD (<a href="53715.html#53948">53948</a>),HL</td>
+<td class="comment-1" rowspan="1">Otherwise show the text from the new line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="55102"></span>55102</td>
+<td class="instruction">JR <a href="55019.html#55037">55037</a></td>
+<td class="comment-1" rowspan="1">Reprint the text window</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="55019.html">55019</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#55078">Map</a></td>
+<td class="next">
+Next: <a href="55104.html">55104</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

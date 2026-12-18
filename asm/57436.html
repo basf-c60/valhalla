@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 57436</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 57436</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57421.html">57421</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57436">Map</a></td>
+<td class="next">
+Next: <a href="57458.html">57458</a>
+</td>
+</tr>
+</table>
+<div class="description">57436: Draw and colour a building block</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Draws block A at row B, column C (<a href="57312.html">57312</a>), gives it scenery colour 1, stipples it (<a href="57421.html">57421</a>) if bit 4 of <a href="57458.html#57462">57462</a> is set, and moves C to the next column.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="57436"></span>57436</td>
+<td class="instruction">CALL <a href="57312.html">57312</a></td>
+<td class="comment-1" rowspan="1">Draw building block A at row B, column C</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57439"></span>57439</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57440"></span>57440</td>
+<td class="instruction">CALL <a href="56944.html">56944</a></td>
+<td class="comment-1" rowspan="1">DE=attribute address of the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57443"></span>57443</td>
+<td class="instruction">LD A,(<a href="57141.html#57148">57148</a>)</td>
+<td class="comment-1" rowspan="1">A=scenery colour 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57446"></span>57446</td>
+<td class="instruction">LD (DE),A</td>
+<td class="comment-1" rowspan="1">Colour the cell</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57447"></span>57447</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57448"></span>57448</td>
+<td class="instruction">LD A,(<a href="57458.html#57462">57462</a>)</td>
+<td class="comment-1" rowspan="1">A=stipple flag</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57451"></span>57451</td>
+<td class="instruction">AND 16</td>
+<td class="comment-1" rowspan="1">Is bit 4 set?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57453"></span>57453</td>
+<td class="instruction">CALL NZ,<a href="57421.html">57421</a></td>
+<td class="comment-1" rowspan="1">Stipple the cell if so</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57456"></span>57456</td>
+<td class="instruction">INC C</td>
+<td class="comment-1" rowspan="1">Next column</td>
+</tr>
+<tr>
+<td class="address-1"><span id="57457"></span>57457</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="57421.html">57421</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#57436">Map</a></td>
+<td class="next">
+Next: <a href="57458.html">57458</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

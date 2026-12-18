@@ -1,0 +1,869 @@
+[BasicListingContent]
+<p>This is the whole BASIC program, one row for each line, in line-number order and grouped by routine. The first column links to the line in the data blocks, where the tokenised bytes are. The second column is the line as the game lists it, and the third says what it does. Line 1 holds the machine code and is described in the routines. A name that stands for a number or a line (such as <code>l</code> or <code>de</code>) is explained in the key at the end of this page.</p>
+<h3>Contents</h3>
+<ul class="basic-toc">
+<li><a href="#s10">Credit and the graphics subroutine</a> (lines 10 to 15)</li>
+<li><a href="#s30">User-defined functions</a> (lines 30 to 64)</li>
+<li><a href="#s100">The parser and the rude-word scene</a> (lines 100 to 125)</li>
+<li><a href="#s200">Asking another character to act</a> (lines 200 to 215)</li>
+<li><a href="#s600">The commands l and r</a> (lines 600 to 630)</li>
+<li><a href="#s1055">The verb go</a> (lines 1055 to 1095)</li>
+<li><a href="#s1102">The verb offer (buying from a character)</a> (lines 1102 to 1145)</li>
+<li><a href="#s1201">The verbs get and take</a> (lines 1201 to 1249)</li>
+<li><a href="#s1351">The verbs hit, attack and kill</a> (lines 1351 to 1390)</li>
+<li><a href="#s1402">The verb drop</a> (lines 1402 to 1435)</li>
+<li><a href="#s1452">The verb throw</a> (lines 1452 to 1495)</li>
+<li><a href="#s1505">The verb jump</a> (lines 1505 to 1520)</li>
+<li><a href="#s1605">The verb put</a> (lines 1605 to 1625)</li>
+<li><a href="#s1705">The verb drink</a> (lines 1705 to 1715)</li>
+<li><a href="#s1752">The verb give</a> (lines 1752 to 1795)</li>
+<li><a href="#s1805">The verb buy</a> (lines 1805 to 1830)</li>
+<li><a href="#s1856">The verb sell</a> (lines 1856 to 1870)</li>
+<li><a href="#s1905">The verb eat</a> (lines 1905 to 1920)</li>
+<li><a href="#s1955">The verb open</a> (lines 1955 to 1980)</li>
+<li><a href="#s2002">The verb summon</a> (lines 2002 to 2015)</li>
+<li><a href="#s2102">The verbs close and shut</a> (lines 2102 to 2125)</li>
+<li><a href="#s2150">The verbs unlock and lock</a> (lines 2150 to 2200)</li>
+<li><a href="#s2900">A sentence that makes no sense</a> (line 2900)</li>
+<li><a href="#s3110">Objects carried by a character (bput and bget)</a> (lines 3110 to 3175)</li>
+<li><a href="#s3210">Objects on the floor (mput, mget and mfi)</a> (lines 3210 to 3296)</li>
+<li><a href="#s3320">Listing what a character carries (blist)</a> (lines 3320 to 3344)</li>
+<li><a href="#s3355">Strength (csa and css)</a> (lines 3355 to 3385)</li>
+<li><a href="#s3410">Money (moba, mobs, moma and moms)</a> (lines 3410 to 3570)</li>
+<li><a href="#s3610">Locations: position, properties, exits (mprop, mnex and cango)</a> (lines 3610 to 3879)</li>
+<li><a href="#s3902">Describing a location (mdesc)</a> (lines 3902 to 3922)</li>
+<li><a href="#s3980">Printing an error message (de)</a> (lines 3980 to 3990)</li>
+<li><a href="#s4010">Random actions of the other characters</a> (lines 4010 to 4620)</li>
+<li><a href="#s5007">Printing text (np and pr)</a> (lines 5007 to 5065)</li>
+<li><a href="#s5105">The player arrives at a location (nloc)</a> (lines 5105 to 5150)</li>
+<li><a href="#s5205">Entry places (efi)</a> (lines 5205 to 5215)</li>
+<li><a href="#s5300">Klepto steals an object</a> (lines 5300 to 5320)</li>
+<li><a href="#s5405">Carrying out a verb (dov)</a> (lines 5405 to 5456)</li>
+<li><a href="#s5500">Arrivals and departures of the other characters</a> (lines 5500 to 5526)</li>
+<li><a href="#s5610">Death (die)</a> (lines 5610 to 5640)</li>
+<li><a href="#s5655">Fighters take their places (gap)</a> (lines 5655 to 5694)</li>
+<li><a href="#s5705">A character leaves or arrives (dep and arr)</a> (lines 5705 to 5760)</li>
+<li><a href="#s5900">Special commands (l, r, pause, save, list, who, load, print, copy and what)</a> (lines 5900 to 6450)</li>
+<li><a href="#s6500">Describing a location and its exits</a> (lines 6500 to 6517)</li>
+<li><a href="#s6550">The help command</a> (lines 6550 to 6595)</li>
+<li><a href="#s6610">The condition of a character</a> (lines 6610 to 6635)</li>
+<li><a href="#s6999">A lone RETURN</a> (line 6999)</li>
+<li><a href="#s7010">Drawing the scenery (gter)</a> (lines 7010 to 7039)</li>
+<li><a href="#s7050">Building graphics commands</a> (lines 7050 to 7820)</li>
+<li><a href="#s8100">The main loop</a> (lines 8100 to 8430)</li>
+<li><a href="#s9800">Start of the program</a> (line 9800)</li>
+<li><a href="#s9901">The error messages</a> (lines 9901 to 9918)</li>
+<li><a href="#key">Key to the names used in the listing</a></li>
+</ul>
+<h3 id="s10">Credit and the graphics subroutine</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l10"><td>#R23858(10)</td><td><code>REM LEGEND © 1983 021083</code></td><td>A credit: LEGEND, 1983, and what may be a date (021083).</td></tr>
+<tr id="l15"><td>#R23884(15)</td><td><code>LET x$=STR$ USR gi: RETURN </code></td><td>The graphics subroutine (gx): x$ holds a graphics command, which the machine code at gi (#R63407) carries out. See the #LINK(GraphicsCommands)(graphics commands page).</td></tr>
+</table>
+<h3 id="s30">User-defined functions</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l30"><td>#R23899(30)</td><td><code>DEF FN w$(n)=d$(n,z TO CODE d$(n)+l): DEF FN n$(x,y)=CHR$ (x*l6+y): DEF FN d$(x)=VAL$ &quot;CHR$ INT (x/256)+CHR$ (x-INT (x/256)*256)&quot;: DEF FN u(x$)=INT (CODE x$/l6): DEF FN n(x$)=CODE x$-(INT (CODE x$/l6))*l6</code></td><td>Lines #LINK(BasicListing#l30)(30)-#LINK(BasicListing#l64)(64) define the functions used throughout the program. FN w$ gives a word from d$, FN t$ a name with "the", and FN a$ a name with "a", "an" or "some". The others read the fields of the character records c$, the object properties p$ and the map m$.</td></tr>
+<tr id="l32"><td>#R24063(32)</td><td><code>DEF FN t$(x)=(&quot;the &quot; AND (d$(x,z)&gt;&quot;Z&quot; AND x&gt;lc AND x&lt;&gt;mt))+((STR$ ca+&quot; &quot;) AND x=mt)+FN w$(x)+(&quot;s&quot; AND x=mt)</code></td><td>FN t$(x): the word for x with "the" in front when x is an object whose word starts with a lower-case letter. For money (mt), the word is the amount ca, a space, and "crown" with "s" added.</td></tr>
+<tr id="l35"><td>#R24148(35)</td><td><code>DEF FN a$(x$)=(&quot;some&quot; AND (x$=&quot;food&quot; OR x$=&quot;wine&quot; OR x$=&quot;lightning&quot;))+(&quot;a&quot; AND (x$&lt;&gt;&quot;food&quot; AND x$&lt;&gt;&quot;wine&quot; AND x$&lt;&gt;&quot;lightning&quot; AND x$&gt;&quot;Z&quot; AND x$&lt;&gt;&quot;you&quot;))+(&quot;n&quot; AND (x$(l)=&quot;a&quot; OR x$(l)=&quot;e&quot; OR x$(l)=&quot;i&quot; OR x$(l)=&quot;o&quot;))+(&quot; &quot; AND (x$&gt;&quot;Z&quot; AND x$&lt;&gt;&quot;you&quot;))+x$</code></td><td>FN a$(x$): the word with "a", "an" or "some" in front ("some" for food, wine and lightning).</td></tr>
+<tr id="l36"><td>#R24346(36)</td><td><code>DEF FN b$(n)=FN a$(FN w$(n))</code></td><td>FN b$(n): the name of object or character n with an indefinite article.</td></tr>
+<tr id="l37"><td>#R24375(37)</td><td><code>DEF FN h$(n)=FN w$(n)+(&quot; have&quot; AND n=l)+(&quot; has&quot; AND n&gt;l): DEF FN i$(n)=FN w$(n)+(&quot; are&quot; AND n=l)+(&quot; is&quot; AND n&gt;l)</code></td><td>FN h$(n) and FN i$(n): the name of n followed by "have" or "has", and by "are" or "is" (the player takes the plural form).</td></tr>
+<tr id="l38"><td>#R24471(38)</td><td><code>DEF FN a(n,t)=CODE c$(n,l)=t OR CODE c$(n,z)=t OR CODE c$(n,k3)=t OR CODE c$(n,k4)=t OR CODE c$(n,k5)=t OR CODE c$(n,k6)=t OR CODE c$(n,k7)=t OR CODE c$(n,k8)=t OR CODE c$(n,k9)=t OR CODE c$(n,l0)=t OR CODE c$(n,l1)=t OR CODE c$(n,l2)=t</code></td><td>FN a is true if character n holds object t in any of its carrying slots.</td></tr>
+<tr id="l39"><td>#R24637(39)</td><td><code>DEF FN v(h,t)=m$(h,k6)=CHR$ t OR m$(h,k8)=CHR$ t OR m$(h,l0)=CHR$ t OR m$(h,l2)=CHR$ t OR m$(h,l4)=CHR$ t OR m$(h,l6)=CHR$ t</code></td><td>FN v is true if object t is on the floor of location h.</td></tr>
+<tr id="l42"><td>#R24733(42)</td><td><code>DEF FN r(x)=INT (RND*x)+l: DEF FN s(n)=CODE p$(n): DEF FN w(n)=CODE p$(n,z): DEF FN j(n)=CODE p$(n,k3): DEF FN t(n)=FN s(n): DEF FN l(n)=CODE c$(n,l3): DEF FN x(n)=CODE c$(n,l4)</code></td><td>FN r(x) is a random whole number from 1 to x. FN s, FN w and FN j read the first, second and third fields of a p$ record, and FN t calls FN s. FN l reads the location field of a character record, and FN x its position on the screen. FN t is never called, so FN s is never used.</td></tr>
+<tr id="l50"><td>#R24882(50)</td><td><code>DEF FN m(n)=VAL &quot;CODE c$(n,15)*256+CODE c$(n,16)&quot;: DEF FN g(n)=FN u(c$(n,l7)): DEF FN h(n)=FN n(c$(n,l7)): DEF FN y(n)=FN u(c$(n,l8)): DEF FN b(n)=FN n(c$(n,l8)): DEF FN i(n)=FN u(c$(n,l9)): DEF FN p(n)=FN n(c$(n,l9))</code></td><td>FN m(n) is the money held by character n (a two-byte number in fields 15 and 16 of its record). The other functions on this line read further fields of the character record.</td></tr>
+<tr id="l57"><td>#R25075(57)</td><td><code>DEF FN q(h)=VAL &quot;CODE m$(h,4)*256+CODE m$(h,5)&quot;</code></td><td>FN q(h): the amount of money on the floor of location h.</td></tr>
+<tr id="l59"><td>#R25116(59)</td><td><code>DEF FN o()=NOT b OR im OR so OR c OR ex: DEF FN f(x,y)=ABS (FN g(x)-FN g(y))/co: DEF FN z()=b OR im OR so OR c OR ex</code></td><td>FN o is true when the object is missing, or when an instrument, source, recipient or exchange item is present. FN z is true when any of those parts, or the object, is present. FN f is the difference between the high nibbles of field 17 of characters x and y, divided by co.</td></tr>
+<tr id="l62"><td>#R25195(62)</td><td><code>DEF FN k(n)=CODE c$(n,z0)</code></td><td>FN k(n): the strength of character n.</td></tr>
+<tr id="l63"><td>#R25221(63)</td><td><code>DEF FN s$(n)=CHR$ (FN y(n)*l6+l5)</code></td><td>FN s$(n): a one-character string built from the high nibble of field 18 of the record, times 16, plus 15.</td></tr>
+<tr id="l64"><td>#R25253(64)</td><td><code>DEF FN v$(n,x$)=FN w$(n)+&quot; &quot;+x$+(&quot;e&quot; AND (x$=&quot;go&quot; AND n&gt;l))+(&quot;s&quot; AND n&gt;l)</code></td><td>FN v$ gives the name of n and the verb x$, with "es" added to "go" and "s" to any verb when n is not the player.</td></tr>
+</table>
+<h3 id="s100">The parser and the rude-word scene</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l100"><td>#R25323(100)</td><td><code>LET e=USR syntad: POKE fad,o: LET sc=PEEK (rad+l0): IF sc THEN LET n=l: GO TO VAL &quot;sc*50-700&quot;</code></td><td>The parser (synt): USR syntad (#R53363) sorts the typed words into the parser results, and a special command (class 7 word) such as "save" or "list" goes to line sc*50-700.</td></tr>
+<tr id="l110"><td>#R25382(110)</td><td><code>IF NOT e THEN LET s=PEEK rad: LET v=PEEK (rad+l): LET b=PEEK (rad+z): LET im=PEEK (rad+k3): LET so=PEEK (rad+k4): LET c=PEEK (rad+k5): LET ex=PEEK (rad+k6): LET ca=PEEK (rad+k8)+256*PEEK (rad+k9): LET e=s=b OR s=c OR s=so: IF NOT e THEN RETURN </code></td><td>Copies the parser results into s (subject), v (verb), b (object), im (instrument), so (source), c (recipient), ex (item exchanged) and ca (number).</td></tr>
+<tr id="l115"><td>#R25533(115)</td><td><code>IF e&lt;&gt;k4 THEN LET x$=&quot;what?&quot;: GO TO pr</code></td><td>Any error other than 4 prints "what?".</td></tr>
+<tr id="l120"><td>#R25559(120)</td><td><code>LET n=VAL &quot;23&quot;: LET x$=&quot;Mary is not amused...&quot;: GO SUB pr: LET g=n: LET x=FN x(n): LET y=FN x(l): LET d=x&lt;y: LET x2=y-d+NOT d: IF h&lt;&gt;FN l(n) THEN GO SUB efi: LET x2=y-d+NOT d: LET y=o: GO SUB gp</code></td><td>Error 4 from the parser means a rude word: Mary arrives and is not amused.</td></tr>
+<tr id="l122"><td>#R25679(122)</td><td><code>LET y=o: LET x1=x: GO SUB gm: LET x=x2: GO SUB garmo: BEEP l/l0,-l0: GO SUB garmd: LET t=x: LET g=l: LET x=FN x(l): GO SUB gemb: LET x2=x1: LET x1=t: LET g=n: GO SUB gm: LET d=NOT d: IF h&lt;&gt;FN l(n) THEN LET x=x2: GO SUB gp</code></td><td>The "not amused" scene: the player is moved (gm), an arm is raised and lowered (garmo, garmd) with a beep, the embarrassment effect (gemb) is drawn and the player is then moved again.</td></tr>
+<tr id="l125"><td>#R25800(125)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s200">Asking another character to act</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l200"><td>#R25806(200)</td><td><code>LET e=o: IF iv OR s=ll THEN LET iv=l: RETURN </code></td><td>A character asks another to do something (rf).</td></tr>
+<tr id="l210"><td>#R25832(210)</td><td><code>LET n1=s: LET s=ll: LET x$=&quot;ask&quot;+(&quot;s&quot; AND s&gt;l)+&quot; &quot;+FN w$(n1): GO SUB rp2: LET s=n1: LET iv=l: PAUSE ww: IF RND&lt;l/k3 OR (ll=l AND (s=la AND RND&gt;l/k8)) OR FN f(ll,s)-FN h(ll)/z&gt;z THEN LET la=s: GO SUB rp2-k5: LET m=k4: GO TO csa</code></td><td>The character asks another to act: "ask" or "asks" and the other character's name are printed (rp2). After a pause, the request is refused if a random test fails, if the player repeats a request to the same character, or if the difference between the two characters is too big. A refusal sets la, prints the refusal (rp2-5) and ends through csa with m=k4.</td></tr>
+<tr id="l215"><td>#R25975(215)</td><td><code>LET la=s: RETURN </code></td><td>The character that was asked is remembered in la.</td></tr>
+</table>
+<h3 id="s600">The commands l and r</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l600"><td>#R25987(600)</td><td><code>LET e=o: LET g=n: LET x1=FN x(g): FOR j=x1 TO l STEP -l: IF CODE g$(l,j) THEN NEXT j: LET e=l: RETURN </code></td><td>Lines #LINK(BasicListing#l600)(600)-#LINK(BasicListing#l630)(630) move a character one step left or right; "l" and "r" come here through lines #LINK(BasicListing#l5900)(5900) and #LINK(BasicListing#l5950)(5950).</td></tr>
+<tr id="l610"><td>#R26042(610)</td><td><code>LET x2=j-l: LET y=o: LET c$(g,l4)=CHR$ x2: GO TO gm</code></td><td>Sets the new position (j-1) in the character record and redraws the character with gm.</td></tr>
+<tr id="l620"><td>#R26077(620)</td><td><code>LET e=o: LET g=n: LET x1=FN x(g): FOR j=x1+z TO ww: IF CODE g$(l,j) THEN NEXT j: LET e=l: RETURN </code></td><td>Looks for a free place to the right of the character, failing with e=1 if there is none.</td></tr>
+<tr id="l630"><td>#R26132(630)</td><td><code>GO TO VAL &quot;610&quot;</code></td><td>Jumps to line #LINK(BasicListing#l610)(610).</td></tr>
+</table>
+<h3 id="s1055">The verb go</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1055"><td>#R26144(1055)</td><td><code>IF c AND NOT t THEN LET t=c: LET b=t: LET c=o</code></td><td>The verb "go" (code 101). Each verb is handled from line #LINK(BasicListing#l50)(50)*v-4000 (see the #LINK(BasicCommands)(commands page)).</td></tr>
+<tr id="l1057"><td>#R26169(1057)</td><td><code>IF FN o() OR t&gt;ln THEN GO TO ver</code></td><td>An extra part to the command, or a target above ln, gives the verb error.</td></tr>
+<tr id="l1060"><td>#R26189(1060)</td><td><code>LET c=t: LET b=o: IF t&lt;=lc THEN IF FN l(t)&lt;&gt;h THEN LET e=k6: GO TO de</code></td><td>If the target is a character, that character must be in the same location, or error 6 results.</td></tr>
+<tr id="l1062"><td>#R26228(1062)</td><td><code>IF c&gt;=CODE &quot;(&quot; AND c&lt;=CODE &quot;/&quot; THEN LET c=c+CODE &quot;0&quot;: LET t=c</code></td><td>Adds 48 to a target code in the range 40 to 47 (CODE "(" to CODE "/").</td></tr>
+<tr id="l1063"><td>#R26262(1063)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf, the request test (line #LINK(BasicListing#l200)(200): another character may refuse; the player never does), and returns if that failed.</td></tr>
+<tr id="l1065"><td>#R26275(1065)</td><td><code>IF t&lt;nn OR t&gt;nw THEN GO TO 1080</code></td><td>Directions are the codes nn to nw; anything else is handled from line #LINK(BasicListing#l1080)(1080).</td></tr>
+<tr id="l1067"><td>#R26302(1067)</td><td><code>LET dir=t: GO SUB cango: IF e THEN RETURN </code></td><td>Checks that the way is open (cango, line #LINK(BasicListing#l3860)(3860)).</td></tr>
+<tr id="l1070"><td>#R26325(1070)</td><td><code>GO SUB mnex: IF e THEN RETURN </code></td><td>Finds the next location (mnex).</td></tr>
+<tr id="l1077"><td>#R26340(1077)</td><td><code>GO SUB rep: IF s=l THEN LET ph=h: LET h=nx: GO SUB nloc: LET e=l: RETURN </code></td><td>Moves the player to the next location if the player is the one moving; otherwise the character departs.</td></tr>
+<tr id="l1078"><td>#R26379(1078)</td><td><code>LET e=l: GO TO dep</code></td><td>Another character departs towards the next location (dep).</td></tr>
+<tr id="l1080"><td>#R26393(1080)</td><td><code>LET x1=FN x(n): LET y=l: IF t&lt;=lc THEN LET x=FN x(t): GO TO 1086</code></td><td>Walking towards a character or an object rather than a direction.</td></tr>
+<tr id="l1082"><td>#R26439(1082)</td><td><code>GO SUB mfi: IF e THEN RETURN </code></td><td>Finds the nearest such object on the floor (mfi).</td></tr>
+<tr id="l1086"><td>#R26453(1086)</td><td><code>LET d1=x1&gt;x: LET d1=d1-NOT d1: LET x2=x+d1: LET p=CODE g$(l,x2+l): IF p=n OR NOT p THEN GO TO 1095</code></td><td>Works out the step to take and the free place beside the target.</td></tr>
+<tr id="l1087"><td>#R26521(1087)</td><td><code>LET w=x2+l</code></td><td>Starts the search for a free place just past the first step.</td></tr>
+<tr id="l1088"><td>#R26533(1088)</td><td><code>LET w=w+d1: IF w&lt;l OR w&gt;ww THEN LET d1=-d1: LET w=w+d1+d1</code></td><td>Moves one place further; at either end of the row the direction is reversed.</td></tr>
+<tr id="l1089"><td>#R26574(1089)</td><td><code>IF CODE g$(l,w) THEN GO TO VAL &quot;1088&quot;</code></td><td>Keeps going while a character stands in the place.</td></tr>
+<tr id="l1090"><td>#R26597(1090)</td><td><code>LET x2=w-l</code></td><td>The free place found becomes the destination x2.</td></tr>
+<tr id="l1095"><td>#R26609(1095)</td><td><code>LET y=o: GO SUB gm: LET x=x2: GO TO mo</code></td><td>Draws the move (gm) and updates the position.</td></tr>
+</table>
+<h3 id="s1102">The verb offer (buying from a character)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1102"><td>#R26632(1102)</td><td><code>IF s&gt;l THEN GO TO rp2-k5</code></td><td>Only the player may offer: any other character is sent to the reply routine.</td></tr>
+<tr id="l1103"><td>#R26649(1103)</td><td><code>IF b&lt;=lc AND c&gt;lc THEN LET t=c: LET c=b: LET b=t</code></td><td>Swaps the object and the recipient if they were typed in the other order.</td></tr>
+<tr id="l1104"><td>#R26679(1104)</td><td><code>IF im OR so THEN GO TO ver</code></td><td>An instrument or a source is not valid with "offer".</td></tr>
+<tr id="l1105"><td>#R26695(1105)</td><td><code>LET pt=b: IF NOT neg THEN GO TO VAL &quot;1120&quot;</code></td><td>The object typed is the offered item (pt). With no trade under way (neg=0), line #LINK(BasicListing#l1120)(1120) starts one.</td></tr>
+<tr id="l1107"><td>#R26720(1107)</td><td><code>IF NOT b THEN GO TO ver</code></td><td>Without an object the sentence is not understood.</td></tr>
+<tr id="l1109"><td>#R26733(1109)</td><td><code>IF c AND c&lt;&gt;ven THEN LET e=l: LET x$=&quot;You are dealing with &quot;+FN w$(ven)+&quot;, not &quot;+FN w$(c)+&quot;.&quot;: GO TO pr</code></td><td>When a trade is already under way, the player must keep dealing with the same character.</td></tr>
+<tr id="l1110"><td>#R26812(1110)</td><td><code>IF ex AND ex&lt;&gt;vt THEN LET e=l: LET x$=&quot;You are trying to buy &quot;+FN t$(vt)+&quot;, not &quot;+FN t$(ex)+&quot;.&quot;: GO TO pr</code></td><td>The player must also keep to the same item for the trade.</td></tr>
+<tr id="l1115"><td>#R26893(1115)</td><td><code>GO TO VAL &quot;1130&quot;</code></td><td>A trade is already under way: jump to the price test at line #LINK(BasicListing#l1130)(1130).</td></tr>
+<tr id="l1120"><td>#R26906(1120)</td><td><code>IF NOT c THEN GO TO ver</code></td><td>Starting a new trade needs a recipient.</td></tr>
+<tr id="l1121"><td>#R26919(1121)</td><td><code>IF NOT ex THEN GO TO VAL &quot;1750&quot;</code></td><td>Without an exchange item this is a plain gift, handled by the "give" code at line #LINK(BasicListing#l1752)(1750).</td></tr>
+<tr id="l1122"><td>#R26937(1122)</td><td><code>LET ven=c: LET vt=ex: IF vt=mt THEN LET e=l: LET x$=&quot;You can&&#35;x27;t buy money.&quot;: GO TO pr</code></td><td>Money cannot be bought.</td></tr>
+<tr id="l1126"><td>#R26998(1126)</td><td><code>IF ven&gt;lc OR vt&lt;=lc THEN LET x$=&quot;Don&&#35;x27;t be silly.&quot;: LET e=l: GO TO pr</code></td><td>Only objects can be bought, from characters.</td></tr>
+<tr id="l1127"><td>#R27047(1127)</td><td><code>IF FN l(ven)&lt;&gt;h THEN LET t=ven: LET e=k6: GO TO de</code></td><td>The seller must be in the same location.</td></tr>
+<tr id="l1128"><td>#R27079(1128)</td><td><code>IF NOT FN a(ven,vt) THEN LET n=ven: LET t=vt: LET e=k3: GO TO de</code></td><td>The seller must hold the item.</td></tr>
+<tr id="l1129"><td>#R27119(1129)</td><td><code>LET la=ven: LET f=FN f(l,ven): LET vtv=FN j(vt)*(l+f/ww): IF RND*f&gt;k9 THEN LET e=l: LET neg=o: LET x$=FN w$(ven)+&quot; refuses to sell.&quot;: GO TO pr</code></td><td>The price is the value of the item, raised by a factor that grows with f (see FN f). A random test can make the seller refuse, and a refusal is more likely when f is larger.</td></tr>
+<tr id="l1130"><td>#R27222(1130)</td><td><code>LET neg=l: LET ptv=o: IF pt THEN LET ptv=FN j(pt): IF pt=mt THEN LET ptv=ca</code></td><td>Works out the value of what the player offered, using the amount when money is offered.</td></tr>
+<tr id="l1131"><td>#R27271(1131)</td><td><code>IF NOT pt THEN LET x$=&quot;You must offer something.&quot;: LET e=l: GO TO pr</code></td><td>Nothing was offered.</td></tr>
+<tr id="l1132"><td>#R27321(1132)</td><td><code>IF ptv&lt;vtv THEN LET e=l: LET x$=FN w$(ven)+&quot; says: &quot;+FN t$(pt)+&quot; is not enough&quot;: GO TO np</code></td><td>The offer is lower than the price, so the seller says it is not enough.</td></tr>
+<tr id="l1135"><td>#R27391(1135)</td><td><code>LET x$=FN w$(ven)+&quot; accepts.&quot;: LET neg=o: GO SUB pr: GO SUB v0: LET s=l: LET b=pt: LET c=ven: LET ca=ptv: LET v=CODE &quot;s&quot;: GO SUB dov: IF e THEN RETURN </code></td><td>The offer is accepted: the offered item goes to the seller through verb 115 ("give").</td></tr>
+<tr id="l1140"><td>#R27479(1140)</td><td><code>LET v=CODE &quot;s&quot;: LET s=ven: LET b=vt: LET ca=vtv: LET c=l: GO SUB dov: IF e THEN LET ep=o: LET v=CODE &quot;s&quot;: LET s=ven: LET c=l: LET b=pt: LET ca=ptv: GO SUB dov: LET ep=l: RETURN </code></td><td>The bought item goes to the player; if that fails the first transfer is reversed.</td></tr>
+<tr id="l1145"><td>#R27578(1145)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s1201">The verbs get and take</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1201"><td>#R27584(1201)</td><td><code>LET v$=&quot;get&quot;: LET gr=gget</code></td><td>The verbs "get" and "take" share this code; the graphics routine is gget.</td></tr>
+<tr id="l1202"><td>#R27607(1202)</td><td><code>IF so AND so=ct THEN IF NOT op THEN LET e=l: LET x$=FN t$(ct)+&quot; is shut&quot;: GO TO np</code></td><td>A container that is shut cannot be reached.</td></tr>
+<tr id="l1203"><td>#R27658(1203)</td><td><code>IF so=ct THEN LET so=o</code></td><td>The container is no longer the source.</td></tr>
+<tr id="l1204"><td>#R27675(1204)</td><td><code>IF FN o() THEN GO TO ver</code></td><td>Wrong sentence structure gives the verb error.</td></tr>
+<tr id="l1205"><td>#R27690(1205)</td><td><code>IF t&lt;=lc THEN LET e=l7: GO TO de</code></td><td>A character cannot be picked up.</td></tr>
+<tr id="l1206"><td>#R27710(1206)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf and returns if that failed.</td></tr>
+<tr id="l1209"><td>#R27723(1209)</td><td><code>IF t=mt THEN GO TO VAL &quot;1231&quot;</code></td><td>Money is handled from line #LINK(BasicListing#l1231)(1231).</td></tr>
+<tr id="l1210"><td>#R27742(1210)</td><td><code>GO SUB mfi: IF e THEN RETURN </code></td><td>Finds the nearest such object (mfi).</td></tr>
+<tr id="l1212"><td>#R27756(1212)</td><td><code>LET n1=n: LET n=CODE g$(l,x+l): IF n AND n&lt;&gt;n1 THEN GO SUB VAL &quot;600&quot;: IF e THEN GO SUB VAL &quot;620&quot;</code></td><td>If another character stands on the object, the character is pushed aside.</td></tr>
+<tr id="l1213"><td>#R27807(1213)</td><td><code>LET n=n1: LET g=n: LET w=x: LET x1=FN x(n): LET d1=(x1&lt;w)-(x1&gt;w): LET x2=w-d1: IF d&gt;l AND CODE g$(l,x2+l) THEN LET x2=w</code></td><td>Works out where the player must stand to reach the object.</td></tr>
+<tr id="l1214"><td>#R27887(1214)</td><td><code>LET y=o: GO SUB gm: LET x=x2: GO SUB mo</code></td><td>Draws the walk to the object.</td></tr>
+<tr id="l1216"><td>#R27910(1216)</td><td><code>IF x=w THEN GO TO VAL &quot;1240&quot;</code></td><td>If the player is already at the object, goes to line #LINK(BasicListing#l1240)(1240).</td></tr>
+<tr id="l1220"><td>#R27928(1220)</td><td><code>IF (x&lt;w)&lt;&gt;d(n) THEN GO SUB gturn</code></td><td>Turns to face the object if needed.</td></tr>
+<tr id="l1222"><td>#R27951(1222)</td><td><code>LET x=w: IF in THEN LET x=con</code></td><td>When the object is in a container, the position is that of the container.</td></tr>
+<tr id="l1225"><td>#R27971(1225)</td><td><code>GO SUB mget: IF v$=&quot;get&quot; THEN GO SUB bput: IF e THEN GO SUB mput: LET e=l: RETURN </code></td><td>Takes the object off the floor (mget) and gives it to the player (bput), undoing the first step if that fails.</td></tr>
+<tr id="l1226"><td>#R28013(1226)</td><td><code>LET x=w: LET y=o: IF in THEN LET z$=g$(z,x+l): LET g=t: LET d=o: GO SUB gp</code></td><td>Redraws object t at x.</td></tr>
+<tr id="l1227"><td>#R28059(1227)</td><td><code>LET x=x2: LET g=n: GO SUB gr: IF in THEN LET g$(z,w+l)=z$</code></td><td>Carries out the graphics routine for the verb (gr).</td></tr>
+<tr id="l1228"><td>#R28096(1228)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+<tr id="l1231"><td>#R28102(1231)</td><td><code>LET m=ca: GO SUB moms: IF e THEN RETURN </code></td><td>Picks up money from the floor (moms) and adds it to the player (moba).</td></tr>
+<tr id="l1232"><td>#R28123(1232)</td><td><code>GO TO moba</code></td><td>Gives the money to the player (moba).</td></tr>
+<tr id="l1240"><td>#R28133(1240)</td><td><code>IF in THEN LET x=con</code></td><td>The player is already beside the object.</td></tr>
+<tr id="l1241"><td>#R28148(1241)</td><td><code>GO SUB mget: IF v$=&quot;get&quot; THEN GO SUB bput: IF e THEN GO SUB mput: LET e=l: RETURN </code></td><td>Takes the object off the floor and gives it to the player.</td></tr>
+<tr id="l1242"><td>#R28190(1242)</td><td><code>LET x=w: LET y=o: LET g=t: IF in THEN LET z$=g$(z,x+l): LET g=t: LET d=o: GO SUB gp</code></td><td>Redraws the player.</td></tr>
+<tr id="l1243"><td>#R28241(1243)</td><td><code>LET p=x+d(n)-NOT d(n): LET p=p+(p&lt;o)*ww: LET d=CODE g$(z,x+l,z): GO SUB gp: LET x$=CHR$ z+CHR$ g+CHR$ p+CHR$ o+CHR$ d: GO SUB gx</code></td><td>Builds the graphics command for the player and draws it.</td></tr>
+<tr id="l1244"><td>#R28318(1244)</td><td><code>IF in THEN LET g$(z,x+l)=z$</code></td><td>Restores the container contents.</td></tr>
+<tr id="l1247"><td>#R28340(1247)</td><td><code>IF v$=&quot;get&quot; THEN LET x$=CHR$ k7+CHR$ n+CHR$ t+CHR$ x+CHR$ o+CHR$ d: GO TO gx</code></td><td>The graphics command for picking up (command 7).</td></tr>
+<tr id="l1249"><td>#R28381(1249)</td><td><code>LET x$=CHR$ (k6-(v$=&quot;eat&quot;))+CHR$ n+CHR$ x+CHR$ o+CHR$ d: GO TO gx</code></td><td>The graphics command for eating (5) or drinking (6).</td></tr>
+</table>
+<h3 id="s1351">The verbs hit, attack and kill</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1351"><td>#R28422(1351)</td><td><code>IF NOT b OR so OR c OR ex THEN GO TO ver</code></td><td>The fight verbs "hit", "attack" and "kill" share this code: only a character can be the target.</td></tr>
+<tr id="l1352"><td>#R28443(1352)</td><td><code>IF b&gt;lc THEN GO TO ver</code></td><td>The target must be a character.</td></tr>
+<tr id="l1353"><td>#R28458(1353)</td><td><code>IF FN l(b)&lt;&gt;h THEN LET t=b: LET e=k6: GO TO de</code></td><td>The target must be in the same location.</td></tr>
+<tr id="l1354"><td>#R28486(1354)</td><td><code>IF im THEN IF NOT FN a(n,im) THEN LET t=im: LET e=k3: GO TO de</code></td><td>An instrument that the attacker does not hold gives error 3.</td></tr>
+<tr id="l1355"><td>#R28521(1355)</td><td><code>LET v=CODE &quot;j&quot;: GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf and returns if that failed.</td></tr>
+<tr id="l1356"><td>#R28542(1356)</td><td><code>IF ll=l THEN GO SUB rep: IF RND&lt;l/z THEN LET d=FN g(b)&lt;k8: LET d=d-NOT d: LET x=d*l6+CODE c$(s,l7): IF x AND x&lt;CODE &quot; COPY &quot; THEN LET c$(s,l7)=CHR$ x</code></td><td>When the attacker is the player (ll=1), the action is announced (rep prints the sentence, such as "You attack Loki."). Then, by a random chance, the high nibble of field 17 of the attacker's record moves by one: up if FN g(b) is below k8, and down otherwise.</td></tr>
+<tr id="l1360"><td>#R28625(1360)</td><td><code>LET a$=&quot;&quot;: GO SUB gap: IF NOT CODE c$(s) OR NOT CODE c$(b) OR p$(s)&gt;&quot;9&quot; OR p$(b)&gt;&quot;9&quot; THEN GO SUB VAL &quot;4600&quot;</code></td><td>Prepares the fight with gap, which puts the two fighters two places apart, facing each other. The attacker then steps next to the defender (line #LINK(BasicListing#l4610)(4600)) if either fighter has an empty weapon slot (a zero first byte in its c$ record) or a p$ record above "9" (Gore, Raven, Nidhog and Nasher). The step changes only the picture.</td></tr>
+<tr id="l1362"><td>#R28687(1362)</td><td><code>LET y$=&quot;(w&gt;o)*40+(w&gt;66)*40&quot;: LET w=im: LET sa=FN k(s)+VAL y$: LET w=CODE c$(b): LET sd=FN k(b)+VAL y$: LET x=b: LET y=o: IF sa&lt;sd THEN LET x=s</code></td><td>The attack strength sa and the defence strength sd are each the strength of the character, plus 40 if w is not 0, and another 40 if w is above 66. For the attacker, w is the instrument. For the defender, it is the first byte of its record.</td></tr>
+<tr id="l1363"><td>#R28782(1363)</td><td><code>IF CODE c$(x,z) THEN LET y=y+ww</code></td><td>The weaker side (x) gets y increased by ww when the second byte of its record is not 0.</td></tr>
+<tr id="l1364"><td>#R28804(1364)</td><td><code>IF CODE c$(x,k3) THEN LET y=y+ww+ww</code></td><td>It gets a further 2*ww when the third byte of its record is not 0.</td></tr>
+<tr id="l1365"><td>#R28830(1365)</td><td><code>IF NOT CODE c$(x) THEN GO TO VAL &quot;1368&quot;</code></td><td>A zero first byte skips the bonus.</td></tr>
+<tr id="l1366"><td>#R28852(1366)</td><td><code>IF x=s THEN LET sa=sa+y</code></td><td>The attacker adds the bonus to its attack strength.</td></tr>
+<tr id="l1367"><td>#R28870(1367)</td><td><code>IF x=b THEN LET sd=sd+y</code></td><td>The defender adds the bonus to its defending strength.</td></tr>
+<tr id="l1370"><td>#R28888(1370)</td><td><code>FOR r=l TO z+(RND&gt;l/z): LET n=s: GO SUB VAL &quot;1380&quot;: LET n=b: GO SUB VAL &quot;1380&quot;: NEXT r: LET w=s: LET d=b: IF sa&lt;sd THEN LET w=d: LET d=s</code></td><td>Draws one or two rounds of blows (line #LINK(BasicListing#l1380)(1380)) for each fighter, chosen at random. The winner is then w and the loser d.</td></tr>
+<tr id="l1372"><td>#R28965(1372)</td><td><code>LET m=ABS (sa-sd): IF m&lt;z0 THEN LET m=ww: LET n=w: GO SUB css: LET n=d: GO SUB css: LET x$=&quot;The fight is drawn.&quot;: LET s=n: GO SUB pr: GO SUB gturn: GO SUB VAL &quot;4600&quot;: GO SUB VAL &quot;4600&quot;: LET e=l: RETURN </code></td><td>If sa and sd differ by less than z0, the fight is drawn: both lose ww strength and "The fight is drawn." is printed.</td></tr>
+<tr id="l1374"><td>#R29080(1374)</td><td><code>IF d&gt;l AND m&lt;ww+ww THEN LET n=w: LET m=ww: GO SUB css: LET n=d: LET m=ww+ww: GO SUB css: LET x$=FN v$(w,&quot;defeat&quot;)+&quot; &quot;+FN w$(d): GO SUB np: LET e=l: GO TO VAL &quot;4110&quot;</code></td><td>When the loser is not the player and the difference is small, the winner loses ww and the loser loses twice ww. The message says that the winner defeats the loser, and the loser is sent away (line #LINK(BasicListing#l4110)(4110)).</td></tr>
+<tr id="l1376"><td>#R29181(1376)</td><td><code>LET m=ww: LET n=w: GO SUB css: LET n=d: LET x$=FN v$(w,&quot;kill&quot;)+&quot; &quot;+FN w$(d): GO SUB np: LET e=l: GO TO VAL &quot;5615&quot;</code></td><td>Otherwise the winner loses ww, the message says that the winner kills the loser, and the loser dies (line #LINK(BasicListing#l5615)(5615)).</td></tr>
+<tr id="l1380"><td>#R29253(1380)</td><td><code>LET x=FN x(n): LET g=n: LET x$=CHR$ l1+CHR$ g+CHR$ FN r(k3)+CHR$ x: GO SUB gx: LET y$=CHR$ z+CHR$ n+CHR$ x+CHR$ o+CHR$ d(n): LET x$=y$: GO SUB gx: LET x1=x: LET x=x+d(n)-NOT d(n): LET y$(k3)=CHR$ x: LET x$=y$: GO SUB gx: GO SUB garmd: BEEP .01,o: GO SUB garmo: LET x$=y$: GO SUB gx: LET x=x1: LET y$(k3)=CHR$ x: LET x$=y$: GO SUB gx</code></td><td>Draws one blow of the fight with graphics command 11.</td></tr>
+<tr id="l1390"><td>#R29440(1390)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s1402">The verb drop</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1402"><td>#R29446(1402)</td><td><code>IF FN o() THEN GO TO ver</code></td><td>Verb "drop": the sentence must have only an object.</td></tr>
+<tr id="l1403"><td>#R29461(1403)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf and returns if that failed.</td></tr>
+<tr id="l1405"><td>#R29474(1405)</td><td><code>IF t=mt THEN GO TO VAL &quot;1430&quot;</code></td><td>Money is handled from line #LINK(BasicListing#l1430)(1430).</td></tr>
+<tr id="l1410"><td>#R29493(1410)</td><td><code>GO SUB bget: IF e THEN RETURN </code></td><td>Takes the object from the character (bget).</td></tr>
+<tr id="l1411"><td>#R29508(1411)</td><td><code>LET y=o</code></td><td>The y position is the ground.</td></tr>
+<tr id="l1412"><td>#R29517(1412)</td><td><code>LET d1=d(n)-NOT d(n): LET w=FN x(n)+d1: IF w&lt;l OR w&gt;ww-z THEN GO SUB gturn: GO TO VAL &quot;1412&quot;</code></td><td>Works out the place in front of the character. A place too near the edge makes the character turn (gturn) and try again.</td></tr>
+<tr id="l1413"><td>#R29576(1413)</td><td><code>IF NOT CODE g$(z,w+l) THEN GO TO VAL &quot;1418&quot;</code></td><td>If that place holds no object, it is used (line #LINK(BasicListing#l1418)(1418)).</td></tr>
+<tr id="l1414"><td>#R29602(1414)</td><td><code>LET w=w+l</code></td><td>Otherwise the search moves along the floor.</td></tr>
+<tr id="l1415"><td>#R29613(1415)</td><td><code>LET w=w+d1: IF w&lt;l OR w&gt;ww THEN LET d1=-d1: LET w=w+d1+d1</code></td><td>Moves along the floor, bouncing off the ends.</td></tr>
+<tr id="l1416"><td>#R29654(1416)</td><td><code>IF CODE g$(z,w) OR CODE g$(l,w-d1) THEN GO TO VAL &quot;1415&quot;</code></td><td>Skips places that already hold an object or a character.</td></tr>
+<tr id="l1417"><td>#R29689(1417)</td><td><code>LET w=w-l: LET x1=FN x(n): LET x2=w-d1: GO SUB gm: LET x=x2: GO SUB mo</code></td><td>Walks the character to the place beside the free one.</td></tr>
+<tr id="l1418"><td>#R29733(1418)</td><td><code>LET x=FN x(n): LET d=d(n): GO SUB gdrop: LET x=w: GO TO mput</code></td><td>Draws the drop (gdrop) and places the object on the floor (mput).</td></tr>
+<tr id="l1430"><td>#R29772(1430)</td><td><code>LET m=ca: GO SUB mobs: IF e THEN RETURN </code></td><td>Puts money on the floor (mobs takes it from the character).</td></tr>
+<tr id="l1435"><td>#R29793(1435)</td><td><code>GO TO moma</code></td><td>Adds the money to the floor (moma).</td></tr>
+</table>
+<h3 id="s1452">The verb throw</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1452"><td>#R29803(1452)</td><td><code>GO SUB VAL &quot;1455&quot;: IF NOT e AND c&lt;=lc THEN LET v=CODE &quot;j&quot;: LET b=s: LET s=c: LET c=o: LET im=CODE c$(s): GO SUB rep: GO TO VAL &quot;1350&quot;</code></td><td>Verb "throw": runs the throw (line #LINK(BasicListing#l1455)(1455)). If it hit a character, that character hits back. It becomes the attacker, the thrower becomes the target, and the fight starts at line #LINK(BasicListing#l1351)(1350).</td></tr>
+<tr id="l1454"><td>#R29873(1454)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+<tr id="l1455"><td>#R29879(1455)</td><td><code>IF NOT b OR NOT c OR im OR so OR ex OR c=mt OR b=mt THEN GO TO ver</code></td><td>The sentence needs an object and a target, and no extras.</td></tr>
+<tr id="l1460"><td>#R29914(1460)</td><td><code>GO SUB bget: IF e THEN RETURN </code></td><td>Takes the object from the thrower.</td></tr>
+<tr id="l1462"><td>#R29929(1462)</td><td><code>IF c&lt;=lc THEN IF FN l(c)&lt;&gt;h THEN GO SUB bput: LET e=k6: LET t=c: GO TO de</code></td><td>The target character must be present.</td></tr>
+<tr id="l1463"><td>#R29969(1463)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1464"><td>#R29982(1464)</td><td><code>IF c&lt;=lc THEN LET x=FN x(c)</code></td><td>The target position.</td></tr>
+<tr id="l1465"><td>#R30001(1465)</td><td><code>IF c&gt;lc THEN LET t=c: GO SUB mfi: IF e THEN RETURN </code></td><td>An object target is found on the floor.</td></tr>
+<tr id="l1471"><td>#R30026(1471)</td><td><code>LET x1=FN x(n): LET x2=x: IF (x1&lt;x2)&lt;&gt;d(n) THEN GO SUB gturn</code></td><td>Turns the thrower to face the target.</td></tr>
+<tr id="l1472"><td>#R30067(1472)</td><td><code>LET m=VAL &quot;(b=67 OR b=69)*10+(b=63 OR b=64)*20+(b=66)*30+(b=87)*40&quot;: IF NOT m THEN LET m=z</code></td><td>The damage depends on the object thrown (axes, swords, lightning and fireballs have different values).</td></tr>
+<tr id="l1473"><td>#R30136(1473)</td><td><code>IF c&lt;=lc THEN LET n=c: GO SUB css</code></td><td>A character target loses strength (css).</td></tr>
+<tr id="l1475"><td>#R30156(1475)</td><td><code>IF b=CODE &quot;B&quot; OR b=CODE &quot;W&quot; THEN LET w=b=CODE &quot;B&quot;: GO TO gfire</code></td><td>Lightning (B) and fireball (W) go to the fire routine.</td></tr>
+<tr id="l1482"><td>#R30192(1482)</td><td><code>IF ABS (x2-x1)&lt;z THEN LET x$=FN i$(s)+&quot; too close to throw &quot;+FN t$(b): LET e=l: GO TO np</code></td><td>A target that is too close cannot be thrown at.</td></tr>
+<tr id="l1484"><td>#R30258(1484)</td><td><code>LET x=x1: LET d=(x&lt;x2)-(x&gt;x2): LET x1=x1+d: LET d=d&gt;o: LET y=l: LET t=b: GO SUB gdrop: LET g=t: IF NOT CODE g$(z,x2+l) THEN GO SUB gm: BEEP l/l0,-l0: LET x=x2: GO SUB gp: LET y=o: GO SUB gp: GO TO mput</code></td><td>The object flies and lands (gdrop).</td></tr>
+<tr id="l1486"><td>#R30376(1486)</td><td><code>LET a=d-NOT d: LET w=x2+l</code></td><td>Looks along the floor for a place for the object to land.</td></tr>
+<tr id="l1487"><td>#R30396(1487)</td><td><code>LET w=w+a: IF w&gt;ww OR NOT w THEN LET a=-a-SGN a: GO TO VAL &quot;1487&quot;</code></td><td>Moves along, bouncing off the ends.</td></tr>
+<tr id="l1488"><td>#R30434(1488)</td><td><code>IF CODE g$(z,w) THEN LET a=-a-SGN a: GO TO VAL &quot;1487&quot;</code></td><td>Skips places that are already occupied.</td></tr>
+<tr id="l1495"><td>#R30466(1495)</td><td><code>LET w=w-l: LET d=x2&lt;w: LET z$=g$(z,x2+l): GO SUB gm: BEEP l/l0,-l0: LET x1=x2: LET x2=w: GO SUB gm: LET g$(z,x1+l)=z$: LET x=x2: GO SUB gp: LET y=o: GO SUB gp: GO TO mput</code></td><td>Moves the thrown object to the free place with gm and a beep, redraws it and puts it on the floor (mput).</td></tr>
+</table>
+<h3 id="s1505">The verb jump</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1505"><td>#R30571(1505)</td><td><code>IF FN z() THEN GO TO ver</code></td><td>Verb "jump": the sentence must have no other parts.</td></tr>
+<tr id="l1510"><td>#R30586(1510)</td><td><code>LET t=CODE &quot;U&quot;: IF NOT FN a(n,t) THEN LET e=k3: GO TO de</code></td><td>The character must hold the object with code U.</td></tr>
+<tr id="l1512"><td>#R30618(1512)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1515"><td>#R30631(1515)</td><td><code>IF NOT wh THEN LET e=l: LET x$=&quot;There is no ringway here.&quot;: GO TO pr</code></td><td>There must be a ringway in this location.</td></tr>
+<tr id="l1520"><td>#R30681(1520)</td><td><code>LET nx=wh: GO TO VAL &quot;1077&quot;</code></td><td>Moves through the ringway like a normal move (line #LINK(BasicListing#l1077)(1077)).</td></tr>
+</table>
+<h3 id="s1605">The verb put</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1605"><td>#R30701(1605)</td><td><code>IF NOT b OR NOT c OR im OR so OR ex THEN GO TO ver</code></td><td>Verb "put": needs an object and a container, and no extras.</td></tr>
+<tr id="l1610"><td>#R30726(1610)</td><td><code>IF c&lt;&gt;CODE &quot;D&quot; AND c&lt;&gt;CODE &quot;I&quot; THEN LET e=k5: GO TO de</code></td><td>The container must have one of the two container codes (68 and 73).</td></tr>
+<tr id="l1612"><td>#R30755(1612)</td><td><code>IF b&lt;=lc OR b=mt THEN LET e=l7: GO TO de</code></td><td>Characters and money cannot be put in a container.</td></tr>
+<tr id="l1613"><td>#R30780(1613)</td><td><code>IF ct AND NOT op THEN LET x$=FN t$(c)+&quot; is shut&quot;: LET e=l: GO TO np</code></td><td>A shut container cannot be used.</td></tr>
+<tr id="l1615"><td>#R30823(1615)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1616"><td>#R30836(1616)</td><td><code>IF NOT FN a(n,b) THEN LET e=k3: GO TO de</code></td><td>The character must hold the object.</td></tr>
+<tr id="l1617"><td>#R30860(1617)</td><td><code>LET t=c: GO SUB VAL &quot;1080&quot;: IF e THEN RETURN </code></td><td>Walks to the container.</td></tr>
+<tr id="l1620"><td>#R30883(1620)</td><td><code>LET t=b: LET x=con: GO SUB mput: IF e THEN RETURN </code></td><td>Puts the object in the container.</td></tr>
+<tr id="l1625"><td>#R30910(1625)</td><td><code>GO SUB bget: LET x$=CHR$ k8+CHR$ n+CHR$ t+CHR$ FN x(n)+CHR$ o+CHR$ d(n): GO SUB gx: LET x$=CHR$ z+CHR$ t+CHR$ (FN x(n)+d(n)-NOT d(n))+CHR$ o+CHR$ d(n): GO TO gx</code></td><td>Takes the object off the character and draws the action.</td></tr>
+</table>
+<h3 id="s1705">The verb drink</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1705"><td>#R30997(1705)</td><td><code>LET x=CODE &quot;F&quot;: IF NOT t THEN LET t=x: LET b=t</code></td><td>Verb "drink": the object defaults to wine (F).</td></tr>
+<tr id="l1707"><td>#R31023(1707)</td><td><code>IF t&lt;&gt;x THEN LET e=l7: GO TO de</code></td><td>Only wine can be drunk.</td></tr>
+<tr id="l1708"><td>#R31042(1708)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1710"><td>#R31055(1710)</td><td><code>IF FN a(n,t) THEN GO SUB bget: LET x=FN x(n): GO TO gdrink</code></td><td>If the character has the wine, it is drunk (gdrink).</td></tr>
+<tr id="l1715"><td>#R31091(1715)</td><td><code>LET gr=gdrinkp: LET v$=&quot;drink&quot;: GO TO VAL &quot;1202&quot;</code></td><td>Otherwise it is fetched from a container first.</td></tr>
+</table>
+<h3 id="s1752">The verb give</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1752"><td>#R31128(1752)</td><td><code>IF t&lt;=lc AND c&gt;lc THEN LET t=c: LET c=b: LET b=t</code></td><td>Verb "give": the object and the recipient may be typed in either order.</td></tr>
+<tr id="l1755"><td>#R31158(1755)</td><td><code>IF NOT b OR NOT c OR b&lt;=lc OR c&gt;lc OR im OR so OR ex THEN GO TO ver</code></td><td>Needs an object and a character as recipient.</td></tr>
+<tr id="l1757"><td>#R31193(1757)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1760"><td>#R31206(1760)</td><td><code>IF t&lt;&gt;mt THEN IF NOT FN a(n,t) THEN LET e=k3: GO TO de</code></td><td>The giver must hold the object, unless it is money.</td></tr>
+<tr id="l1765"><td>#R31236(1765)</td><td><code>IF FN l(c)&lt;&gt;h THEN LET t=c: LET e=k6: GO TO de</code></td><td>The recipient must be present.</td></tr>
+<tr id="l1770"><td>#R31264(1770)</td><td><code>LET b2=b: LET b=c: GO SUB gap: LET b=b2</code></td><td>Calls gap with the recipient as the object (b is kept in b2 meanwhile).</td></tr>
+<tr id="l1786"><td>#R31290(1786)</td><td><code>LET s2=s: LET c2=c: LET c=o: LET v=CODE &quot;l&quot;: GO SUB dov: IF e THEN RETURN </code></td><td>The giver drops the object.</td></tr>
+<tr id="l1790"><td>#R31329(1790)</td><td><code>LET s=c2: LET c=o: LET v=CODE &quot;h&quot;: GO SUB dov: IF e THEN LET e2=ep: LET ep=o: LET s=s2: GO SUB dov: LET ep=e2</code></td><td>The recipient takes it; if that fails, the giver takes it back.</td></tr>
+<tr id="l1795"><td>#R31391(1795)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s1805">The verb buy</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1805"><td>#R31397(1805)</td><td><code>IF s&gt;l THEN GO TO VAL &quot;1820&quot;</code></td><td>When the buyer is not the player, jump to line #LINK(BasicListing#l1820)(1820).</td></tr>
+<tr id="l1807"><td>#R31415(1807)</td><td><code>IF im OR c OR NOT b OR NOT so THEN GO TO ver</code></td><td>The player needs an object and a seller; anything else gives the verb error.</td></tr>
+<tr id="l1810"><td>#R31437(1810)</td><td><code>LET vt=b: LET pt=ex: LET ven=so: GO TO VAL &quot;1125&quot;</code></td><td>Sets up the trade (item, payment, seller) and joins the trade code at line #LINK(BasicListing#l1126)(1125).</td></tr>
+<tr id="l1820"><td>#R31471(1820)</td><td><code>IF so=me OR NOT so THEN LET so=l</code></td><td>A character that buys defaults to the player as the seller (so=1).</td></tr>
+<tr id="l1824"><td>#R31492(1824)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1825"><td>#R31505(1825)</td><td><code>IF so&gt;l THEN GO TO rp2-k5</code></td><td>Any seller other than the player goes to the reply routine.</td></tr>
+<tr id="l1827"><td>#R31523(1827)</td><td><code>IF FN l(s)&lt;&gt;h THEN LET n=s: LET e=k6: GO TO de</code></td><td>The buyer must be present.</td></tr>
+<tr id="l1828"><td>#R31551(1828)</td><td><code>IF NOT FN a(l,t) THEN LET n=l: LET e=k3: GO TO de</code></td><td>The player must hold the item.</td></tr>
+<tr id="l1829"><td>#R31580(1829)</td><td><code>LET ven=s: LET vt=mt: LET pt=b: LET ptv=o</code></td><td>Sets up the trade the other way round: the character pays money (vt=mt) for the item (pt=b).</td></tr>
+<tr id="l1830"><td>#R31611(1830)</td><td><code>LET f=FN f(l,ven): LET vtv=INT (FN j(pt)*(l-f/ww)): GO TO VAL &quot;1135&quot;</code></td><td>The price is the value of the item, reduced by a factor that grows with f.</td></tr>
+</table>
+<h3 id="s1856">The verb sell</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1856"><td>#R31661(1856)</td><td><code>IF b&lt;=lc AND c&gt;lc THEN LET b=c: LET c=t: LET t=b</code></td><td>Verb "sell": the object and the buyer may be typed in either order.</td></tr>
+<tr id="l1858"><td>#R31691(1858)</td><td><code>IF s=c OR b&lt;=lc OR c&gt;lc OR (ex AND ex&lt;=lc) OR im OR so THEN GO TO ver</code></td><td>Checks the parts of the sentence.</td></tr>
+<tr id="l1860"><td>#R31732(1860)</td><td><code>IF s=l THEN LET s=c: LET c=o: LET v=CODE &quot;t&quot;: LET so=l: GO TO VAL &quot;1820&quot;</code></td><td>When the player sells, the command becomes a purchase by the buyer, with the player as the seller (line #LINK(BasicListing#l1820)(1820)).</td></tr>
+<tr id="l1865"><td>#R31774(1865)</td><td><code>IF c AND c&lt;&gt;l THEN GO TO ver</code></td><td>Only the player may be the seller.</td></tr>
+<tr id="l1867"><td>#R31790(1867)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1870"><td>#R31803(1870)</td><td><code>LET vt=b: LET pt=ex: LET ven=s: GO TO VAL &quot;1125&quot;</code></td><td>Sets up the trade.</td></tr>
+</table>
+<h3 id="s1905">The verb eat</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1905"><td>#R31836(1905)</td><td><code>LET x=CODE &quot;£&quot;: IF NOT t THEN LET t=x: LET b=t</code></td><td>Verb "eat": the object defaults to food (the pound sign).</td></tr>
+<tr id="l1907"><td>#R31862(1907)</td><td><code>IF t&lt;&gt;x THEN LET e=l7: GO TO de</code></td><td>Only food can be eaten.</td></tr>
+<tr id="l1908"><td>#R31881(1908)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1910"><td>#R31894(1910)</td><td><code>IF FN a(n,t) THEN GO SUB bget: LET x=FN x(n): GO TO geat</code></td><td>If the character has the food, it is eaten (geat).</td></tr>
+<tr id="l1915"><td>#R31928(1915)</td><td><code>LET iv=l: LET gr=geatp: LET v$=&quot;eat&quot;: GO TO VAL &quot;1202&quot;</code></td><td>Otherwise it is fetched from a container first.</td></tr>
+<tr id="l1920"><td>#R31967(1920)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s1955">The verb open</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l1955"><td>#R31973(1955)</td><td><code>LET im=CODE &quot;P&quot;: IF NOT FN a(n,im) THEN LET t=im: LET e=k3: GO TO de</code></td><td>Verb "open": the instrument is the object P, which the character must hold.</td></tr>
+<tr id="l1960"><td>#R32013(1960)</td><td><code>LET im=o: IF FN o() THEN GO TO ver</code></td><td>The instrument is cleared before the sentence is checked.</td></tr>
+<tr id="l1965"><td>#R32034(1965)</td><td><code>IF b&lt;&gt;CODE &quot;D&quot; AND b&lt;&gt;CODE &quot;I&quot; THEN LET e=l7: GO TO de</code></td><td>Only an object with one of the two container codes (68 and 73) can be opened.</td></tr>
+<tr id="l1966"><td>#R32063(1966)</td><td><code>IF ct&lt;&gt;b THEN LET e=k6: GO TO de</code></td><td>It must be the container of this location.</td></tr>
+<tr id="l1967"><td>#R32083(1967)</td><td><code>IF op THEN LET x$=FN t$(b)+&quot; is already open&quot;: LET e=l: GO TO np</code></td><td>It must not be open already.</td></tr>
+<tr id="l1968"><td>#R32130(1968)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l1969"><td>#R32143(1969)</td><td><code>IF VAL &quot;(35-sp)*6&quot;&gt;FN k(n) THEN LET x$=FN i$(n)+&quot; not strong enough to open &quot;+FN t$(b): LET e=l: GO TO np</code></td><td>The strength of the character must be at least (35-sp)*6 to open it; otherwise the message says it is not strong enough.</td></tr>
+<tr id="l1970"><td>#R32224(1970)</td><td><code>LET op=l: GO SUB VAL &quot;1080&quot;</code></td><td>Marks the container as open and finds it.</td></tr>
+<tr id="l1980"><td>#R32243(1980)</td><td><code>LET x$=VAL$ &quot;CHR$ 18+CHR$ ((5+(ct=68)*3+op)*16+INT (cx/z))&quot;: GO SUB gx: LET x$=VAL$ &quot;CHR$ 18+CHR$ ((5+(ct=68)*3+NOT op)*16+INT (cx/z))&quot;: BEEP VAL &quot;.05&quot;,-l5: GO TO gx</code></td><td>Draws the container open or shut with graphics command 18 and plays a short beep.</td></tr>
+</table>
+<h3 id="s2002">The verb summon</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l2002"><td>#R32352(2002)</td><td><code>LET e=l: IF FN o() OR b&gt;lc THEN GO TO ver</code></td><td>Verb "summon": needs a character as the object, and nothing else.</td></tr>
+<tr id="l2004"><td>#R32377(2004)</td><td><code>IF s&gt;l THEN GO TO rp2-k5</code></td><td>Only the player may summon.</td></tr>
+<tr id="l2005"><td>#R32394(2005)</td><td><code>IF a$=&quot;&quot; OR LEN a$&gt;k6 THEN LET x$=&quot;Sorry..&quot;: GO TO np</code></td><td>The message "Sorry.." is printed if no character other than the player is present (a$ is empty) or if more than k6 are.</td></tr>
+<tr id="l2010"><td>#R32430(2010)</td><td><code>GO SUB rep: IF FN l(b)&lt;&gt;h THEN LET n=b: GO TO arr</code></td><td>Builds the reply "You summon X." (rep, line #LINK(BasicListing#l5050)(5050)). There is no request test, so the call is never refused. The summoned character arrives if it is elsewhere.</td></tr>
+<tr id="l2015"><td>#R32458(2015)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s2102">The verbs close and shut</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l2102"><td>#R32464(2102)</td><td><code>IF im AND im&lt;&gt;CODE &quot;P&quot; THEN GO TO ver</code></td><td>Verbs "close" and "shut": only the instrument P is allowed.</td></tr>
+<tr id="l2105"><td>#R32485(2105)</td><td><code>LET im=o: IF FN o() THEN GO TO ver</code></td><td>The instrument is cleared before the sentence is checked.</td></tr>
+<tr id="l2115"><td>#R32506(2115)</td><td><code>IF b&lt;&gt;CODE &quot;D&quot; AND b&lt;&gt;CODE &quot;I&quot; THEN LET e=l7: GO TO de</code></td><td>Only an object with one of the two container codes (68 and 73) can be shut.</td></tr>
+<tr id="l2116"><td>#R32535(2116)</td><td><code>IF ct&lt;&gt;b THEN LET e=k6: GO TO de</code></td><td>It must be the container of this location.</td></tr>
+<tr id="l2117"><td>#R32555(2117)</td><td><code>IF NOT op THEN LET x$=FN t$(b)+&quot; is already shut&quot;: LET e=l: GO TO np</code></td><td>It must not be shut already.</td></tr>
+<tr id="l2118"><td>#R32603(2118)</td><td><code>GO SUB rf: IF e THEN RETURN </code></td><td>Calls rf.</td></tr>
+<tr id="l2120"><td>#R32616(2120)</td><td><code>LET op=o: GO SUB VAL &quot;1080&quot;: GO TO VAL &quot;1980&quot;</code></td><td>Marks the container as shut and redraws it.</td></tr>
+<tr id="l2125"><td>#R32644(2125)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s2150">The verbs unlock and lock</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l2150"><td>#R32650(2150)</td><td><code>GO TO VAL &quot;1950&quot;</code></td><td>Verb "unlock": handled by the "open" code.</td></tr>
+<tr id="l2200"><td>#R32663(2200)</td><td><code>GO TO VAL &quot;2100&quot;</code></td><td>Verb "lock": handled by the "shut" code.</td></tr>
+</table>
+<h3 id="s2900">A sentence that makes no sense</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l2900"><td>#R32676(2900)</td><td><code>LET e=l: LET x$=&quot;This doesn&&#35;x27;t make sense:-&quot;: GO SUB pr: GO TO rep</code></td><td>The reply to a sentence that the verb handler cannot use (ver).</td></tr>
+</table>
+<h3 id="s3110">Objects carried by a character (bput and bget)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l3110"><td>#R32726(3110)</td><td><code>LET e=o: IF NOT FN w(t) OR FN w(t)+FN w(n)&gt;FN k(n) THEN LET e=l: GO TO de</code></td><td>bput: character n takes object t, if it can carry the weight and has a free hand or slot.</td></tr>
+<tr id="l3112"><td>#R32770(3112)</td><td><code>LET j=VAL &quot;(t=63 OR t=64 OR t=67 OR t=69)+(2 AND (t=65 OR t=72))+(3 AND (t=82 OR t=83))&quot;: IF NOT j THEN GO TO VAL &quot;3120&quot;</code></td><td>Works out which carrying slot the object needs: 1 for a weapon (codes 63, 64, 67 and 69), 2 for a shield (65 and 72), 3 for a helmet (82 and 83). Other objects get 0 and are placed in line #LINK(BasicListing#l3120)(3120).</td></tr>
+<tr id="l3114"><td>#R32847(3114)</td><td><code>IF NOT CODE c$(n,j) THEN GO TO VAL &quot;3130&quot;</code></td><td>A free slot of that kind lets the object be taken (line #LINK(BasicListing#l3130)(3130)).</td></tr>
+<tr id="l3116"><td>#R32871(3116)</td><td><code>LET e=k7: GO TO de</code></td><td>Error 7: the character already has a weapon, shield or helmet.</td></tr>
+<tr id="l3120"><td>#R32885(3120)</td><td><code>FOR j=k4 TO bs: IF CODE c$(n,j) THEN NEXT j: LET e=z: GO TO de</code></td><td>Looks for a free ordinary slot (4 upwards); if there is none, error 2 (no room to carry).</td></tr>
+<tr id="l3130"><td>#R32920(3130)</td><td><code>LET c$(n,j)=CHR$ t: LET p$(n,z)=CHR$ (FN w(n)+FN w(t))</code></td><td>Stores the object in the slot and adds its weight to the weight of the character.</td></tr>
+<tr id="l3135"><td>#R32960(3135)</td><td><code>RETURN </code></td><td>End of bput.</td></tr>
+<tr id="l3152"><td>#R32966(3152)</td><td><code>LET e=o: LET j=VAL &quot;(t=63 OR t=64 OR t=67 OR t=69)+(2 AND (t=65 OR t=72))+(3 AND (t=82 OR t=83))&quot;: IF NOT j THEN GO TO VAL &quot;3160&quot;</code></td><td>bget: character n gives up object t.</td></tr>
+<tr id="l3154"><td>#R33048(3154)</td><td><code>IF CODE c$(n,j)=t THEN GO TO VAL &quot;3170&quot;</code></td><td>If the slot already holds the object, it is released at line #LINK(BasicListing#l3170)(3170).</td></tr>
+<tr id="l3156"><td>#R33073(3156)</td><td><code>LET e=k3: GO TO de</code></td><td>Otherwise error 3: the character has no such object.</td></tr>
+<tr id="l3160"><td>#R33087(3160)</td><td><code>FOR j=k4 TO bs: IF CODE c$(n,j)&lt;&gt;t THEN NEXT j: LET e=k3: GO TO de</code></td><td>Searches the ordinary slots for the object; error 3 if it is not found.</td></tr>
+<tr id="l3170"><td>#R33125(3170)</td><td><code>LET c$(n,j)=CHR$ o: LET p$(n,z)=CHR$ (FN w(n)-FN w(t))</code></td><td>Empties the slot and subtracts the weight of the object.</td></tr>
+<tr id="l3175"><td>#R33165(3175)</td><td><code>RETURN </code></td><td>End of bget.</td></tr>
+</table>
+<h3 id="s3210">Objects on the floor (mput, mget and mfi)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l3210"><td>#R33171(3210)</td><td><code>LET e=o: FOR j=k6 TO l6 STEP z: IF CODE m$(h,j) THEN NEXT j: LET y=x: GO TO VAL &quot;5300&quot;</code></td><td>mput: object t is put on the floor at position x. If the location already has six objects, line #LINK(BasicListing#l5300)(5300) sends Klepto.</td></tr>
+<tr id="l3220"><td>#R33218(3220)</td><td><code>LET m$(h,j TO j+l)=CHR$ t+CHR$ x: RETURN </code></td><td>Stores the object code and its position in the floor slot j.</td></tr>
+<tr id="l3260"><td>#R33243(3260)</td><td><code>LET e=o: LET x$=CHR$ t+CHR$ x: FOR j=k6 TO l6 STEP z: IF m$(h,j TO j+l)&lt;&gt;x$ THEN NEXT j: LET e=k6: GO TO de</code></td><td>mget: object t is taken from the floor.</td></tr>
+<tr id="l3280"><td>#R33302(3280)</td><td><code>LET m$(h,j TO j+l)=CHR$ o+CHR$ o: RETURN </code></td><td>Clears the floor slot j.</td></tr>
+<tr id="l3287"><td>#R33327(3287)</td><td><code>LET e=o: LET in=o: LET x=-l: LET d=ww: LET w=FN x(n): FOR j=k6 TO l6 STEP z: IF CODE m$(h,j)&lt;&gt;t THEN GO TO VAL &quot;3295&quot;</code></td><td>mfi: find the nearest object t on the floor.</td></tr>
+<tr id="l3288"><td>#R33395(3288)</td><td><code>LET y=CODE m$(h,j+l): IF y=con AND op THEN LET y=cx: IF ABS (w-y)&lt;d THEN LET in=l</code></td><td>The position of floor slot j. An object inside the open container (position con) counts as being at the container, and the flag in is set when such an object is the nearest so far.</td></tr>
+<tr id="l3290"><td>#R33445(3290)</td><td><code>IF ABS (w-y)&lt;d THEN LET x=y: LET d=ABS (w-y)</code></td><td>Keeps the nearest object found so far.</td></tr>
+<tr id="l3295"><td>#R33474(3295)</td><td><code>NEXT j: IF x&lt;o THEN LET e=k6: GO TO de</code></td><td>Error 6 if no such object is on the floor.</td></tr>
+<tr id="l3296"><td>#R33496(3296)</td><td><code>RETURN </code></td><td>End of mfi.</td></tr>
+</table>
+<h3 id="s3320">Listing what a character carries (blist)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l3320"><td>#R33502(3320)</td><td><code>LET y=o: LET x$=FN h$(n)+&quot; &quot;: IF n=l THEN LET x$(l)=&quot;Y&quot;</code></td><td>blist: list what a character carries ("list").</td></tr>
+<tr id="l3321"><td>#R33542(3321)</td><td><code>FOR j=l TO bs: LET x=CODE c$(n,j): IF NOT x THEN GO TO VAL &quot;3330&quot;</code></td><td>Adds the name of each carried object to the list, starting a new text line when the text is longer than ln.</td></tr>
+<tr id="l3322"><td>#R33579(3322)</td><td><code>LET y=l: LET x$=x$+FN b$(x)+&quot;, &quot;: IF LEN x$&gt;ln THEN GO SUB pr: LET x$=&quot;&quot;</code></td><td>Adds the name and a comma. When the text is longer than ln, it is printed and a new line is started.</td></tr>
+<tr id="l3330"><td>#R33626(3330)</td><td><code>NEXT j: LET x=FN m(n): LET y$=&quot;&quot;: IF x AND y THEN LET y$=&quot;and &quot;</code></td><td>Then the money.</td></tr>
+<tr id="l3340"><td>#R33665(3340)</td><td><code>IF x THEN LET y=l: LET x$=x$+y$+STR$ x+&quot; crown&quot;+(&quot;s&quot; AND x&gt;l)</code></td><td>The amount in crowns, with "and" before it when objects were listed.</td></tr>
+<tr id="l3341"><td>#R33709(3341)</td><td><code>IF y AND NOT x THEN LET x$=x$+&quot;and no money&quot;</code></td><td>No objects and no money: "and no money" is added.</td></tr>
+<tr id="l3342"><td>#R33741(3342)</td><td><code>IF NOT y THEN LET x$=x$+&quot;nothing&quot;</code></td><td>Nothing at all: the word "nothing".</td></tr>
+<tr id="l3344"><td>#R33766(3344)</td><td><code>LET x$=x$+&quot;.&quot;: GO TO pr</code></td><td>Ends the list with a full stop and prints it.</td></tr>
+</table>
+<h3 id="s3355">Strength (csa and css)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l3355"><td>#R33785(3355)</td><td><code>LET q=FN k(n)+m: LET p=CODE FN s$(n): IF q&gt;p THEN LET q=p</code></td><td>csa: add m to the strength of character n, up to its maximum.</td></tr>
+<tr id="l3360"><td>#R33821(3360)</td><td><code>LET c$(n,z0)=CHR$ q: RETURN </code></td><td>Stores the new strength q in the record.</td></tr>
+<tr id="l3380"><td>#R33840(3380)</td><td><code>LET q=FN k(n)-m: IF q&lt;o THEN LET q=o</code></td><td>css: take m from the strength of character n.</td></tr>
+<tr id="l3385"><td>#R33865(3385)</td><td><code>GO TO VAL &quot;3360&quot;</code></td><td>Jumps to line #LINK(BasicListing#l3360)(3360).</td></tr>
+</table>
+<h3 id="s3410">Money (moba, mobs, moma and moms)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l3410"><td>#R33878(3410)</td><td><code>LET x=FN m(n)+n</code></td><td>moba: give character n some money. This line adds n instead of m (see the bug "Picking up money adds the wrong amount").</td></tr>
+<tr id="l3420"><td>#R33893(3420)</td><td><code>LET c$(n,l5 TO l6)=FN d$(x): RETURN </code></td><td>Stores the money as a two-byte value (fields 15 and 16).</td></tr>
+<tr id="l3455"><td>#R33919(3455)</td><td><code>LET e=o: IF NOT FN m(n) THEN LET e=l0: GO TO de</code></td><td>mobs: take m crowns from character n.</td></tr>
+<tr id="l3460"><td>#R33946(3460)</td><td><code>LET x=FN m(n)-m: IF x&gt;=o THEN GO TO VAL &quot;3420&quot;</code></td><td>The money left after paying m. If it is not negative, it is stored.</td></tr>
+<tr id="l3465"><td>#R33975(3465)</td><td><code>IF n=l THEN LET e=k9: GO TO de</code></td><td>The player is short of money: error 9.</td></tr>
+<tr id="l3470"><td>#R33994(3470)</td><td><code>LET x$=&quot;refuses&quot;: LET e=l: GO TO rp2</code></td><td>Any other character refuses.</td></tr>
+<tr id="l3510"><td>#R34022(3510)</td><td><code>LET x=FN q(h)+m</code></td><td>moma: put m crowns on the floor of the location.</td></tr>
+<tr id="l3520"><td>#R34037(3520)</td><td><code>LET m$(h,k4 TO k5)=FN d$(x): RETURN </code></td><td>Stores the money on the floor (fields 4 and 5 of the location record).</td></tr>
+<tr id="l3555"><td>#R34063(3555)</td><td><code>LET e=o: IF NOT FN q(h) THEN LET e=l2: GO TO de</code></td><td>moms: take m crowns from the floor of the location.</td></tr>
+<tr id="l3560"><td>#R34090(3560)</td><td><code>LET x=FN q(h)-m: IF x&lt;o THEN LET e=l3: GO TO de</code></td><td>The money left on the floor after taking m. If it would be negative, error 13.</td></tr>
+<tr id="l3570"><td>#R34120(3570)</td><td><code>GO TO VAL &quot;3520&quot;</code></td><td>Otherwise stores it (line #LINK(BasicListing#l3520)(3520)).</td></tr>
+</table>
+<h3 id="s3610">Locations: position, properties, exits (mprop, mnex and cango)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l3610"><td>#R34133(3610)</td><td><code>LET c$(n,l3 TO l4)=CHR$ h+CHR$ x: RETURN </code></td><td>Stores the new location h and position x in the character record.</td></tr>
+<tr id="l3760"><td>#R34158(3760)</td><td><code>LET sp=o: LET te=CODE m$(h): LET wh=CODE m$(h,k3): LET x=CODE m$(h,z): DIM c(k8): FOR j=k8 TO l STEP -l: LET x=x/z: LET c(j)=(x&gt;INT x): LET x=INT x: IF x THEN NEXT j</code></td><td>mprop: read the terrain, exits and ringway of location h, and the details of a special location (a hall or building) from s$.</td></tr>
+<tr id="l3762"><td>#R34255(3762)</td><td><code>IF NOT te THEN LET te=k3</code></td><td>An unset terrain becomes terrain 3.</td></tr>
+<tr id="l3765"><td>#R34271(3765)</td><td><code>LET w=CODE &quot;{0x80}&quot;: IF te&gt;w THEN LET sp=te-w: LET te=CODE s$(sp): LET o1=CODE s$(sp,k3): LET o2=CODE s$(sp,k4): LET x=CODE s$(sp,k5): DIM k(k8): FOR j=k8 TO l STEP -l: LET x=x/z: LET k(j)=(x&gt;INT x): LET x=INT x: IF x THEN NEXT j</code></td><td>A terrain code above 128 marks a special location (a hall or a building): its number sp is the code minus 128, and its record in s$ supplies the terrain te, the conditions o1 and o2 and further bytes.</td></tr>
+<tr id="l3770"><td>#R34404(3770)</td><td><code>LET tb=k3: IF h&lt;=mb*mb-mb THEN LET tb=CODE m$(h+mb): IF tb&gt;w THEN LET tb=CODE s$(tb-w)</code></td><td>The far terrain tb comes from the location to the north (h+mb), looked up in s$ if it is above 128. In the top row it stays 3.</td></tr>
+<tr id="l3771"><td>#R34461(3771)</td><td><code>IF tb=k8 THEN LET tb=k6</code></td><td>Far terrain 8 is replaced by 6.</td></tr>
+<tr id="l3772"><td>#R34479(3772)</td><td><code>IF NOT tb THEN LET tb=k3</code></td><td>An unset far terrain becomes 3.</td></tr>
+<tr id="l3775"><td>#R34495(3775)</td><td><code>RETURN </code></td><td>End of mprop.</td></tr>
+<tr id="l3810"><td>#R34501(3810)</td><td><code>LET e=o: LET x=dir: LET nx=h+mb*((x=nn OR x=nw OR x=ne)-(x=ss OR x=sw OR x=se))+(x=ea OR x=ne OR x=se)-(x=we OR x=nw OR x=sw): IF nx&lt;l OR nx&gt;mb*mb THEN LET e=l4: LET tb=k3: GO TO de</code></td><td>mnex: the location next to h in direction dir. It checks only that the number is from 1 to 81 (error 14 otherwise). So moving east from the east edge gives the first location of the next row. The exits are checked separately, at line #LINK(BasicListing#l3860)(3860).</td></tr>
+<tr id="l3830"><td>#R34628(3830)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+<tr id="l3860"><td>#R34634(3860)</td><td><code>LET e=o: IF c(dir-nn+l) THEN RETURN </code></td><td>cango: can character n go in direction dir? An exit in the map array c is always open.</td></tr>
+<tr id="l3865"><td>#R34658(3865)</td><td><code>IF (NOT sp) OR (sp AND NOT k(dir-nn+l)) THEN LET e=l4: GO TO de</code></td><td>Otherwise the way is open only through a special location. With none, or when its exit array k has no exit that way, the error is 14 ("the way ... is blocked").</td></tr>
+<tr id="l3870"><td>#R34697(3870)</td><td><code>IF o1&gt;lc THEN IF NOT FN a(n,o1) THEN LET e=l4: GO TO de</code></td><td>A special exit may need an object o1, which the character must hold.</td></tr>
+<tr id="l3872"><td>#R34729(3872)</td><td><code>IF o1 AND o1&lt;=lc THEN IF FN l(o1)&lt;&gt;h THEN LET e=l4: GO TO de</code></td><td>Or a character o1, who must be present.</td></tr>
+<tr id="l3873"><td>#R34763(3873)</td><td><code>IF o2&gt;lc THEN IF FN a(n,o2) THEN LET e=l4: GO TO de</code></td><td>It may forbid an object o2: the character must not hold it.</td></tr>
+<tr id="l3874"><td>#R34794(3874)</td><td><code>IF o2 AND o2&lt;=lc THEN IF FN l(o2)=h THEN LET e=l4: GO TO de</code></td><td>Or forbid a character o2, who must not be present.</td></tr>
+<tr id="l3879"><td>#R34828(3879)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s3902">Describing a location (mdesc)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l3902"><td>#R34834(3902)</td><td><code>GO SUB lf: LET x$=FN i$(l)+&quot; in &quot;</code></td><td>mdesc: describe the location ("You are in ...").</td></tr>
+<tr id="l3905"><td>#R34860(3905)</td><td><code>IF sp THEN LET p=CODE s$(sp,z): IF p THEN LET z$=FN w$(p): IF z$&gt;&quot;&quot; THEN LET x$=x$+z$+(&quot; hall&quot; AND z$(LEN z$-l)=&quot;&&#35;x27;&quot;)+&quot;, which is in &quot;</code></td><td>The name of a special location, with " hall" added when the second last letter of the name is an apostrophe, and then ", which is in ".</td></tr>
+<tr id="l3910"><td>#R34953(3910)</td><td><code>IF te&lt;k8 THEN LET x$=x$+(&quot;an icy waste&quot; AND te=l)+(&quot;a marsh&quot; AND te=z)+(&quot;a plain&quot; AND te=k3)+(&quot;an area of lakes&quot; AND te=k4)+(&quot;a forest&quot; AND te=k5)+(&quot;the mountains&quot; AND te=k6)+(&quot;a cave&quot; AND te=k7)+&quot; in &quot;</code></td><td>The terrain name.</td></tr>
+<tr id="l3915"><td>#R35122(3915)</td><td><code>LET y$=&quot;Hell&quot;: IF h&gt;CODE &quot;-&quot; THEN LET y$=&quot;Midgard&quot;: IF (h-l)-INT ((h-l)/mb)*mb&gt;k4 THEN LET y$=&quot;Asgard&quot;</code></td><td>The region: Hell for locations up to 45; above that, Asgard for the four columns on the right, and Midgard for the rest.</td></tr>
+<tr id="l3922"><td>#R35197(3922)</td><td><code>LET x$=x$+y$: GO TO np</code></td><td>Prints the sentence.</td></tr>
+</table>
+<h3 id="s3980">Printing an error message (de)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l3980"><td>#R35215(3980)</td><td><code>IF ep THEN RESTORE VAL &quot;9900+e&quot;: READ x$: GO TO np</code></td><td>de: print error message e from the DATA statements at lines #LINK(BasicListing#l9901)(9901)-#LINK(BasicListing#l9918)(9918).</td></tr>
+<tr id="l3990"><td>#R35242(3990)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s4010">Random actions of the other characters</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l4010"><td>#R35248(4010)</td><td><code>LET n=FN r(lc-l)+l: LET p=CODE p$(n,k3): IF FN l(n)&lt;&gt;h THEN LET f=FN f(l,n): IF (FN l(n)=ph AND FN p(n)&gt;RND*k8 AND (f&lt;k5 OR f&gt;l1)) OR p=h THEN GO TO arr</code></td><td>Lines #LINK(BasicListing#l4010)(4000)-#LINK(BasicListing#l4620)(4620) are the actions of the other characters. Line #LINK(BasicListing#l4010)(4010) may bring a character into the location. Lines #LINK(BasicListing#l4030)(4030)-#LINK(BasicListing#l4057)(4057) choose one of the characters present, an object on the floor, an object that the character carries, and two other characters.</td></tr>
+<tr id="l4020"><td>#R35343(4020)</td><td><code>LET x=LEN a$: IF NOT x THEN RETURN </code></td><td>No other character is present: return.</td></tr>
+<tr id="l4030"><td>#R35360(4030)</td><td><code>GO SUB v0: LET iv=l: LET s=CODE a$(FN r(x)): LET ll=s: LET b=CODE m$(h,k4+FN r(k6)*z): LET t=CODE c$(s,FN r(k9)+k3)</code></td><td>Clears the parse variables, then picks a random acting character (s), a random object on the floor (b) and a random object held by the character (t).</td></tr>
+<tr id="l4035"><td>#R35436(4035)</td><td><code>IF b THEN IF d$(b,z)&lt;&quot;a&quot; THEN LET b=o</code></td><td>The floor object must be an ordinary object (the name starts with a lower-case letter).</td></tr>
+<tr id="l4040"><td>#R35461(4040)</td><td><code>FOR j=l TO k3: LET n1=CODE a$(FN r(x)): LET n2=CODE a$(FN r(x)): IF n1=s OR n2=s THEN NEXT j: RETURN </code></td><td>Picks two other characters (n1 and n2) at random, trying three times.</td></tr>
+<tr id="l4045"><td>#R35519(4045)</td><td><code>IF RND&lt;l/k4 THEN LET n1=l</code></td><td>A random chance that n1 is the player.</td></tr>
+<tr id="l4050"><td>#R35537(4050)</td><td><code>IF FN f(s,n1)&gt;FN f(s,n2) THEN LET w=n1: LET n1=n2: LET n2=w</code></td><td>Puts the character with the smaller f into n1.</td></tr>
+<tr id="l4055"><td>#R35579(4055)</td><td><code>LET f=FN i(s)&gt;k7: IF RND&lt;l/l0 THEN LET f=NOT f</code></td><td>The flag f is set when FN i(s) is above 7, with a one in ten chance of reversing it.</td></tr>
+<tr id="l4057"><td>#R35609(4057)</td><td><code>IF f AND RND&lt;l/z THEN LET ll=CODE a$(FN r(x)): IF s&lt;&gt;ll THEN LET iv=o: LET f=o</code></td><td>If f is set, there is a random chance of choosing another character from a$ as ll, which clears iv and f.</td></tr>
+<tr id="l4060"><td>#R35654(4060)</td><td><code>IF PEEK fad THEN RETURN </code></td><td>Stops as soon as the player presses ENTER (PEEK fad).</td></tr>
+<tr id="l4070"><td>#R35666(4070)</td><td><code>RANDOMIZE : LET n=s: GO TO VAL &quot;4000+FN r(6)*100&quot;</code></td><td>Picks one of six actions at random with GO TO 4000+FN r(6)*100. The actions are: leave (4105); pick up, drink or eat an object on the floor (4205); drop an object (4310); attack someone or throw something at them (4410); give an object away (4510); or step left or right (4610).</td></tr>
+<tr id="l4105"><td>#R35696(4105)</td><td><code>RANDOMIZE : IF RND&lt;l/z THEN RETURN </code></td><td>A random chance that the character does nothing.</td></tr>
+<tr id="l4110"><td>#R35711(4110)</td><td><code>LET nx=FN r(mb*mb): IF nx=h THEN GO TO VAL &quot;4110&quot;</code></td><td>Picks a random new location that is not the present one.</td></tr>
+<tr id="l4115"><td>#R35744(4115)</td><td><code>GO TO dep</code></td><td>The character leaves (dep).</td></tr>
+<tr id="l4205"><td>#R35753(4205)</td><td><code>IF s=VAL &quot;24&quot; THEN IF (b=CODE &quot;?&quot; OR b=CODE &quot;C&quot;) THEN RETURN </code></td><td>Klepto (character 24) never picks up an axe (63, "?") or a sword (67, "C").</td></tr>
+<tr id="l4210"><td>#R35785(4210)</td><td><code>IF NOT b THEN GO TO VAL &quot;4600&quot;</code></td><td>No object on the floor: do something else (line #LINK(BasicListing#l4610)(4600)).</td></tr>
+<tr id="l4220"><td>#R35802(4220)</td><td><code>LET v=CODE &quot;g&quot;: IF b=CODE &quot;F&quot; THEN LET v=CODE &quot;r&quot;</code></td><td>The verb is "get", or "drink" for wine, or "eat" for food.</td></tr>
+<tr id="l4222"><td>#R35830(4222)</td><td><code>IF b=CODE &quot;£&quot; THEN LET v=CODE &quot;v&quot;</code></td><td>Food is eaten.</td></tr>
+<tr id="l4223"><td>#R35850(4223)</td><td><code>IF s=ll THEN LET ep=o</code></td><td>Clears ep when the actor is ll.</td></tr>
+<tr id="l4225"><td>#R35866(4225)</td><td><code>GO SUB dov: LET ep=l: IF e THEN RETURN </code></td><td>Performs the verb.</td></tr>
+<tr id="l4230"><td>#R35886(4230)</td><td><code>GO TO rep</code></td><td>Repeats the action.</td></tr>
+<tr id="l4310"><td>#R35895(4310)</td><td><code>IF f OR NOT t THEN GO TO VAL &quot;4600&quot;</code></td><td>When f is set, or the character holds nothing, it moves instead (line #LINK(BasicListing#l4610)(4600)).</td></tr>
+<tr id="l4320"><td>#R35914(4320)</td><td><code>LET v=CODE &quot;l&quot;: LET b=t: GO SUB dov: IF e THEN RETURN </code></td><td>The verb is "drop".</td></tr>
+<tr id="l4330"><td>#R35941(4330)</td><td><code>GO TO rep</code></td><td>Repeats the action.</td></tr>
+<tr id="l4410"><td>#R35950(4410)</td><td><code>LET b=n2: IF FN f(n,b)&lt;k7 OR ll=b THEN GO TO VAL &quot;4600&quot;</code></td><td>The target is n2. If f is below 7, or the target is ll, line #LINK(BasicListing#l4610)(4600) moves the character instead.</td></tr>
+<tr id="l4415"><td>#R35986(4415)</td><td><code>LET v=CODE &quot;j&quot;: IF s&lt;&gt;ll THEN GO TO dov</code></td><td>The verb is "attack"; when the actor is not ll, it goes straight to the verb routine.</td></tr>
+<tr id="l4420"><td>#R36009(4420)</td><td><code>IF NOT t OR RND&gt;l/k3 THEN GO SUB rep: GO TO dov</code></td><td>With no object, or by chance, a plain attack: the action is announced (rep) and then carried out (dov).</td></tr>
+<tr id="l4430"><td>#R36034(4430)</td><td><code>LET v=CODE &quot;m&quot;: LET c=b: LET b=t: GO SUB rep: GO TO dov</code></td><td>Otherwise the character throws the object at the target.</td></tr>
+<tr id="l4510"><td>#R36066(4510)</td><td><code>LET c=n1: IF NOT t OR FN f(s,c)&gt;k3 THEN RETURN </code></td><td>The recipient is n1. The character must hold something, and f must not exceed 3.</td></tr>
+<tr id="l4520"><td>#R36093(4520)</td><td><code>LET b=t: LET v=CODE &quot;s&quot;: IF s=ll THEN GO SUB rep</code></td><td>The verb is "give".</td></tr>
+<tr id="l4530"><td>#R36121(4530)</td><td><code>GO TO dov</code></td><td>Performs it.</td></tr>
+<tr id="l4610"><td>#R36130(4610)</td><td><code>GO SUB VAL &quot;600+20*d(s)&quot;: IF e THEN GO SUB VAL &quot;620-d(s)*20&quot;</code></td><td>Moves the character one step left or right, depending on its facing, and the other way if that fails.</td></tr>
+<tr id="l4620"><td>#R36169(4620)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s5007">Printing text (np and pr)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5007"><td>#R36175(5007)</td><td><code>LET x$=x$+&quot;.&quot;: IF x$(l)&gt;=&quot;a&quot; AND x$(l)&lt;=&quot;z&quot; THEN LET x$(l)=CHR$ (CODE x$(l)-ww)</code></td><td>np and pr: print x$ in the text window, breaking it into lines of 32 characters (lines #LINK(BasicListing#l5010)(5010)-#LINK(BasicListing#l5021)(5021)).</td></tr>
+<tr id="l5010"><td>#R36231(5010)</td><td><code>LET r=VAL &quot;609&quot;: IF LEN x$&lt;ww+l THEN RANDOMIZE USR VAL &quot;23760&quot;: LET n$(r TO )=x$: GO TO VAL &quot;5020&quot;</code></td><td>A text shorter than the window width is printed at once. The machine code at #R23760 (the first byte after the REM token) is called, and the text is copied into n$ at position 609 and printed (line #LINK(BasicListing#l5020)(5020)).</td></tr>
+<tr id="l5014"><td>#R36286(5014)</td><td><code>LET f=l: FOR k=ww+l TO z STEP -l: IF x$(k)&lt;&gt;&quot; &quot; THEN NEXT k: LET k=ww+l: LET f=o</code></td><td>A longer text is broken at the last space within the width.</td></tr>
+<tr id="l5016"><td>#R36335(5016)</td><td><code>RANDOMIZE USR VAL &quot;23760&quot;: LET n$(r TO )=x$( TO k-l): LET x$=x$(k+f TO ): GO SUB VAL &quot;5020&quot;: GO TO pr</code></td><td>Prints the first part and then the rest (which goes through pr again).</td></tr>
+<tr id="l5020"><td>#R36393(5020)</td><td><code>RANDOMIZE USR priad: IF pf THEN LPRINT n$(r TO )</code></td><td>Shows the text window with priad, and sends the line to the printer if the printer flag pf is set.</td></tr>
+<tr id="l5021"><td>#R36417(5021)</td><td><code>RANDOMIZE : RETURN </code></td><td>Reseeds the random number generator and returns.</td></tr>
+<tr id="l5030"><td>#R36425(5030)</td><td><code>LET x$=&quot;&quot;: GO TO pr</code></td><td>Prints an empty line.</td></tr>
+<tr id="l5040"><td>#R36440(5040)</td><td><code>LET e=l: LET x$=&quot;refuses&quot;</code></td><td>The sentence "&lt;name&gt; refuses to &lt;verb&gt;" is built from line #LINK(BasicListing#l5045)(5045); e=1 signals the failure.</td></tr>
+<tr id="l5045"><td>#R36463(5045)</td><td><code>LET f=o: LET x$=FN w$(s)+&quot; &quot;+x$+&quot; to &quot;+FN w$(v): GO TO VAL &quot;5053&quot;</code></td><td>Builds "&lt;name&gt; refuses to &lt;verb&gt;" (f=0).</td></tr>
+<tr id="l5050"><td>#R36513(5050)</td><td><code>LET f=l: LET x$=FN v$(s,FN w$(v))</code></td><td>The sentence "&lt;name&gt; &lt;verb&gt;s" for a character that does something (FN v$).</td></tr>
+<tr id="l5053"><td>#R36540(5053)</td><td><code>LET y=VAL &quot;5060&quot;: LET x=b: LET y$=&quot;&quot;: GO SUB y: LET x=im: LET y$=&quot;with&quot;: GO SUB y: LET x=so: LET y$=&quot;from&quot;: GO SUB y: LET x=c: LET y$=&quot;to&quot;: IF v=CODE &quot;m&quot; THEN LET y$=&quot;at&quot;</code></td><td>Adds the parts of the command to the sentence, each with a preposition: the object, "with" the instrument, "from" the source, "to" the recipient, and "for" the exchanged item.</td></tr>
+<tr id="l5054"><td>#R36641(5054)</td><td><code>IF v=CODE &quot;p&quot; THEN LET y$=&quot;in&quot;</code></td><td>The verb "put" uses "in" instead of "to".</td></tr>
+<tr id="l5055"><td>#R36662(5055)</td><td><code>GO SUB y: LET x=ex: LET y$=&quot;for&quot;: GO SUB y: GO TO np</code></td><td>Adds the recipient with its preposition, then the exchanged item with "for", and prints the sentence.</td></tr>
+<tr id="l5060"><td>#R36692(5060)</td><td><code>IF x THEN LET x$=x$+(&quot; &quot; AND y$&gt;&quot;&quot;)+y$+&quot; &quot;+FN t$(x)</code></td><td>Appends one part, with a preposition when y$ is not empty.</td></tr>
+<tr id="l5065"><td>#R36732(5065)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s5105">The player arrives at a location (nloc)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5105"><td>#R36738(5105)</td><td><code>POKE fad,o: LET a$=&quot;&quot;: LET he=o: LET neg=o: LET ct=o: LET op=o: LET c$(l,l3 TO l4)=CHR$ h+CHR$ INT (RND*ww): GO SUB mprop: GO SUB gter: GO SUB mdesc: FOR k=l TO z: FOR j=l TO ww: LET g$(k,j)=o$: NEXT j: NEXT k</code></td><td>nloc: the player arrives at a new location. Draws the scenery (gter), places the objects and characters, and prints the description.</td></tr>
+<tr id="l5110"><td>#R36859(5110)</td><td><code>LET y=o: FOR j=k6 TO l6 STEP z</code></td><td>Goes through the six floor slots of the location.</td></tr>
+<tr id="l5112"><td>#R36879(5112)</td><td><code>LET g=CODE m$(h,j): LET x=CODE m$(h,j+l): IF NOT g AND RND&gt;z/k3 AND fo&lt;ln THEN LET x=FN r(z): LET m$(h,j TO j+l)=CHR$ VAL &quot;70+26*(x=1)&quot;+CHR$ INT (RND*ww): LET fo=fo+x: GO TO VAL &quot;5112&quot;</code></td><td>While the counter fo is below ln, an empty slot may be filled at random with a new object: food (a pound sign, code 96) or wine (F, code 70).</td></tr>
+<tr id="l5113"><td>#R36991(5113)</td><td><code>IF x=con THEN GO TO VAL &quot;5120&quot;</code></td><td>An object inside the container is skipped.</td></tr>
+<tr id="l5114"><td>#R37011(5114)</td><td><code>IF CODE g$(z,x+l) THEN LET m$(h,j+l)=CHR$ INT (RND*ww): GO TO VAL &quot;5112&quot;</code></td><td>An occupied floor position gets a new random position.</td></tr>
+<tr id="l5116"><td>#R37056(5116)</td><td><code>IF NOT ct THEN IF g=CODE &quot;D&quot; OR g=CODE &quot;I&quot; THEN LET ct=g: LET cx=x: LET g$(z,x+l)=CHR$ g+CHR$ o: GO TO VAL &quot;5120&quot;</code></td><td>The first object with container code 68 or 73 becomes the container of the location (ct, at position cx). It is put into the floor row, but it is not drawn here.</td></tr>
+<tr id="l5118"><td>#R37118(5118)</td><td><code>IF g THEN LET d=RND&gt;l/z: GO SUB gp</code></td><td>Draws the object at a random facing.</td></tr>
+<tr id="l5120"><td>#R37138(5120)</td><td><code>NEXT j: LET y=o: FOR g=l TO lc: IF FN l(g)&lt;&gt;h THEN GO TO VAL &quot;5130&quot;</code></td><td>Goes through the characters that are in this location.</td></tr>
+<tr id="l5121"><td>#R37176(5121)</td><td><code>LET x=FN x(g): IF CODE g$(l,x+l) THEN LET c$(g,l4)=CHR$ INT (RND*ww): GO TO VAL &quot;5121&quot;</code></td><td>A character on an occupied position gets a new random position.</td></tr>
+<tr id="l5122"><td>#R37229(5122)</td><td><code>IF g&gt;l THEN LET c$(g,bs+k8)=FN s$(g)</code></td><td>Characters other than the player have field bs+8 set from FN s$.</td></tr>
+<tr id="l5125"><td>#R37258(5125)</td><td><code>LET d=d(g): GO SUB gp</code></td><td>Draws the character.</td></tr>
+<tr id="l5130"><td>#R37274(5130)</td><td><code>NEXT g: IF NOT PEEK fad THEN GO SUB VAL &quot;6200&quot;</code></td><td>Unless ENTER was pressed, prints the list of what is here (line #LINK(BasicListing#l6200)(6200)).</td></tr>
+<tr id="l5135"><td>#R37297(5135)</td><td><code>IF h&lt;&gt;CODE &quot;P&quot; THEN RETURN </code></td><td>Only location 80 (code P) goes on to line #LINK(BasicListing#l5140)(5140).</td></tr>
+<tr id="l5140"><td>#R37311(5140)</td><td><code>GO SUB lf: FOR i=z TO lc-z: LET n=i: IF FN l(n)&lt;&gt;h THEN GO SUB arr</code></td><td>In that location the characters from 2 to lc-z that are elsewhere arrive (arr), one after another.</td></tr>
+<tr id="l5142"><td>#R37348(5142)</td><td><code>LET x$=FN w$(n)+&quot; congratulates you.&quot;: GO SUB pr: RANDOMIZE : GO SUB VAL &quot;4110&quot;: IF NOT PEEK fad THEN NEXT i</code></td><td>Each one prints "&lt;name&gt; congratulates you."</td></tr>
+<tr id="l5150"><td>#R37410(5150)</td><td><code>GO SUB lf: RETURN </code></td><td>Leaves the screen with lf.</td></tr>
+</table>
+<h3 id="s5205">Entry places (efi)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5205"><td>#R37420(5205)</td><td><code>LET y=y+l: LET x=l: LET w=l: IF y&gt;l6 THEN LET w=-l: LET x=ww</code></td><td>efi: finds an entry place for an arriving character. The target y moves up by one, and the entry place x starts at the left edge, or at the right edge when y is above 16.</td></tr>
+<tr id="l5210"><td>#R37459(5210)</td><td><code>IF CODE g$(l,x) OR ABS (x-y)&lt;z THEN LET x=x+w: GO TO VAL &quot;5210&quot;</code></td><td>Skips places that are occupied or within two places of the target.</td></tr>
+<tr id="l5215"><td>#R37498(5215)</td><td><code>LET x=x-l: LET y=y-l: LET d=y&gt;x: RETURN </code></td><td>Steps back one place; d is the facing of the entering character.</td></tr>
+</table>
+<h3 id="s5300">Klepto steals an object</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5300"><td>#R37525(5300)</td><td><code>LET a$=&quot;&quot;: IF d$(t,z)&gt;&quot;Z&quot; THEN GO TO VAL &quot;5309&quot;</code></td><td>Klepto steals an object when there is no room for it on the floor.</td></tr>
+<tr id="l5305"><td>#R37558(5305)</td><td><code>LET z$=CHR$ t+CHR$ y: FOR j=k6 TO l6 STEP z: LET t=CODE m$(h,j): LET y=CODE m$(h,j+l): IF t=ct OR d$(t,z)&lt;&quot;a&quot; THEN NEXT j: LET j=l6</code></td><td>Klepto looks for a floor slot to take from. The slot must hold neither the container nor a named object; if no slot qualifies, the last slot is used. The new object is kept in z$ meanwhile.</td></tr>
+<tr id="l5306"><td>#R37636(5306)</td><td><code>LET m$(h,j TO j+l)=z$: IF y=con THEN LET y=cx</code></td><td>The new object is put in that slot. An object that was in a container is put at the container position.</td></tr>
+<tr id="l5309"><td>#R37669(5309)</td><td><code>LET n=VAL &quot;24&quot;: LET g=n: LET x=FN x(n): LET x2=y-SGN (y-x): IF h&lt;&gt;FN l(n) THEN GO SUB efi: LET x2=y-d+NOT d: LET y=o: GO SUB gp</code></td><td>Klepto (character 24) is made ready to walk to the object. If he is elsewhere, he enters first (efi).</td></tr>
+<tr id="l5310"><td>#R37743(5310)</td><td><code>LET e=k4: GO SUB de: LET y=o: LET x1=x: LET z$=g$(l,x2+l): GO SUB gm: LET x=x2: GO SUB gget: LET x2=x1: LET x1=x: LET g=n: GO SUB gm: LET g$(l,x1+l)=z$: LET x=x2: LET d=d(n): GO SUB gp</code></td><td>Prints the Klepto message (error 4), then he walks to the object, picks it up (gget) and goes back.</td></tr>
+<tr id="l5312"><td>#R37854(5312)</td><td><code>GO SUB gdropo: RANDOMIZE : LET ep=o: LET oh=h</code></td><td>Drops the object (gdropo) and reseeds the random number generator.</td></tr>
+<tr id="l5315"><td>#R37880(5315)</td><td><code>LET dir=nn+INT (RND*k8): GO SUB mnex: IF e OR oh=nx THEN GO TO VAL &quot;5315&quot;</code></td><td>Picks a random direction and repeats while the way is blocked or leads back to the same location.</td></tr>
+<tr id="l5316"><td>#R37924(5316)</td><td><code>LET h=nx: FOR j=k6 TO l6 STEP z: IF CODE m$(h,j) THEN NEXT j: GO TO VAL &quot;5315&quot;</code></td><td>The new location must have a free floor slot; if not, another direction is tried.</td></tr>
+<tr id="l5317"><td>#R37967(5317)</td><td><code>LET x=INT (RND*ww): FOR k=k7 TO l7 STEP z: IF CODE m$(h,k)=x THEN GO TO VAL &quot;5317&quot;</code></td><td>A random position that is not already taken by an object in the container slots.</td></tr>
+<tr id="l5320"><td>#R38014(5320)</td><td><code>LET m$(h,j TO j+l)=CHR$ t+CHR$ x: LET n=VAL &quot;24&quot;: GO SUB mo: LET ep=l: LET h=oh: LET e=l: RETURN </code></td><td>Puts the object in the new location, moves Klepto there (mo) and restores h.</td></tr>
+</table>
+<h3 id="s5405">Carrying out a verb (dov)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5405"><td>#R38069(5405)</td><td><code>LET s=o: LET v=o: LET b=o: LET im=o: LET so=o: LET c=o: LET ex=o: LET ca=o: LET qu=o: LET sc=o: RETURN </code></td><td>Clears the parser variables s, v, b, im, so, c, ex, ca, qu and sc.</td></tr>
+<tr id="l5450"><td>#R38131(5450)</td><td><code>LET n=s: LET g=n: LET t=b: LET q=FN k(n): IF NOT q THEN LET y$=&quot;of hunger&quot;: GO TO die</code></td><td>dov: carry out verb v for character s, by GO TO 50*v-4000 (line #LINK(BasicListing#l5455)(5455)).</td></tr>
+<tr id="l5455"><td>#R38184(5455)</td><td><code>LET m=k5: GO SUB css: LET h=FN l(n): GO TO VAL &quot;50*v-4000&quot;</code></td><td>Takes strength off the character (css, m=k5) and then jumps to the verb routine at 50*v-4000.</td></tr>
+<tr id="l5456"><td>#R38222(5456)</td><td><code>RETURN </code></td><td>End of dov.</td></tr>
+</table>
+<h3 id="s5500">Arrivals and departures of the other characters</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5500"><td>#R38228(5500)</td><td><code>IF a$&gt;&quot;&quot; THEN GO TO VAL &quot;5512&quot;</code></td><td>Builds the list a$ of the characters present (excluding the player), unless it exists already.</td></tr>
+<tr id="l5502"><td>#R38248(5502)</td><td><code>LET a$=&quot;&quot;: FOR j=l TO ww: LET x=CODE g$(l,j): IF x&gt;l THEN LET a$=a$+CHR$ x</code></td><td>Collects the character numbers above 1 from the character row of the floor array into a$.</td></tr>
+<tr id="l5505"><td>#R38294(5505)</td><td><code>IF PEEK fad THEN LET a$=&quot;&quot;: RETURN </code></td><td>Stops when ENTER was pressed.</td></tr>
+<tr id="l5510"><td>#R38313(5510)</td><td><code>NEXT j</code></td><td>Next position.</td></tr>
+<tr id="l5512"><td>#R38320(5512)</td><td><code>LET y=k3-LEN a$: IF RND&lt;l/z OR y=SGN y THEN RETURN </code></td><td>Returns at random, or when two to four characters are present.</td></tr>
+<tr id="l5515"><td>#R38348(5515)</td><td><code>IF y&gt;o THEN GO TO VAL &quot;5524&quot;</code></td><td>With none or one present, someone arrives (line #LINK(BasicListing#l5524)(5524)).</td></tr>
+<tr id="l5517"><td>#R38366(5517)</td><td><code>LET p=INT (RND*l1)+k3</code></td><td>With five or more present, one of them leaves: p is a random number from 3 to 13.</td></tr>
+<tr id="l5518"><td>#R38384(5518)</td><td><code>FOR j=l TO k8: LET n=CODE a$(INT (RND*LEN a$)+l): IF FN p(n)&lt;p OR FN g(n)&gt;p THEN NEXT j</code></td><td>Picks one of the characters present at random (up to eight tries), subject to the tests FN p(n)&lt;p and FN g(n)&gt;p.</td></tr>
+<tr id="l5519"><td>#R38435(5519)</td><td><code>LET h0=FN l(n)</code></td><td>The location of the chosen character.</td></tr>
+<tr id="l5520"><td>#R38449(5520)</td><td><code>LET oh=h: LET dir=INT (RND*k8)+nn: LET h=h0: LET ep=o: GO SUB mnex: LET h=oh: IF e THEN GO TO VAL &quot;5520&quot;</code></td><td>Picks a random direction and the neighbouring location in that direction (mnex, line #LINK(BasicListing#l3810)(3810)), and tries again until that location number is from 1 to 81. The exits of the location are not checked. So the character can leave through a wall, and from the east or west edge it comes out on the next row.</td></tr>
+<tr id="l5521"><td>#R38511(5521)</td><td><code>LET ep=l: IF h0=h THEN GO TO dep</code></td><td>A character that is here departs (dep).</td></tr>
+<tr id="l5522"><td>#R38532(5522)</td><td><code>IF h=nx THEN GO TO arr</code></td><td>A character whose destination is here arrives (arr).</td></tr>
+<tr id="l5523"><td>#R38547(5523)</td><td><code>LET c$(n,l3 TO l4)=CHR$ nx+CHR$ INT (RND*ww): RETURN </code></td><td>Otherwise the character is moved to the new location without being shown.</td></tr>
+<tr id="l5524"><td>#R38579(5524)</td><td><code>IF PEEK fad THEN RETURN </code></td><td>Stops when ENTER was pressed.</td></tr>
+<tr id="l5525"><td>#R38591(5525)</td><td><code>FOR j=l TO k9: LET n=INT (RND*lc)+l: IF FN l(n)=h THEN NEXT j: RETURN </code></td><td>Tries up to nine random characters, looking for one that is not here.</td></tr>
+<tr id="l5526"><td>#R38630(5526)</td><td><code>GO TO arr</code></td><td>That character arrives (arr).</td></tr>
+</table>
+<h3 id="s5610">Death (die)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5610"><td>#R38639(5610)</td><td><code>LET x$=FN v$(n,&quot;die&quot;)+&quot; &quot;+y$: GO SUB np</code></td><td>die: character n dies; its objects are scattered over the map.</td></tr>
+<tr id="l5615"><td>#R38671(5615)</td><td><code>FOR j=k4 TO bs: LET t=CODE c$(n,j): IF NOT t THEN GO TO VAL &quot;5619&quot;</code></td><td>For each ordinary carrying slot (4 to bs) that holds an object:</td></tr>
+<tr id="l5616"><td>#R38709(5616)</td><td><code>LET q=FN r(mb*mb): IF q=h THEN GO TO VAL &quot;5616&quot;</code></td><td>Picks a random location other than this one.</td></tr>
+<tr id="l5617"><td>#R38740(5617)</td><td><code>FOR k=k6 TO l6 STEP z: IF CODE m$(q,k) THEN NEXT k: GO TO VAL &quot;5616&quot;</code></td><td>It must have a free floor slot (k).</td></tr>
+<tr id="l5618"><td>#R38777(5618)</td><td><code>GO SUB VAL &quot;3170&quot;: LET m$(q,k TO k+l)=CHR$ t+CHR$ INT (RND*ww)</code></td><td>Takes the object off the character (line #LINK(BasicListing#l3170)(3170)) and puts it in that slot at a random position.</td></tr>
+<tr id="l5619"><td>#R38815(5619)</td><td><code>NEXT j</code></td><td>Next slot.</td></tr>
+<tr id="l5620"><td>#R38822(5620)</td><td><code>LET a$=&quot;&quot;: LET y=-l2: BEEP l/z,y: PAUSE z: BEEP l/z,y: PAUSE z: BEEP l/k6,y: PAUSE z: BEEP l/z,y</code></td><td>Clears the list a$ and plays the four beeps of the death jingle.</td></tr>
+<tr id="l5621"><td>#R38878(5621)</td><td><code>IF n=l THEN LET z$=VAL$ &quot;CHR$ 30+CHR$ 39+CHR$ 21&quot;: LET nx=CODE z$(FN r(k3)): IF nx=h THEN GO TO VAL &quot;5621&quot;</code></td><td>The player returns at location 30, 39 or 21, chosen at random and never the current one.</td></tr>
+<tr id="l5622"><td>#R38937(5622)</td><td><code>IF n&gt;l THEN LET nx=FN r(mb*mb): IF nx=h THEN GO TO VAL &quot;5622&quot;</code></td><td>Any other character goes to a random location.</td></tr>
+<tr id="l5625"><td>#R38975(5625)</td><td><code>LET g=n: LET x=FN x(n): LET y=o: LET d=d(n): GO SUB gp: GO SUB glie: PAUSE ww*k3</code></td><td>Draws the body: the character, then lying down (glie), and a pause of ww*3 frames.</td></tr>
+<tr id="l5630"><td>#R39023(5630)</td><td><code>LET m=ww*ww: GO SUB csa: LET c$(n,l3)=CHR$ nx: LET e=l: IF n=l THEN LET ph=o: LET h=nx: GO TO nloc</code></td><td>Restores the strength (csa with m=ww*ww) and stores the new location. For the player, the game then moves there (nloc).</td></tr>
+<tr id="l5640"><td>#R39083(5640)</td><td><code>GO SUB glie: RETURN </code></td><td>Another character: the body is drawn again.</td></tr>
+</table>
+<h3 id="s5655">Fighters take their places (gap)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5655"><td>#R39095(5655)</td><td><code>LET att=FN x(s): LET def=FN x(b): IF ABS (att-def)=z THEN LET x=ABS ((att+def)/z)+l: IF NOT CODE g$(l,x) AND NOT CODE g$(z,x) THEN GO TO VAL &quot;5690&quot;</code></td><td>gap: brings a fighter and its target to the right distance. When they are exactly two places apart, with the place between them free, nothing moves (line #LINK(BasicListing#l5690)(5690)).</td></tr>
+<tr id="l5660"><td>#R39185(5660)</td><td><code>LET w=def+l: LET d=d(b)-NOT d(b)</code></td><td>Starts looking for a place beside the defender, on the side it faces.</td></tr>
+<tr id="l5665"><td>#R39212(5665)</td><td><code>IF w+d&lt;z OR w+d&gt;ww-l THEN LET d=-d</code></td><td>Bounces off the ends of the row.</td></tr>
+<tr id="l5670"><td>#R39238(5670)</td><td><code>IF (CODE g$(l,w) AND CODE g$(l,w)&lt;&gt;b) OR CODE g$(l,w+d) OR CODE g$(z,w+d) OR CODE g$(l,w+d+d) THEN LET w=w+d: GO TO VAL &quot;5665&quot;</code></td><td>Skips places that are occupied.</td></tr>
+<tr id="l5675"><td>#R39316(5675)</td><td><code>LET y=o: LET g=b: LET x1=def: LET def=w-l: LET x2=def: GO SUB gm: LET c$(b,l4)=CHR$ x2: LET g=s: LET x1=att: LET att=def+d+d: LET x2=att: GO SUB gm: LET c$(s,l4)=CHR$ x2</code></td><td>Moves the defender, then the attacker (two places further along), and stores their new positions.</td></tr>
+<tr id="l5690"><td>#R39425(5690)</td><td><code>IF d(s)&lt;&gt;(att&lt;def) THEN LET n=s: GO SUB gturn</code></td><td>Turns the attacker to face the defender if needed.</td></tr>
+<tr id="l5692"><td>#R39457(5692)</td><td><code>IF d(b)&lt;&gt;(def&lt;att) THEN LET n=b: GO SUB gturn: LET n=s</code></td><td>Turns the defender to face the attacker if needed.</td></tr>
+<tr id="l5694"><td>#R39494(5694)</td><td><code>RETURN </code></td><td>End of gap.</td></tr>
+</table>
+<h3 id="s5705">A character leaves or arrives (dep and arr)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5705"><td>#R39500(5705)</td><td><code>LET a$=&quot;&quot;: LET y=FN x(n): GO SUB efi: LET x1=y: LET y=o: LET g=n: LET x2=x: GO SUB gm: LET d=d(n): GO SUB gp: LET c$(n,l3 TO l4)=CHR$ nx+CHR$ INT (RND*ww): LET x$=FN w$(n)+&quot; leaves.&quot;: GO TO pr</code></td><td>dep: character n leaves the location.</td></tr>
+<tr id="l5750"><td>#R39615(5750)</td><td><code>LET y=INT (RND*ww): IF CODE g$(l,y+l) THEN GO TO arr</code></td><td>arr: character n arrives at the location.</td></tr>
+<tr id="l5755"><td>#R39647(5755)</td><td><code>IF a$&gt;&quot;&quot; THEN LET a$=a$+CHR$ n</code></td><td>Adds the arriving character to the list a$.</td></tr>
+<tr id="l5760"><td>#R39668(5760)</td><td><code>LET x$=FN w$(n)+&quot; arrives.&quot;: GO SUB pr: LET c$(n,bs+k8)=FN s$(n): GO SUB efi: LET g=n: LET x1=x: LET x2=y: LET y=o: LET d=d(n): GO SUB gp: GO SUB gm: LET c$(n,l3 TO l4)=CHR$ h+CHR$ x2: RETURN </code></td><td>Prints " arrives.", draws the character at the entry place, moves it into position (gm), and stores its location and place.</td></tr>
+</table>
+<h3 id="s5900">Special commands (l, r, pause, save, list, who, load, print, copy and what)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l5900"><td>#R39784(5900)</td><td><code>GO TO VAL &quot;600&quot;</code></td><td>The command "l": jumps to line #LINK(BasicListing#l600)(600).</td></tr>
+<tr id="l5950"><td>#R39796(5950)</td><td><code>GO TO VAL &quot;620&quot;</code></td><td>The command "r": jumps to line #LINK(BasicListing#l620)(620).</td></tr>
+<tr id="l6020"><td>#R39808(6020)</td><td><code>GO SUB lf: LET x$=&quot;            VALHALLA&quot;: GO SUB pr: LET pa=l: GO SUB lf: LET x$=&quot;Enter any command to continue...&quot;: GO SUB pr: GO SUB lf</code></td><td>"pause".</td></tr>
+<tr id="l6030"><td>#R39904(6030)</td><td><code>IF PEEK fad THEN GO TO synt</code></td><td>When ENTER is pressed, the game parses the line again.</td></tr>
+<tr id="l6040"><td>#R39920(6040)</td><td><code>GO TO VAL &quot;6030&quot;</code></td><td>Otherwise it keeps waiting.</td></tr>
+<tr id="l6050"><td>#R39933(6050)</td><td><code>RANDOMIZE USR VAL &quot;23792&quot;: LET x$=&quot;Game position saved.&quot;: GO TO pr</code></td><td>"save" (#R23792).</td></tr>
+<tr id="l6100"><td>#R39979(6100)</td><td><code>LET n=l: GO TO blist</code></td><td>Lists what the player carries (blist for character 1).</td></tr>
+<tr id="l6200"><td>#R39995(6200)</td><td><code>LET a=l</code></td><td>The command "who": a=1 selects the row of characters in the floor array.</td></tr>
+<tr id="l6210"><td>#R40004(6210)</td><td><code>GO SUB lf: LET p=o: LET y=o: LET y$=&quot;                                &quot;: LET x$=y$: FOR j=l TO ww: LET x=CODE g$(a,j): IF x THEN LET y=l: GO SUB VAL &quot;6230&quot;</code></td><td>Builds a line of text with the name of each character under its position, using line #LINK(BasicListing#l6230)(6230).</td></tr>
+<tr id="l6220"><td>#R40105(6220)</td><td><code>NEXT j: IF p THEN GO SUB pr</code></td><td>Prints the line.</td></tr>
+<tr id="l6221"><td>#R40119(6221)</td><td><code>IF a=l OR (NOT ct) OR (NOT op) THEN GO TO VAL &quot;6225&quot;</code></td><td>For objects (a=2), if the location has an open container, its contents are listed.</td></tr>
+<tr id="l6222"><td>#R40149(6222)</td><td><code>LET x$=&quot;&quot;: FOR j=k6 TO l6 STEP z: LET x=CODE m$(h,j): IF x AND CODE m$(h,j+l)=con THEN LET y=l: LET x$=x$+&quot;, &quot;+FN b$(x)</code></td><td>Lists the objects whose position is the container (position con).</td></tr>
+<tr id="l6223"><td>#R40225(6223)</td><td><code>NEXT j: IF x$=&quot;&quot; THEN LET x$=&quot;, nothing&quot;</code></td><td>Nothing in the container: ", nothing".</td></tr>
+<tr id="l6224"><td>#R40255(6224)</td><td><code>LET x$=&quot;In the &quot;+FN w$(ct)+x$: GO SUB np</code></td><td>Prints "In the &lt;container&gt;" and the list.</td></tr>
+<tr id="l6225"><td>#R40288(6225)</td><td><code>IF NOT y THEN LET x$=&quot;There is nothing here.&quot;: GO SUB pr</code></td><td>If nothing was listed, "There is nothing here." is printed.</td></tr>
+<tr id="l6226"><td>#R40329(6226)</td><td><code>GO TO lf</code></td><td>Leaves the screen with lf.</td></tr>
+<tr id="l6230"><td>#R40337(6230)</td><td><code>LET q=j: LET z$=&quot;↑&quot;+FN w$(x): IF q+LEN z$&gt;ww+l THEN LET z$=z$(z TO )+&quot;↑&quot;: LET q=j-LEN z$+l</code></td><td>Builds the name with an arrow in front of it, moving it left if it would run off the end of the line.</td></tr>
+<tr id="l6232"><td>#R40399(6232)</td><td><code>IF q&lt;p THEN GO SUB pr: LET x$=y$: LET p=o</code></td><td>A name that would overlap the previous one starts a new line.</td></tr>
+<tr id="l6235"><td>#R40424(6235)</td><td><code>LET x$(q TO )=z$: LET p=q+LEN z$: RETURN </code></td><td>Puts the name at its place in the line.</td></tr>
+<tr id="l6255"><td>#R40450(6255)</td><td><code>LET x$=&quot;Play the tape.&quot;: GO SUB pr: RANDOMIZE USR VAL &quot;23819&quot;: LET x$=&quot;STOP THE TAPE. Please wait for characters to be re-created...&quot;: GO SUB pr</code></td><td>"load" (#R23819); the character pictures are then rebuilt with graphics command 14.</td></tr>
+<tr id="l6260"><td>#R40562(6260)</td><td><code>GO SUB lf: FOR i=l TO lc: LET g=i: LET x$=CHR$ l4+CHR$ g: LET x$=STR$ USR gi: FOR j=l TO k3: LET t=CODE c$(g,j): IF t THEN GO SUB ggeto</code></td><td>For each character g, sends graphics command 14 and fits its weapon, shield and helmet (ggeto).</td></tr>
+<tr id="l6265"><td>#R40633(6265)</td><td><code>NEXT j: LET n$(VAL &quot;609&quot; TO )=FN w$(g): RANDOMIZE USR priad: NEXT i: LET n$(VAL &quot;609&quot; TO )=&quot;&quot;</code></td><td>Prints the name of each character in the text window as it is done.</td></tr>
+<tr id="l6290"><td>#R40687(6290)</td><td><code>LET h=FN l(l): GO TO nloc</code></td><td>After a load, the game redraws the current location.</td></tr>
+<tr id="l6300"><td>#R40706(6300)</td><td><code>LET pf=l: RETURN </code></td><td>Turns the printer flag on ("print").</td></tr>
+<tr id="l6350"><td>#R40718(6350)</td><td><code>LET pf=o: RETURN </code></td><td>Turns the printer flag off ("noprint").</td></tr>
+<tr id="l6400"><td>#R40730(6400)</td><td><code>COPY : RETURN </code></td><td>Copies the screen to the printer ("copy").</td></tr>
+<tr id="l6450"><td>#R40738(6450)</td><td><code>LET a=z: GO TO VAL &quot;6210&quot;</code></td><td>The command "what": the same listing as "who" for the row of objects (a=2).</td></tr>
+</table>
+<h3 id="s6500">Describing a location and its exits</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l6500"><td>#R40756(6500)</td><td><code>GO SUB mdesc</code></td><td>Describes the location, then lists the exits.</td></tr>
+<tr id="l6510"><td>#R40767(6510)</td><td><code>LET x$=&quot;You can go &quot;: LET y$=&quot;&quot;: LET y=o: FOR j=nn TO nw: IF c(j-nn+l) THEN LET x$=x$+y$+(&quot;, &quot; AND y$&gt;&quot;&quot;): LET y$=FN w$(j): LET y=y+l</code></td><td>Builds "You can go ..." from the open exits of the location.</td></tr>
+<tr id="l6515"><td>#R40862(6515)</td><td><code>NEXT j: GO SUB VAL &quot;6567&quot;</code></td><td>Finishes the exits sentence (line #LINK(BasicListing#l6567)(6567)).</td></tr>
+<tr id="l6516"><td>#R40878(6516)</td><td><code>IF wh THEN LET x$=&quot;There is a ringway here.&quot;: GO SUB pr</code></td><td>Mentions a ringway if there is one.</td></tr>
+<tr id="l6517"><td>#R40921(6517)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s6550">The help command</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l6550"><td>#R40927(6550)</td><td><code>IF he AND RND&gt;l/l0 OR RND&gt;l/z THEN LET x$=&quot;Sorry..&quot;: GO TO np</code></td><td>With a random chance, "Sorry.." is printed instead of a hint.</td></tr>
+<tr id="l6555"><td>#R40966(6555)</td><td><code>LET he=l: IF NOT sp OR o1 AND o2 THEN GO TO VAL &quot;6571&quot;</code></td><td>Sets the flag he. With no special location, or with both conditions o1 and o2 set, the hint is skipped (line #LINK(BasicListing#l6571)(6571)).</td></tr>
+<tr id="l6560"><td>#R40996(6560)</td><td><code>LET x$=&quot;&quot;: IF o1 THEN LET x$=&quot;You need &quot;+FN b$(o1)+&quot; &quot;: IF o1&lt;lc THEN LET x$=&quot;You need &quot;+FN w$(o1)+&quot;&&#35;x27;s help &quot;</code></td><td>Starts the hint with "You need" and an object, or the help of a character (o1).</td></tr>
+<tr id="l6561"><td>#R41081(6561)</td><td><code>IF o2 THEN LET x$=((&quot;you must not have &quot;+FN b$(o2)+&quot; &quot;) AND o2&gt;lc)+((FN w$(o2)+&quot; must not be present &quot;) AND o2&lt;=lc)</code></td><td>Adds "you must not have ..." for a forbidden object, or "... must not be present" for a forbidden character (o2).</td></tr>
+<tr id="l6562"><td>#R41178(6562)</td><td><code>IF o1 OR o2 THEN LET x$=x$+&quot;if you wish to go &quot;</code></td><td>Adds "if you wish to go ".</td></tr>
+<tr id="l6563"><td>#R41217(6563)</td><td><code>IF NOT o1 THEN LET x$=&quot;You can go &quot;</code></td><td>When no object or character is needed, the hint starts "You can go ".</td></tr>
+<tr id="l6564"><td>#R41244(6564)</td><td><code>LET y$=&quot;&quot;: LET y=o: FOR j=nn TO nw: IF k(j-nn+l) THEN LET x$=x$+y$+(&quot;, &quot; AND y$&gt;&quot;&quot;): LET y$=FN w$(j): LET y=y+l</code></td><td>Lists the directions in which the special location has exits.</td></tr>
+<tr id="l6565"><td>#R41321(6565)</td><td><code>NEXT j: IF y THEN GO SUB VAL &quot;6568&quot;</code></td><td>If any direction was listed, finishes the list (line #LINK(BasicListing#l6568)(6568)).</td></tr>
+<tr id="l6566"><td>#R41340(6566)</td><td><code>GO TO VAL &quot;6571&quot;</code></td><td>Continues at line #LINK(BasicListing#l6571)(6571).</td></tr>
+<tr id="l6567"><td>#R41353(6567)</td><td><code>IF NOT y THEN LET x$=&quot;there is no obvious way out&quot;</code></td><td>No exits: "there is no obvious way out".</td></tr>
+<tr id="l6568"><td>#R41395(6568)</td><td><code>IF y=l THEN LET x$=x$+y$</code></td><td>One exit: just its name.</td></tr>
+<tr id="l6569"><td>#R41414(6569)</td><td><code>IF y&gt;l THEN LET x$=x$+&quot;or &quot;+y$</code></td><td>Several exits: the last is introduced with "or".</td></tr>
+<tr id="l6570"><td>#R41439(6570)</td><td><code>GO TO np</code></td><td>Prints the sentence.</td></tr>
+<tr id="l6571"><td>#R41447(6571)</td><td><code>IF a$&gt;&quot;&quot; THEN LET n=CODE a$(FN r(LEN a$)): GO SUB blist</code></td><td>May list what a random character present carries (blist).</td></tr>
+<tr id="l6575"><td>#R41481(6575)</td><td><code>IF wh THEN LET x$=&quot;The ringway leads to &quot;: LET h=wh: GO SUB mprop: GO SUB md2: LET h=FN l(l): GO SUB mprop</code></td><td>Describes the place where the ringway leads.</td></tr>
+<tr id="l6595"><td>#R41551(6595)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s6610">The condition of a character</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l6610"><td>#R41557(6610)</td><td><code>GO SUB VAL &quot;6630&quot;: LET x$=FN i$(n)+&quot; feeling&quot;+x$: GO TO np</code></td><td>Prints the condition of character n, for example "... feeling very strong".</td></tr>
+<tr id="l6630"><td>#R41599(6630)</td><td><code>LET q=FN k(n)/CODE FN s$(n): LET x$=&quot; strong&quot;: IF q&lt;l/z THEN LET x$=&quot; weak&quot;</code></td><td>The ratio of the strength of the character to its maximum: " strong", or " weak" when it is below one half.</td></tr>
+<tr id="l6632"><td>#R41653(6632)</td><td><code>IF q&gt;k3/k4 OR q&lt;l/k4 THEN LET x$=&quot; very&quot;+x$</code></td><td>Adds " very" when the ratio is above three quarters or below one quarter.</td></tr>
+<tr id="l6635"><td>#R41688(6635)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s6999">A lone RETURN</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l6999"><td>#R41694(6999)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s7010">Drawing the scenery (gter)</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l7010"><td>#R41700(7010)</td><td><code>RANDOMIZE h*ln*k5: IF VAL &quot;h&lt;46 OR h=56 OR h=57 OR h=65 OR h=66 OR h=81&quot; THEN LET x$=CHR$ l9: GO SUB gx</code></td><td>gter: draw the scenery for location h (graphics commands 19, 1 and 18).</td></tr>
+<tr id="l7011"><td>#R41759(7011)</td><td><code>LET y$=CHR$ l8: LET x$=CHR$ l+CHR$ FN u(CHR$ h)+CHR$ FN n(CHR$ h)+CHR$ te+CHR$ tb: GO SUB gx</code></td><td>Graphics command 1 for the terrain: the two nibbles of h, then te and tb.</td></tr>
+<tr id="l7012"><td>#R41806(7012)</td><td><code>IF te=k8 THEN FOR j=FN r(k3) TO l4: LET x$=y$+CHR$ (l1*l6+j): GO SUB gx: LET j=j+FN r(k4): NEXT j</code></td><td>For terrain 8 (a hall), draws a few extra features (command 18, type 11).</td></tr>
+<tr id="l7015"><td>#R41867(7015)</td><td><code>LET x=CODE m$(h,l8): GO SUB VAL &quot;7020&quot;: IF NOT sp THEN RETURN </code></td><td>Draws the feature recorded in field 18 of the location, and then those of a special location.</td></tr>
+<tr id="l7018"><td>#R41900(7018)</td><td><code>FOR j=k6 TO k9: LET x=CODE s$(sp,j): GO SUB VAL &quot;7020&quot;: NEXT j: RETURN </code></td><td>The special location has four feature bytes (6 to 9).</td></tr>
+<tr id="l7020"><td>#R41940(7020)</td><td><code>IF x THEN LET x$=y$+CHR$ x: GO SUB gx</code></td><td>Draws one feature (graphics command 18).</td></tr>
+<tr id="l7021"><td>#R41961(7021)</td><td><code>IF NOT x OR x&gt;CODE &quot;O&quot; THEN RETURN </code></td><td>Nothing more for a missing feature or one above "O".</td></tr>
+<tr id="l7022"><td>#R41978(7022)</td><td><code>LET p=FN u(CHR$ x): LET x=FN n(CHR$ x): LET w=k4+k4*(p&gt;o): IF p=z THEN LET w=k5</code></td><td>Works out how many decorations the feature has.</td></tr>
+<tr id="l7023"><td>#R42028(7023)</td><td><code>IF p=k4 THEN GO TO VAL &quot;7035&quot;</code></td><td>The feature type 4 is handled at line #LINK(BasicListing#l7035)(7035).</td></tr>
+<tr id="l7024"><td>#R42047(7024)</td><td><code>FOR k=l TO w: LET y=RND&lt;l/z: IF p&lt;z AND k=z THEN LET y=l</code></td><td>Chooses each decoration at random.</td></tr>
+<tr id="l7025"><td>#R42081(7025)</td><td><code>IF (p=l AND (k=k3 OR k=k4)) OR (p=k3 AND k&gt;k3 AND k&lt;k7) THEN GO TO VAL &quot;7030&quot;</code></td><td>Skips some decoration numbers for feature types 1 and 3.</td></tr>
+<tr id="l7026"><td>#R42130(7026)</td><td><code>IF p=z THEN LET y=o: IF k=z OR k=k3 THEN GO TO VAL &quot;7030&quot;</code></td><td>For type 2, y is 0 and decorations 2 and 3 are skipped.</td></tr>
+<tr id="l7027"><td>#R42163(7027)</td><td><code>IF p=k3 THEN LET y=l: IF k=k3 OR k=k7 THEN LET y=o</code></td><td>For type 3, y is 1 except for decorations 3 and 7, where it is 0.</td></tr>
+<tr id="l7028"><td>#R42194(7028)</td><td><code>IF p=l AND k=k5 THEN LET y=o</code></td><td>For type 1, decoration 5 has y=0.</td></tr>
+<tr id="l7029"><td>#R42213(7029)</td><td><code>LET x$=CHR$ l8+CHR$ ((l0+y)*l6+k+x): GO SUB gx</code></td><td>Draws the decoration with graphics command 18.</td></tr>
+<tr id="l7030"><td>#R42246(7030)</td><td><code>NEXT k: RETURN </code></td><td>Next decoration.</td></tr>
+<tr id="l7035"><td>#R42255(7035)</td><td><code>IF RND&lt;l/z THEN LET x$=CHR$ l8+CHR$ VAL &quot;160+x&quot;: GO SUB gx</code></td><td>Adds random decorations to the feature (command 18).</td></tr>
+<tr id="l7037"><td>#R42288(7037)</td><td><code>IF RND&lt;l/k4 THEN LET x$=CHR$ l8+CHR$ VAL &quot;112+x+l&quot;: GO SUB gx</code></td><td>A one in four chance of one more decoration (command 18).</td></tr>
+<tr id="l7039"><td>#R42324(7039)</td><td><code>RETURN </code></td><td>End of the subroutine.</td></tr>
+</table>
+<h3 id="s7050">Building graphics commands</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l7050"><td>#R42330(7050)</td><td><code>LET x$=CHR$ z+CHR$ g+CHR$ x+CHR$ y+CHR$ d: GO SUB gx: LET q=(g&gt;lc)+l: LET g$(q,x+l)=CHR$ (g AND NOT CODE g$(q,x+l))+CHR$ d: RETURN </code></td><td>Lines #LINK(BasicListing#l7050)(7050)-#LINK(BasicListing#l7820)(7820) build the graphics command strings for the machine code (gp, gm, glie, geat, gdrink, gget, gdrop, garmd, garmo, gemb, gfire, gturn).</td></tr>
+<tr id="l7100"><td>#R42402(7100)</td><td><code>IF x1=x2 THEN RETURN </code></td><td>gm: character or object g moves from x1 to x2 (graphics command 3), and the floor arrays are updated.</td></tr>
+<tr id="l7101"><td>#R42415(7101)</td><td><code>LET x$=CHR$ k3+CHR$ g+CHR$ x1+CHR$ x2+CHR$ y+g$(z,x1+l,z): GO SUB gx: LET q=g&gt;lc: IF NOT q THEN LET d(g)=x1&lt;x2</code></td><td>Draws the move, and for a character stores its new facing.</td></tr>
+<tr id="l7102"><td>#R42482(7102)</td><td><code>LET q=q+l: LET g$(q,x2+l)=g$(q,x1+l): LET g$(q,x1+l)=o$: RETURN </code></td><td>Moves the entry in the floor array from x1 to x2.</td></tr>
+<tr id="l7120"><td>#R42533(7120)</td><td><code>LET x$=CHR$ k4+CHR$ g+CHR$ x+CHR$ y+CHR$ d: GO TO gx</code></td><td>glie: graphics command 4, lay the character down.</td></tr>
+<tr id="l7150"><td>#R42561(7150)</td><td><code>LET x$=CHR$ k5+CHR$ g+CHR$ x: GO SUB gx</code></td><td>geat: graphics command 5, eating, then the food counter fo goes down and the strength goes up (line #LINK(BasicListing#l7160)(7160)).</td></tr>
+<tr id="l7160"><td>#R42583(7160)</td><td><code>LET fo=fo-z: LET m=ww*z: LET n=g: GO TO csa</code></td><td>The counter fo goes down by z, and the strength goes up by ww*z.</td></tr>
+<tr id="l7170"><td>#R42614(7170)</td><td><code>LET p=x+d(g)*z: LET d=CODE g$(z,p,z): LET x$=CHR$ k5+CHR$ g+CHR$ x+CHR$ y+CHR$ d: LET g$(z,p)=o$: GO SUB gx: GO TO VAL &quot;7160&quot;</code></td><td>geatp: the same for food that was in a container.</td></tr>
+<tr id="l7200"><td>#R42689(7200)</td><td><code>LET x$=CHR$ k6+CHR$ g+CHR$ x: GO SUB gx</code></td><td>gdrink: graphics command 6, drinking, then the counter fo goes down by 1 and the strength goes up by ww (line #LINK(BasicListing#l7210)(7210)).</td></tr>
+<tr id="l7210"><td>#R42711(7210)</td><td><code>LET fo=fo-l: LET m=ww: LET n=g: GO TO csa</code></td><td>The counter fo goes down by 1 and the strength goes up by ww (csa).</td></tr>
+<tr id="l7220"><td>#R42740(7220)</td><td><code>LET p=x+d(g)*z: LET d=CODE g$(z,p,z): LET g$(z,p)=o$: LET x$=CHR$ k6+CHR$ g+CHR$ x+CHR$ y+CHR$ d: GO SUB gx: GO TO VAL &quot;7210&quot;</code></td><td>gdrinkp: the same for wine that was in a container.</td></tr>
+<tr id="l7250"><td>#R42815(7250)</td><td><code>LET x$=CHR$ k7+CHR$ g+CHR$ t: GO TO gx</code></td><td>gget: graphics command 7, picking up object t.</td></tr>
+<tr id="l7270"><td>#R42837(7270)</td><td><code>LET p=x+d(g)*z: LET d=CODE g$(z,p,z): LET g$(z,p)=o$: LET x$=CHR$ k7+CHR$ g+CHR$ t+CHR$ x+CHR$ y+CHR$ d: GO TO gx</code></td><td>The variant of gget used when the object comes out of a container.</td></tr>
+<tr id="l7300"><td>#R42906(7300)</td><td><code>LET x$=CHR$ k8+CHR$ g+CHR$ t: GO TO gx</code></td><td>gdrop: graphics command 8, putting object t down.</td></tr>
+<tr id="l7320"><td>#R42928(7320)</td><td><code>LET g$(z,x+d+d)=CHR$ t+CHR$ d: LET x$=CHR$ k8+CHR$ g+CHR$ t+CHR$ x+CHR$ y+CHR$ d: GO TO gx</code></td><td>Records the object on the floor row and draws it.</td></tr>
+<tr id="l7350"><td>#R42978(7350)</td><td><code>RETURN </code></td><td>End of gdrop.</td></tr>
+<tr id="l7370"><td>#R42984(7370)</td><td><code>LET x$=CHR$ k9+CHR$ g+CHR$ x: GO TO gx</code></td><td>Graphics command 9 for character g at x.</td></tr>
+<tr id="l7400"><td>#R43006(7400)</td><td><code>RETURN </code></td><td>End of the arm routine.</td></tr>
+<tr id="l7420"><td>#R43012(7420)</td><td><code>LET x$=CHR$ l0+CHR$ g+CHR$ x: GO TO gx</code></td><td>Graphics command 10 for character g at x.</td></tr>
+<tr id="l7470"><td>#R43034(7470)</td><td><code>RETURN </code></td><td>End of the arm routine.</td></tr>
+<tr id="l7550"><td>#R43040(7550)</td><td><code>LET x$=CHR$ l3+CHR$ x: GO TO gx</code></td><td>gemb: graphics command 13, the colour change for the embarrassed character at x.</td></tr>
+<tr id="l7750"><td>#R43059(7750)</td><td><code>LET x$=CHR$ l7+CHR$ w+CHR$ x1+CHR$ x2+CHR$ l: GO TO gx</code></td><td>gfire: graphics command 17 for a fireball or lightning from x1 to x2.</td></tr>
+<tr id="l7820"><td>#R43089(7820)</td><td><code>LET g=n: LET x=FN x(n): LET y=o: LET d=d(n): GO SUB gp: LET d=NOT d: LET d(n)=d: GO SUB gp: RETURN </code></td><td>gturn: the character is drawn, its facing is reversed, and it is drawn again.</td></tr>
+</table>
+<h3 id="s8100">The main loop</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l8100"><td>#R43144(8100)</td><td><code>RANDOMIZE : FOR i=l TO l0: IF NOT PEEK fad THEN GO SUB VAL &quot;4000&quot;: NEXT i</code></td><td>The main loop (mx=8000): up to ten actions by the other characters, a random flag wave (graphics command 20), and arrivals and departures (line #LINK(BasicListing#l5500)(5500)). All of this stops as soon as PEEK fad shows that the player has pressed ENTER.</td></tr>
+<tr id="l8110"><td>#R43177(8110)</td><td><code>IF RND&lt;l/z THEN LET x$=CHR$ z0: GO SUB gx</code></td><td>A random chance of graphics command 20 (the flag wave).</td></tr>
+<tr id="l8120"><td>#R43200(8120)</td><td><code>GO SUB VAL &quot;5500&quot;: IF NOT PEEK fad THEN GO TO mx</code></td><td>Calls the arrivals and departures (line #LINK(BasicListing#l5500)(5500)), and loops back to the main loop unless ENTER was pressed.</td></tr>
+<tr id="l8320"><td>#R43224(8320)</td><td><code>LET e=o: LET sen=o: GO SUB synt: IF e OR sc THEN GO TO mx</code></td><td>The player's command: parse it (synt), then carry it out (line #LINK(BasicListing#l8420)(8420)).</td></tr>
+<tr id="l8330"><td>#R43256(8330)</td><td><code>IF b=me THEN LET b=l</code></td><td>The word "me" as an object means the player.</td></tr>
+<tr id="l8335"><td>#R43271(8335)</td><td><code>IF c=me THEN LET c=l</code></td><td>The same for the recipient.</td></tr>
+<tr id="l8337"><td>#R43286(8337)</td><td><code>IF s=b OR s=c OR s=so THEN LET x$=&quot;what?&quot;: GO SUB pr: GO TO mx</code></td><td>A command whose subject is also its object, source or recipient gives "what?".</td></tr>
+<tr id="l8401"><td>#R43324(8401)</td><td><code>LET x=VAL &quot;175/4&quot;: LET n=l: LET q=FN k(l): IF INT (q/x)&lt;INT (lq/x) AND q&lt;CODE &quot;W&quot; THEN GO SUB VAL &quot;6630&quot;: LET x$=&quot;You are getting&quot;+x$+&quot; - you need to eat or drink.&quot;: GO SUB pr</code></td><td>Warns the player when its strength drops into a lower band, and kills it when the strength reaches 0 ("of hunger").</td></tr>
+<tr id="l8402"><td>#R43446(8402)</td><td><code>LET lq=q: IF s=l AND NOT q THEN LET y$=&quot;of hunger&quot;: GO SUB die: GO TO mx</code></td><td>Remembers the strength in lq. A player with no strength dies of hunger (die).</td></tr>
+<tr id="l8403"><td>#R43489(8403)</td><td><code>IF NOT v AND s&gt;lc THEN LET v=VAL &quot;101&quot;+neg: LET b=s: LET s=l</code></td><td>An object word typed alone means "go" towards it (101), or "offer" (102) in a trade (neg=1).</td></tr>
+<tr id="l8405"><td>#R43526(8405)</td><td><code>IF NOT v THEN GO TO mx</code></td><td>No verb: nothing happens.</td></tr>
+<tr id="l8406"><td>#R43538(8406)</td><td><code>IF s=l THEN GO TO VAL &quot;8420&quot;</code></td><td>The player carries on at line #LINK(BasicListing#l8420)(8420).</td></tr>
+<tr id="l8407"><td>#R43556(8407)</td><td><code>IF s&gt;lc THEN GO SUB ver: GO TO mx</code></td><td>A subject that is not a character gives the verb error.</td></tr>
+<tr id="l8410"><td>#R43575(8410)</td><td><code>IF FN l(s)&lt;&gt;h THEN LET e=k6: LET t=s: GO SUB de: GO TO mx</code></td><td>A character that is not here: error 6.</td></tr>
+<tr id="l8420"><td>#R43607(8420)</td><td><code>LET ll=l: LET iv=o: GO SUB dov: IF NOT e THEN GO SUB rep: LET a$=&quot;&quot;</code></td><td>The player acts.</td></tr>
+<tr id="l8430"><td>#R43644(8430)</td><td><code>GO TO mx</code></td><td>Back to the main loop.</td></tr>
+</table>
+<h3 id="s9800">Start of the program</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l9800"><td>#R43652(9800)</td><td><code>POKE VAL &quot;23659&quot;,z: POKE fad,o: LET a$=&quot;&quot;: PAPER o: BORDER o: CLS : GO SUB v0: LET h=FN l(l): LET ph=h: RANDOMIZE USR ioad: POKE fad+l,o: RANDOMIZE USR priad: GO SUB nloc: GO TO mx</code></td><td>The program starts here (the tape was saved with LINE 9800). It sets up the screen, calls ioad (#R54413) to start the line editor, prints the text window and describes the first location.</td></tr>
+</table>
+<h3 id="s9901">The error messages</h3>
+<table class="default basic">
+<tr><th>Line</th><th>Statement</th><th>What it does</th></tr>
+<tr id="l9901"><td>#R43743(9901)</td><td><code>DATA FN w$(n)+&quot; can&&#35;x27;t carry &quot;+FN t$(t)</code></td><td>Lines #LINK(BasicListing#l9901)(9901)-#LINK(BasicListing#l9918)(9918) are the error messages printed by line #LINK(BasicListing#l3980)(3980), one DATA statement per error number.</td></tr>
+<tr id="l9902"><td>#R43778(9902)</td><td><code>DATA FN h$(n)+&quot; no room to carry &quot;+FN b$(t)</code></td><td>Error 2: no room to carry the object.</td></tr>
+<tr id="l9903"><td>#R43818(9903)</td><td><code>DATA FN h$(n)+&quot; no &quot;+FN w$(t)</code></td><td>Error 3: does not have the object.</td></tr>
+<tr id="l9904"><td>#R43844(9904)</td><td><code>DATA &quot;Klepto steals &quot;+FN t$(t)</code></td><td>Error 4: the Klepto message.</td></tr>
+<tr id="l9905"><td>#R43873(9905)</td><td><code>DATA FN b$(c)+&quot; is not a container&quot;</code></td><td>Error 5: not a container.</td></tr>
+<tr id="l9906"><td>#R43907(9906)</td><td><code>DATA ((FN w$(t)+&quot; is not here&quot;) AND t&lt;=lc)+((&quot;there is no &quot;+FN w$(t)+&quot; here&quot;) AND t&gt;lc)</code></td><td>Error 6: the character or object is not here.</td></tr>
+<tr id="l9907"><td>#R43982(9907)</td><td><code>DATA VAL$ &quot;FN h$(n)+&quot;&quot; &quot;&quot;+(&quot;&quot;a weapon&quot;&quot; AND (t=63 OR t=64 OR t=67 OR t=69))+(&quot;&quot;a shield&quot;&quot; AND (t=65 OR t=72))+(&quot;&quot;a helmet&quot;&quot; AND (t=82 OR t=83))+&quot;&quot; already&quot;&quot;&quot;</code></td><td>Error 7: already has a weapon, shield or helmet.</td></tr>
+<tr id="l9909"><td>#R44107(9909)</td><td><code>DATA FN h$(n)+&quot; only &quot;+STR$ FN m(n)+&quot; crowns&quot;</code></td><td>Error 9: only so many crowns.</td></tr>
+<tr id="l9910"><td>#R44145(9910)</td><td><code>DATA FN h$(n)+&quot; no money&quot;</code></td><td>Error 10: no money.</td></tr>
+<tr id="l9912"><td>#R44169(9912)</td><td><code>DATA &quot;there is no money here&quot;</code></td><td>Error 12: no money here.</td></tr>
+<tr id="l9913"><td>#R44199(9913)</td><td><code>DATA &quot;there are only &quot;+STR$ FN q(h)+&quot; crowns here&quot;</code></td><td>Error 13: only so many crowns on the floor.</td></tr>
+<tr id="l9914"><td>#R44244(9914)</td><td><code>DATA &quot;the way &quot;+FN w$(dir)+&quot; is blocked&quot;</code></td><td>Error 14: the way is blocked.</td></tr>
+<tr id="l9917"><td>#R44283(9917)</td><td><code>DATA FN b$(n)+&quot; can&&#35;x27;t &quot;+FN w$(v)+&quot; &quot;+(FN b$(t) AND t&lt;&gt;mt)+(&quot;money&quot; AND t=mt)</code></td><td>Error 17: cannot do that.</td></tr>
+<tr id="l9918"><td>#R44345(9918)</td><td><code>DATA FN i$(n)+&quot; not strong enough&quot;</code></td><td>Error 18: not strong enough.</td></tr>
+</table>
+<h3 id="key">Key to the names used in the listing</h3>
+<p>The program keeps many small numbers in variables. The values below are read from the variables area of the loaded game.</p>
+<table class="default"><tr><th>Name</th><th>Value</th><th>Name</th><th>Value</th><th>Name</th><th>Value</th><th>Name</th><th>Value</th></tr>
+<tr><td><code>l</code></td><td>1</td><td><code>o</code></td><td>0</td><td><code>z</code></td><td>2</td><td><code>k3</code></td><td>3</td></tr>
+<tr><td><code>k4</code></td><td>4</td><td><code>k5</code></td><td>5</td><td><code>k6</code></td><td>6</td><td><code>k7</code></td><td>7</td></tr>
+<tr><td><code>k8</code></td><td>8</td><td><code>k9</code></td><td>9</td><td><code>l0</code></td><td>10</td><td><code>l1</code></td><td>11</td></tr>
+<tr><td><code>l2</code></td><td>12</td><td><code>l3</code></td><td>13</td><td><code>l4</code></td><td>14</td><td><code>l5</code></td><td>15</td></tr>
+<tr><td><code>l6</code></td><td>16</td><td><code>l7</code></td><td>17</td><td><code>l8</code></td><td>18</td><td><code>l9</code></td><td>19</td></tr>
+<tr><td><code>z0</code></td><td>20</td><td><code>co</code></td><td>1</td><td><code>ww</code></td><td>32</td><td><code>bs</code></td><td>12</td></tr>
+<tr><td><code>lc</code></td><td>39</td><td><code>ln</code></td><td>100</td><td><code>mb</code></td><td>9</td><td><code>con</code></td><td>255</td></tr>
+<tr><td><code>mt</code></td><td>97</td><td><code>me</code></td><td>99</td><td><code>nn</code></td><td>88</td><td><code>ne</code></td><td>89</td></tr>
+<tr><td><code>ea</code></td><td>90</td><td><code>se</code></td><td>91</td><td><code>ss</code></td><td>92</td><td><code>sw</code></td><td>93</td></tr>
+<tr><td><code>we</code></td><td>94</td><td><code>nw</code></td><td>95</td><td></td><td></td><td></td><td></td></tr>
+</table>
+<p>Other variables hold the number of a line, so that <code>GO SUB de</code> calls a routine by name. The table gives the line each one holds and the first line of the program at or after it (which is where the call lands).</p>
+<table class="default"><tr><th>Name</th><th>Holds</th><th>Lands on</th><th>What is there</th></tr>
+<tr><td><code>gx</code></td><td>15</td><td><a href="#l15">15</a></td><td>The graphics subroutine (gx): x$ holds a graphics command, which the machine code at gi (#R63407) carries out</td></tr>
+<tr><td><code>gp</code></td><td>7050</td><td><a href="#l7050">7050</a></td><td>Lines 7050-7820 build the graphics command strings for the machine code (gp, gm, glie, geat, gdrink, gget, gdrop, garmd, garmo, gemb, gfire, gturn).</td></tr>
+<tr><td><code>gm</code></td><td>7100</td><td><a href="#l7100">7100</a></td><td>gm: character or object g moves from x1 to x2 (graphics command 3), and the floor arrays are updated.</td></tr>
+<tr><td><code>mo</code></td><td>3600</td><td><a href="#l3610">3610</a></td><td>Stores the new location h and position x in the character record.</td></tr>
+<tr><td><code>np</code></td><td>5000</td><td><a href="#l5007">5007</a></td><td>np and pr: print x$ in the text window, breaking it into lines of 32 characters (lines 5010-5021).</td></tr>
+<tr><td><code>pr</code></td><td>5010</td><td><a href="#l5010">5010</a></td><td>A text shorter than the window width is printed at once</td></tr>
+<tr><td><code>lf</code></td><td>5030</td><td><a href="#l5030">5030</a></td><td>Prints an empty line.</td></tr>
+<tr><td><code>dov</code></td><td>5450</td><td><a href="#l5450">5450</a></td><td>dov: carry out verb v for character s, by GO TO 50*v-4000 (line 5455).</td></tr>
+<tr><td><code>rf</code></td><td>200</td><td><a href="#l200">200</a></td><td>A character asks another to do something (rf).</td></tr>
+<tr><td><code>de</code></td><td>3980</td><td><a href="#l3980">3980</a></td><td>de: print error message e from the DATA statements at lines 9901-9918.</td></tr>
+<tr><td><code>synt</code></td><td>100</td><td><a href="#l100">100</a></td><td>The parser (synt): USR syntad (#R53363) sorts the typed words into the parser results, and a special command (class 7 word) such as "save" or "list" goes to line sc*50-700.</td></tr>
+<tr><td><code>ver</code></td><td>2900</td><td><a href="#l2900">2900</a></td><td>The reply to a sentence that the verb handler cannot use (ver).</td></tr>
+<tr><td><code>bput</code></td><td>3100</td><td><a href="#l3110">3110</a></td><td>bput: character n takes object t, if it can carry the weight and has a free hand or slot.</td></tr>
+<tr><td><code>bget</code></td><td>3150</td><td><a href="#l3152">3152</a></td><td>bget: character n gives up object t.</td></tr>
+<tr><td><code>mput</code></td><td>3200</td><td><a href="#l3210">3210</a></td><td>mput: object t is put on the floor at position x</td></tr>
+<tr><td><code>mget</code></td><td>3250</td><td><a href="#l3260">3260</a></td><td>mget: object t is taken from the floor.</td></tr>
+<tr><td><code>mfi</code></td><td>3285</td><td><a href="#l3287">3287</a></td><td>mfi: find the nearest object t on the floor.</td></tr>
+<tr><td><code>blist</code></td><td>3300</td><td><a href="#l3320">3320</a></td><td>blist: list what a character carries ("list").</td></tr>
+<tr><td><code>csa</code></td><td>3350</td><td><a href="#l3355">3355</a></td><td>csa: add m to the strength of character n, up to its maximum.</td></tr>
+<tr><td><code>css</code></td><td>3375</td><td><a href="#l3380">3380</a></td><td>css: take m from the strength of character n.</td></tr>
+<tr><td><code>moba</code></td><td>3400</td><td><a href="#l3410">3410</a></td><td>moba: give character n some money</td></tr>
+<tr><td><code>mobs</code></td><td>3450</td><td><a href="#l3455">3455</a></td><td>mobs: take m crowns from character n.</td></tr>
+<tr><td><code>moma</code></td><td>3500</td><td><a href="#l3510">3510</a></td><td>moma: put m crowns on the floor of the location.</td></tr>
+<tr><td><code>moms</code></td><td>3550</td><td><a href="#l3555">3555</a></td><td>moms: take m crowns from the floor of the location.</td></tr>
+<tr><td><code>mprop</code></td><td>3750</td><td><a href="#l3760">3760</a></td><td>mprop: read the terrain, exits and ringway of location h, and the details of a special location (a hall or building) from s$.</td></tr>
+<tr><td><code>mnex</code></td><td>3800</td><td><a href="#l3810">3810</a></td><td>mnex: the location next to h in direction dir</td></tr>
+<tr><td><code>cango</code></td><td>3850</td><td><a href="#l3860">3860</a></td><td>cango: can character n go in direction dir? An exit in the map array c is always open.</td></tr>
+<tr><td><code>mdesc</code></td><td>3900</td><td><a href="#l3902">3902</a></td><td>mdesc: describe the location ("You are in ...").</td></tr>
+<tr><td><code>md2</code></td><td>3905</td><td><a href="#l3905">3905</a></td><td>The name of a special location, with " hall" added when the second last letter of the name is an apostrophe, and then ", which is in ".</td></tr>
+<tr><td><code>rep</code></td><td>5050</td><td><a href="#l5050">5050</a></td><td>The sentence "&lt;name&gt; &lt;verb&gt;s" for a character that does something (FN v$).</td></tr>
+<tr><td><code>rp2</code></td><td>5045</td><td><a href="#l5045">5045</a></td><td>Builds "&lt;name&gt; refuses to &lt;verb&gt;" (f=0).</td></tr>
+<tr><td><code>v0</code></td><td>5400</td><td><a href="#l5405">5405</a></td><td>Clears the parser variables s, v, b, im, so, c, ex, ca, qu and sc.</td></tr>
+<tr><td><code>gap</code></td><td>5650</td><td><a href="#l5655">5655</a></td><td>gap: brings a fighter and its target to the right distance</td></tr>
+<tr><td><code>nloc</code></td><td>5100</td><td><a href="#l5105">5105</a></td><td>nloc: the player arrives at a new location</td></tr>
+<tr><td><code>efi</code></td><td>5200</td><td><a href="#l5205">5205</a></td><td>efi: finds an entry place for an arriving character</td></tr>
+<tr><td><code>die</code></td><td>5600</td><td><a href="#l5610">5610</a></td><td>die: character n dies; its objects are scattered over the map.</td></tr>
+<tr><td><code>dep</code></td><td>5700</td><td><a href="#l5705">5705</a></td><td>dep: character n leaves the location.</td></tr>
+<tr><td><code>arr</code></td><td>5750</td><td><a href="#l5750">5750</a></td><td>arr: character n arrives at the location.</td></tr>
+<tr><td><code>mx</code></td><td>8000</td><td><a href="#l8100">8100</a></td><td>The main loop (mx=8000): up to ten actions by the other characters, a random flag wave (graphics command 20), and arrivals and departures (line 5500)</td></tr>
+<tr><td><code>gter</code></td><td>7010</td><td><a href="#l7010">7010</a></td><td>gter: draw the scenery for location h (graphics commands 19, 1 and 18).</td></tr>
+<tr><td><code>glie</code></td><td>7120</td><td><a href="#l7120">7120</a></td><td>glie: graphics command 4, lay the character down.</td></tr>
+<tr><td><code>geat</code></td><td>7150</td><td><a href="#l7150">7150</a></td><td>geat: graphics command 5, eating, then the food counter fo goes down and the strength goes up (line 7160).</td></tr>
+<tr><td><code>geatp</code></td><td>7170</td><td><a href="#l7170">7170</a></td><td>geatp: the same for food that was in a container.</td></tr>
+<tr><td><code>gdrink</code></td><td>7200</td><td><a href="#l7200">7200</a></td><td>gdrink: graphics command 6, drinking, then the counter fo goes down by 1 and the strength goes up by ww (line 7210).</td></tr>
+<tr><td><code>gdrinkp</code></td><td>7220</td><td><a href="#l7220">7220</a></td><td>gdrinkp: the same for wine that was in a container.</td></tr>
+<tr><td><code>ggeto</code></td><td>7250</td><td><a href="#l7250">7250</a></td><td>gget: graphics command 7, picking up object t.</td></tr>
+<tr><td><code>gget</code></td><td>7270</td><td><a href="#l7270">7270</a></td><td>The variant of gget used when the object comes out of a container.</td></tr>
+<tr><td><code>gdropo</code></td><td>7300</td><td><a href="#l7300">7300</a></td><td>gdrop: graphics command 8, putting object t down.</td></tr>
+<tr><td><code>gdrop</code></td><td>7320</td><td><a href="#l7320">7320</a></td><td>Records the object on the floor row and draws it.</td></tr>
+<tr><td><code>garmd</code></td><td>7370</td><td><a href="#l7370">7370</a></td><td>Graphics command 9 for character g at x.</td></tr>
+<tr><td><code>garmo</code></td><td>7420</td><td><a href="#l7420">7420</a></td><td>Graphics command 10 for character g at x.</td></tr>
+<tr><td><code>gemb</code></td><td>7550</td><td><a href="#l7550">7550</a></td><td>gemb: graphics command 13, the colour change for the embarrassed character at x.</td></tr>
+<tr><td><code>gfire</code></td><td>7750</td><td><a href="#l7750">7750</a></td><td>gfire: graphics command 17 for a fireball or lightning from x1 to x2.</td></tr>
+<tr><td><code>gturn</code></td><td>7820</td><td><a href="#l7820">7820</a></td><td>gturn: the character is drawn, its facing is reversed, and it is drawn again.</td></tr>
+</table>

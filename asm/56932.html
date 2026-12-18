@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 56932</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 56932</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56921.html">56921</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56932">Map</a></td>
+<td class="next">
+Next: <a href="56940.html">56940</a>
+</td>
+</tr>
+</table>
+<div class="description">56932: Return to BASIC from the graphics interpreter</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Restores the stack pointer saved by <a href="63407.html">63407</a> and returns. Every graphics command handler jumps here when it has finished or when the command string is the wrong length.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="56932"></span>56932</td>
+<td class="instruction">LD SP,(<a href="56940.html">56940</a>)</td>
+<td class="comment-1" rowspan="1">Restore the stack pointer saved by <a href="63407.html">63407</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="56936"></span>56936</td>
+<td class="instruction">LD BC,1</td>
+<td class="comment-1" rowspan="1">BC=1, the value returned by USR gi</td>
+</tr>
+<tr>
+<td class="address-1"><span id="56939"></span>56939</td>
+<td class="instruction">RET</td>
+<td class="comment-1" rowspan="1">Return to BASIC</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="56921.html">56921</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#56932">Map</a></td>
+<td class="next">
+Next: <a href="56940.html">56940</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

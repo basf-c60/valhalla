@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 63735</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 63735</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63733.html">63733</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63735">Map</a></td>
+<td class="next">
+Next: <a href="63753.html">63753</a>
+</td>
+</tr>
+</table>
+<div class="description">63735: Graphics command 6: drinking animation</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Called by lines <a href="../reference/basic_listing.html#l7200">7200</a> and <a href="../reference/basic_listing.html#l7220">7220</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="63735"></span>63735</td>
+<td class="instruction">CALL <a href="63764.html">63764</a></td>
+<td class="comment-1" rowspan="1">Check x$, find the character and set its position</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63738"></span>63738</td>
+<td class="instruction">LD BC,<a href="64025.html#64106">64106</a></td>
+<td class="comment-1" rowspan="1">BC=address of the drinking sequence</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63741"></span>63741</td>
+<td class="instruction">LD (<a href="62664.html#62666">62666</a>),BC</td>
+<td class="comment-1" rowspan="1">Store it for <a href="63848.html">63848</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="63745"></span>63745</td>
+<td class="instruction">CALL <a href="63848.html">63848</a></td>
+<td class="comment-1" rowspan="1">Select the drinking sequence and turn it to face the right way</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63748"></span>63748</td>
+<td class="instruction">LD HL,<a href="63733.html#63734">63734</a></td>
+<td class="comment-1" rowspan="1">Point HL at the code for wine (70)</td>
+</tr>
+<tr>
+<td class="address-1"><span id="63751"></span>63751</td>
+<td class="instruction">JR <a href="63667.html#63683">63683</a></td>
+<td class="comment-1" rowspan="1">Join the eating code</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="63733.html">63733</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#63735">Map</a></td>
+<td class="next">
+Next: <a href="63753.html">63753</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

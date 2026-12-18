@@ -1,0 +1,12 @@
+CARRIED {'Thor': 35, 'Odin': 32} STR 255
+GET 1140 Thor gets the jewel.
+GET 10010 Thor gets the jewel.
+GET 10030 Thor gets the jewel.
+GET 13800 Odin gets the jewel.
+GET 36690 Thor gets the jewel.
+GET 36690 Odin gets the jewel.
+GET 39430 Thor gets the jewel.
+GET 39430 Odin gets the jewel.
+GET 39430 Odin gets the ring.
+CARRY STR 255 frames 40000 sentences 87 gets 9
+(1, 'go west', 39, 160, 'Thor eats the food. Thor gives the wine to Odin. Odin gives the wine to Thor. Thor drops the food. Odin gives the ring to Thor. Thor eats the food. Thor asks Odin to give the key to Thor. Thor gives the key to you. Odin gives the food to Thor. Thor asks Odin to eat the food. Odin eats the food. Thor drops the wine. Thor gives the ring to Odin. Odin drops the jewel. Thor gives the food to you. Odin gives the lightning to Thor. Thor drinks the wine. Odin gives the ring to Thor.')

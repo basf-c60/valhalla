@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 58647</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 58647</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58612.html">58612</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58647">Map</a></td>
+<td class="next">
+Next: <a href="58704.html">58704</a>
+</td>
+</tr>
+</table>
+<div class="description">58647: Terrain 6: mountains</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Entry 6 in the terrain table at <a href="58192.html">58192</a>. Draws stippled grey mountains with a dark foot over green ground.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58647"></span>58647</td>
+<td class="instruction">LD A,32</td>
+<td class="comment-1" rowspan="1">A=32: black ink on green paper for the foot of the mountains</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58649"></span>58649</td>
+<td class="instruction">CALL <a href="56634.html">56634</a></td>
+<td class="comment-1" rowspan="1">Fill rows 6-16</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58652"></span>58652</td>
+<td class="instruction">LD A,4</td>
+<td class="comment-1" rowspan="1">A=4: green ink on black paper for the dark foot</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58654"></span>58654</td>
+<td class="instruction">LD DE,800</td>
+<td class="comment-1" rowspan="1">D=3 rows, E=32 columns</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58657"></span>58657</td>
+<td class="instruction">CALL <a href="56637.html">56637</a></td>
+<td class="comment-1" rowspan="1">Colour the area</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58660"></span>58660</td>
+<td class="instruction">LD A,104</td>
+<td class="comment-1" rowspan="1">A=104</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58662"></span>58662</td>
+<td class="instruction">LD (56209),A</td>
+<td class="comment-1" rowspan="1">Write the stroke height into the LD D,128 instruction at <a href="56208.html">56208</a></td>
+</tr>
+<tr>
+<td class="address-1"><span id="58665"></span>58665</td>
+<td class="instruction">CALL <a href="56027.html">56027</a></td>
+<td class="comment-1" rowspan="1">Scatter strokes</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58668"></span>58668</td>
+<td class="instruction">DEFB 2,8,104,127,3,115</td>
+<td class="comment-1" rowspan="1">Parameters: L=2, H=8, C=104, B=127, E=3, D=115</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58674"></span>58674</td>
+<td class="instruction">CALL <a href="56286.html">56286</a></td>
+<td class="comment-1" rowspan="1">Fill an area with random dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58677"></span>58677</td>
+<td class="instruction">DEFB 128,0,85,0,10,255</td>
+<td class="comment-1" rowspan="1">Parameters: L=128, H=0, C=85, B=0, E=10, D=255</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58683"></span>58683</td>
+<td class="instruction">CALL <a href="56815.html">56815</a></td>
+<td class="comment-1" rowspan="1">Switch the scatter routine to dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58686"></span>58686</td>
+<td class="instruction">LD B,3</td>
+<td class="comment-1" rowspan="1">B=3 times</td>
+</tr>
+<tr>
+<td class="address-2"><span id="58688"></span>58688</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58689"></span>58689</td>
+<td class="instruction">CALL <a href="56027.html">56027</a></td>
+<td class="comment-1" rowspan="1">Scatter dots</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58692"></span>58692</td>
+<td class="instruction">DEFB 3,8,40,50,7,45</td>
+<td class="comment-1" rowspan="1">Parameters: L=3, H=8, C=40, B=50, E=7, D=45</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58698"></span>58698</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the counter</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58699"></span>58699</td>
+<td class="instruction">DJNZ 58688</td>
+<td class="comment-1" rowspan="1">Do it three times</td>
+</tr>
+<tr>
+<td class="address-1"><span id="58701"></span>58701</td>
+<td class="instruction">CALL <a href="56815.html">56815</a></td>
+<td class="comment-1" rowspan="1">Switch the scatter routine back</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58612.html">58612</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#58647">Map</a></td>
+<td class="next">
+Next: <a href="58704.html">58704</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>

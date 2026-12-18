@@ -1,0 +1,119 @@
+# Baker walkthrough, quests 1-7
+go SW
+get food
+get wine
+go S
+get key
+get sword
+go W
+get ring
+go W
+go W
+jump
+go N
+summon boldir
+go N
+go NW
+summon thor
+get ofnir
+# quest 2
+go SE
+jump
+go SE
+go SW
+go SW
+summon odin
+give ofnir
+go E
+jump
+summon hel
+go N
+go N
+summon thor
+get drapnir
+# quest 3
+go E
+go S
+go NE
+go NW
+go NW
+jump
+go SE
+summon odin
+get ofnir
+go N
+drop ofnir
+jump
+go E
+go E
+get shield
+go E
+summon thor
+drop shield
+get skornir
+# quest 4
+jump
+get ofnir
+go S
+jump
+go E
+go E
+go N
+summon odin
+give ofnir drapnir ring
+go N
+go E
+summon odin
+get ring
+jump
+go SE
+drop key
+go N
+summon thor
+drop sword
+get skalir
+# quest 5
+go S
+get key
+jump
+jump
+go E
+summon odin
+give ring
+go S
+summon thor
+give skalir
+get felstrong
+# quest 6
+summon odin
+give felstrong
+go W
+get ring
+jump
+go E
+summon odin
+get felstrong
+go SE
+drop felstrong
+get skalir
+go SW
+go E
+drop food
+go E
+go N
+go N
+drop wine
+go N
+go N
+go N
+go N
+summon odin
+give skornir
+go N
+get skornir
+go N
+summon thor
+get grimnir
+# quest 7
+go SW
+go N

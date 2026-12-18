@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Valhalla: Routine at 59056</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../valhalla.css" />
+<script type="text/javascript" src="../valhalla.js" defer></script>
+</head>
+<body class="Asm-c">
+<header class="site"><div class="bar"><a class="brand" href="../index.html">Valhalla: annotated disassembly</a><nav aria-label="Site"></nav></div></header>
+<main>
+<h1 class="page-title">Routine at 59056</h1>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58993.html">58993</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59056">Map</a></td>
+<td class="next">
+Next: <a href="59121.html">59121</a>
+</td>
+</tr>
+</table>
+<div class="description">59056: Hall style 1: a vaulted ceiling</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+Reached from <a href="58867.html">58867</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="address-2"><span id="59056"></span>59056</td>
+<td class="instruction">LD A,1</td>
+<td class="comment-1" rowspan="1">A=1: building block 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59058"></span>59058</td>
+<td class="instruction">LD BC,256</td>
+<td class="comment-1" rowspan="1">B=row 1, C=column 0</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59061"></span>59061</td>
+<td class="instruction">CALL <a href="57312.html">57312</a></td>
+<td class="comment-1" rowspan="1">Draw the block</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59064"></span>59064</td>
+<td class="instruction">LD A,2</td>
+<td class="comment-1" rowspan="1">A=2: building block 2</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59066"></span>59066</td>
+<td class="instruction">LD BC,257</td>
+<td class="comment-1" rowspan="1">B=row 1, C=column 1</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59069"></span>59069</td>
+<td class="instruction">CALL <a href="57312.html">57312</a></td>
+<td class="comment-1" rowspan="1">Draw the block</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59072"></span>59072</td>
+<td class="instruction">CALL <a href="57040.html">57040</a></td>
+<td class="comment-1" rowspan="1">Draw a line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59075"></span>59075</td>
+<td class="instruction">DEFB 8,167,31,144</td>
+<td class="comment-1" rowspan="1">Line from x=8, y=167 to x=31, y=144</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59079"></span>59079</td>
+<td class="instruction">CALL <a href="57040.html">57040</a></td>
+<td class="comment-1" rowspan="1">Draw a line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59082"></span>59082</td>
+<td class="instruction">DEFB 40,167,47,152</td>
+<td class="comment-1" rowspan="1">Line from x=40, y=167 to x=47, y=152</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59086"></span>59086</td>
+<td class="instruction">CALL <a href="57040.html">57040</a></td>
+<td class="comment-1" rowspan="1">Draw a line</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59089"></span>59089</td>
+<td class="instruction">DEFB 47,152,130,152</td>
+<td class="comment-1" rowspan="1">Line from x=47, y=152 to x=130, y=152</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59093"></span>59093</td>
+<td class="instruction">LD BC,38912</td>
+<td class="comment-1" rowspan="1">B=152, C=0: the start of the first rib</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59096"></span>59096</td>
+<td class="instruction">LD HL,44847</td>
+<td class="comment-1" rowspan="1">H=175, L=47: its end</td>
+</tr>
+<tr>
+<td class="address-2"><span id="59099"></span>59099</td>
+<td class="instruction">PUSH BC</td>
+<td class="comment-1" rowspan="1">Save the start</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59100"></span>59100</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Save the end</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59101"></span>59101</td>
+<td class="instruction">CALL <a href="57060.html">57060</a></td>
+<td class="comment-1" rowspan="1">Draw the rib</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59104"></span>59104</td>
+<td class="instruction">POP HL</td>
+<td class="comment-1" rowspan="1">Restore the end</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59105"></span>59105</td>
+<td class="instruction">POP BC</td>
+<td class="comment-1" rowspan="1">Restore the start</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59106"></span>59106</td>
+<td class="instruction">LD A,L</td>
+<td class="comment-1" rowspan="1">A=end x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59107"></span>59107</td>
+<td class="instruction">ADD A,16</td>
+<td class="comment-1" rowspan="1">Move it 16 pixels right</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59109"></span>59109</td>
+<td class="instruction">LD L,A</td>
+<td class="comment-1" rowspan="1">L=new end x</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59110"></span>59110</td>
+<td class="instruction">LD A,B</td>
+<td class="comment-1" rowspan="1">A=start y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59111"></span>59111</td>
+<td class="instruction">SUB 8</td>
+<td class="comment-1" rowspan="1">Move it 8 pixels down</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59113"></span>59113</td>
+<td class="instruction">LD B,A</td>
+<td class="comment-1" rowspan="1">B=new start y</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59114"></span>59114</td>
+<td class="instruction">CP 127</td>
+<td class="comment-1" rowspan="1">Is it below row 127?</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59116"></span>59116</td>
+<td class="instruction">JR NC,59099</td>
+<td class="comment-1" rowspan="1">Draw the next rib if not</td>
+</tr>
+<tr>
+<td class="address-1"><span id="59118"></span>59118</td>
+<td class="instruction">JP <a href="56997.html">56997</a></td>
+<td class="comment-1" rowspan="1">Mirror the left half onto the right</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="58993.html">58993</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#59056">Map</a></td>
+<td class="next">
+Next: <a href="59121.html">59121</a>
+</td>
+</tr>
+</table>
+</main>
+<footer>
+<div class="release">Valhalla disassembly 1.0 (SkoolKit 10.2)</div>
+<div class="copyright">&copy; 1983 Legend. Disassembly &copy; 2026.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+</footer>
+</body>
+</html>
