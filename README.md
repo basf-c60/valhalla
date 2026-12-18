@@ -20,7 +20,7 @@ Valhalla was one of the first games in which the other characters live their own
 
 ## Reading it
 
-The disassembly is a static web site built with [SkoolKit](https://skoolkit.ca) 10.2. Open [`index.html`](index.html) in a browser after cloning or downloading the repository. If GitHub Pages is turned on for the repository, the same file can be read online.
+The disassembly is a static web site built with [SkoolKit](https://skoolkit.ca) 10.2. Open [`index.html`]([index.html](https://basf-c60.github.io/valhalla)) in a browser after cloning or downloading the repository. If GitHub Pages is turned on for the repository, the same file can be read online.
 
 The site has:
 
